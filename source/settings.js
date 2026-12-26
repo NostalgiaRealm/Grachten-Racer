@@ -7,7 +7,7 @@ export const RESOLUTIONS = ['auto', '360', '480', '600', '720', '900', '1080', '
 const KEY = 'grachtenracer:settings';
 
 const DEFAULTS = {
-  resolution: 'auto', scale: 100, msaa: 0, fps: false, fullscreen: true,
+  resolution: 'auto', scale: 100, msaa: 0, fps: false, fullscreen: false,
   enhanced: false, view: 2, fog: 1, edges: 1, textures: 1, water: 1,
   volume: 100, mute: false, touch: 'auto', deadzone: 15, skipButton: true, developer: false, edition: null, language: null,
 };

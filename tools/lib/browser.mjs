@@ -52,4 +52,4 @@ export async function openGame(browser, base, query = '', options = {}) {
 export const state = (page) => page.evaluate(() => grachten.engine.state());
 
 /** Waits until test(state) is true. test is code of the page: '(s) => s.mode === 7'. */
-export const until = (page, test, timeout = 30000) => page.waitForFunction(`(${test})(window.grachten.engine.state())`, null, { timeout });
+export const until = (page, test, timeout = 15000) => page.waitForFunction(`(${test})(window.grachten.engine.state())`, null, { timeout });
