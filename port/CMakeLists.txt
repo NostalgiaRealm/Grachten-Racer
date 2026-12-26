@@ -437,4 +437,8 @@ target_link_options(grachtenracer PRIVATE -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERS
     -sEXPORT_NAME=createEngine -sENVIRONMENT=web
     "-sEXPORTED_FUNCTIONS=_main,_malloc,_free"
     "-sEXPORTED_RUNTIME_METHODS=FS,UTF8ToString,HEAPU8,HEAPF32")
+option(NAMES "Keep the names of the functions, for errors" OFF)
+if(NAMES)
+    target_link_options(grachtenracer PRIVATE --profiling-funcs)
+endif()
 set_target_properties(grachtenracer PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/site)

@@ -2,6 +2,7 @@
 // is in one pack, and each screen says which packs it needs. All of that is loaded before the
 // screen opens, because the engine reads its files at once.
 import { fetchOk } from '../fetch-retry.js';
+import { decode } from './codec.js';
 
 async function unpack(response, onBytes) {
   const reader = response.body.getReader();
@@ -107,7 +108,7 @@ export class GameFiles {
   read(blob, name) {
     if (!blob) return null;
     if (this.record) this.record.add(name);
-    const [index, offset, length] = blob;
+    const [index, offset, length, coding] = blob;
     const pack = this.packs[index];
     if (!pack.data) {
       // The lists of the build are wrong. The game goes on without it, but no test passes.
@@ -116,7 +117,7 @@ export class GameFiles {
       this.load(index).catch(() => {});
       return null;
     }
-    return pack.data.subarray(offset, offset + length);
+    return decode(pack.data.subarray(offset, offset + length), coding);
   }
 
   hasFile(name) {

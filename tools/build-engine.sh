@@ -9,6 +9,6 @@ if ! command -v emcmake >/dev/null; then
     source "$root/toolchain/emsdk/emsdk_env.sh" >/dev/null 2>&1
 fi
 out="$root/build/engine/$edition"
-emcmake cmake -S "$root/port" -B "$out" -G Ninja -DCMAKE_BUILD_TYPE="${BUILD_TYPE:-Release}" -DEDITION="$edition" >"$root/build/cmake-$edition.log" 2>&1 \
+emcmake cmake -S "$root/port" -B "$out" -G Ninja -DCMAKE_BUILD_TYPE="${BUILD_TYPE:-Release}" -DEDITION="$edition" -DNAMES="${NAMES:-OFF}" >"$root/build/cmake-$edition.log" 2>&1 \
     || { tail -30 "$root/build/cmake-$edition.log"; exit 1; }
 cmake --build "$out" -j "${JOBS:-8}" -- -k 0 --quiet

@@ -18,14 +18,15 @@ export const SCREEN = {
 const TRACK_SCREENS = new Set([SCREEN.CHAMPIONSHIP_RACE, SCREEN.QUICK_RACE, SCREEN.SIGHTSEEING, SCREEN.SECRET_RACE, SCREEN.CREDITS, SCREEN.HIGH_SCORES, SCREEN.DEMO]);
 
 /** The groups of tools/build-assets.mjs that a screen needs. */
-export function groupsFor(screen, scenery, stage) {
+export function groupsFor(manifest, screen, scenery, stage) {
   if (screen === SCREEN.INTRO) return ['core', 'intro'];
   if (screen === SCREEN.WINNER) return ['core', 'winner'];
-  if (TRACK_SCREENS.has(screen)) return ['core', 'race', `scenery ${name(scenery)}`, `stage ${name(stage)}`];
+  if (TRACK_SCREENS.has(screen)) return ['core', 'race', 'boats', `scenery ${path(scenery).split('/')[2]}`, `sky ${manifest.skies[path(stage)]}`];
   if (screen === SCREEN.AWARD) return ['core', 'award'];
   return ['core', 'menu'];
 }
-const name = (path) => path.replace(/\\/g, '/').toUpperCase();
+/** media\\locations\\amsterdam\\scenery.iff: MEDIA/LOCATIONS/AMSTERDAM/SCENERY.IFF */
+const path = (name) => name.replace(/\\/g, '/').toUpperCase();
 
 export class Engine {
   /**
@@ -42,11 +43,11 @@ export class Engine {
   async load(saves) {
     const { handlers, files } = this;
     const host = {
-      readFile: (path) => files.readFile(path),
-      hasFile: (path) => files.hasFile(path),
+      readFile: (name) => files.readFile(name),
+      hasFile: (name) => files.hasFile(name),
       readTexture: (offset) => files.readTexture(offset),
       prepareScreen: (screen, scenery, stage) => {
-        this.waiting = groupsFor(screen, scenery, stage);
+        this.waiting = groupsFor(files.manifest, screen, scenery, stage);
         const progress = files.progress(this.waiting);
         if (progress === 1) {
           this.groups = this.waiting;

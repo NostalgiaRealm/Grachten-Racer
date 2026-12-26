@@ -1,19 +1,19 @@
 // Puts the files of the game in packs for the page: build/data/<edition>.json says where each
 // file and each texture is, and build/data/packs/ has them, once for all editions.
 //   node tools/build-assets.mjs [edition...]
-// Which screen needs what is in tools/asset-use.json, which tools/record-assets.mjs makes.
+// Which screen needs what follows from the folders (groupOf); source/engine/engine.js has the
+// screens. A file that a screen reads outside its groups is a "MISS" there, and fails the checks.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { gzip } from 'node:zlib';
 import { promisify } from 'node:util';
+import { encodeSound, encodeTexture } from '../source/engine/codec.js';
 
 const root = join(import.meta.dirname, '..');
 const out = join(root, 'build/data');
 const editions = JSON.parse(readFileSync(join(root, 'tools/editions.json')));
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(editions);
-const useFile = join(root, 'tools/asset-use.json');
-const use = existsSync(useFile) ? JSON.parse(readFileSync(useFile)) : {};
 const LARGEST = 4 * 1024 * 1024; // of a pack, before gzip
 
 const hash = (data) => createHash('sha256').update(data).digest('hex').slice(0, 16);
@@ -47,6 +47,34 @@ export function readTextureIndex(data) {
     });
 }
 
+/** What needs a file, or a texture by the file it was made from. */
+export function groupOf(name) {
+  const folder = name.replaceAll('\\', '/').toUpperCase().split('/');
+  if (folder[0] !== 'MEDIA') return 'core';
+  switch (folder[1]) {
+    case 'MOVIES': return folder[2].startsWith('INTRO') ? 'intro' : 'winner';
+    case 'MENU': return /^PANEL(UP|DOWN)\.WAV$/.test(folder[2]) ? 'core' : 'menu'; // the shutter
+    case 'AWARDSCREEN': return 'award';
+    case 'LOCATIONS': return folder[3] === 'SKYBOX' ? `sky ${folder[4]}` : `scenery ${folder[2]}`;
+    case 'AUDIO SCENERY': case 'POWERUPS': case 'INGAMEINFO': return 'race';
+    case 'BOATS': return 'boats';
+    case 'EDITOR': return 'unused';
+    case 'AUDIOTEST.WAV': return 'unused';
+    default: return 'core';
+  }
+}
+
+/** Smaller for gzip: { data, coding }. */
+function encode(name, data, texture) {
+  if (texture && texture.format !== 2) {
+    return { data: encodeTexture(data, texture.width, texture.height), coding: ['t', texture.width, texture.height] };
+  }
+  if (name.endsWith('.WAV') && data.readUInt16LE(34) === 16 && data.toString('latin1', 36, 40) === 'data') {
+    return { data: encodeSound(data, 44, data.readUInt16LE(22)), coding: ['s', 44, data.readUInt16LE(22)] };
+  }
+  return { data };
+}
+
 function textureLength({ format, width, height }) {
   let length = format === 2 ? 1024 : 0;
   const bytes = format === 2 ? 1 : 4;
@@ -65,23 +93,24 @@ async function main() {
   const plans = [];
   for (const id of wanted) {
     const files = readFiles(editions[id]);
-    const plan = { id, files: {}, textures: {}, groups: new Map() };
-    const add = (data, name) => {
-      const key = hash(data) + '-' + data.length;
-      if (!blobs.has(key)) blobs.set(key, { data, users: new Set() });
-      // What no recording has seen goes in a pack of its own kind.
-      const users = Object.entries(use[id] || {}).filter(([, names]) => names.includes(name)).map(([group]) => group);
-      if (!Object.keys(use).length) users.push('all');
-      for (const group of users.length ? users : ['unused']) {
-        blobs.get(key).users.add(group);
-        if (!plan.groups.has(group)) plan.groups.set(group, new Set());
-        plan.groups.get(group).add(key);
-      }
+    const plan = { id, files: {}, textures: {}, groups: new Map(), skies: {} };
+    const add = (original, name, texture) => {
+      const key = `${hash(original)}-${original.length}${texture ? `-${texture.width}` : ''}`;
+      if (!blobs.has(key)) blobs.set(key, { ...encode(name, original, texture), users: new Set() });
+      const group = groupOf(texture ? texture.name : name);
+      // Editions that differ here don't share the pack, so that nobody loads the other's.
+      blobs.get(key).users.add(`${id} ${group}`);
+      if (!plan.groups.has(group)) plan.groups.set(group, new Set());
+      plan.groups.get(group).add(key);
       return key;
     };
     for (const [name, path] of files) {
       if (/TEXTUREDB\.DAT$/.test(name)) continue;
-      plan.files[name] = add(readFileSync(path), name);
+      const data = readFileSync(path);
+      plan.files[name] = add(data, name);
+      // A track says which sky it has, and that can be one of another city.
+      const sky = /\/STAGE\.IFF$/.test(name) && /SKYBOX\\([^\\]+)\\/i.exec(data.toString('latin1'));
+      if (sky) plan.skies[name] = sky[1].toUpperCase();
     }
     const indexPath = files.get('MEDIA/TEXTUREDB.IDX');
     const data = readFileSync(files.get('MEDIA/TEXTUREDB.DAT'));
@@ -91,7 +120,7 @@ async function main() {
       const length = textureLength(entry);
       if (entry.offset + length > data.length) throw new Error(`${id}: texture ${entry.name} is not all there`);
       end = Math.max(end, entry.offset + length);
-      plan.textures[entry.offset] = add(data.subarray(entry.offset, entry.offset + length), `texture ${entry.offset}`);
+      plan.textures[entry.offset] = add(data.subarray(entry.offset, entry.offset + length), `texture ${entry.offset}`, entry);
     }
     if (process.env.VERBOSE) console.log(`${id}: ${files.size} files, ${entries.length} textures to ${end} of ${data.length}`);
     plans.push(plan);
@@ -134,8 +163,12 @@ async function main() {
   }
   for (const plan of plans) {
     const mine = [...new Set([...Object.values(plan.files), ...Object.values(plan.textures)].map((key) => blobs.get(key).pack))];
-    const place = (key) => [mine.indexOf(blobs.get(key).pack), blobs.get(key).offset, blobs.get(key).data.length];
+    const place = (key) => {
+      const { pack, offset, data, coding } = blobs.get(key);
+      return [mine.indexOf(pack), offset, data.length, ...(coding ? [coding] : [])];
+    };
     const manifest = {
+      skies: plan.skies,
       packs: mine.map(({ file, size, length }) => ({ file, size, bytes: length })),
       groups: Object.fromEntries([...plan.groups].map(([group, keys]) => [group, [...new Set([...keys].map((key) => mine.indexOf(blobs.get(key).pack)))].sort((a, b) => a - b)])),
       files: Object.fromEntries(Object.entries(plan.files).map(([name, key]) => [name, place(key)])),

@@ -402,7 +402,8 @@ EMSCRIPTEN_KEEPALIVE const char* gr_state()
         CObjectEntry* player = g_objectList.FindPlayer();
         for (unsigned int i = 0; i < g_objectList.GetEntryCount(); i++) {
             CObjectEntry& entry = g_objectList.GetEntry(i);
-            if (!entry.m_boat) {
+            // Before the start there is nothing in there yet.
+            if (!entry.m_boat || race->m_state == 0) {
                 continue;
             }
             MEVector3 at = ((MEControl*) entry.m_boat)->m_matrix.GetPosition();
