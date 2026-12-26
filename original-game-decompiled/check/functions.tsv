@@ -1,0 +1,586 @@
+address	size	part	name	name_source
+0x00401000	6	program	CCheckApp_GetMessageMap	ours (C)
+0x00401010	20	program	CCheckApp_ctor	ours (C)
+0x00401030	30	program	sub_00401030	none
+0x00401050	5	program	sub_00401050	none
+0x00401060	10	program	sub_00401060	none
+0x00401070	10	program	sub_00401070	none
+0x00401080	26	program	sub_00401080	none
+0x004010a0	175	program	CCheckApp_InitInstance	ours (C)
+0x00401150	3	program	CCheckDlg_Unused_Ret	ours (C)
+0x00401160	179	program	CCheckDlg_OnPaint	ours (C)
+0x00401220	4	program	CCheckDlg_OnQueryDragIcon	ours (C)
+0x00401230	13	program	Wnd_Enable	ours (C)
+0x00401240	13	program	Wnd_Disable	ours (C)
+0x00401250	20	library	sub_00401250	none
+0x00401265	13	library	sub_00401265	none
+0x00401285	216	library	sub_00401285	none
+0x0040135d	86	library	sub_0040135d	none
+0x004013b3	107	library	xMonitorFromWindow	Ghidra library match
+0x0040141e	147	library	sub_0040141e	none
+0x004014b1	23	library	GetOwner	Ghidra library match
+0x004014c8	13	library	sub_004014c8	none
+0x004014d5	42	library	sub_004014d5	none
+0x004014ff	28	library	sub_004014ff	none
+0x0040151b	7	library	sub_0040151b	none
+0x00401522	42	library	sub_00401522	none
+0x0040154c	28	library	sub_0040154c	none
+0x00401568	7	library	sub_00401568	none
+0x0040156f	28	library	sub_0040156f	none
+0x0040158b	41	library	sub_0040158b	none
+0x004015f4	37	library	sub_004015f4	none
+0x00401619	56	library	sub_00401619	none
+0x0040166d	48	library	sub_0040166d	none
+0x004016b9	42	library	sub_004016b9	none
+0x004016e3	28	library	sub_004016e3	none
+0x004016ff	7	library	sub_004016ff	none
+0x00401706	42	library	sub_00401706	none
+0x00401730	28	library	sub_00401730	none
+0x0040174c	7	library	sub_0040174c	none
+0x00401753	28	library	sub_00401753	none
+0x0040176f	72	library	sub_0040176f	none
+0x004017b7	28	library	sub_004017b7	none
+0x004017d3	41	library	sub_004017d3	none
+0x004017fc	40	library	sub_004017fc	none
+0x00401824	20	library	sub_00401824	none
+0x00401838	40	library	sub_00401838	none
+0x00401860	121	library	sub_00401860	none
+0x004018d9	22	library	Catch@004018d9	Ghidra library match
+0x004018ef	44	library	sub_004018ef	none
+0x0040191b	126	library	sub_0040191b	none
+0x00401999	18	library	sub_00401999	none
+0x004019da	45	library	sub_004019da	none
+0x00401a0e	7	library	sub_00401a0e	none
+0x00401a15	7	library	sub_00401a15	none
+0x00401a1c	79	library	sub_00401a1c	none
+0x00401a6b	54	library	sub_00401a6b	none
+0x00401aa1	84	library	sub_00401aa1	none
+0x00401af5	37	library	sub_00401af5	none
+0x00401b1a	182	library	sub_00401b1a	none
+0x00401bd0	114	library	sub_00401bd0	none
+0x00401c45	123	library	sub_00401c45	none
+0x00401cc0	32	library	__global_unwind2	Ghidra library match
+0x00401d02	104	library	__local_unwind2	Ghidra library match
+0x00401d6a	35	library	__abnormal_termination	Ghidra library match
+0x00401d8d	9	library	__NLG_Notify1	Ghidra library match
+0x00401d96	24	library	sub_00401d96	none
+0x00401dae	253	library	entry	Ghidra library match
+0x00401eb6	34	library	sub_00401eb6	none
+0x00401edb	35	library	sub_00401edb	none
+0x00401eff	41	library	sub_00401eff	none
+0x00401f28	28	library	sub_00401f28	none
+0x00401f44	31	library	sub_00401f44	none
+0x00401f63	43	library	sub_00401f63	none
+0x00401f8e	45	library	sub_00401f8e	none
+0x00401fbb	17	library	sub_00401fbb	none
+0x00401fcc	17	library	__exit	Ghidra library match
+0x00401fdd	163	library	sub_00401fdd	none
+0x00402082	9	library	sub_00402082	none
+0x0040208b	9	library	sub_0040208b	none
+0x00402094	26	library	sub_00402094	none
+0x004020ae	215	library	sub_004020ae	none
+0x00402118	9	library	sub_00402118	none
+0x00402170	9	library	sub_00402170	none
+0x004021a0	88	library	_memset	Ghidra library match
+0x00402200	172	library	_memcmp	Ghidra library match
+0x004022ac	18	library	_malloc	Ghidra library match
+0x004022be	44	library	__nh_malloc	Ghidra library match
+0x004022ea	231	library	sub_004022ea	none
+0x00402351	9	library	sub_00402351	none
+0x004023b0	9	library	sub_004023b0	none
+0x004023e6	58	library	__CxxThrowException@8	Ghidra library match
+0x00402420	151	library	sub_00402420	none
+0x004024b7	280	library	sub_004024b7	none
+0x00402549	9	library	sub_00402549	none
+0x004025de	9	library	sub_004025de	none
+0x004025e7	52	library	sub_004025e7	none
+0x0040261b	214	library	sub_0040261b	none
+0x00402685	9	library	sub_00402685	none
+0x00402700	9	library	sub_00402700	none
+0x00402710	47	library	sub_00402710	none
+0x0040273f	23	library	sub_0040273f	none
+0x00402756	429	library	sub_00402756	none
+0x00402903	74	library	sub_00402903	none
+0x0040294d	51	library	sub_0040294d	none
+0x00402980	41	library	sub_00402980	none
+0x004029a9	389	library	sub_004029a9	none
+0x00402b2e	28	library	sub_00402b2e	none
+0x00402b50	664	library	sub_00402b50	none
+0x00402e90	664	library	sub_00402e90	none
+0x004031c5	114	library	sub_004031c5	none
+0x00403237	9	library	sub_00403237	none
+0x00403240	781	library	sub_00403240	none
+0x004033cb	9	library	sub_004033cb	none
+0x00403519	11	library	sub_00403519	none
+0x0040356f	155	library	sub_0040356f	none
+0x0040360a	435	library	sub_0040360a	none
+0x004037bd	170	library	sub_004037bd	none
+0x00403867	93	library	sub_00403867	none
+0x004038c4	132	library	sub_004038c4	none
+0x00403962	22	library	sub_00403962	none
+0x00403978	123	library	sub_00403978	none
+0x004039f3	165	library	sub_004039f3	none
+0x00403ac0	78	library	sub_00403ac0	none
+0x00403b0e	42	library	sub_00403b0e	none
+0x00403b38	440	library	sub_00403b38	none
+0x00403cf0	0	library	sub_00403cf0	none
+0x00403cfc	86	library	sub_00403cfc	none
+0x00403d63	35	library	sub_00403d63	none
+0x00403d90	76	library	__CallSettingFrame@12	Ghidra library match
+0x00403ddc	84	library	sub_00403ddc	none
+0x00403e30	19	library	sub_00403e30	none
+0x00403e43	103	library	sub_00403e43	none
+0x00403eaa	86	library	sub_00403eaa	none
+0x00403f0b	79	library	sub_00403f0b	none
+0x00403f61	318	library	sub_00403f61	none
+0x0040409f	58	library	sub_0040409f	none
+0x004040d9	88	library	sub_004040d9	none
+0x00404131	185	library	sub_00404131	none
+0x004041ea	153	library	sub_004041ea	none
+0x00404283	436	library	sub_00404283	none
+0x00404437	306	library	sub_00404437	none
+0x00404569	444	library	sub_00404569	none
+0x00404725	45	library	sub_00404725	none
+0x00404752	328	library	sub_00404752	none
+0x0040489a	93	library	sub_0040489a	none
+0x004049bd	27	library	sub_004049bd	none
+0x004049d8	57	library	sub_004049d8	none
+0x00404a11	339	library	sub_00404a11	none
+0x00404b64	41	library	sub_00404b64	none
+0x00404b8d	97	library	sub_00404b8d	none
+0x00404bee	21	library	sub_00404bee	none
+0x00404c10	129	library	_strcmp	Ghidra library match
+0x00404ca0	7	library	sub_00404ca0	none
+0x00404cb0	224	library	sub_00404cb0	none
+0x00404d90	123	library	_strlen	Ghidra library match
+0x00404e0b	72	library	sub_00404e0b	none
+0x00404e53	43	library	sub_00404e53	none
+0x00404e7e	809	library	sub_00404e7e	none
+0x004051a7	777	library	sub_004051a7	none
+0x004054b0	177	library	sub_004054b0	none
+0x00405561	251	library	sub_00405561	none
+0x0040565c	758	library	sub_0040565c	none
+0x00405952	324	library	sub_00405952	none
+0x00405a96	86	library	sub_00405a96	none
+0x00405aec	194	library	sub_00405aec	none
+0x00405bae	87	library	sub_00405bae	none
+0x00405c05	69	library	sub_00405c05	none
+0x00405c4a	520	library	sub_00405c4a	none
+0x00405e52	292	library	sub_00405e52	none
+0x00405f76	169	library	sub_00405f76	none
+0x0040601f	289	library	sub_0040601f	none
+0x004060b8	9	library	sub_004060b8	none
+0x00406141	9	library	sub_00406141	none
+0x0040615c	27	library	sub_0040615c	none
+0x00406177	70	library	sub_00406177	none
+0x004061db	117	library	sub_004061db	none
+0x004062a0	193	library	_strchr	Ghidra library match
+0x0040635c	511	library	sub_0040635c	none
+0x00406470	0	library	sub_00406470	none
+0x00406580	43	library	sub_00406580	none
+0x004065ab	318	library	sub_004065ab	none
+0x00406700	58	library	sub_00406700	none
+0x00406740	48	library	__strrev	Ghidra library match
+0x00406770	39	library	_strrchr	Ghidra library match
+0x004067a0	208	library	sub_004067a0	none
+0x00406870	28	library	sub_00406870	none
+0x0040688c	28	library	sub_0040688c	none
+0x004068a8	24	library	sub_004068a8	none
+0x004068c0	23	library	sub_004068c0	none
+0x004068d7	17	library	sub_004068d7	none
+0x004068e8	49	library	sub_004068e8	none
+0x00406919	23	library	sub_00406919	none
+0x00406930	517	library	sub_00406930	none
+0x00406b40	128	library	_strstr	Ghidra library match
+0x00406bc0	56	library	_strncmp	Ghidra library match
+0x00406bf8	137	library	sub_00406bf8	none
+0x00406c90	254	library	_strncpy	Ghidra library match
+0x00406d90	62	library	sub_00406d90	none
+0x00406dce	203	library	sub_00406dce	none
+0x00406e99	386	library	sub_00406e99	none
+0x0040701b	61	library	sub_0040701b	none
+0x00407058	111	library	sub_00407058	none
+0x004070c7	204	library	sub_004070c7	none
+0x004071a0	257	library	sub_004071a0	none
+0x00407396	6	library	RtlUnwind	Ghidra library match
+0x0040739c	6	library	ClosePrinter	Ghidra library match
+0x004073a2	6	library	DocumentPropertiesA	Ghidra library match
+0x004073a8	6	library	OpenPrinterA	Ghidra library match
+0x004073ae	24	library	sub_004073ae	none
+0x004073c6	30	library	sub_004073c6	none
+0x00407419	41	library	InitString	Ghidra library match
+0x00407485	25	library	sub_00407485	none
+0x0040749e	32	library	RemoveAll	Ghidra library match
+0x004074be	25	library	sub_004074be	none
+0x004074d7	36	library	sub_004074d7	none
+0x004074fb	32	library	sub_004074fb	none
+0x0040751b	22	library	sub_0040751b	none
+0x00407531	39	library	CMap<>	Ghidra library match
+0x00407558	28	library	sub_00407558	none
+0x00407574	69	library	sub_00407574	none
+0x004075b9	43	library	RemoveAll	Ghidra library match
+0x004075e4	41	library	sub_004075e4	none
+0x0040760d	77	library	sub_0040760d	none
+0x0040765a	25	library	sub_0040765a	none
+0x00407673	50	library	sub_00407673	none
+0x004076a5	51	library	sub_004076a5	none
+0x004076d8	80	library	sub_004076d8	none
+0x00407728	66	library	sub_00407728	none
+0x0040776a	114	library	sub_0040776a	none
+0x004077e2	34	library	sub_004077e2	none
+0x00407804	55	library	sub_00407804	none
+0x004078b2	106	library	sub_004078b2	none
+0x0040791c	173	library	sub_0040791c	none
+0x004079c9	21	library	AfxGetThread	Ghidra library match
+0x004079de	95	library	sub_004079de	none
+0x00407a52	127	library	sub_00407a52	none
+0x00407b2e	267	library	sub_00407b2e	none
+0x00407c39	123	library	sub_00407c39	none
+0x00407d11	37	library	AfxInternalProcessWndProcException	Ghidra library match
+0x00407d8e	75	library	sub_00407d8e	none
+0x00407dd9	330	library	sub_00407dd9	none
+0x00407f3e	64	library	sub_00407f3e	none
+0x00407f7e	26	library	sub_00407f7e	none
+0x00407f98	43	library	sub_00407f98	none
+0x00407fc3	263	library	sub_00407fc3	none
+0x004080ca	271	library	sub_004080ca	none
+0x004081e7	21	library	sub_004081e7	none
+0x004081fc	21	library	sub_004081fc	none
+0x00408229	50	library	sub_00408229	none
+0x0040826c	38	library	CCmdUI	Ghidra library match
+0x00408292	144	library	sub_00408292	none
+0x00408322	98	library	sub_00408322	none
+0x00408384	86	library	sub_00408384	none
+0x004083da	87	library	sub_004083da	none
+0x00408431	8	library	sub_00408431	none
+0x00408439	18	library	sub_00408439	none
+0x0040844b	41	library	sub_0040844b	none
+0x00408474	11	library	sub_00408474	none
+0x0040847f	35	library	sub_0040847f	none
+0x004084c6	136	library	sub_004084c6	none
+0x004085a0	0	library	sub_004085a0	none
+0x004085d3	13	library	sub_004085d3	none
+0x004085e0	12	library	sub_004085e0	none
+0x00408611	13	library	sub_00408611	none
+0x0040861e	12	library	sub_0040861e	none
+0x0040864f	13	library	sub_0040864f	none
+0x0040865c	12	library	sub_0040865c	none
+0x0040868d	13	library	sub_0040868d	none
+0x0040869a	12	library	sub_0040869a	none
+0x004086c1	34	library	sub_004086c1	none
+0x004086e3	28	library	`scalar_deleting_destructor'	Ghidra library match
+0x004086ff	44	library	sub_004086ff	none
+0x0040872b	35	library	sub_0040872b	none
+0x0040874e	121	library	sub_0040874e	none
+0x004087c7	97	library	sub_004087c7	none
+0x00408828	118	library	sub_00408828	none
+0x0040889e	170	library	sub_0040889e	none
+0x00408948	39	library	Catch@00408948	Ghidra library match
+0x00408972	31	library	sub_00408972	none
+0x00408991	53	library	sub_00408991	none
+0x004089c6	39	library	sub_004089c6	none
+0x004089ed	114	library	sub_004089ed	none
+0x00408a5f	39	library	sub_00408a5f	none
+0x00408a86	30	library	sub_00408a86	none
+0x00408aa4	57	library	sub_00408aa4	none
+0x00408add	46	library	Detach	Ghidra library match
+0x00408b0c	47	library	sub_00408b0c	none
+0x00408b3b	6	library	sub_00408b3b	none
+0x00408b41	291	library	sub_00408b41	none
+0x00408c64	60	library	Catch@00408c64	Ghidra library match
+0x00408ca0	124	library	sub_00408ca0	none
+0x00408d1c	502	library	sub_00408d1c	none
+0x00408f12	76	library	sub_00408f12	none
+0x00408f5e	66	library	sub_00408f5e	none
+0x00408fa0	198	library	sub_00408fa0	none
+0x00409066	32	library	sub_00409066	none
+0x00409086	76	library	sub_00409086	none
+0x004090d2	124	library	~CWnd	Ghidra library match
+0x0040914e	30	library	sub_0040914e	none
+0x0040916c	274	library	sub_0040916c	none
+0x0040928f	77	library	sub_0040928f	none
+0x004092dc	71	library	sub_004092dc	none
+0x00409327	31	library	sub_00409327	none
+0x0040939d	113	library	sub_0040939d	none
+0x0040940e	61	library	sub_0040940e	none
+0x0040944b	42	library	sub_0040944b	none
+0x00409495	43	library	sub_00409495	none
+0x0040959b	145	library	sub_0040959b	none
+0x0040962c	16	library	Catch@0040962c	Ghidra library match
+0x00409682	226	library	sub_00409682	none
+0x0040976a	64	library	AfxFindMessageEntry	Ghidra library match
+0x004097aa	68	library	sub_004097aa	none
+0x004097ee	1198	library	sub_004097ee	none
+0x00409d60	25	library	sub_00409d60	none
+0x00409d8d	140	library	sub_00409d8d	none
+0x00409e19	122	library	sub_00409e19	none
+0x00409e93	62	library	sub_00409e93	none
+0x00409ed1	69	library	AfxGetParentOwner	Ghidra library match
+0x00409f16	40	library	sub_00409f16	none
+0x00409f3e	65	library	sub_00409f3e	none
+0x00409f7f	121	library	sub_00409f7f	none
+0x00409ff8	125	library	sub_00409ff8	none
+0x0040a075	43	library	sub_0040a075	none
+0x0040a0a0	66	library	sub_0040a0a0	none
+0x0040a0e2	45	library	sub_0040a0e2	none
+0x0040a10f	164	library	sub_0040a10f	none
+0x0040a1b3	91	library	sub_0040a1b3	none
+0x0040a20e	232	library	sub_0040a20e	none
+0x0040a345	125	library	sub_0040a345	none
+0x0040a3c2	83	library	sub_0040a3c2	none
+0x0040a415	75	library	OnDevModeChange	Ghidra library match
+0x0040a460	100	library	sub_0040a460	none
+0x0040a4c4	73	library	OnDisplayChange	Ghidra library match
+0x0040a50d	42	library	sub_0040a50d	none
+0x0040a537	33	library	sub_0040a537	none
+0x0040a558	74	library	sub_0040a558	none
+0x0040a5a2	39	library	sub_0040a5a2	none
+0x0040a5c9	99	library	sub_0040a5c9	none
+0x0040a62c	117	library	sub_0040a62c	none
+0x0040a6a9	437	library	sub_0040a6a9	none
+0x0040a88d	65	library	AfxRegisterWithIcon	Ghidra library match
+0x0040a8ce	119	library	sub_0040a8ce	none
+0x0040a945	695	library	sub_0040a945	none
+0x0040abfc	31	library	sub_0040abfc	none
+0x0040ac1b	15	library	sub_0040ac1b	none
+0x0040ac41	26	library	sub_0040ac41	none
+0x0040ac5b	26	library	sub_0040ac5b	none
+0x0040ac75	79	library	sub_0040ac75	none
+0x0040acc4	39	library	sub_0040acc4	none
+0x0040aceb	27	library	sub_0040aceb	none
+0x0040ad06	39	library	sub_0040ad06	none
+0x0040ad2d	33	library	sub_0040ad2d	none
+0x0040ad4e	61	library	sub_0040ad4e	none
+0x0040ad8b	18	library	sub_0040ad8b	none
+0x0040ad9d	56	library	sub_0040ad9d	none
+0x0040add5	14	library	Catch@0040add5	Ghidra library match
+0x0040ade3	25	library	sub_0040ade3	none
+0x0040ae06	15	library	sub_0040ae06	none
+0x0040ae15	12	library	sub_0040ae15	none
+0x0040ae35	18	library	sub_0040ae35	none
+0x0040ae47	12	library	sub_0040ae47	none
+0x0040ae67	18	library	sub_0040ae67	none
+0x0040ae79	12	library	sub_0040ae79	none
+0x0040ae99	18	library	sub_0040ae99	none
+0x0040aeab	12	library	sub_0040aeab	none
+0x0040aec1	130	library	sub_0040aec1	none
+0x0040af43	72	library	sub_0040af43	none
+0x0040af8b	49	library	sub_0040af8b	none
+0x0040afbc	35	library	sub_0040afbc	none
+0x0040afdf	46	library	sub_0040afdf	none
+0x0040b00d	41	library	sub_0040b00d	none
+0x0040b036	42	library	sub_0040b036	none
+0x0040b060	45	library	sub_0040b060	none
+0x0040b08d	39	library	sub_0040b08d	none
+0x0040b0b4	79	library	sub_0040b0b4	none
+0x0040b103	40	library	sub_0040b103	none
+0x0040b12b	12	library	sub_0040b12b	none
+0x0040b137	18	library	sub_0040b137	none
+0x0040b149	85	library	sub_0040b149	none
+0x0040b19e	68	library	sub_0040b19e	none
+0x0040b1e2	88	library	sub_0040b1e2	none
+0x0040b23a	132	library	sub_0040b23a	none
+0x0040b2be	39	library	sub_0040b2be	none
+0x0040b2e5	9	library	sub_0040b2e5	none
+0x0040b2ee	250	library	sub_0040b2ee	none
+0x0040b3e8	101	library	sub_0040b3e8	none
+0x0040b44d	174	library	sub_0040b44d	none
+0x0040b4fb	17	library	Catch@0040b4fb	Ghidra library match
+0x0040b50c	101	library	sub_0040b50c	none
+0x0040b571	114	library	sub_0040b571	none
+0x0040b5e3	21	library	sub_0040b5e3	none
+0x0040b5f8	30	library	sub_0040b5f8	none
+0x0040b616	42	library	Detach	Ghidra library match
+0x0040b640	22	library	sub_0040b640	none
+0x0040b656	118	library	sub_0040b656	none
+0x0040b6df	20	library	sub_0040b6df	none
+0x0040b6f3	28	library	sub_0040b6f3	none
+0x0040b70f	114	library	sub_0040b70f	none
+0x0040b781	21	library	sub_0040b781	none
+0x0040b796	55	library	sub_0040b796	none
+0x0040b7cd	49	library	Detach	Ghidra library match
+0x0040b7fe	54	library	sub_0040b7fe	none
+0x0040b852	49	library	sub_0040b852	none
+0x0040b883	62	library	sub_0040b883	none
+0x0040b8c1	60	library	sub_0040b8c1	none
+0x0040b8fd	70	library	sub_0040b8fd	none
+0x0040b943	47	library	sub_0040b943	none
+0x0040b972	47	library	sub_0040b972	none
+0x0040b9a1	46	library	sub_0040b9a1	none
+0x0040b9cf	76	library	sub_0040b9cf	none
+0x0040ba1b	76	library	sub_0040ba1b	none
+0x0040ba67	76	library	sub_0040ba67	none
+0x0040bab3	88	library	sub_0040bab3	none
+0x0040bb0b	76	library	sub_0040bb0b	none
+0x0040bb57	88	library	sub_0040bb57	none
+0x0040bbbf	86	library	sub_0040bbbf	none
+0x0040bc15	28	library	`scalar_deleting_destructor'	Ghidra library match
+0x0040bc31	71	library	~CPaintDC	Ghidra library match
+0x0040bc78	114	library	sub_0040bc78	none
+0x0040bcea	21	library	sub_0040bcea	none
+0x0040bcff	42	library	Detach	Ghidra library match
+0x0040bd29	22	library	sub_0040bd29	none
+0x0040bd3f	25	library	sub_0040bd3f	none
+0x0040bd58	74	library	sub_0040bd58	none
+0x0040bda2	117	library	sub_0040bda2	none
+0x0040be17	88	library	sub_0040be17	none
+0x0040be6f	25	library	sub_0040be6f	none
+0x0040be88	54	library	sub_0040be88	none
+0x0040bf10	0	library	sub_0040bf10	none
+0x0040bf54	95	library	sub_0040bf54	none
+0x0040c010	0	library	sub_0040c010	none
+0x0040c05d	46	library	sub_0040c05d	none
+0x0040c08b	231	library	sub_0040c08b	none
+0x0040c172	56	library	sub_0040c172	none
+0x0040c1aa	89	library	sub_0040c1aa	none
+0x0040c203	156	library	sub_0040c203	none
+0x0040c29f	12	library	sub_0040c29f	none
+0x0040c2ab	162	library	sub_0040c2ab	none
+0x0040c34d	51	library	sub_0040c34d	none
+0x0040c380	117	library	sub_0040c380	none
+0x0040c3f5	16	library	sub_0040c3f5	none
+0x0040c405	9	library	sub_0040c405	none
+0x0040c47b	9	library	sub_0040c47b	none
+0x0040c484	27	library	sub_0040c484	none
+0x0040c49f	234	library	sub_0040c49f	none
+0x0040c589	28	library	sub_0040c589	none
+0x0040c5e9	310	library	sub_0040c5e9	none
+0x0040c71f	48	library	sub_0040c71f	none
+0x0040c74f	54	library	sub_0040c74f	none
+0x0040c795	1	library	sub_0040c795	none
+0x0040c796	12	library	sub_0040c796	none
+0x0040c7dd	28	library	`scalar_deleting_destructor'	Ghidra library match
+0x0040c7f9	61	library	CWinThread	Ghidra library match
+0x0040c836	50	library	sub_0040c836	none
+0x0040c8cc	27	library	sub_0040c8cc	none
+0x0040c8e7	27	library	sub_0040c8e7	none
+0x0040c902	224	library	sub_0040c902	none
+0x0040c9e2	50	library	sub_0040c9e2	none
+0x0040ca5a	32	library	sub_0040ca5a	none
+0x0040ca7a	5	library	~CWnd	Ghidra library match
+0x0040ca8f	15	library	sub_0040ca8f	none
+0x0040ca9e	12	library	sub_0040ca9e	none
+0x0040caf6	23	library	sub_0040caf6	none
+0x0040cb0d	27	library	sub_0040cb0d	none
+0x0040cb28	116	library	sub_0040cb28	none
+0x0040cb9c	16	library	sub_0040cb9c	none
+0x0040cbb6	1	library	sub_0040cbb6	none
+0x0040cbb7	12	library	sub_0040cbb7	none
+0x0040cbcd	5	library	sub_0040cbcd	none
+0x0040cbd2	99	library	sub_0040cbd2	none
+0x0040cc35	27	library	sub_0040cc35	none
+0x0040cc50	117	library	sub_0040cc50	none
+0x0040ccc5	31	library	sub_0040ccc5	none
+0x0040cce4	27	library	sub_0040cce4	none
+0x0040ccff	174	library	sub_0040ccff	none
+0x0040cdb7	1	library	sub_0040cdb7	none
+0x0040cdb8	12	library	sub_0040cdb8	none
+0x0040cdce	38	library	sub_0040cdce	none
+0x0040cdf4	23	library	AfxGetModuleThreadState	Ghidra library match
+0x0040ce0b	53	library	Unlock	Ghidra library match
+0x0040ce68	27	library	sub_0040ce68	none
+0x0040ce83	5	library	sub_0040ce83	none
+0x0040ce98	18	library	sub_0040ce98	none
+0x0040ceaa	12	library	sub_0040ceaa	none
+0x0040ced0	18	library	sub_0040ced0	none
+0x0040cee2	12	library	sub_0040cee2	none
+0x0040cf61	32	library	sub_0040cf61	none
+0x0040cf81	5	library	sub_0040cf81	none
+0x0040cfa8	32	library	sub_0040cfa8	none
+0x0040cfc8	41	library	sub_0040cfc8	none
+0x0040d001	15	library	sub_0040d001	none
+0x0040d010	12	library	sub_0040d010	none
+0x0040d041	15	library	sub_0040d041	none
+0x0040d050	12	library	sub_0040d050	none
+0x0040d077	19	library	sub_0040d077	none
+0x0040d08a	70	library	sub_0040d08a	none
+0x0040d0d0	30	library	sub_0040d0d0	none
+0x0040d0ee	20	library	sub_0040d0ee	none
+0x0040d102	66	library	sub_0040d102	none
+0x0040d144	87	library	sub_0040d144	none
+0x0040d19b	274	library	sub_0040d19b	none
+0x0040d2ad	93	library	sub_0040d2ad	none
+0x0040d30a	234	library	sub_0040d30a	none
+0x0040d3f4	27	library	sub_0040d3f4	none
+0x0040d40f	1	library	sub_0040d40f	none
+0x0040d410	153	library	sub_0040d410	none
+0x0040d4a9	89	library	sub_0040d4a9	none
+0x0040d502	119	library	sub_0040d502	none
+0x0040d579	30	library	sub_0040d579	none
+0x0040d597	75	library	sub_0040d597	none
+0x0040d5e2	16	library	Catch@0040d5e2	Ghidra library match
+0x0040d617	26	library	sub_0040d617	none
+0x0040d659	148	library	sub_0040d659	none
+0x0040d6ed	70	library	GetSectionKey	Ghidra library match
+0x0040d743	18	library	sub_0040d743	none
+0x0040d755	12	library	sub_0040d755	none
+0x0040d77b	18	library	sub_0040d77b	none
+0x0040d78d	12	library	sub_0040d78d	none
+0x0040d7a3	69	library	sub_0040d7a3	none
+0x0040d7e8	78	library	sub_0040d7e8	none
+0x0040d836	112	library	sub_0040d836	none
+0x0040d8a6	33	library	sub_0040d8a6	none
+0x0040d8d1	10	library	sub_0040d8d1	none
+0x0040d8db	12	library	sub_0040d8db	none
+0x0040d8f1	48	library	sub_0040d8f1	none
+0x0040d921	34	library	sub_0040d921	none
+0x0040d943	155	library	sub_0040d943	none
+0x0040d9de	65	library	sub_0040d9de	none
+0x0040da1f	54	library	sub_0040da1f	none
+0x0040da5f	1	library	sub_0040da5f	none
+0x0040da60	12	library	sub_0040da60	none
+0x0040da80	1	library	sub_0040da80	none
+0x0040da81	12	library	sub_0040da81	none
+0x0040daa2	35	library	sub_0040daa2	none
+0x0040db11	32	library	sub_0040db11	none
+0x0040db31	41	library	sub_0040db31	none
+0x0040db60	0	library	sub_0040db60	none
+0x0040db6a	15	library	sub_0040db6a	none
+0x0040db79	12	library	sub_0040db79	none
+0x0040dba0	99	library	sub_0040dba0	none
+0x0040dc03	285	library	sub_0040dc03	none
+0x0040dd20	86	library	sub_0040dd20	none
+0x0040dd76	45	library	sub_0040dd76	none
+0x0040dda3	35	library	AfxPostQuitMessage	Ghidra library match
+0x0040ddc6	79	library	~CWinThread	Ghidra library match
+0x0040de1f	181	library	sub_0040de1f	none
+0x0040dee0	9	library	Unwind@0040dee0	Ghidra library match
+0x0040def4	8	library	Unwind@0040def4	Ghidra library match
+0x0040df08	8	library	Unwind@0040df08	Ghidra library match
+0x0040df1c	9	library	Unwind@0040df1c	Ghidra library match
+0x0040df30	8	library	Unwind@0040df30	Ghidra library match
+0x0040df44	8	library	Unwind@0040df44	Ghidra library match
+0x0040df58	8	library	Unwind@0040df58	Ghidra library match
+0x0040df6c	9	library	Unwind@0040df6c	Ghidra library match
+0x0040df80	8	library	Unwind@0040df80	Ghidra library match
+0x0040dfa0	10	library	Unwind@0040dfa0	Ghidra library match
+0x0040dfc0	8	library	Unwind@0040dfc0	Ghidra library match
+0x0040dfe0	8	library	Unwind@0040dfe0	Ghidra library match
+0x0040dff4	8	library	Unwind@0040dff4	Ghidra library match
+0x0040dffc	8	library	Unwind@0040dffc	Ghidra library match
+0x0040e004	8	library	Unwind@0040e004	Ghidra library match
+0x0040e018	8	library	Unwind@0040e018	Ghidra library match
+0x0040e02c	9	library	Unwind@0040e02c	Ghidra library match
+0x0040e040	10	library	Unwind@0040e040	Ghidra library match
+0x0040e054	9	library	Unwind@0040e054	Ghidra library match
+0x0040e068	8	library	Unwind@0040e068	Ghidra library match
+0x0040e07c	8	library	Unwind@0040e07c	Ghidra library match
+0x0040e084	14	library	Unwind@0040e084	Ghidra library match
+0x0040e09c	8	library	Unwind@0040e09c	Ghidra library match
+0x0040e0b0	10	library	Unwind@0040e0b0	Ghidra library match
+0x0040e0c4	8	library	Unwind@0040e0c4	Ghidra library match
+0x0040e0d8	8	library	Unwind@0040e0d8	Ghidra library match
+0x0040e0ec	8	library	Unwind@0040e0ec	Ghidra library match
+0x0040e100	10	library	Unwind@0040e100	Ghidra library match
+0x0040e114	8	library	Unwind@0040e114	Ghidra library match
+0x0040e128	8	library	Unwind@0040e128	Ghidra library match
+0x0040e154	8	library	Unwind@0040e154	Ghidra library match
+0x0040e168	8	library	Unwind@0040e168	Ghidra library match
+0x0040e17c	11	library	Unwind@0040e17c	Ghidra library match
+0x0040e187	11	library	Unwind@0040e187	Ghidra library match
+0x0040e1a8	11	library	Unwind@0040e1a8	Ghidra library match
+0x0040e1b3	11	library	Unwind@0040e1b3	Ghidra library match
+0x0040e1c8	8	library	Unwind@0040e1c8	Ghidra library match
+0x0040e1dc	10	library	Unwind@0040e1dc	Ghidra library match
+0x0040e1f0	8	library	Unwind@0040e1f0	Ghidra library match
+0x0040e204	8	library	Unwind@0040e204	Ghidra library match

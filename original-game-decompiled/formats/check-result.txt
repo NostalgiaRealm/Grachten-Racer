@@ -1,0 +1,327 @@
+iff	Media/GameInfo.iff	GINF 369 chunks
+textures	Media/Texturedb.idx	453 textures fill the 102871676 bytes of the .dat exactly
+iff	Media/audioinfo.iff	AUSS 57 chunks
+model	Media/AwardScreen/Victorystand.meo	0 frames, 2 parts, 2 meshes, 1490 vertices, 808 triangles
+spline	Media/AwardScreen/camvictorymotion.mes	6 values, 3 keys
+iff	Media/Boats/EngineJet.iff	PTCL 39 chunks
+iff	Media/Boats/Splash.iff	PTCL 39 chunks
+model	Media/Boats/BigRed/Boat02_01.meo	0 frames, 3 parts, 3 meshes, 220 vertices, 164 triangles
+iff	Media/Boats/BigRed/Settings.bct	BTCL 18 chunks
+iff	Media/Boats/BigRed/boat02_01_st.iff	SPHT 15 chunks
+model	Media/Boats/Diablo/It_diablo_boot.meo	0 frames, 3 parts, 3 meshes, 398 vertices, 420 triangles
+iff	Media/Boats/Diablo/Settings.bct	BTCL 18 chunks
+iff	Media/Boats/Diablo/it_diablo_boot_st.iff	SPHT 31 chunks
+model	Media/Boats/Erik/Al_erik_boot.meo	0 frames, 2 parts, 2 meshes, 266 vertices, 228 triangles
+iff	Media/Boats/Erik/Settings.bct	BTCL 17 chunks
+iff	Media/Boats/Erik/al_erik_boot_st.iff	SPHT 31 chunks
+model	Media/Boats/Esther/Al_esther_boot.meo	0 frames, 2 parts, 2 meshes, 165 vertices, 146 triangles
+iff	Media/Boats/Esther/Settings.bct	BTCL 17 chunks
+iff	Media/Boats/Esther/al_esther_boot_st.iff	SPHT 33 chunks
+model	Media/Boats/Flag/Boat03.meo	0 frames, 3 parts, 3 meshes, 200 vertices, 160 triangles
+iff	Media/Boats/Flag/Boat03_st.iff	SPHT 15 chunks
+iff	Media/Boats/Flag/Settings.bct	BTCL 18 chunks
+model	Media/Boats/Gondola/Gondelboot.meo	0 frames, 2 parts, 2 meshes, 666 vertices, 266 triangles
+iff	Media/Boats/Gondola/Settings.bct	BTCL 16 chunks
+iff	Media/Boats/Gondola/gondelboot_st.iff	SPHT 31 chunks
+model	Media/Boats/Karl/Du_karl_boot.meo	0 frames, 3 parts, 3 meshes, 422 vertices, 340 triangles
+iff	Media/Boats/Karl/Settings.bct	BTCL 18 chunks
+iff	Media/Boats/Karl/du_karl_boot_st.iff	SPHT 31 chunks
+model	Media/Boats/MiniWoonboot/Mini_woonboot.meo	0 frames, 2 parts, 2 meshes, 506 vertices, 316 triangles
+iff	Media/Boats/MiniWoonboot/Settings.bct	BTCL 17 chunks
+iff	Media/Boats/MiniWoonboot/mini_woonboot_st.iff	SPHT 26 chunks
+model	Media/Boats/Olga/Du_olga_boot.meo	0 frames, 2 parts, 2 meshes, 185 vertices, 188 triangles
+iff	Media/Boats/Olga/Settings.bct	BTCL 17 chunks
+iff	Media/Boats/Olga/du_olga_boot_st.iff	SPHT 31 chunks
+iff	Media/Boats/Peter/Settings.bct	BTCL 16 chunks
+model	Media/Boats/Peter/Vento02.meo	0 frames, 1 parts, 1 meshes, 113 vertices, 106 triangles
+iff	Media/Boats/Peter/Vento02_st.iff	SPHT 15 chunks
+iff	Media/Boats/SuperVlot/Settings.bct	BTCL 18 chunks
+model	Media/Boats/SuperVlot/Supervlot.meo	0 frames, 3 parts, 3 meshes, 494 vertices, 348 triangles
+iff	Media/Boats/SuperVlot/supervlot_st.iff	SPHT 33 chunks
+model	Media/InGameInfo/Boeifinish.meo	0 frames, 1 parts, 1 meshes, 59 vertices, 59 triangles
+iff	Media/InGameInfo/Boeifinish_st.iff	SPHT 8 chunks
+model	Media/InGameInfo/Boeilinks.meo	0 frames, 1 parts, 1 meshes, 36 vertices, 48 triangles
+iff	Media/InGameInfo/Boeilinks_st.iff	SPHT 8 chunks
+model	Media/InGameInfo/Boeirechts.meo	0 frames, 1 parts, 1 meshes, 36 vertices, 48 triangles
+iff	Media/InGameInfo/Boeirechts_st.iff	SPHT 8 chunks
+model	Media/InGameInfo/Hpinleft_pointer.meo	0 frames, 1 parts, 1 meshes, 55 vertices, 35 triangles
+iff	Media/InGameInfo/Hpinleft_pointer_st.iff	SPHT 19 chunks
+model	Media/InGameInfo/Hpinright_pointer.meo	0 frames, 1 parts, 1 meshes, 55 vertices, 35 triangles
+iff	Media/InGameInfo/Hpinright_pointer_st.iff	SPHT 19 chunks
+model	Media/InGameInfo/Left_pointer.meo	0 frames, 1 parts, 1 meshes, 51 vertices, 35 triangles
+iff	Media/InGameInfo/Left_pointer_st.iff	SPHT 19 chunks
+model	Media/InGameInfo/Right_pointer.meo	0 frames, 1 parts, 1 meshes, 51 vertices, 35 triangles
+iff	Media/InGameInfo/Right_pointer_st.iff	SPHT 19 chunks
+model	Media/InGameInfo/Tleft_pointer.meo	0 frames, 1 parts, 1 meshes, 51 vertices, 35 triangles
+iff	Media/InGameInfo/Tleft_pointer_st.iff	SPHT 19 chunks
+model	Media/InGameInfo/Tright_pointer.meo	0 frames, 1 parts, 1 meshes, 51 vertices, 35 triangles
+iff	Media/InGameInfo/Tright_pointer_st.iff	SPHT 19 chunks
+model	Media/InGameInfo/Way_pointer.meo	0 frames, 1 parts, 1 meshes, 15 vertices, 7 triangles
+iff	Media/InGameInfo/finishbuoy.fct	FLCL 8 chunks
+iff	Media/InGameInfo/leftbuoy.fct	FLCL 8 chunks
+iff	Media/InGameInfo/rightbuoy.fct	FLCL 8 chunks
+model	Media/Locations/Amsterdam/Adamselect.meo	0 frames, 10 parts, 10 meshes, 336 vertices, 235 triangles
+model	Media/Locations/Amsterdam/Adamselect2.meo	0 frames, 11 parts, 11 meshes, 380 vertices, 277 triangles
+iff	Media/Locations/Amsterdam/Bounds.iff	CBND 39646 chunks
+model	Media/Locations/Amsterdam/Kiosk.meo	0 frames, 1 parts, 1 meshes, 110 vertices, 62 triangles
+iff	Media/Locations/Amsterdam/Level.iff	LVL 103432 chunks
+iff	Media/Locations/Amsterdam/Names.iff	LIST 270 chunks
+iff	Media/Locations/Amsterdam/Scenery.iff	SCEN 2825 chunks
+model	Media/Locations/Amsterdam/Vocship.meo	0 frames, 1 parts, 1 meshes, 124 vertices, 52 triangles
+iff	Media/Locations/Amsterdam/Vocship_st.iff	SPHT 49 chunks
+water	Media/Locations/Amsterdam/Water_high.iff	grid=2048 area=(-1296.3199462890625, -1541.0, 1481.0, 1259.969970703125) wet=395545 nodes=12992 leaves=8663 largest_link=9466 links_over_65534=0 node_room=91750
+water	Media/Locations/Amsterdam/Water_low.iff	grid=512 area=(-1296.3199462890625, -1541.0, 1481.0, 1259.969970703125) wet=33135 nodes=1575 leaves=1043 largest_link=1204 links_over_65534=0 node_room=5734
+water	Media/Locations/Amsterdam/Water_medium.iff	grid=1024 area=(-1296.3199462890625, -1541.0, 1481.0, 1259.969970703125) wet=110423 nodes=4420 leaves=2891 largest_link=3317 links_over_65534=0 node_room=22937
+model	Media/Locations/Amsterdam/Zijstraat_com.meo	0 frames, 4 parts, 4 meshes, 130 vertices, 66 triangles
+model	Media/Locations/Amsterdam/Zijstraat_normal.meo	0 frames, 3 parts, 3 meshes, 94 vertices, 50 triangles
+bridge	Media/Locations/Amsterdam/bridge.txt	648 points, 324 spans
+iff	Media/Locations/Amsterdam/0Sightseeing/Stage.iff	STAG 87 chunks
+iff	Media/Locations/Amsterdam/1CentraalStation/Stage.iff	STAG 139 chunks
+iff	Media/Locations/Amsterdam/1CentraalStation/path.iff	LINK 404 chunks
+iff	Media/Locations/Amsterdam/1CentraalStation/Rondvaartboot1/path.iff	LINK 50 chunks
+iff	Media/Locations/Amsterdam/2Waterlooplein/Stage.iff	STAG 150 chunks
+iff	Media/Locations/Amsterdam/2Waterlooplein/path.iff	LINK 456 chunks
+iff	Media/Locations/Amsterdam/2Waterlooplein/Rondvaartboot1/path.iff	LINK 26 chunks
+iff	Media/Locations/Amsterdam/3Amstel/Stage.iff	STAG 137 chunks
+iff	Media/Locations/Amsterdam/3Amstel/path.iff	LINK 432 chunks
+iff	Media/Locations/Amsterdam/3Amstel/Rondvaartboot1/path.iff	LINK 56 chunks
+iff	Media/Locations/Amsterdam/3Amstel/Rondvaartboot2/path.iff	LINK 38 chunks
+iff	Media/Locations/Amsterdam/4GoudenBocht/Stage.iff	STAG 130 chunks
+iff	Media/Locations/Amsterdam/4GoudenBocht/path.iff	LINK 506 chunks
+iff	Media/Locations/Amsterdam/4GoudenBocht/Rondvaartboot1/path.iff	LINK 74 chunks
+iff	Media/Locations/Amsterdam/4GoudenBocht/Rondvaartboot2/path.iff	LINK 50 chunks
+iff	Media/Locations/Amsterdam/5Rijksmuseum/Stage.iff	STAG 122 chunks
+iff	Media/Locations/Amsterdam/5Rijksmuseum/path.iff	LINK 412 chunks
+iff	Media/Locations/Amsterdam/6Jordaan/Stage.iff	STAG 112 chunks
+iff	Media/Locations/Amsterdam/6Jordaan/path.iff	LINK 558 chunks
+iff	Media/Locations/Amsterdam/6Jordaan/Rondvaartboot1/path.iff	LINK 38 chunks
+iff	Media/Locations/Amsterdam/7Brouwersgracht/Stage.iff	STAG 126 chunks
+iff	Media/Locations/Amsterdam/7Brouwersgracht/path.iff	LINK 596 chunks
+iff	Media/Locations/Amsterdam/7Brouwersgracht/Rondvaartboot1/path.iff	LINK 56 chunks
+iff	Media/Locations/Amsterdam/8Wallen/Stage.iff	STAG 126 chunks
+iff	Media/Locations/Amsterdam/8Wallen/path.iff	LINK 506 chunks
+model	Media/Locations/Amsterdam/Items/2autos.meo	0 frames, 8 parts, 8 meshes, 456 vertices, 368 triangles
+model	Media/Locations/Amsterdam/Items/2blauw.meo	0 frames, 8 parts, 8 meshes, 456 vertices, 368 triangles
+model	Media/Locations/Amsterdam/Items/2geel.meo	0 frames, 8 parts, 8 meshes, 456 vertices, 368 triangles
+model	Media/Locations/Amsterdam/Items/Afvalbaklores.meo	0 frames, 1 parts, 1 meshes, 30 vertices, 16 triangles
+model	Media/Locations/Amsterdam/Items/Bankje.meo	0 frames, 1 parts, 1 meshes, 188 vertices, 120 triangles
+model	Media/Locations/Amsterdam/Items/Citroen01.meo	0 frames, 8 parts, 8 meshes, 228 vertices, 184 triangles
+model	Media/Locations/Amsterdam/Items/Citroen02.meo	0 frames, 8 parts, 8 meshes, 228 vertices, 184 triangles
+model	Media/Locations/Amsterdam/Items/Citroen03.meo	0 frames, 8 parts, 8 meshes, 228 vertices, 184 triangles
+model	Media/Locations/Amsterdam/Items/Citroen04.meo	0 frames, 8 parts, 8 meshes, 228 vertices, 184 triangles
+model	Media/Locations/Amsterdam/Items/Classiclantarn.meo	0 frames, 1 parts, 1 meshes, 16 vertices, 8 triangles
+model	Media/Locations/Amsterdam/Items/Constructionschuit.meo	0 frames, 1 parts, 1 meshes, 182 vertices, 120 triangles
+model	Media/Locations/Amsterdam/Items/Constructionschuit2.meo	0 frames, 1 parts, 1 meshes, 96 vertices, 58 triangles
+iff	Media/Locations/Amsterdam/Items/Constructionschuit2_st.iff	SPHT 36 chunks
+model	Media/Locations/Amsterdam/Items/Constructionschuit3.meo	0 frames, 1 parts, 1 meshes, 224 vertices, 142 triangles
+iff	Media/Locations/Amsterdam/Items/Constructionschuit3_st.iff	SPHT 34 chunks
+model	Media/Locations/Amsterdam/Items/Hekje_lores.meo	0 frames, 1 parts, 1 meshes, 8 vertices, 4 triangles
+model	Media/Locations/Amsterdam/Items/Left.meo	0 frames, 2 parts, 2 meshes, 87 vertices, 49 triangles
+model	Media/Locations/Amsterdam/Items/Lowfence.meo	0 frames, 1 parts, 1 meshes, 48 vertices, 24 triangles
+model	Media/Locations/Amsterdam/Items/Marktkraam.meo	0 frames, 1 parts, 1 meshes, 48 vertices, 24 triangles
+model	Media/Locations/Amsterdam/Items/Mensen1.meo	0 frames, 1 parts, 1 meshes, 8 vertices, 6 triangles
+model	Media/Locations/Amsterdam/Items/Mensen2.meo	0 frames, 1 parts, 1 meshes, 8 vertices, 6 triangles
+model	Media/Locations/Amsterdam/Items/Mensen3.meo	0 frames, 1 parts, 1 meshes, 8 vertices, 6 triangles
+model	Media/Locations/Amsterdam/Items/Overdektroebootje.meo	0 frames, 1 parts, 1 meshes, 45 vertices, 46 triangles
+iff	Media/Locations/Amsterdam/Items/Overdektroebootje_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Park.meo	0 frames, 1 parts, 1 meshes, 72 vertices, 48 triangles
+model	Media/Locations/Amsterdam/Items/Park1.meo	0 frames, 1 parts, 1 meshes, 18 vertices, 12 triangles
+model	Media/Locations/Amsterdam/Items/Right.meo	0 frames, 2 parts, 2 meshes, 87 vertices, 49 triangles
+model	Media/Locations/Amsterdam/Items/Rondvaartboot.meo	0 frames, 1 parts, 1 meshes, 97 vertices, 81 triangles
+model	Media/Locations/Amsterdam/Items/Rondvaartboot2.meo	0 frames, 3 parts, 3 meshes, 56 vertices, 69 triangles
+iff	Media/Locations/Amsterdam/Items/Rondvaartboot2_st.iff	SPHT 17 chunks
+model	Media/Locations/Amsterdam/Items/Schuitje.meo	0 frames, 1 parts, 1 meshes, 65 vertices, 50 triangles
+model	Media/Locations/Amsterdam/Items/Sloep 1a.meo	0 frames, 4 parts, 4 meshes, 64 vertices, 70 triangles
+iff	Media/Locations/Amsterdam/Items/Sloep 1a_st.iff	SPHT 11 chunks
+model	Media/Locations/Amsterdam/Items/Spaceinvader.meo	0 frames, 1 parts, 1 meshes, 8 vertices, 4 triangles
+model	Media/Locations/Amsterdam/Items/Tram.meo	0 frames, 1 parts, 1 meshes, 216 vertices, 168 triangles
+model	Media/Locations/Amsterdam/Items/Tramback.meo	0 frames, 1 parts, 1 meshes, 108 vertices, 84 triangles
+model	Media/Locations/Amsterdam/Items/Tramfront.meo	0 frames, 1 parts, 1 meshes, 108 vertices, 84 triangles
+model	Media/Locations/Amsterdam/Items/Trashbigpile.meo	0 frames, 1 parts, 1 meshes, 22 vertices, 16 triangles
+model	Media/Locations/Amsterdam/Items/Trashlores.meo	0 frames, 1 parts, 1 meshes, 19 vertices, 14 triangles
+model	Media/Locations/Amsterdam/Items/Tree1.meo	0 frames, 1 parts, 1 meshes, 16 vertices, 8 triangles
+model	Media/Locations/Amsterdam/Items/Tree2.meo	0 frames, 1 parts, 1 meshes, 16 vertices, 8 triangles
+model	Media/Locations/Amsterdam/Items/Tree3.meo	0 frames, 1 parts, 1 meshes, 48 vertices, 24 triangles
+model	Media/Locations/Amsterdam/Items/Vondelhek.meo	0 frames, 3 parts, 3 meshes, 12 vertices, 6 triangles
+model	Media/Locations/Amsterdam/Items/Vrachtschip.meo	0 frames, 1 parts, 1 meshes, 99 vertices, 73 triangles
+model	Media/Locations/Amsterdam/Items/Woonboot2a.meo	0 frames, 1 parts, 1 meshes, 196 vertices, 100 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboot2a_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonboot2b.meo	0 frames, 1 parts, 1 meshes, 152 vertices, 90 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboot2b_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonboot2c.meo	0 frames, 1 parts, 1 meshes, 136 vertices, 88 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboot2c_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonboot3a.meo	0 frames, 1 parts, 1 meshes, 196 vertices, 100 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboot3a_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonboot3b.meo	0 frames, 1 parts, 1 meshes, 152 vertices, 90 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboot3b_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonboot3c.meo	0 frames, 1 parts, 1 meshes, 136 vertices, 88 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboot3c_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonboot4a.meo	0 frames, 1 parts, 1 meshes, 196 vertices, 100 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboot4a_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonboot4b.meo	0 frames, 1 parts, 1 meshes, 152 vertices, 90 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboot4b_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonboot4c.meo	0 frames, 1 parts, 1 meshes, 136 vertices, 88 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboot4c_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonboota.meo	0 frames, 1 parts, 1 meshes, 196 vertices, 100 triangles
+iff	Media/Locations/Amsterdam/Items/Woonboota_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonbootb.meo	0 frames, 1 parts, 1 meshes, 152 vertices, 90 triangles
+iff	Media/Locations/Amsterdam/Items/Woonbootb_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woonbootc.meo	0 frames, 1 parts, 1 meshes, 136 vertices, 88 triangles
+iff	Media/Locations/Amsterdam/Items/Woonbootc_st.iff	SPHT 9 chunks
+model	Media/Locations/Amsterdam/Items/Woontjalk1.meo	0 frames, 7 parts, 7 meshes, 60 vertices, 38 triangles
+iff	Media/Locations/Amsterdam/Items/Woontjalk1_st.iff	SPHT 21 chunks
+model	Media/Locations/Amsterdam/Items/Woontjalk2.meo	0 frames, 7 parts, 7 meshes, 60 vertices, 40 triangles
+iff	Media/Locations/Amsterdam/Items/Woontjalk2_st.iff	SPHT 21 chunks
+iff	Media/Locations/Amsterdam/Items/RondvaartBoot/Settings.bct	BTCL 16 chunks
+iff	Media/Locations/Goodstuff/Bounds.iff	CBND 9866 chunks
+iff	Media/Locations/Goodstuff/Level.iff	LVL 4727 chunks
+model	Media/Locations/Goodstuff/Menu_fnb.meo	0 frames, 17 parts, 17 meshes, 1442 vertices, 2029 triangles
+model	Media/Locations/Goodstuff/Menu_skull.meo	0 frames, 1 parts, 1 meshes, 266 vertices, 364 triangles
+iff	Media/Locations/Goodstuff/Scenery.iff	SCEN 14 chunks
+water	Media/Locations/Goodstuff/Water_high.iff	grid=2048 area=(-1761.0899658203125, -1581.02001953125, 1021.030029296875, 781.4000244140625) wet=70173 nodes=1885 leaves=1313 largest_link=739 links_over_65534=0 node_room=91750
+water	Media/Locations/Goodstuff/Water_low.iff	grid=512 area=(-1761.0899658203125, -1581.02001953125, 1021.030029296875, 781.4000244140625) wet=5162 nodes=198 leaves=127 largest_link=75 links_over_65534=0 node_room=5734
+water	Media/Locations/Goodstuff/Water_medium.iff	grid=1024 area=(-1761.0899658203125, -1581.02001953125, 1021.030029296875, 781.4000244140625) wet=18527 nodes=583 leaves=393 largest_link=225 links_over_65534=0 node_room=22937
+bridge	Media/Locations/Goodstuff/bridge.txt	60 points, 30 spans
+iff	Media/Locations/Goodstuff/Level1/Stage.iff	STAG 136 chunks
+iff	Media/Locations/Goodstuff/Level1/path.iff	LINK 582 chunks
+iff	Media/Locations/Goodstuff/Level2/Path.iff	LINK 618 chunks
+iff	Media/Locations/Goodstuff/Level2/Stage.iff	STAG 152 chunks
+iff	Media/Locations/Venice/Bounds.iff	CBND 97005 chunks
+iff	Media/Locations/Venice/Level.iff	LVL 139952 chunks
+iff	Media/Locations/Venice/Names.iff	LIST 311 chunks
+iff	Media/Locations/Venice/Scenery.iff	SCEN 1569 chunks
+model	Media/Locations/Venice/Venetieselect.meo	0 frames, 7 parts, 7 meshes, 633 vertices, 426 triangles
+model	Media/Locations/Venice/Venetieselect2.meo	0 frames, 7 parts, 7 meshes, 881 vertices, 542 triangles
+water	Media/Locations/Venice/Water_high.iff	grid=2048 area=(-1767.8499755859375, -1588.719970703125, 1036.4100341796875, 1201.0) wet=1111606 nodes=27027 leaves=19369 largest_link=25008 links_over_65534=0 node_room=91750
+water	Media/Locations/Venice/Water_low.iff	grid=512 area=(-1767.8499755859375, -1588.719970703125, 1036.4100341796875, 1201.0) wet=76372 nodes=2307 leaves=1616 largest_link=2058 links_over_65534=0 node_room=5734
+water	Media/Locations/Venice/Water_medium.iff	grid=1024 area=(-1767.8499755859375, -1588.719970703125, 1036.4100341796875, 1201.0) wet=287419 nodes=7739 leaves=5455 largest_link=7029 links_over_65534=0 node_room=22937
+bridge	Media/Locations/Venice/bridge.txt	1312 points, 656 spans
+iff	Media/Locations/Venice/0Sightseeing/Stage.iff	STAG 87 chunks
+iff	Media/Locations/Venice/1FondacoDeiTurchi/Stage.iff	STAG 127 chunks
+iff	Media/Locations/Venice/1FondacoDeiTurchi/path.iff	LINK 162 chunks
+iff	Media/Locations/Venice/1FondacoDeiTurchi/Rondvaartboot1/path.iff	LINK 62 chunks
+iff	Media/Locations/Venice/2SanPolo/Stage.iff	STAG 160 chunks
+iff	Media/Locations/Venice/2SanPolo/path.iff	LINK 226 chunks
+iff	Media/Locations/Venice/2SanPolo/Rondvaartboot1/path.iff	LINK 56 chunks
+iff	Media/Locations/Venice/2SanPolo/Rondvaartboot2/path.iff	LINK 26 chunks
+iff	Media/Locations/Venice/3PonteDiRialto/Stage.iff	STAG 121 chunks
+iff	Media/Locations/Venice/3PonteDiRialto/path.iff	LINK 158 chunks
+iff	Media/Locations/Venice/3PonteDiRialto/Rondvaartboot1/path.iff	LINK 74 chunks
+iff	Media/Locations/Venice/3PonteDiRialto/Rondvaartboot2/path.iff	LINK 38 chunks
+iff	Media/Locations/Venice/4CadOro/Stage.iff	STAG 130 chunks
+iff	Media/Locations/Venice/4CadOro/path.iff	LINK 194 chunks
+iff	Media/Locations/Venice/5PonteDellAcademia/Stage.iff	STAG 118 chunks
+iff	Media/Locations/Venice/5PonteDellAcademia/path.iff	LINK 152 chunks
+iff	Media/Locations/Venice/5PonteDellAcademia/Rondvaartboot1/path.iff	LINK 86 chunks
+iff	Media/Locations/Venice/6SanStefano/Stage.iff	STAG 130 chunks
+iff	Media/Locations/Venice/6SanStefano/path.iff	LINK 326 chunks
+iff	Media/Locations/Venice/6SanStefano/Rondvaartboot1/path.iff	LINK 38 chunks
+iff	Media/Locations/Venice/7SantaMaria/Stage.iff	STAG 125 chunks
+iff	Media/Locations/Venice/7SantaMaria/path.iff	LINK 206 chunks
+iff	Media/Locations/Venice/8SanMarco/Stage.iff	STAG 113 chunks
+iff	Media/Locations/Venice/8SanMarco/path.iff	LINK 206 chunks
+model	Media/Locations/Venice/Items/Gate.meo	0 frames, 2 parts, 2 meshes, 50 vertices, 30 triangles
+model	Media/Locations/Venice/Items/Gondel1.meo	0 frames, 3 parts, 3 meshes, 239 vertices, 176 triangles
+iff	Media/Locations/Venice/Items/Gondel1_st.iff	SPHT 15 chunks
+model	Media/Locations/Venice/Items/Gondel2.meo	0 frames, 3 parts, 3 meshes, 239 vertices, 176 triangles
+iff	Media/Locations/Venice/Items/Gondel2_st.iff	SPHT 15 chunks
+model	Media/Locations/Venice/Items/Gondel3.meo	0 frames, 3 parts, 3 meshes, 211 vertices, 156 triangles
+iff	Media/Locations/Venice/Items/Gondel3_st.iff	SPHT 15 chunks
+model	Media/Locations/Venice/Items/Hangding.meo	0 frames, 1 parts, 1 meshes, 148 vertices, 92 triangles
+model	Media/Locations/Venice/Items/Lantaarnpaal.meo	0 frames, 1 parts, 1 meshes, 16 vertices, 8 triangles
+iff	Media/Locations/Venice/Items/Overdektroebootje_st.iff	SPHT 7 chunks
+model	Media/Locations/Venice/Items/Watertaxi-new.meo	0 frames, 1 parts, 1 meshes, 93 vertices, 63 triangles
+iff	Media/Locations/Venice/Items/Watertaxi-new_st.iff	SPHT 13 chunks
+model	Media/Locations/Venice/Items/bankje.meo	0 frames, 1 parts, 1 meshes, 188 vertices, 120 triangles
+model	Media/Locations/Venice/Items/classiclantarn.meo	0 frames, 1 parts, 1 meshes, 16 vertices, 8 triangles
+model	Media/Locations/Venice/Items/marktkraam.meo	0 frames, 1 parts, 1 meshes, 48 vertices, 24 triangles
+model	Media/Locations/Venice/Items/mensen1.meo	0 frames, 1 parts, 1 meshes, 8 vertices, 6 triangles
+model	Media/Locations/Venice/Items/mensen2.meo	0 frames, 1 parts, 1 meshes, 8 vertices, 6 triangles
+model	Media/Locations/Venice/Items/mensen3.meo	0 frames, 1 parts, 1 meshes, 8 vertices, 6 triangles
+model	Media/Locations/Venice/Items/overdektroebootje.meo	0 frames, 1 parts, 1 meshes, 45 vertices, 46 triangles
+model	Media/Locations/Venice/Items/park.meo	0 frames, 1 parts, 1 meshes, 72 vertices, 48 triangles
+model	Media/Locations/Venice/Items/park1.meo	0 frames, 1 parts, 1 meshes, 18 vertices, 12 triangles
+model	Media/Locations/Venice/Items/trashbigpile.meo	0 frames, 1 parts, 1 meshes, 22 vertices, 16 triangles
+model	Media/Locations/Venice/Items/trashlores.meo	0 frames, 1 parts, 1 meshes, 19 vertices, 14 triangles
+model	Media/Locations/Venice/Items/tree1.meo	0 frames, 1 parts, 1 meshes, 16 vertices, 8 triangles
+model	Media/Locations/Venice/Items/tree2.meo	0 frames, 1 parts, 1 meshes, 16 vertices, 8 triangles
+model	Media/Locations/Venice/Items/tree3.meo	0 frames, 1 parts, 1 meshes, 48 vertices, 24 triangles
+model	Media/Menu/Boats/Al_erik_character.meo	0 frames, 1 parts, 1 meshes, 194 vertices, 211 triangles
+model	Media/Menu/Boats/Al_esther_character.meo	0 frames, 1 parts, 1 meshes, 274 vertices, 314 triangles
+model	Media/Menu/Boats/Du_karl_character.meo	0 frames, 1 parts, 1 meshes, 227 vertices, 221 triangles
+model	Media/Menu/Boats/Du_olga_character.meo	0 frames, 1 parts, 1 meshes, 291 vertices, 322 triangles
+model	Media/Menu/Boats/Hippie.meo	0 frames, 1 parts, 1 meshes, 217 vertices, 227 triangles
+model	Media/Menu/Boats/Interface_kade.meo	0 frames, 1 parts, 1 meshes, 950 vertices, 550 triangles
+model	Media/Menu/Boats/It_bella_character.meo	0 frames, 1 parts, 1 meshes, 276 vertices, 314 triangles
+model	Media/Menu/Boats/It_diablo_character.meo	0 frames, 1 parts, 1 meshes, 314 vertices, 282 triangles
+model	Media/Menu/Boats/Italiaan.meo	0 frames, 1 parts, 1 meshes, 238 vertices, 243 triangles
+model	Media/Menu/Boats/New_kapitein_iglo.meo	0 frames, 1 parts, 1 meshes, 212 vertices, 223 triangles
+model	Media/Menu/Boats/Pepsi.meo	0 frames, 1 parts, 1 meshes, 257 vertices, 314 triangles
+model	Media/Menu/Boats/Rasta.meo	0 frames, 1 parts, 1 meshes, 194 vertices, 231 triangles
+model	Media/Menu/Boats/Sjonnie.meo	0 frames, 1 parts, 1 meshes, 212 vertices, 221 triangles
+model	Media/Menu/Boats/Sp_anita_character.meo	0 frames, 1 parts, 1 meshes, 254 vertices, 290 triangles
+model	Media/Menu/Boats/Sp_theo_character.meo	0 frames, 1 parts, 1 meshes, 191 vertices, 211 triangles
+model	Media/Menu/Boats/Zw_crusher_character.meo	0 frames, 1 parts, 1 meshes, 205 vertices, 201 triangles
+model	Media/Menu/Boats/Zw_jz_character.meo	0 frames, 1 parts, 1 meshes, 170 vertices, 189 triangles
+model	Media/Menu/Main/Champagne.meo	0 frames, 2 parts, 2 meshes, 138 vertices, 220 triangles
+model	Media/Menu/Main/Champion.meo	0 frames, 2 parts, 2 meshes, 420 vertices, 554 triangles
+model	Media/Menu/Main/Credits.meo	0 frames, 2 parts, 2 meshes, 112 vertices, 90 triangles
+model	Media/Menu/Main/Exit.meo	0 frames, 1 parts, 1 meshes, 180 vertices, 178 triangles
+model	Media/Menu/Main/Hiscore.meo	0 frames, 3 parts, 3 meshes, 621 vertices, 659 triangles
+model	Media/Menu/Main/Options.meo	0 frames, 3 parts, 3 meshes, 511 vertices, 499 triangles
+model	Media/Menu/Main/Sights.meo	0 frames, 1 parts, 1 meshes, 367 vertices, 523 triangles
+model	Media/Menu/Main/Timetrial.meo	0 frames, 3 parts, 3 meshes, 289 vertices, 428 triangles
+iff	Media/Menu/Main/champagne.iff	PTCL 39 chunks
+menu	Media/Menu/Main/main.mnu	18 lines
+model	Media/Menu/Options/Advanced.meo	0 frames, 1 parts, 1 meshes, 116 vertices, 147 triangles
+model	Media/Menu/Options/Controls.meo	0 frames, 1 parts, 1 meshes, 295 vertices, 418 triangles
+model	Media/Menu/Options/Controls_joystick.meo	0 frames, 1 parts, 1 meshes, 98 vertices, 146 triangles
+model	Media/Menu/Options/Controls_keyboard.meo	0 frames, 1 parts, 1 meshes, 199 vertices, 272 triangles
+model	Media/Menu/Options/Difficulty_easy.meo	0 frames, 1 parts, 1 meshes, 48 vertices, 70 triangles
+model	Media/Menu/Options/Difficulty_hard.meo	0 frames, 1 parts, 1 meshes, 48 vertices, 70 triangles
+model	Media/Menu/Options/Difficulty_medium.meo	0 frames, 1 parts, 1 meshes, 48 vertices, 70 triangles
+model	Media/Menu/Options/Extrahelp.meo	0 frames, 1 parts, 1 meshes, 130 vertices, 120 triangles
+model	Media/Menu/Options/Profile.meo	0 frames, 1 parts, 1 meshes, 76 vertices, 60 triangles
+model	Media/Menu/Options/Rotatemap.meo	0 frames, 1 parts, 1 meshes, 116 vertices, 104 triangles
+model	Media/Menu/Options/Sound.meo	0 frames, 1 parts, 1 meshes, 277 vertices, 268 triangles
+model	Media/Menu/Options/Sound_cd_loud.meo	0 frames, 1 parts, 1 meshes, 361 vertices, 368 triangles
+model	Media/Menu/Options/Sound_cd_loudest.meo	0 frames, 1 parts, 1 meshes, 413 vertices, 414 triangles
+model	Media/Menu/Options/Sound_cd_medium.meo	0 frames, 1 parts, 1 meshes, 309 vertices, 322 triangles
+model	Media/Menu/Options/Sound_cd_soft.meo	0 frames, 1 parts, 1 meshes, 257 vertices, 276 triangles
+model	Media/Menu/Options/Sound_cd_softest.meo	0 frames, 1 parts, 1 meshes, 205 vertices, 230 triangles
+model	Media/Menu/Options/Sound_sfx_loud.meo	0 frames, 1 parts, 1 meshes, 437 vertices, 404 triangles
+model	Media/Menu/Options/Sound_sfx_loudest.meo	0 frames, 1 parts, 1 meshes, 489 vertices, 450 triangles
+model	Media/Menu/Options/Sound_sfx_medium.meo	0 frames, 1 parts, 1 meshes, 385 vertices, 358 triangles
+model	Media/Menu/Options/Sound_sfx_soft.meo	0 frames, 1 parts, 1 meshes, 333 vertices, 312 triangles
+model	Media/Menu/Options/Sound_sfx_softest.meo	0 frames, 1 parts, 1 meshes, 281 vertices, 266 triangles
+model	Media/Menu/Options/Speakertje.meo	0 frames, 1 parts, 1 meshes, 105 vertices, 136 triangles
+model	Media/Menu/Tracks/Academia.meo	0 frames, 5 parts, 5 meshes, 469 vertices, 475 triangles
+model	Media/Menu/Tracks/Amstel.meo	0 frames, 5 parts, 5 meshes, 1190 vertices, 1291 triangles
+model	Media/Menu/Tracks/Brouwers.meo	0 frames, 5 parts, 5 meshes, 485 vertices, 408 triangles
+model	Media/Menu/Tracks/Cadoro.meo	0 frames, 5 parts, 5 meshes, 619 vertices, 616 triangles
+model	Media/Menu/Tracks/Centraal.meo	0 frames, 5 parts, 5 meshes, 651 vertices, 635 triangles
+model	Media/Menu/Tracks/Fondea.meo	0 frames, 5 parts, 5 meshes, 516 vertices, 512 triangles
+model	Media/Menu/Tracks/Goudebocht.meo	0 frames, 5 parts, 5 meshes, 410 vertices, 397 triangles
+model	Media/Menu/Tracks/Jordaan.meo	0 frames, 5 parts, 5 meshes, 357 vertices, 319 triangles
+model	Media/Menu/Tracks/Rialto.meo	0 frames, 5 parts, 5 meshes, 547 vertices, 541 triangles
+model	Media/Menu/Tracks/Rijksmuseum.meo	0 frames, 5 parts, 5 meshes, 365 vertices, 347 triangles
+model	Media/Menu/Tracks/Sanmarco.meo	0 frames, 5 parts, 5 meshes, 552 vertices, 517 triangles
+model	Media/Menu/Tracks/Sanpaolo.meo	0 frames, 5 parts, 5 meshes, 648 vertices, 619 triangles
+model	Media/Menu/Tracks/Sanstefano.meo	0 frames, 5 parts, 5 meshes, 801 vertices, 773 triangles
+model	Media/Menu/Tracks/Santamaria.meo	0 frames, 5 parts, 5 meshes, 561 vertices, 549 triangles
+model	Media/Menu/Tracks/Wallen.meo	0 frames, 5 parts, 5 meshes, 698 vertices, 727 triangles
+model	Media/Menu/Tracks/Waterlooplein.meo	0 frames, 5 parts, 5 meshes, 1374 vertices, 1508 triangles
+iff	Media/Powerups/MineExplosion.iff	PTCL 39 chunks
+model	Media/Powerups/Mines.meo	0 frames, 1 parts, 1 meshes, 68 vertices, 34 triangles
+model	Media/Powerups/Missile.meo	0 frames, 1 parts, 1 meshes, 120 vertices, 94 triangles
+iff	Media/Powerups/MissileExplosion.iff	PTCL 39 chunks
+model	Media/Powerups/Random.meo	0 frames, 1 parts, 1 meshes, 28 vertices, 14 triangles
+model	Media/Powerups/Spring.meo	0 frames, 1 parts, 1 meshes, 36 vertices, 18 triangles
+model	Media/Powerups/Torpedo.meo	0 frames, 1 parts, 1 meshes, 70 vertices, 48 triangles
+iff	Media/Powerups/TorpedoExplosion.iff	PTCL 39 chunks
+model	Media/Powerups/Turbo.meo	0 frames, 2 parts, 2 meshes, 110 vertices, 92 triangles
+model	Media/Powerups/W_mine.meo	0 frames, 1 parts, 1 meshes, 26 vertices, 48 triangles
+model	Media/Powerups/W_missile.meo	0 frames, 1 parts, 1 meshes, 72 vertices, 30 triangles
+model	Media/Powerups/W_torpedo.meo	0 frames, 1 parts, 1 meshes, 52 vertices, 28 triangles
+read without error: 3 bridge, 132 iff, 1 menu, 178 model, 1 spline, 1 textures, 9 water
+failures: 0

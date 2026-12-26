@@ -1,0 +1,13 @@
+Setup.EXE
+
+icon 1, language 0x0409, 744 bytes
+  32x32 4 bit, saved as Setup.EXE/icon-1-9.png
+icon group 108, language 0x0409, 20 bytes
+    icon 1: 32x32 4 bit
+version 1, language 0x0409, 588 bytes
+    CompanyName: 'Lostboys'
+    FileDescription: 'GrachtenRacer'
+    FileVersion: '1.0.0.0'
+    LegalCopyright: 'Lostboys'
+
+printing-related imports: none

@@ -1,0 +1,93 @@
+SoftDrv.dll
+image base 0x10000000
+entry point 0x10018cd4
+link time 1999-11-17 08:22:04 UTC
+sections
+  .text    0x10001000 size 0x28458 raw 0x29000
+  .rdata   0x1002a000 size 0x10a9 raw 0x2000
+  .data    0x1002c000 size 0x291d88 raw 0x4000
+  .reloc   0x102be000 size 0x9432 raw 0xa000
+exports
+  1 DriverHook 0x10006370
+imports
+  0x1002a000 GDI32.dll!CreateDIBSection
+  0x1002a004 GDI32.dll!CreatePalette
+  0x1002a008 GDI32.dll!SetPixel
+  0x1002a00c GDI32.dll!GetPixel
+  0x1002a010 GDI32.dll!GetDIBits
+  0x1002a014 GDI32.dll!CreateCompatibleBitmap
+  0x1002a018 GDI32.dll!GetDeviceCaps
+  0x1002a01c GDI32.dll!StretchDIBits
+  0x1002a020 GDI32.dll!SetStretchBltMode
+  0x1002a024 GDI32.dll!RealizePalette
+  0x1002a028 GDI32.dll!SelectPalette
+  0x1002a02c GDI32.dll!DeleteObject
+  0x1002a034 KERNEL32.dll!GetLastError
+  0x1002a038 KERNEL32.dll!GetProcAddress
+  0x1002a03c KERNEL32.dll!LoadLibraryA
+  0x1002a040 KERNEL32.dll!SleepEx
+  0x1002a044 KERNEL32.dll!OutputDebugStringA
+  0x1002a048 KERNEL32.dll!FreeLibrary
+  0x1002a04c KERNEL32.dll!SetLastError
+  0x1002a050 KERNEL32.dll!GetSystemTime
+  0x1002a054 KERNEL32.dll!GetVersionExA
+  0x1002a058 KERNEL32.dll!Sleep
+  0x1002a05c KERNEL32.dll!HeapReAlloc
+  0x1002a060 KERNEL32.dll!SetHandleCount
+  0x1002a064 KERNEL32.dll!HeapFree
+  0x1002a068 KERNEL32.dll!HeapAlloc
+  0x1002a06c KERNEL32.dll!RtlUnwind
+  0x1002a070 KERNEL32.dll!GetCommandLineA
+  0x1002a074 KERNEL32.dll!GetVersion
+  0x1002a078 KERNEL32.dll!HeapDestroy
+  0x1002a07c KERNEL32.dll!HeapCreate
+  0x1002a080 KERNEL32.dll!VirtualFree
+  0x1002a084 KERNEL32.dll!InitializeCriticalSection
+  0x1002a088 KERNEL32.dll!DeleteCriticalSection
+  0x1002a08c KERNEL32.dll!EnterCriticalSection
+  0x1002a090 KERNEL32.dll!LeaveCriticalSection
+  0x1002a094 KERNEL32.dll!ExitProcess
+  0x1002a098 KERNEL32.dll!VirtualAlloc
+  0x1002a09c KERNEL32.dll!GetEnvironmentStrings
+  0x1002a0a0 KERNEL32.dll!GetModuleHandleA
+  0x1002a0a4 KERNEL32.dll!RaiseException
+  0x1002a0a8 KERNEL32.dll!CloseHandle
+  0x1002a0ac KERNEL32.dll!WriteFile
+  0x1002a0b0 KERNEL32.dll!TerminateProcess
+  0x1002a0b4 KERNEL32.dll!GetCurrentProcess
+  0x1002a0b8 KERNEL32.dll!GetCurrentThreadId
+  0x1002a0bc KERNEL32.dll!TlsSetValue
+  0x1002a0c0 KERNEL32.dll!TlsAlloc
+  0x1002a0c4 KERNEL32.dll!TlsFree
+  0x1002a0c8 KERNEL32.dll!TlsGetValue
+  0x1002a0cc KERNEL32.dll!CreateFileA
+  0x1002a0d0 KERNEL32.dll!GetStdHandle
+  0x1002a0d4 KERNEL32.dll!GetFileType
+  0x1002a0d8 KERNEL32.dll!GetStartupInfoA
+  0x1002a0dc KERNEL32.dll!GetModuleFileNameA
+  0x1002a0e0 KERNEL32.dll!FreeEnvironmentStringsA
+  0x1002a0e4 KERNEL32.dll!FreeEnvironmentStringsW
+  0x1002a0e8 KERNEL32.dll!WideCharToMultiByte
+  0x1002a0ec KERNEL32.dll!GetOEMCP
+  0x1002a0f0 KERNEL32.dll!GetEnvironmentStringsW
+  0x1002a0f4 KERNEL32.dll!SetFilePointer
+  0x1002a0f8 KERNEL32.dll!InterlockedDecrement
+  0x1002a0fc KERNEL32.dll!InterlockedIncrement
+  0x1002a100 KERNEL32.dll!SetStdHandle
+  0x1002a104 KERNEL32.dll!FlushFileBuffers
+  0x1002a108 KERNEL32.dll!GetStringTypeA
+  0x1002a10c KERNEL32.dll!GetCPInfo
+  0x1002a110 KERNEL32.dll!GetACP
+  0x1002a114 KERNEL32.dll!LCMapStringA
+  0x1002a118 KERNEL32.dll!MultiByteToWideChar
+  0x1002a11c KERNEL32.dll!GetStringTypeW
+  0x1002a120 KERNEL32.dll!LCMapStringW
+  0x1002a124 KERNEL32.dll!SetEndOfFile
+  0x1002a128 KERNEL32.dll!ReadFile
+  0x1002a130 USER32.dll!ShowWindow
+  0x1002a134 USER32.dll!MessageBoxA
+  0x1002a138 USER32.dll!GetWindowRect
+  0x1002a13c USER32.dll!GetWindowLongA
+  0x1002a140 USER32.dll!GetDC
+  0x1002a144 USER32.dll!ReleaseDC
+  0x1002a148 USER32.dll!GetClientRect

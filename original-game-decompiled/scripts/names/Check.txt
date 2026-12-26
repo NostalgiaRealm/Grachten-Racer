@@ -1,0 +1,9 @@
+# addr name evidence
+00401000 CCheckApp_GetMessageMap C
+00401010 CCheckApp_ctor C
+004010a0 CCheckApp_InitInstance C
+00401150 CCheckDlg_Unused_Ret C
+00401160 CCheckDlg_OnPaint C
+00401220 CCheckDlg_OnQueryDragIcon C
+00401230 Wnd_Enable C
+00401240 Wnd_Disable C

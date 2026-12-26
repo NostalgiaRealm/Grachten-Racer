@@ -1,0 +1,127 @@
+Check.exe
+
+cursor 3, language 0x0409, 308 bytes
+cursor 4, language 0x0409, 180 bytes
+bitmap 26567, language 0x0409, 1508 bytes
+  70x39 4 bit, saved as Check.exe/bitmap-26567-9.png
+bitmap 30994, language 0x0409, 184 bytes
+  12x10 4 bit, saved as Check.exe/bitmap-30994-9.png
+bitmap 30995, language 0x0409, 364 bytes
+  39x13 4 bit, saved as Check.exe/bitmap-30995-9.png
+bitmap 30996, language 0x0409, 324 bytes
+  33x11 4 bit, saved as Check.exe/bitmap-30996-9.png
+icon 1, language 0x0413, 744 bytes
+  32x32 4 bit, saved as Check.exe/icon-1-19.png
+icon 2, language 0x0413, 296 bytes
+  16x16 4 bit, saved as Check.exe/icon-2-19.png
+dialog 102, language 0x0409, 270 bytes
+  dialogex title='CheckInstall' position 0,0 size 185x92 style 0x90c800c0 exstyle 0x00040000 font 'MS Sans Serif 8' menu='' class=''
+      Button     id      1 at 128,7 size 50x14 style 0x50010001 text='OK'
+      Button     id      2 at 128,23 size 50x14 style 0x50010000 text='Cancel'
+      Static     id     -1 at 5,34 size 113x8 style 0x50020000 text='TODO: Place dialog controls here.'
+dialog 30721, language 0x0409, 232 bytes
+  dialog title='New' position 9,26 size 183x70 style 0x80c800c4 exstyle 0x00000000 font 'MS Shell Dlg 8' menu='' class=''
+      Static     id     -1 at 6,5 size 123x8 style 0x50000000 text='&New '
+      ListBox    id    100 at 6,15 size 125x49 style 0x50a10001 text=''
+      Button     id      1 at 137,6 size 40x14 style 0x50010001 text='OK'
+      Button     id      2 at 137,23 size 40x14 style 0x50010000 text='Cancel'
+      Button     id  57670 at 137,43 size 40x14 style 0x50010000 text='&Help'
+string table 3841, language 0x0409, 130 bytes
+    61440: 'Open'
+    61441: 'Save As'
+    61442: 'All Files (*.*)'
+    61443: 'Untitled'
+    61446: 'an unnamed file'
+string table 3842, language 0x0409, 42 bytes
+    61457: '&Hide'
+string table 3843, language 0x0409, 330 bytes
+    61472: 'No error message is available.'
+    61473: 'An unsupported operation was attempted.'
+    61474: 'A required resource was unavailable.'
+    61475: 'Out of memory.'
+    61476: 'An unknown error has occurred.'
+string table 3857, language 0x0409, 1250 bytes
+    61696: 'Invalid filename.'
+    61697: 'Failed to open document.'
+    61698: 'Failed to save document.'
+    61699: 'Save changes to %1?'
+    61700: 'Failed to create empty document.'
+    61701: 'The file is too large to open.'
+    61702: 'Could not start print job.'
+    61703: 'Failed to launch help.'
+    61704: 'Internal application error.'
+    61705: 'Command failed.'
+    61706: 'Insufficient memory to perform operation.'
+    61707: 'System registry entries have been removed and the INI file (if any) was deleted.'
+    61708: 'Not all of the system registry entries (or INI file) were removed.'
+    61709: 'This program requires the file %s, which was not found on this system.'
+    61710: 'This program is linked to the missing export %s in the file %s. This machine may have an incompatible version of %s.'
+string table 3858, language 0x0409, 674 bytes
+    61712: 'Please enter an integer.'
+    61713: 'Please enter a number.'
+    61714: 'Please enter an integer between %1 and %2.'
+    61715: 'Please enter a number between %1 and %2.'
+    61716: 'Please enter no more than %1 characters.'
+    61717: 'Please select a button.'
+    61718: 'Please enter an integer between 0 and 255.'
+    61719: 'Please enter a positive integer.'
+    61720: 'Please enter a date and/or time.'
+    61721: 'Please enter a currency.'
+string table 3859, language 0x0409, 732 bytes
+    61728: 'Unexpected file format.'
+    61729: '%1\nCannot find this file.\nPlease verify that the correct path and file name are given.'
+    61730: 'Destination disk drive is full.'
+    61731: 'Unable to read from %1, it is opened by someone else.'
+    61732: 'Unable to write to %1, it is read-only or opened by someone else.'
+    61733: 'An unexpected error occurred while reading %1.'
+    61734: 'An unexpected error occurred while writing %1.'
+string table 3865, language 0x0409, 172 bytes
+    61836: 'Unable to read write-only property.'
+    61837: 'Unable to write read-only property.'
+string table 3866, language 0x0409, 222 bytes
+    61840: 'Unable to load mail system support.'
+    61841: 'Mail system DLL is invalid.'
+    61842: 'Send Mail failed to send message.'
+string table 3867, language 0x0409, 1220 bytes
+    61856: 'No error occurred.'
+    61857: 'An unknown error occurred while accessing %1.'
+    61858: '%1 was not found.'
+    61859: '%1 contains an invalid path.'
+    61860: '%1 could not be opened because there are too many open files.'
+    61861: 'Access to %1 was denied.'
+    61862: 'An invalid file handle was associated with %1.'
+    61863: '%1 could not be removed because it is the current directory.'
+    61864: '%1 could not be created because the directory is full.'
+    61865: 'Seek failed on %1'
+    61866: 'A hardware I/O error was reported while accessing %1.'
+    61867: 'A sharing violation occurred while accessing %1.'
+    61868: 'A locking violation occurred while accessing %1.'
+    61869: 'Disk full while accessing %1.'
+    61870: 'An attempt was made to access %1 past its end.'
+string table 3868, language 0x0409, 612 bytes
+    61872: 'No error occurred.'
+    61873: 'An unknown error occurred while accessing %1.'
+    61874: 'An attempt was made to write to the reading %1.'
+    61875: 'An attempt was made to access %1 past its end.'
+    61876: 'An attempt was made to read from the writing %1.'
+    61877: '%1 has a bad format.'
+    61878: '%1 contained an unexpected object.'
+    61879: '%1 contains an incorrect schema.'
+string table 3869, language 0x0409, 44 bytes
+    61888: 'pixels'
+cursor group 30977, language 0x0409, 34 bytes
+icon group 128, language 0x0413, 34 bytes
+    icon 1: 32x32 4 bit
+    icon 2: 16x16 4 bit
+version 1, language 0x0409, 804 bytes
+    CompanyName: ''
+    FileDescription: 'CheckInstall MFC Application'
+    FileVersion: '1, 0, 0, 1'
+    InternalName: 'CheckInstall'
+    LegalCopyright: 'Copyright (C) 1999'
+    LegalTrademarks: ''
+    OriginalFilename: 'CheckInstall.EXE'
+    ProductName: 'CheckInstall Application'
+    ProductVersion: '1, 0, 0, 1'
+
+printing-related imports: ClosePrinter, DocumentPropertiesA, Escape, OpenPrinterA

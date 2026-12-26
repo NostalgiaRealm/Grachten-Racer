@@ -1,0 +1,206 @@
+id	Dutch text ('#' = new line)	engine's English default	number found in source at
+0	OK	OK	meaudiodialog.cpp:17 meaudiodialog.cpp:38 meaudiodialog.cpp:42 meaudiodialog.cpp:43 meaudiodialog.cpp:63 meaudiodialog.cpp:126
+1	Annuleren	Cancel	meaudiodialog.cpp:16 meaudiodialog.cpp:20 meaudiodialog.cpp:34 meaudiodialog.cpp:44 meaudiodialog.cpp:123 medialog.cpp:17
+2	Ja	Yes	meaudiodialog.cpp:19 meaudiodialog.cpp:94 meaudiodialog.cpp:136 meaudiodialog.cpp:137 meaudiodialog.cpp:141 meaudiodialog.cpp:142
+3	Nee	No	medialog.h:18 mevideodialog.cpp:308 optionsmenu.cpp:74 optionsmenu.cpp:77
+100	Weergave	Video Mode	meaudiodialog.cpp:23 meaudiodialog.cpp:38 meaudiodialog.cpp:42 mevideodialog.cpp:109 mevideodialog.cpp:149 mevideodialog.cpp:153
+101	Selecteer stuurprogramma:	Select Driver:	mevideodialog.cpp:148
+102	Selecteer onderdeel:	Select Device:	mevideodialog.cpp:152
+103	Selecteer kleur diepte:	Select Color Depth:	mevideodialog.cpp:156
+104	Selecteer resolutie:	Select Resolution:	mevideodialog.cpp:160
+105	Draai in een venster	Windowed Mode	mevideodialog.cpp:164
+106	DirectX 7	DirectX 7	mevideodialog.cpp:213
+107	OpenGL (alleen als DirectX niet werkt)	OpenGL	mevideodialog.cpp:270
+108	Software mode	Software Rasterizer	mevideodialog.cpp:308
+109	GDI	GDI	mevideodialog.cpp:351
+110	Software mode	Software Rasterizer	mevideodialog.cpp:306 mevideodialog.cpp:349
+111	Algemeen OpenGL	General OpenGL	meaudiodialog.cpp:33 mevideodialog.cpp:265
+112	3dfx OpenGL (Voodoo 1 and 2)	3dfx OpenGL (Voodoo 1 and 2)	mevideodialog.cpp:267
+113	256 Colors	256 Colors	mevideodialog.cpp:58
+114	Hoge kleuren (15 bit)	High Color (15 bit)	mevideodialog.cpp:61
+115	Hoge kleuren (16 bit)	High Color (16 bit)	mevideodialog.cpp:64
+116	Ware kleuren (24 bit)	True Color (24 bit)	mevideodialog.cpp:67
+117	Ware kleuren (32 bit)	True Color (32 bit)	mevideodialog.cpp:70
+118	%d bits kleur	%d bits color	mevideodialog.cpp:73
+119	%d bij %d pixels	%d by %d pixels	mevideodialog.cpp:332
+200	Geluid	Audio Driver	meaudiodialog.cpp:10 advanceddlg.cpp:28
+201	Selecteer stuurprogramma:	Select Driver:	meaudiodialog.cpp:22
+202	Aantal stemmen dat tegelijk speelt (minder is sneller):	Number of software voices to play (less is faster):	meaudiodialog.cpp:31
+203	Muziek volume:	Music volume:	meaudiodialog.cpp:35
+204	Geluidseffecten volume:	Sound effects volume:	meaudiodialog.cpp:39
+205	Geen geluid	No Sound	meaudiodialog.cpp:17 meaudiodialog.cpp:44 mevideodialog.cpp:167
+206	3D geluid	A3D Sound Driver	meaudiodialog.cpp:20
+207	%d procent	%d percent	meaudiodialog.cpp:92 meaudiodialog.cpp:97
+208	%d stemmen	%d voices	meaudiodialog.cpp:88
+10000	Mijn		directorcamera.cpp:52 minepickup.cpp:16
+10001	Springveer		jumppickup.cpp:10
+10002	Torpedo		torpedopickup.cpp:16
+10003	Raket		missilepickup.cpp:10
+10004	Turbo		pickup.cpp:15
+10005	Druk op Enter om door te gaan		awardmodule.cpp:453 gamemodule.cpp:537 helptextcontrol.cpp:117
+10006	Wil je de race beëindigen?		gamemodule.cpp:681
+10007	Spel gepauzeerd. Druk op 'P' om verder te gaan.		gamemodule.cpp:584
+10008	Etappe		grachtenapp.cpp:1459
+10009	Ronde		racemodule.cpp:340
+10010	Rnd		ingameinfocontrol.cpp:304 ingameinfocontrol.cpp:329
+10011	Pos		ingameinfocontrol.cpp:333
+10012	Besturing met het toetsenbord		shuttercontrol.cpp:95
+10013	Pijl omhoog#Gas geven		shuttercontrol.cpp:102
+10014	Pijl omlaag#Remmen		-
+10015	Pijl links/rechts#Sturen		-
+10016	Ctrl#Gebruik bonus		-
+10017	Enter#Gooi bonus weg		-
+10018	1/2/3/4#Verander camerapositie		-
+10019	Shift#Kijk naar achteren		-
+10020	P#Pauzeer spel		-
+10021	Kampioenschap		championshipmenu.cpp:30
+10022	In dit menu kun je een kampioenschap selecteren.#De namen van kampioenschappen die niet zijn#ingekleurd, kun je nog niet spelen.##Om een kampioenschap te winnen, moet je het hoogste#aantal punten behalen. Het aantal punten dat je na#iedere race krijgt, is afhankelijk van de plaats waarop#je bent geëindigd. Je krijgt alleen maar punten als je#bij de eerste drie eindigt. De eerste plaats levert 5#punten op, de tweede plaats 3 punten en de derde#plaats 1 punt.#Als je een kampioenschap wint, krijg je toegang#tot andere boten en andere kampioenschappen.		-
+10023	Quick race		championshipmenu.cpp:30
+10024	In dit menu kun je een etappe selecteren die je wilt#gaan racen.##Je kiest in welk deel van de stad je wilt racen. De#etappe die je gaat varen verschijnt daaronder in beeld.		-
+10025	Karakter en boot		charactermenu.cpp:35
+10026	In dit menu selecteer je het karakter en de#boot waarmee je wilt racen. De namen van de#karakters en boten die niet zijn ingekleurd,#zijn nog niet beschikbaar. Om hiermee te racen,#moet je eerst de kampioenschappen winnen.##Met de Esc-toets keer je terug naar het vorige scherm.		-
+10027	Welkom bij Grachten Racer!		mainmenu.cpp:66
+10028	Je bent nu in het hoofdmenu. Je kunt door het menu#bladeren met de pijltjestoetsen. Gebruik Enter om#een keuze te maken. Met de Esc-toets keer je terug#naar het vorige scherm.##Je kunt in ieder scherm een korte uitleg krijgen#door op F1 te drukken.		-
+10029	Etappe		trackmenu.cpp:31
+10030	In dit menu kun je één van de etappes van het#kampioenschap selecteren.		-
+10031	Stad		trackmenu.cpp:31
+10032	In het onderdeel Sightseeing kun je vrij#rondvaren door de steden zonder tegenstanders.#Zo kun je alvast wennen aan de boot.##Selecteer in het menu in welke stad je wilt varen.		-
+10033	Sightseeing		gamemodule.cpp:99
+10034	Je bent nu bij Sightseeing. Hier kom je geen#tegenstanders tegen. Je kunt op je gemak de#stad verkennen en genieten van de omgeving.#Zo kun je alvast wennen aan de boot waarmee#je in het Kampioenschap en de Quick race je#tegenstanders gaat verslaan.##Besturing met het toetsenbord:#Pijltje omhoog  -  Gas geven#Pijltje omlaag  -  Remmen#Links/Rechts  -  Sturen#1/2/3/4  -  Verander camerapositie#Esc  -  Beëindig spel		-
+10035	Quick race		racemodule.cpp:44
+10036	Je bent nu in de Quick race. In de Quick race strijd#je in een etappe tegen andere racers.##Besturing met het toetsenbord:#Pijltje omhoog  -  Gas geven#Pijltje omlaag  -  Remmen#Links/Rechts  -  Sturen#Spatiebalk of Ctrl  -  Gebruik bonus#Enter of Z  -  Gooi bonus weg#1/2/3/4  -  Verander camerapositie#Shift of 5  -  Kijk naar achteren#P  -  Pauzeer spel#Esc  -  Beëindig spel#		-
+10037	Kampioenschap		championshipracemodule.cpp:37
+10038	Je bent nu in het Kampioenschap. Het Kampioenschap#bestaat uit vier delen, elk deel bestaat uit een#aantal etappes. In elke etappe moet een bepaald#traject drie keer worden gevaren.##Besturing met het toetsenbord:#Pijltje omhoog  -  Gas geven#Pijltje omlaag  -  Remmen#Links/Rechts  -  Sturen#Spatiebalk of Ctrl  -  Gebruik bonus#Enter of Z  -  Gooi bonus weg#P  -  Pauzeer spel#Esc  -  Beëindig spel		-
+10039	Podium		awardmodule.cpp:62
+10040	In dit scherm zie je de winnaars van het#kampioenschap. Als je als eerste geeindigd bent#dan krijg je toegang tot andere kampioenschappen#en beschikking over nieuwe boten.##Je kunt door op de spatiebalk te drukken terug naar#het hoofdmenu.		-
+10041	Opties		optionsmenu.cpp:16
+10042	In dit menu kun je een aantal opties kiezen.##Als je voor de optie "Geavanceerde instellingen" kiest#zal Grachten Racer tijdelijk worden afgesloten. Er#verschijnt vervolgens een venster waarin je onder andere#je 3D kaart kunt instellen.		-
+10043	Speler		profilemenu.cpp:15
+10044	In dit scherm kun je één van de bestaande#spelernamen kiezen, of je kiest voor#"Nieuwe speler", waarna je je naam kunt invullen.##De naam van de speler wordt gebruikt om#de beste tijden aan te geven en om bij te#houden bij welk kampioenschap je bent.		-
+10045	Moeilijkheid		difficultymenu.cpp:14
+10046	De moeilijkheid bepaalt hoe snel de tegenstanders#varen.		-
+10047	Besturing		controlsmenu.cpp:15
+10048	In dit menu kun je kiezen of je met het#toetsenbord of met een joystick wilt spelen.#Als de optie voor de joystick zwartgekleurd is,#dan heb je of geen joystick, of de joystick is#niet goed geïnstalleerd.		-
+10049	Volume		soundvolumemenu.cpp:16
+10050	Bij deze instellingen kun je het volume instellen#van de muziek en van de effecten in het spel, zoals#het geluid van de motor.		-
+10051	Je hebt een turbo opgepakt.		racemodule.cpp:282
+10052	Je hebt torpedo's opgepakt.		racemodule.cpp:285
+10053	Je hebt doelzoekende raketten opgepakt.		racemodule.cpp:288
+10054	Je hebt mijnen opgepakt.		racemodule.cpp:291
+10055	Je hebt een springveer opgepakt.		racemodule.cpp:294
+10056	Grachten Racer		mainmenu.cpp:326
+10057	Kampioenschap		mainmenu.cpp:329
+10058	Quick race		mainmenu.cpp:332
+10059	Sightseeing		mainmenu.cpp:335
+10060	Highscores		mainmenu.cpp:338
+10061	Credits		mainmenu.cpp:341
+10062	Opties		mainmenu.cpp:344
+10063	Einde		mainmenu.cpp:347
+10064	Grachten Racer afsluiten?		mainmenu.cpp:350
+10065	Kies een kampioenschap		championshipmenu.cpp:67
+10066	Kies een Quick race		championshipmenu.cpp:67
+10067	Kies een stad		trackmenu.cpp:69
+10068	Kies een karakter		charactermenu.cpp:186
+10069	Snelheid		charactermenu.cpp:320
+10070	Acceleratie		charactermenu.cpp:321
+10071	Besturing		charactermenu.cpp:322
+10072	Slecht		charactermenu.cpp:365
+10073	Gemiddeld		charactermenu.cpp:367
+10074	Goed		charactermenu.cpp:369
+10075	Kies een etappe		trackmenu.cpp:69
+10076	Uitslag		racemodule.cpp:443
+10077	Stand		championshipracemodule.cpp:115 creditsmodule.cpp:43
+10078	Programming:\n\nRemco Straatman\nArjen Beij\nJorrit Rouwé		creditsmodule.cpp:85
+10079	3D Design/Modelling:\n\nLuuk Jonckbloedt		-
+10080	Level Design:\n\nMichiel den Outer		-
+10081	Sounddesign and Music:\n\nCoen Lagerweij\nHarry Koopman		-
+10082	Project management:\n\nMichael Deen\nWim Elhorst		-
+10083	Installer:\n\nDittmar Tukker\nMenno Zeilstra		-
+10084	Driving Consultant:\n\nPeter Noordermeer		-
+10085			-
+10086			-
+10087			-
+10089	3D Design/Modelling:\n\nEzra Szigetti\nFreek van Haagen\nFerdinand van der Horst\nDaan Wijlens		creditsmodule.cpp:81
+10090	Project management:\n\nLoek Wermerbol		-
+10091			-
+10092			-
+10093			-
+10094			-
+10095			-
+10096			-
+10097			-
+10098			-
+10100	Beste ronde		highscoremodule.cpp:125
+10101	Beste etappe		highscoremodule.cpp:125
+10102	Eindstand		awardmodule.cpp:384
+10103	Punten		awardmodule.cpp:435
+10104	Gefeliciteerd! Je bent kampioen!		awardmodule.cpp:358
+10105	Je kunt verder met het volgende		-
+10106	kampioenschap. En je krijgt een		-
+10107	nieuwe boot tot je beschikking.		-
+10115	Helaas. Je hebt niet gewonnen.		awardmodule.cpp:416
+10116	Probeer het nog een keer.		-
+10117			-
+10118			-
+10126	Gefeliciteerd! Je bent kampioen!		awardmodule.cpp:358
+10127	Je krijgt de laatste boot		-
+10128	tot je beschikking.		-
+10129			-
+10137	Opties		optionsmenu.cpp:141
+10138	Speler: 		optionsmenu.cpp:46
+10139	Moeilijkheid: 		optionsmenu.cpp:51
+10140	Besturing: 		optionsmenu.cpp:70
+10141	Roteer het route kaartje: 		optionsmenu.cpp:73
+10142	Extra help tijdens het spel: 		optionsmenu.cpp:76
+10143	Muziek volume: 		optionsmenu.cpp:79
+10144	Effecten volume: 		optionsmenu.cpp:105
+10145	Geavanceerde instellingen		advanceddlg.cpp:25 optionsmenu.cpp:139
+10146	Terug naar hoofdmenu		optionsmenu.cpp:140
+10147	Speler		profilemenu.cpp:37
+10148	SpeedyHenk		grachtenapp.cpp:1532
+10149	Nieuwe speler		profilemenu.cpp:32
+10150	Voer je naam in:		newprofilemenu.cpp:123
+10151	Moeilijkheid		difficultymenu.cpp:31
+10152	Makkelijk		difficultymenu.cpp:28 optionsmenu.cpp:56
+10153	Normaal		difficultymenu.cpp:29 optionsmenu.cpp:60
+10154	Moeilijk		difficultymenu.cpp:30 optionsmenu.cpp:64
+10155	Besturing		controlsmenu.cpp:32
+10156	Toetsenbord		controlsmenu.cpp:30 optionsmenu.cpp:71
+10157	Joystick		controlsmenu.cpp:31 optionsmenu.cpp:71
+10158	Muziek volume		soundvolumemenu.cpp:97
+10159	Effecten volume		soundvolumemenu.cpp:97
+10160	Zachtst		optionsmenu.cpp:84 optionsmenu.cpp:110 soundvolumemenu.cpp:68
+10161	Zacht		optionsmenu.cpp:88 optionsmenu.cpp:114 soundvolumemenu.cpp:74
+10162	Gemiddeld		optionsmenu.cpp:92 optionsmenu.cpp:118 soundvolumemenu.cpp:80
+10163	Hard		optionsmenu.cpp:96 optionsmenu.cpp:122 soundvolumemenu.cpp:86
+10164	Hardst		optionsmenu.cpp:100 optionsmenu.cpp:126 soundvolumemenu.cpp:92
+10165	Kan benodigde componenten niet vinden. Plaats de CD-ROM in de speler.		grachtenapp.cpp:160
+10166	Detaillering		advanceddlg.cpp:29 detaildlg.cpp:40
+10167	Probleem oplossen		advanceddlg.cpp:27 troubledlg.cpp:34
+10168	Terug naar spel		advanceddlg.cpp:30
+10169	Textures		detaildlg.cpp:42
+10170	Laag detail (langzame computers)		detaildlg.cpp:43
+10171	Normaal detail		detaildlg.cpp:44
+10172	Hoog detail (snelle computers)		detaildlg.cpp:45
+10173	Achtergrond		detaildlg.cpp:47
+10174	Geen (langzame computers)		detaildlg.cpp:48
+10175	Laag detail		detaildlg.cpp:49
+10176	Normaal detail		detaildlg.cpp:50
+10177	Hoog detail (snelle computers)		detaildlg.cpp:51
+10178	Effecten		detaildlg.cpp:53
+10179	Weinig (langzame computers)		detaildlg.cpp:54
+10180	Normaal		detaildlg.cpp:55
+10181	Veel (snelle computers)		detaildlg.cpp:56
+10182	Zicht		detaildlg.cpp:58
+10183	Laag (langzame computers)		detaildlg.cpp:59
+10184	Middel		detaildlg.cpp:60
+10185	Hoog (snelle computers)		detaildlg.cpp:61
+10186	Water		detaildlg.cpp:63
+10187	Laag detail (langzame computers)		detaildlg.cpp:64
+10188	Normaal detail		detaildlg.cpp:65
+10189	Hoog detail (snelle computers)		detaildlg.cpp:66
+10190	Op advies van het Davilex Service Center kun je een van de volgende opties uitzetten.		troubledlg.cpp:35
+10191	&Video's afspelen.		troubledlg.cpp:36
+10192	&8-bits textures gebruiken om geheugen te besparen.		troubledlg.cpp:37
+10193	&Mip-mapping gebruiken voor een rustiger beeld.		troubledlg.cpp:38
+10194	&DirectX 7 gebruiken i.p.v. langzamere DirectX 5.		troubledlg.cpp:39

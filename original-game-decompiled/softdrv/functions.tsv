@@ -1,0 +1,370 @@
+address	size	part	name	name_source
+0x10001080	109	program	DDraw_Shutdown	ours (A)
+0x100010f0	148	program	DDraw_RestoreAll	ours (S)
+0x10001190	10	program	sub_10001190	none
+0x100011a0	356	program	LockDDrawBackBuffer	ours (S)
+0x10001310	159	program	UnlockDDrawBackBuffer	ours (S)
+0x100013b0	631	program	RefreshDDraw	ours (S)
+0x10001630	1209	program	sub_10001630	none
+0x10001af0	252	program	DoDDrawInit	ours (S)
+0x10001bf0	278	program	DoEnumeration	ours (S)
+0x10001d10	448	program	DoModeEnumeration	ours (S)
+0x10001ed0	239	program	sub_10001ed0	none
+0x10001fc0	1684	program	DDraw_ErrorText	ours (S)
+0x10002660	70	program	sub_10002660	none
+0x100026b0	208	program	DRV_SetActive	ours (D)
+0x10002780	48	program	THandle_FindFree	ours (C)
+0x100027b0	119	program	THandle_Release	ours (C)
+0x10002830	40	program	THandle_ReleaseAll	ours (C)
+0x10002860	508	program	SOFT_CreateTexture	ours (S)
+0x10002a60	90	program	DRV_THandle_Slot54	ours (D)
+0x10002ac0	9	program	DRV_THandle_SetPalette	ours (D)
+0x10002ad0	4	program	DRV_THandle_GetPalette	ours (D)
+0x10002ae0	27	program	DRV_THandle_Slot4c	ours (D)
+0x10002b00	4	program	DRV_THandle_Slot50	ours (D)
+0x10002b10	10	program	DRV_THandle_Destroy	ours (D)
+0x10002b20	39	program	DRV_THandle_Lock	ours (D)
+0x10002b50	39	program	DRV_THandle_UnLock	ours (D)
+0x10002b80	5	program	DRV_Reset	ours (D)
+0x10002b90	138	program	sub_10002b90	none
+0x10002c20	595	program	DRV_RenderGouraudPoly	ours (D)
+0x10002e80	181	program	sub_10002e80	none
+0x10002f40	314	program	sub_10002f40	none
+0x10003080	680	program	sub_10003080	none
+0x10003330	590	program	sub_10003330	none
+0x10003580	614	program	sub_10003580	none
+0x100037f0	511	program	sub_100037f0	none
+0x100039f0	752	program	sub_100039f0	none
+0x10003ce0	577	program	sub_10003ce0	none
+0x10003f30	1368	program	DRV_RenderWorldPoly	ours (D)
+0x10004490	1296	program	sub_10004490	none
+0x100049a0	112	program	sub_100049a0	none
+0x10004a10	202	program	sub_10004a10	none
+0x10004ae0	337	program	sub_10004ae0	none
+0x10004c40	388	program	sub_10004c40	none
+0x10004dd0	664	program	sub_10004dd0	none
+0x10005070	667	program	sub_10005070	none
+0x10005310	1465	program	DRV_RenderMiscTexturePoly	ours (D)
+0x100058d0	874	program	DRV_DrawDecal	ours (D)
+0x10005c40	38	program	sub_10005c40	none
+0x10005c70	56	program	SOFT_RenderInit	ours (S)
+0x10005cb0	34	program	ZBuffer_Free	ours (C)
+0x10005ce0	31	program	sub_10005ce0	none
+0x10005d00	7	program	sub_10005d00	none
+0x10005d10	346	program	DRV_BeginScene	ours (D)
+0x10005e70	121	program	DRV_EndScene	ours (D)
+0x10005ef0	62	program	DRV_BeginWorld	ours (D)
+0x10005f30	67	program	DRV_BeginMeshes	ours (D)
+0x10005f80	16	program	DRV_EndWorldMeshesModels	ours (D)
+0x10005f90	67	program	DRV_BeginModels	ours (D)
+0x10005fe0	144	program	SOFT_DrvInit	ours (S)
+0x10006070	619	program	DRV_Init	ours (D)
+0x100062e0	71	program	DRV_Shutdown	ours (D)
+0x10006330	8	program	DRV_SetGamma	ours (D)
+0x10006340	12	program	DRV_GetGamma	ours (D)
+0x10006350	6	program	DRV_UpdateWindow	ours (D)
+0x10006360	5	program	DRV_SetFogEnable	ours (D)
+0x10006370	71	program	DriverHook	ours (export)
+0x100063c0	96	program	SetLastDrvError	ours (C)
+0x10006420	3	program	DRV_ScreenShot	ours (D)
+0x10006430	148	program	DRV_EnumSubDrivers	ours (D)
+0x100064d0	393	program	DRV_EnumModes	ours (D)
+0x10006660	478	program	DRV_EnumPixelFormats	ours (D)
+0x10006840	66	program	sub_10006840	none
+0x10006890	73	program	Debug_Print	ours (A)
+0x100068e0	188	program	Log_WriteTimestamp	ours (S)
+0x100069a0	810	program	Cpu_Detect	ours (S)
+0x10006cd0	126	program	Cpu_VendorString	ours (C)
+0x10006d50	126	program	sub_10006d50	none
+0x10006dd0	137	program	sub_10006dd0	none
+0x10006e60	119	program	sub_10006e60	none
+0x10006ee0	11	program	sub_10006ee0	none
+0x10006ef0	21	program	sub_10006ef0	none
+0x10006f10	45	program	sub_10006f10	none
+0x10006f40	122	program	sub_10006f40	none
+0x10006fc0	11	program	sub_10006fc0	none
+0x10006fd0	21	program	sub_10006fd0	none
+0x10006ff0	31	program	sub_10006ff0	none
+0x10007010	26	program	sub_10007010	none
+0x10007030	1	program	sub_10007030	none
+0x10007040	100	program	sub_10007040	none
+0x100070b0	1287	program	SAL_SetDisplayMode	ours (S)
+0x100075c0	142	program	SAL_BlitWindow	ours (A)
+0x10007650	23	program	SAL_Unused_Sleep	ours (A)
+0x10007670	5	program	sub_10007670	none
+0x10007680	71	program	sub_10007680	none
+0x100076d0	48	program	sub_100076d0	none
+0x10007700	14	program	sub_10007700	none
+0x10007710	323	program	SAL_Startup	ours (S)
+0x10007860	71	program	SAL_Shutdown	ours (C)
+0x100078b0	160	program	SAL_DebugPrint	ours (S)
+0x10007950	161	program	SAL_ErrorBox	ours (S)
+0x10007a00	22	program	sub_10007a00	none
+0x10007a20	164	program	SAL_TrySetDisplayMode	ours (S)
+0x10007ad0	6	program	sub_10007ad0	none
+0x10007ae0	121	program	sub_10007ae0	none
+0x10007b60	15	program	sub_10007b60	none
+0x10007b70	30	program	sub_10007b70	none
+0x10007b90	35	program	sub_10007b90	none
+0x10007bc0	30	program	sub_10007bc0	none
+0x10007be0	386	program	sub_10007be0	none
+0x10007d70	919	program	sub_10007d70	none
+0x10008110	949	program	sub_10008110	none
+0x100084d0	1052	program	sub_100084d0	none
+0x100088f0	1042	program	sub_100088f0	none
+0x10008d10	1042	program	sub_10008d10	none
+0x10009130	1085	program	sub_10009130	none
+0x10009570	1075	program	sub_10009570	none
+0x100099b0	1075	program	sub_100099b0	none
+0x10009df0	498	program	sub_10009df0	none
+0x10009ff0	599	program	sub_10009ff0	none
+0x1000a250	608	program	sub_1000a250	none
+0x1000a4b0	598	program	sub_1000a4b0	none
+0x1000a710	4800	program	sub_1000a710	none
+0x1000b9d0	4722	program	sub_1000b9d0	none
+0x1000cc50	4332	program	sub_1000cc50	none
+0x1000dd40	4280	program	sub_1000dd40	none
+0x1000ee00	4585	program	sub_1000ee00	none
+0x1000fff0	919	program	sub_1000fff0	none
+0x10010390	949	program	sub_10010390	none
+0x10010750	1052	program	sub_10010750	none
+0x10010b70	1042	program	sub_10010b70	none
+0x10010f90	1042	program	sub_10010f90	none
+0x100113b0	1085	program	sub_100113b0	none
+0x100117f0	1075	program	sub_100117f0	none
+0x10011c30	1075	program	sub_10011c30	none
+0x10012070	498	program	sub_10012070	none
+0x10012270	599	program	sub_10012270	none
+0x100124d0	608	program	sub_100124d0	none
+0x10012730	598	program	sub_10012730	none
+0x10012990	4800	program	sub_10012990	none
+0x10013c50	4728	program	sub_10013c50	none
+0x10014ed0	4359	program	sub_10014ed0	none
+0x10015fe0	4280	program	sub_10015fe0	none
+0x100170a0	4585	program	sub_100170a0	none
+0x10018290	115	program	sub_10018290	none
+0x10018310	82	library	sub_10018310	none
+0x10018362	72	library	sub_10018362	none
+0x100183aa	18	library	_malloc	Ghidra library match
+0x100183bc	44	library	__nh_malloc	Ghidra library match
+0x100183e8	78	library	sub_100183e8	none
+0x10018436	23	library	sub_10018436	none
+0x1001844e	56	library	sub_1001844e	none
+0x10018488	39	library	__ftol	Ghidra library match
+0x100184af	486	library	sub_100184af	none
+0x10018695	81	library	sub_10018695	none
+0x100186e6	49	library	sub_100186e6	none
+0x10018717	76	library	sub_10018717	none
+0x10018763	47	library	sub_10018763	none
+0x10018792	266	library	sub_10018792	none
+0x1001889c	60	library	sub_1001889c	none
+0x100188d8	49	library	sub_100188d8	none
+0x10018909	19	library	sub_10018909	none
+0x10018920	56	library	_strncmp	Ghidra library match
+0x10018958	32	library	__global_unwind2	Ghidra library match
+0x1001899a	104	library	__local_unwind2	Ghidra library match
+0x10018a2e	24	library	sub_10018a2e	none
+0x10018b0d	27	library	sub_10018b0d	none
+0x10018b30	20	library	sub_10018b30	none
+0x10018b4d	187	library	sub_10018b4d	none
+0x10018bfb	217	library	sub_10018bfb	none
+0x10018cd4	157	library	entry	Ghidra library match
+0x10018d71	48	library	__amsg_exit	Ghidra library match
+0x10018da4	280	library	sub_10018da4	none
+0x10018ebc	1825	library	sub_10018ebc	none
+0x100195fd	53	library	sub_100195fd	none
+0x10019632	49	library	sub_10019632	none
+0x10019663	56	library	sub_10019663	none
+0x1001969b	13	library	sub_1001969b	none
+0x100196a8	16	library	sub_100196a8	none
+0x100196b8	14	library	sub_100196b8	none
+0x100196c6	60	library	sub_100196c6	none
+0x10019702	117	library	sub_10019702	none
+0x10019777	41	library	sub_10019777	none
+0x100197a0	108	library	sub_100197a0	none
+0x1001980c	97	library	sub_1001980c	none
+0x1001986d	21	library	sub_1001986d	none
+0x10019882	62	library	sub_10019882	none
+0x100198c0	43	library	sub_100198c0	none
+0x100198eb	811	library	sub_100198eb	none
+0x10019c16	777	library	sub_10019c16	none
+0x10019f1f	177	library	sub_10019f1f	none
+0x10019fd0	251	library	sub_10019fd0	none
+0x1001a0cb	27	library	sub_1001a0cb	none
+0x1001a0e6	18	library	sub_1001a0e6	none
+0x1001a0f8	62	library	sub_1001a0f8	none
+0x1001a136	41	library	sub_1001a136	none
+0x1001a15f	90	library	sub_1001a15f	none
+0x1001a21f	62	library	__fassign	Ghidra library match
+0x1001a25d	97	library	sub_1001a25d	none
+0x1001a2be	194	library	sub_1001a2be	none
+0x1001a380	85	library	sub_1001a380	none
+0x1001a3d5	167	library	sub_1001a3d5	none
+0x1001a47c	147	library	sub_1001a47c	none
+0x1001a50f	81	library	__cfltcvt	Ghidra library match
+0x1001a560	37	library	sub_1001a560	none
+0x1001a585	96	library	sub_1001a585	none
+0x1001a5e5	165	library	sub_1001a5e5	none
+0x1001a68a	691	library	sub_1001a68a	none
+0x1001a93d	535	library	sub_1001a93d	none
+0x1001ab54	136	library	sub_1001ab54	none
+0x1001abdc	40	library	sub_1001abdc	none
+0x1001ac04	37	library	sub_1001ac04	none
+0x1001ac29	45	library	sub_1001ac29	none
+0x1001ac56	41	library	sub_1001ac56	none
+0x1001ac7f	90	library	sub_1001ac7f	none
+0x1001acd9	193	library	sub_1001acd9	none
+0x1001ad9a	33	library	__copysign	Ghidra library match
+0x1001adbb	14	library	sub_1001adbb	none
+0x1001adc9	15	library	sub_1001adc9	none
+0x1001add8	35	library	sub_1001add8	none
+0x1001adfb	86	library	sub_1001adfb	none
+0x1001af0d	47	library	sub_1001af0d	none
+0x1001af3c	35	library	sub_1001af3c	none
+0x1001af5f	47	library	sub_1001af5f	none
+0x1001af8e	35	library	sub_1001af8e	none
+0x1001afb1	93	library	sub_1001afb1	none
+0x1001b00e	131	library	sub_1001b00e	none
+0x1001b091	43	library	sub_1001b091	none
+0x1001b0bc	46	library	sub_1001b0bc	none
+0x1001b0ea	92	library	sub_1001b0ea	none
+0x1001b14f	164	library	sub_1001b14f	none
+0x1001b1f3	101	library	sub_1001b1f3	none
+0x1001b258	395	library	sub_1001b258	none
+0x1001b3f0	664	library	sub_1001b3f0	none
+0x1001b725	141	library	sub_1001b725	none
+0x1001b7b2	42	library	sub_1001b7b2	none
+0x1001b7dc	368	library	sub_1001b7dc	none
+0x1001b94c	200	library	sub_1001b94c	none
+0x1001bbf0	23	library	sub_1001bbf0	none
+0x1001bc07	60	library	__startOneArgErrorHandling	Ghidra library match
+0x1001bc65	23	library	sub_1001bc65	none
+0x1001bc7c	25	library	sub_1001bc7c	none
+0x1001bcd8	22	library	sub_1001bcd8	none
+0x1001bcfb	42	library	__math_exit	Ghidra library match
+0x1001bddc	45	library	sub_1001bddc	none
+0x1001be09	17	library	__exit	Ghidra library match
+0x1001be1a	15	library	sub_1001be1a	none
+0x1001be29	163	library	sub_1001be29	none
+0x1001bece	9	library	sub_1001bece	none
+0x1001bed7	9	library	sub_1001bed7	none
+0x1001bee0	26	library	sub_1001bee0	none
+0x1001befa	84	library	sub_1001befa	none
+0x1001bf4e	30	library	sub_1001bf4e	none
+0x1001bf6c	19	library	sub_1001bf6c	none
+0x1001bf7f	103	library	sub_1001bf7f	none
+0x1001bfe6	160	library	sub_1001bfe6	none
+0x1001c086	444	library	sub_1001c086	none
+0x1001c242	84	library	sub_1001c242	none
+0x1001c296	185	library	sub_1001c296	none
+0x1001c34f	153	library	sub_1001c34f	none
+0x1001c3e8	436	library	sub_1001c3e8	none
+0x1001c59c	306	library	sub_1001c59c	none
+0x1001c6ce	57	library	sub_1001c6ce	none
+0x1001c707	339	library	sub_1001c707	none
+0x1001c85a	101	library	sub_1001c85a	none
+0x1001c8bf	115	library	sub_1001c8bf	none
+0x1001c932	68	library	sub_1001c932	none
+0x1001c976	41	library	sub_1001c976	none
+0x1001c9a0	123	library	_strlen	Ghidra library match
+0x1001ca1b	89	library	sub_1001ca1b	none
+0x1001ca74	105	library	sub_1001ca74	none
+0x1001cae0	104	library	__aulldiv	Ghidra library match
+0x1001cb50	117	library	__aullrem	Ghidra library match
+0x1001cbd0	664	library	sub_1001cbd0	none
+0x1001cf05	53	library	sub_1001cf05	none
+0x1001cf3a	22	library	sub_1001cf3a	none
+0x1001cf50	146	library	sub_1001cf50	none
+0x1001cfe2	137	library	sub_1001cfe2	none
+0x1001d06b	117	library	sub_1001d06b	none
+0x1001d0e0	111	library	sub_1001d0e0	none
+0x1001d14f	203	library	sub_1001d14f	none
+0x1001d21a	73	library	sub_1001d21a	none
+0x1001d263	86	library	sub_1001d263	none
+0x1001d2b9	140	library	sub_1001d2b9	none
+0x1001d345	27	library	sub_1001d345	none
+0x1001d360	12	library	sub_1001d360	none
+0x1001d36c	27	library	sub_1001d36c	none
+0x1001d387	141	library	sub_1001d387	none
+0x1001d414	364	library	sub_1001d414	none
+0x1001d580	22	library	sub_1001d580	none
+0x1001d596	22	library	sub_1001d596	none
+0x1001d5ac	45	library	sub_1001d5ac	none
+0x1001d5d9	45	library	sub_1001d5d9	none
+0x1001d606	119	library	sub_1001d606	none
+0x1001d67d	92	library	sub_1001d67d	none
+0x1001d6d9	182	library	sub_1001d6d9	none
+0x1001d790	7	library	sub_1001d790	none
+0x1001d7a0	224	library	sub_1001d7a0	none
+0x1001d880	88	library	_memset	Ghidra library match
+0x1001d8d8	9	library	__fptrap	Ghidra library match
+0x1001d8e1	115	library	sub_1001d8e1	none
+0x1001d954	9	library	sub_1001d954	none
+0x1001d95d	9	library	sub_1001d95d	none
+0x1001d966	3	library	sub_1001d966	none
+0x1001d969	141	library	sub_1001d969	none
+0x1001da77	291	library	sub_1001da77	none
+0x1001db9a	124	library	sub_1001db9a	none
+0x1001dc16	127	library	sub_1001dc16	none
+0x1001dc95	66	library	sub_1001dc95	none
+0x1001dcd7	95	library	sub_1001dcd7	none
+0x1001dd36	34	library	sub_1001dd36	none
+0x1001dd58	147	library	sub_1001dd58	none
+0x1001ddeb	719	library	sub_1001ddeb	none
+0x1001e0ba	208	library	sub_1001e0ba	none
+0x1001e18a	429	library	sub_1001e18a	none
+0x1001e337	74	library	sub_1001e337	none
+0x1001e381	51	library	sub_1001e381	none
+0x1001e3b4	41	library	sub_1001e3b4	none
+0x1001e3dd	389	library	sub_1001e3dd	none
+0x1001e562	28	library	sub_1001e562	none
+0x1001e57e	137	library	sub_1001e57e	none
+0x1001e610	254	library	_strncpy	Ghidra library match
+0x1001e70e	318	library	sub_1001e70e	none
+0x1001e857	511	library	sub_1001e857	none
+0x1001ea7b	43	library	sub_1001ea7b	none
+0x1001eaa6	33	library	sub_1001eaa6	none
+0x1001eac7	94	library	___add_12	Ghidra library match
+0x1001eb25	46	library	sub_1001eb25	none
+0x1001eb53	45	library	sub_1001eb53	none
+0x1001eb80	199	library	sub_1001eb80	none
+0x1001ec47	1185	library	sub_1001ec47	none
+0x1001f118	659	library	sub_1001f118	none
+0x1001f3ab	293	library	sub_1001f3ab	none
+0x1001f4d0	473	library	sub_1001f4d0	none
+0x1001f740	62	library	sub_1001f740	none
+0x1001f780	58	library	sub_1001f780	none
+0x1001f7c0	47	library	sub_1001f7c0	none
+0x1001f7ef	544	library	sub_1001f7ef	none
+0x1001fa0f	124	library	sub_1001fa0f	none
+0x1001fa8b	97	library	sub_1001fa8b	none
+0x1001faf0	208	library	sub_1001faf0	none
+0x1001fbc0	257	library	sub_1001fbc0	none
+0x1001fddc	6	library	RtlUnwind	Ghidra library match
+0x1001fdf0	3422	library	sub_1001fdf0	none
+0x10020b4e	2702	library	sub_10020b4e	none
+0x100215dc	358	library	sub_100215dc	none
+0x10021742	425	library	sub_10021742	none
+0x100218eb	517	library	sub_100218eb	none
+0x10021af0	512	library	sub_10021af0	none
+0x10021cf0	514	library	sub_10021cf0	none
+0x10021ef2	174	library	sub_10021ef2	none
+0x10021fa0	231	library	sub_10021fa0	none
+0x10022087	228	library	sub_10022087	none
+0x1002216b	231	library	sub_1002216b	none
+0x10022252	365	library	sub_10022252	none
+0x100223bf	425	library	sub_100223bf	none
+0x10022568	422	library	sub_10022568	none
+0x1002270e	420	library	sub_1002270e	none
+0x100228b2	433	library	sub_100228b2	none
+0x10022a63	433	library	sub_10022a63	none
+0x10022c14	426	library	sub_10022c14	none
+0x10022dbe	4334	library	sub_10022dbe	none
+0x10023eac	3907	library	sub_10023eac	none
+0x10024def	3142	library	sub_10024def	none
+0x10025a35	4198	library	sub_10025a35	none
+0x10026a9b	421	library	sub_10026a9b	none
+0x10026c40	5197	library	sub_10026c40	none
+0x1002808d	4993	library	sub_1002808d	none
+0x1002940e	3	library	sub_1002940e	none
+0x10029411	71	library	sub_10029411	none

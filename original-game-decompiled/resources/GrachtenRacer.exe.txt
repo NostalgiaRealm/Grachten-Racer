@@ -1,0 +1,44 @@
+GrachtenRacer.exe
+
+bitmap 111, language 0x0409, 151242 bytes
+  251x200 24 bit, saved as GrachtenRacer.exe/bitmap-111-9.png
+icon 1, language 0x0409, 744 bytes
+  32x32 4 bit, saved as GrachtenRacer.exe/icon-1-9.png
+icon 2, language 0x0409, 2216 bytes
+  32x32 8 bit, saved as GrachtenRacer.exe/icon-2-9.png
+dialog 104, language 0x0000, 534 bytes
+  dialog title='-detaillering-' position 0,0 size 228x140 style 0x80c800c0 exstyle 0x00000000 font 'MS Sans Serif 8' menu='' class=''
+      Button     id      1 at 7,119 size 65x14 style 0x50010001 text='-ok-'
+      Button     id      2 at 156,119 size 65x14 style 0x50010000 text='-annuleren-'
+      ComboBox   id   1003 at 63,7 size 158x78 style 0x50210003 text=''
+      ComboBox   id   1005 at 63,29 size 158x78 style 0x50210003 text=''
+      ComboBox   id   1006 at 63,51 size 158x78 style 0x50210003 text=''
+      ComboBox   id   1004 at 63,73 size 158x78 style 0x50210003 text=''
+      ComboBox   id   1007 at 63,95 size 158x78 style 0x50210003 text=''
+      Static     id   1015 at 7,7 size 53x12 style 0x50020200 text='-zicht-'
+      Static     id   1016 at 7,29 size 53x12 style 0x50020200 text='-effecten-'
+      Static     id   1017 at 7,51 size 53x12 style 0x50020200 text='-achtergrond-'
+      Static     id   1018 at 7,73 size 53x12 style 0x50020200 text='-water-'
+      Static     id   1019 at 7,95 size 53x12 style 0x50020200 text='-textures-'
+dialog 112, language 0x0000, 378 bytes
+  dialog title='-probleem oplossen-' position 0,0 size 339x110 style 0x80c800c0 exstyle 0x00000000 font 'MS Sans Serif 8' menu='' class=''
+      Button     id      1 at 7,89 size 50x14 style 0x50010001 text='-ok-'
+      Button     id      2 at 282,89 size 50x14 style 0x50010000 text='-annuleren-'
+      Button     id   1014 at 7,22 size 325x10 style 0x50010003 text='-video-'
+      Button     id   1013 at 7,35 size 325x10 style 0x50010003 text='-8bits-'
+      Button     id   1015 at 7,48 size 325x10 style 0x50010003 text='-mips-'
+      Button     id   1016 at 7,61 size 325x10 style 0x50010003 text='-dx5-'
+      Static     id   1020 at 7,7 size 325x8 style 0x50020000 text='-top text-'
+dialog 129, language 0x0000, 408 bytes
+  dialog title='-geavanceerde instellingen-' position 0,0 size 350x137 style 0x80c800c0 exstyle 0x00000000 font 'MS Sans Serif 8' menu='' class=''
+      Button     id      1 at 183,116 size 160x14 style 0x50010000 text='-terug naar spel-'
+      Button     id   1013 at 183,7 size 160x14 style 0x50010000 text='-weergave-'
+      Button     id   1014 at 183,30 size 160x14 style 0x50010000 text='-geluid-'
+      Button     id   1015 at 183,53 size 160x14 style 0x50010000 text='-detaillering-'
+      Button     id   1016 at 183,76 size 160x14 style 0x50010000 text='-probleem oplossen-'
+      Static     id     -1 at 7,7 size 167x123 style 0x5000000e text='#111'
+icon group 101, language 0x0409, 34 bytes
+    icon 1: 32x32 4 bit
+    icon 2: 32x32 8 bit
+
+printing-related imports: ClosePrinter, DocumentPropertiesA, Escape, OpenPrinterA

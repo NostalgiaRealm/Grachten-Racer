@@ -1,0 +1,680 @@
+Install script of Setup.EXE, decoded by scripts/wise_script.py. Function names marked (inferred) are ours.
+
+TempFileName W32INST_PATH_
+InstallFile %TEMP%\%W32INST_PATH_%  (9728 bytes, 1999-01-21 14:40, crc32 20cc89c5, flags 0x4024)
+Call built-in:f12 [IfSystemConfiguration (inferred)] ['172', '']
+  ShowPicture stream 0x11b4-0x199e3, 308276 bytes, header 180000000000
+Else
+  Call built-in:f12 [IfSystemConfiguration (inferred)] ['171', '']
+    ShowPicture stream 0x199e3-0x32212, 308276 bytes, header 180000000000
+  Else
+    ShowPicture stream 0x32212-0x4aa41, 308276 bytes, header 180000000000
+  EndIf
+EndIf
+Set BACKUPDIR = '%WIN%\\Temp'
+Set APP = 'Grachtenracer'
+Set VERSION_MAJOR = '1'
+Set APPLANG = 'NL'
+Set LANG = '%APPLANG%'
+Set SHORTNAME = 'GrachtenRacer'
+Set LOGNAME = 'Install.Log'
+Set README = 'LeesMij.HLP'
+Set PRODLABEL = 'personal'
+Set PROD = 'grracer'
+Set APPTITLE = '%APP%'
+Set EXENAME = '%SHORTNAME%.EXE'
+Set DISABLED = '!'
+Set REG_APP = 'Software\\Davilex\\%APP%\\%VERSION_MAJOR%'
+Set REG_APPLANG = '%REG_APP%\\%APPLANG%'
+Set REG_TECHINFO = '%REG_APP%\\TechInfo'
+Set REG_SHARED = 'Software\\Davilex\\Shared'
+Set REG_SHAREDLANG = '%REG_SHARED%\\%APPLANG%'
+Set REG_APPEVENTS = 'AppEvents\\Schemes\\Apps\\%SHORTNAME%'
+ReadRegistry COMMON <- HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion value 'CommonFilesDir' default 'C:\\Program Files\\Common Files'  (mode 4)
+ReadRegistry PROGRAM_FILES <- HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion value 'ProgramFilesDir' default 'C:\\Program Files'  (mode 4)
+ReadRegistry DESKTOP <- HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders value 'Desktop' default '%WIN%\\Desktop'  (mode 2)
+ReadRegistry WIN95PROGRAMS <- HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders value 'Programs' default '%WIN%\\Start Menu\\Programs'  (mode 2)
+Set DAVILEX_DIR = '%PROGRAM_FILES%\\Davilex'
+Set SHARED_DIR = '%DAVILEX_DIR%\\Shared'
+Set SERVICE_DIR = '%SHARED_DIR%\\Service'
+Set MAINDIR = '%PROGRAM_FILES%\\Davilex\\%APP%'
+ReadRegistry MAINDIR <- HKLM\%REG_APPLANG% value 'MainDir' default '%MAINDIR%'  (mode 4)
+ReadRegistry GROUP <- HKLM\%REG_SHAREDLANG% value 'ProgramGroup' default 'Davilex'  (mode 4)
+; ---- included script / section mark
+Set REG_SHARED = 'Software\\Davilex\\Shared'
+ReadRegistry USERNAME <- HKLM\%REG_SHARED%\Registration value 'FullName' default ''  (mode 4)
+If USERNAME == ''
+  ReadRegistry INITIALS <- HKLM\%REG_SHARED%\Registration value 'Initials' default ''  (mode 4)
+  ReadRegistry PREFIX <- HKLM\%REG_SHARED%\Registration value 'Prefix' default ''  (mode 4)
+  ReadRegistry LASTNAME <- HKLM\%REG_SHARED%\Registration value 'LastName' default ''  (mode 4)
+  If INITIALS != ''
+    Set USERNAME = '%INITIALS% '
+  EndIf
+  If PREFIX != ''
+    Set USERNAME = '%PREFIX% '  (mode 1)
+  EndIf
+  Set USERNAME = '%LASTNAME%'  (mode 1)
+  If USERNAME == ''
+    ReadRegistry USERNAME <- HKLM\Software\Microsoft\Windows\CurrentVersion value 'RegisteredOwner' default ''  (mode 4)
+  EndIf
+EndIf
+Set LINK_DESKTOP = 'A'
+Set COMPONENTS = ''
+Call built-in:f31 [WhileWizardPages (inferred)] ['0', 'DIRECTION', 'DISPLAY', '10', '10', '8421440', '0', '0', '0', 'Welcome', 'Register User Name', 'Select Destination Directory', 'Select Program Manager Group', 'Start Installation']
+  DialogSet DISPLAY page 'Welcome' (stream 0x4aa41, 32771 bytes)
+  DialogSet DISPLAY page 'Register User Name' (stream 0x4d008, 32694 bytes)
+  DialogSet DISPLAY page 'Select Destination Directory' (stream 0x50305, 33397 bytes)
+  DialogSet DISPLAY page 'Select Program Manager Group' (stream 0x5319d, 33327 bytes)
+  DialogSet DISPLAY page 'Start Installation' (stream 0x56e3c, 33260 bytes)
+  If DISPLAY == 'Select Destination Directory'
+    If DIRECTION == 'N'
+      Call built-in:f23 [IfTooLittleFreeSpace (inferred)] ['0', '2097152', '', 'SERVICE_DIR SYS32 COMCTRL_EXE UNINSTALL_PATH MAINDIR SYS\t 0 2087739,2040,2042,2044,2056,2080,2112,2240 1 918800,899,902,908,920,944,992,1024 2 437528,428,428,428,432,432,448,448 3 149504,146,146,148,152,160,160,192 4 153065138,1024,1024,1024,1024,1024,1024,1024 5 1048576,1024,1024,1024,1024,1024,1024,1024\\n']
+    EndIf
+  EndIf
+EndWhile
+ShowPicture stream 0x594d1-0x5ce44, 58674 bytes, header 000002800040
+; ---- included script / section mark
+InstallLog mode=1
+Set SERVICE_RDATE = '20000720'
+Set SERVICE_RV = '1.0.6.0'
+Set MAIL_SERVER = 'EXCHANGE19.DAVILEX.NL'
+Set KEY_REGI = 'Registration'
+Set SERVICE_TITLE = 'Davilex Service'
+Set SERVICE_VM = '1'
+If LANG == 'NL'
+  Set SERVICE_LANG = 'NL'
+EndIf
+ReadRegistry PROGRAM_FILES <- HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion value 'ProgramFilesDir' default 'C:\\Program Files'  (mode 4)
+Set DAVILEX_DIR = '%PROGRAM_FILES%\\Davilex'
+Set SHARED_DIR = '%PROGRAM_FILES%\\Davilex\\Shared'
+Set SERVICE_DIR = '%PROGRAM_FILES%\\Davilex\\Shared\\Service'
+Set REG_SHARED = 'Software\\Davilex\\Shared'
+Set REG_SERVICE = 'Software\\Davilex\\Shared\\Service'
+ReadRegistry SERVICE_CV <- HKLM\%REG_SERVICE%\%SERVICE_VM%\%SERVICE_LANG% value 'ReleaseVersion' default '0'  (mode 4)
+If SERVICE_CV < '%SERVICE_RV%'
+  InstallLog mode=0
+  InstallFile %SERVICE_DIR%\SERVICE.EXE  (1853440 bytes, 2000-08-07 16:00, crc32 03972b76, flags 0x020a)
+  InstallFile %SYS32%\INETWH32.DLL  (35328 bytes, 1997-08-20 08:02, crc32 ae5c4eb3, flags 0x0202)
+  InstallFile %SYS32%\RICHED20.DLL  (299280 bytes, 1997-09-01 01:00, crc32 d0eca233, flags 0x021a)
+  If LANG == 'NL'
+    Set LANG_EXT = ''
+    InstallFile %SERVICE_DIR%\SERVICE.HLP  (208151 bytes, 2000-08-08 09:56, crc32 804fa2da, flags 0x020a)
+    InstallFile %SERVICE_DIR%\SERVICE.CNT  (2971 bytes, 2000-08-07 16:07, crc32 4c312076, flags 0x020a)
+    InstallFile %SERVICE_DIR%\SERVICE.GID  (23177 bytes, 2000-09-27 17:06, crc32 1c1aad03, flags 0x0008)
+    InstallFile %SYS32%\SERVICE.CPL  (61952 bytes, 2000-08-01 09:05, crc32 bf761db9, flags 0x020a)
+  EndIf
+  FileVersion %COMCTRL_VER% <- %SYS32%\comctl32.dll
+  If COMCTRL_VER < '4.72.3611.1900'
+    Set COMCTRL_EXE = '%TEMP%\\comctrl.exe'
+    InstallFile %COMCTRL_EXE%  (437528 bytes, 1999-03-29 16:48, crc32 acbb210c, flags 0x0000)
+    Execute flags=2 %COMCTRL_EXE% args='/r:n /q:a' folder='%TEMP%'
+    DeleteFile %COMCTRL_EXE%
+    Set RESTART = 'W'
+  EndIf
+  InstallLog mode=1
+  Registry HKLM\Software\Microsoft\Windows\CurrentVersion\App Paths\Service.exe  (default) = '%SERVICE_DIR%\\SERVICE.EXE'
+  InstallLog mode=0
+  Registry HKCU\Software\Borland\Locales  %SERVICE_DIR%\SERVICE.EXE = '%LANG_EXT%'
+  Call built-in:f29 [SetStatusText (inferred)] ['0', 'Bezig met bijwerken van het register...']
+  Registry HKLM\Software\Microsoft\Windows\Help  Service.hlp = '%SERVICE_DIR%'
+  Registry HKLM\Software\Microsoft\Windows\Help  Service.cnt = '%SERVICE_DIR%'
+  Registry HKLM\%REG_SERVICE%  (default) = ''
+  Registry HKLM\%REG_SERVICE%  CurrentVersion = '%SERVICE_VM%'
+  Registry HKLM\%REG_SERVICE%\%SERVICE_VM%  (default) = ''
+  Registry HKLM\%REG_SERVICE%\%SERVICE_VM%  CurrentLanguage = '%SERVICE_LANG%'
+  Registry HKLM\%REG_SERVICE%\%SERVICE_VM%\%SERVICE_LANG%  (default) = '%SERVICE_TITLE%'
+  Registry HKLM\%REG_SERVICE%\%SERVICE_VM%\%SERVICE_LANG%  ReleaseVersion = '%SERVICE_RV%'
+  Registry HKLM\%REG_SERVICE%\%SERVICE_VM%\%SERVICE_LANG%  ReleaseDate = '%SERVICE_RDATE%'
+  Registry HKLM\%REG_SHARED%  (default) = ''
+  Registry HKLM\%REG_SHARED%\%KEY_REGI%  Mailserver = '%MAIL_SERVER%'
+  Registry HKLM\%REG_SHARED%  CurrentLanguage = '%SERVICE_LANG%'
+  If LANG == 'NL'
+    Registry HKLM\%REG_SHARED%\%SERVICE_LANG%  URL = 'http://www.davilex.nl/'
+    Registry HKLM\%REG_SHARED%\%SERVICE_LANG%  UpdateIni = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=grracer'
+    Registry HKLM\%REG_SHARED%\%SERVICE_LANG%  URLHelpdesk = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=grracer&item=hlpdsk'
+    Registry HKLM\%REG_SHARED%\%SERVICE_LANG%  URLShop = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=games'
+    Registry HKLM\Software\Davilex\Davi-Service\1\NL  (default) = 'Davi-Service'
+    Registry HKLM\%REG_SHARED%\%SERVICE_LANG%  URLShop = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=shop'
+    Registry HKLM\Software\Davilex\Davi-Service  CurrentVersion = '1'
+    Registry HKLM\Software\Davilex\Davi-Service\1  CurrentLanguage = 'NL'
+    Registry HKLM\Software\Davilex\Davi-Service\1\NL  ReleaseVersion = '1.0.6.0'
+    Registry HKLM\Software\Davilex\Davi-Service\1\NL  ReleaseDate = '20000106'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  SystemSummary = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  CPUandBIOS = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  VideoSystem = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  WindowsMemory = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  Drives = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  Ports = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  Printer = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  Windows = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  RegionalSettings = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  SystemIni = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  WinIni = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  ProgramLog = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  InstallLog = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  DirectX = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  Keyboard = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  Mouse = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  Joystick = 'False'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  Soundcard = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  MCIdevices = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\TechInfo  Processes = 'True'
+    Registry HKLM\Software\Davilex\Davi-Service\1\NL  URL = 'http://www.davilex.nl'
+    Registry HKLM\Software\Davilex\Davi-Service\1\NL  URLHelpdesk = 'http://www.davilex.nl'
+  EndIf
+  ReadRegistry WIN95PROGRAMS <- HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders value 'Programs' default '%WIN%\\Start Menu\\Programs'  (mode 2)
+  CreateFolderOf %SERVICE_DIR%\SERVICE.LNK
+  CreateShortcut %SERVICE_DIR%\SERVICE.LNK -> %SERVICE_DIR%\SERVICE.EXE args='' folder=''
+  DeleteFile %WIN95PROGRAMS%\%GROUP%\Davi-Serv*.*
+  CopyLocalFile flags=0x02c2 %SERVICE_DIR%\SERVICE.LNK -> %WIN95PROGRAMS%\%GROUP%\%SERVICE_TITLE%.lnk
+  CreateFolderOf %DAVILEX_DIR%\%SERVICE_TITLE%.lnk
+  CreateShortcut %DAVILEX_DIR%\%SERVICE_TITLE%.lnk -> %SERVICE_DIR%\SERVICE.EXE args='' folder=''
+EndIf
+Registry HKLM\Software\Davilex\%APP%  CurrentVersion = '%VERSION_MAJOR%'
+Registry HKLM\%REG_APP%  CurrentLanguage = '%APPLANG%'
+Registry HKLM\%REG_APPLANG%  (default) = '%APPTITLE%'
+Registry HKLM\%REG_APPLANG%  ReleaseVersion = '1.0.0.0'
+Registry HKLM\%REG_APPLANG%  ReleaseDate = '20000830'
+Registry HKLM\%REG_APPLANG%  ProgramFile = '%MAINDIR%\\%EXENAME%'
+Registry HKLM\%REG_APPLANG%  InstallLog = '%MAINDIR%\\%LOGNAME%'
+Registry HKLM\%REG_APPLANG%  ProgramLog = '%MAINDIR%\\%SHORTNAME%.LOG'
+Registry HKLM\%REG_APPLANG%  ReadMeFile = '%MAINDIR%\\%README%'
+Registry HKLM\%REG_APPLANG%  HelpFile = '%MAINDIR%\\%SHORTNAME%.HLP'
+Registry HKLM\%REG_APPLANG%  SetupPath = '%INST%'
+Registry HKLM\%REG_APPLANG%  UninstallKey = '%APPTITLE%'
+Registry HKLM\%REG_APPLANG%  URL = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=%PRODLABEL%'
+Registry HKLM\%REG_APPLANG%  URLHelpdesk = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=%PROD%&item=hlpdsk'
+Registry HKLM\%REG_APPLANG%  URLUpdate = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=%PROD%&item=upd'
+Registry HKLM\%REG_APPLANG%  URLProduct = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=%PROD%'
+Registry HKLM\%REG_APPLANG%  URLPlus = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=%PROD%&item=plus'
+Registry HKLM\%REG_APPLANG%  URLSpecs = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=%PROD%&item=specs'
+Registry HKLM\%REG_APPLANG%  URLPress = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=%PROD%&item=pers'
+Registry HKLM\%REG_APPLANG%  URLDemo = 'http://www.davilex.nl/cgi-davilex/frames/produkt_inlog.cgi?set=%PROD%&item=demo'
+Registry HKLM\%REG_TECHINFO%  SystemSummary = 'True'
+Registry HKLM\%REG_TECHINFO%  CPUAndBIOS = 'True'
+Registry HKLM\%REG_TECHINFO%  VideoSystem = 'True'
+Registry HKLM\%REG_TECHINFO%  WindowsMemory = 'True'
+Registry HKLM\%REG_TECHINFO%  Drives = 'True'
+Registry HKLM\%REG_TECHINFO%  Printer = 'True'
+Registry HKLM\%REG_TECHINFO%  Windows = 'True'
+Registry HKLM\%REG_TECHINFO%  RegionalSettings = 'True'
+Registry HKLM\%REG_TECHINFO%  Ports = 'False'
+Registry HKLM\%REG_TECHINFO%  Keyboard = 'False'
+Registry HKLM\%REG_TECHINFO%  Mouse = 'False'
+Registry HKLM\%REG_TECHINFO%  Joystick = 'False'
+Registry HKLM\%REG_TECHINFO%  Soundcard = 'False'
+Registry HKLM\%REG_TECHINFO%  MCIdevices = 'False'
+Registry HKLM\%REG_TECHINFO%  Processes = 'False'
+Registry HKLM\%REG_TECHINFO%  DirectX = 'False'
+Registry HKLM\%REG_TECHINFO%  LogFiles = 'True'
+Registry HKLM\%REG_TECHINFO%  SystemFiles = 'False'
+Registry HKLM\%REG_SHARED%  CurrentLanguage = '%APPLANG%'
+Registry HKLM\%REG_SHARED%\Registration  FullName = '%USERNAME%'
+Registry HKLM\%REG_SHAREDLANG%  ProgramGroup = '%GROUP%'
+; ---- included script / section mark
+Set UNINSTALL_PATH = '%MAINDIR%\\INSTALL.LOG'  (mode 2)
+Set UNINSTALL_PATH = '%UNINSTALL_PATH%\\UNWISE.EXE'
+InstallFile %UNINSTALL_PATH%  (149504 bytes, 1999-06-25 10:55, crc32 30fdd633, flags 0x0000)
+Set UNINSTALL_LANG = '%UNINSTALL_PATH%'  (mode 2)
+Set UNINSTALL_LANG = '%UNINSTALL_LANG%\\UNWISE.INI'
+Set UNINSTALL_PATH = '%UNINSTALL_PATH%'  (mode 20)
+Set INST_LOG_PATH = '%MAINDIR%\\INSTALL.LOG'  (mode 20)
+Call built-in:f12 [IfSystemConfiguration (inferred)] ['187', '']
+  Registry HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\%APPTITLE%  DisplayName = '%APPTITLE%'
+  Registry HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\%APPTITLE%  UninstallString = '%UNINSTALL_PATH% %INST_LOG_PATH%'
+Else
+  ProgramManagerGroup begin
+  ProgramManagerDDE [CreateGroup(%GROUP%
+  ProgramManagerDDE [ReplaceItem()]
+  ProgramManagerDDE [AddItem(%UNINSTALL_PATH% %INST_LOG_PATH%,,,0,-1,-1,)]
+  ProgramManagerGroup end
+EndIf
+Set UNINSTALL_PATH = '%MAINDIR%'
+InstallFile %MAINDIR%\Media\Powerups\W_torpedo.meo  (2442 bytes, 2000-10-06 17:30, crc32 e69d648b, flags 0x0080)
+InstallFile %MAINDIR%\Unwise.ini  (5466 bytes, 1998-06-12 14:56, crc32 53eacc48, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\W_missile.meo  (3174 bytes, 2000-10-06 17:30, crc32 3f840224, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\W_mine.meo  (1620 bytes, 2000-10-06 17:30, crc32 19217e4d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\Turbo.meo  (5258 bytes, 2000-09-28 17:24, crc32 6e31c9af, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\TorpedoLoop.wav  (32104 bytes, 2000-09-12 11:29, crc32 b9c51895, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\TorpedoExplosion.iff  (751 bytes, 2000-08-14 17:48, crc32 97245c6a, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\Torpedo.meo  (3226 bytes, 2000-09-28 17:24, crc32 c0871e02, flags 0x0080)
+InstallFile %MAINDIR%\Media\audioinfo.iff  (3465 bytes, 2000-09-27 16:15, crc32 9cc0836d, flags 0x0080)
+InstallFile %MAINDIR%\Media\AudioTest.wav  (334780 bytes, 2000-08-18 10:38, crc32 42d6dac7, flags 0x0080)
+InstallFile %MAINDIR%\Media\countdown.wav  (9378 bytes, 2000-09-12 15:11, crc32 684b6f0e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Go!.wav  (106056 bytes, 2000-09-12 15:11, crc32 ce1dc09d, flags 0x0080)
+InstallFile %MAINDIR%\Media\lap.wav  (104396 bytes, 2000-09-12 15:11, crc32 02103194, flags 0x0080)
+InstallFile %MAINDIR%\Media\waypoint.wav  (20372 bytes, 2000-09-12 15:11, crc32 313b6882, flags 0x0080)
+InstallFile %MAINDIR%\Media\GameInfo.iff  (12054 bytes, 2000-10-12 20:32, crc32 0e6123f7, flags 0x0080)
+InstallFile %MAINDIR%\Media\Texturedb.dat  (102871676 bytes, 2000-10-13 11:23, crc32 1139f409, flags 0x0080)
+InstallFile %MAINDIR%\Media\Texturedb.idx  (44102 bytes, 2000-10-13 11:23, crc32 6931b937, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Bounds.iff  (1282176 bytes, 2000-10-12 14:22, crc32 de092c8a, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\bridge.txt  (39419 bytes, 2000-10-06 17:31, crc32 2c5a21f5, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Level.iff  (10829670 bytes, 2000-10-06 17:31, crc32 fde31495, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Names.iff  (16144 bytes, 2000-09-25 13:43, crc32 9fd696ba, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Venetieselect.meo  (27746 bytes, 2000-10-06 17:31, crc32 0698a40c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Venetieselect2.meo  (37370 bytes, 2000-10-06 17:31, crc32 d3dab4e5, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Water_high.iff  (524316 bytes, 2000-10-12 14:42, crc32 e232f52b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Water_low.iff  (32796 bytes, 2000-10-12 14:42, crc32 3d9e884b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Water_medium.iff  (131100 bytes, 2000-10-12 14:42, crc32 73ec213c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Scenery.iff  (218423 bytes, 2000-09-28 12:51, crc32 8fa6e383, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\8SanMarco\Stage.iff  (4638 bytes, 2000-09-28 12:53, crc32 7a9f66c7, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\8SanMarco\path.iff  (2880 bytes, 2000-09-27 14:17, crc32 f877525c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\7SantaMaria\Stage.iff  (5436 bytes, 2000-09-28 12:53, crc32 b17a4544, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\7SantaMaria\path.iff  (2856 bytes, 2000-09-27 14:17, crc32 49ba47fd, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\6SanStefano\Stage.iff  (5894 bytes, 2000-09-28 12:53, crc32 795df015, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\6SanStefano\path.iff  (4536 bytes, 2000-09-27 14:17, crc32 507fdf10, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\6SanStefano\Rondvaartboot1\path.iff  (528 bytes, 2000-09-07 11:59, crc32 c1c819e4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\5PonteDellAcademia\Stage.iff  (4956 bytes, 2000-09-28 12:53, crc32 61593e86, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\5PonteDellAcademia\path.iff  (2124 bytes, 2000-09-26 19:16, crc32 83590090, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\5PonteDellAcademia\Rondvaartboot1\path.iff  (1200 bytes, 2000-09-07 11:59, crc32 6d708f5e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\4CadOro\Stage.iff  (5521 bytes, 2000-09-28 12:52, crc32 bc59eb05, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\4CadOro\path.iff  (2688 bytes, 2000-09-26 19:16, crc32 21cf2eec, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\3PonteDiRialto\Stage.iff  (5055 bytes, 2000-09-28 12:52, crc32 2dfe2664, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\3PonteDiRialto\path.iff  (2208 bytes, 2000-09-26 19:16, crc32 bf18abfe, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\3PonteDiRialto\Rondvaartboot2\path.iff  (528 bytes, 2000-09-07 11:59, crc32 3cc80315, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\3PonteDiRialto\Rondvaartboot1\path.iff  (1032 bytes, 2000-09-07 11:59, crc32 7f622058, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\2SanPolo\Stage.iff  (7464 bytes, 2000-09-28 12:52, crc32 9bcdfa25, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\2SanPolo\path.iff  (3144 bytes, 2000-09-26 19:16, crc32 825f4974, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\2SanPolo\Rondvaartboot2\path.iff  (360 bytes, 2000-09-07 11:59, crc32 258ce33e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\2SanPolo\Rondvaartboot1\path.iff  (780 bytes, 2000-09-26 17:33, crc32 529cf8a6, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\1FondacoDeiTurchi\Stage.iff  (5431 bytes, 2000-09-28 12:52, crc32 9da2ba08, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\1FondacoDeiTurchi\path.iff  (2256 bytes, 2000-09-26 19:16, crc32 684afa68, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\1FondacoDeiTurchi\Rondvaartboot1\path.iff  (864 bytes, 2000-09-07 11:59, crc32 45b04ad6, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\0Sightseeing\Stage.iff  (2736 bytes, 2000-09-28 12:52, crc32 e0df5832, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\bankje.meo  (7884 bytes, 2000-09-18 15:33, crc32 6240be37, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\classiclantarn.meo  (1060 bytes, 2000-09-29 11:10, crc32 a9680209, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Gate.meo  (2732 bytes, 2000-09-27 19:13, crc32 d1f4e993, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Gondel1.meo  (10716 bytes, 2000-09-27 19:13, crc32 886b0bb6, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Gondel1_st.iff  (542 bytes, 2000-09-19 09:35, crc32 2a39ed4d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Gondel2.meo  (10716 bytes, 2000-09-27 19:13, crc32 a09b97f6, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Gondel2_st.iff  (530 bytes, 2000-09-18 16:10, crc32 e1edfb54, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Gondel3.meo  (9588 bytes, 2000-09-27 19:14, crc32 29b1fc36, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Gondel3_st.iff  (553 bytes, 2000-09-19 09:36, crc32 4f07ae96, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Hangding.meo  (6312 bytes, 2000-09-27 19:14, crc32 35269a1e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Lantaarnpaal.meo  (1060 bytes, 2000-09-27 19:14, crc32 a342bb78, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\marktkraam.meo  (2300 bytes, 2000-09-26 19:31, crc32 33236e7f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\mensen1.meo  (738 bytes, 2000-09-18 15:38, crc32 ccb36f9e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\mensen2.meo  (738 bytes, 2000-09-18 15:38, crc32 0051788d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\mensen3.meo  (738 bytes, 2000-09-18 15:39, crc32 19273aec, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\overdektroebootje.meo  (2316 bytes, 2000-09-18 15:39, crc32 610da813, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Overdektroebootje_st.iff  (252 bytes, 2000-09-18 15:56, crc32 8925213b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\park.meo  (3296 bytes, 2000-09-18 15:39, crc32 69e3e7dd, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\park1.meo  (1138 bytes, 2000-09-18 15:40, crc32 293b4388, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\trashbigpile.meo  (1330 bytes, 2000-09-26 19:34, crc32 aba9c033, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\trashlores.meo  (1206 bytes, 2000-09-26 19:34, crc32 f4f9be76, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\tree1.meo  (1040 bytes, 2000-09-26 19:34, crc32 1d5b02e5, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\tree2.meo  (1040 bytes, 2000-09-26 19:34, crc32 943e2b32, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\tree3.meo  (2288 bytes, 2000-09-26 19:35, crc32 94fc6f15, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Watertaxi-new.meo  (4140 bytes, 2000-09-27 19:14, crc32 eb9ef7de, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Venice\Items\Watertaxi-new_st.iff  (458 bytes, 2000-09-18 15:57, crc32 eb992829, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Bounds.iff  (130384 bytes, 2000-10-06 17:31, crc32 1b983819, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\bridge.txt  (1906 bytes, 2000-08-22 12:13, crc32 8f0f59d1, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Level.iff  (935654 bytes, 2000-10-06 17:31, crc32 0c66b828, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Menu_fnb.meo  (69444 bytes, 2000-09-27 19:17, crc32 38e4695a, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Menu_skull.meo  (12168 bytes, 2000-09-27 19:18, crc32 3e22998d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Water_high.iff  (524316 bytes, 2000-10-06 17:31, crc32 a85dc564, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Water_low.iff  (32796 bytes, 2000-10-06 17:31, crc32 4f21cde9, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Water_medium.iff  (131100 bytes, 2000-10-06 17:31, crc32 f2213837, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Scenery.iff  (539 bytes, 2000-09-28 12:44, crc32 eeb49687, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Level2\Stage.iff  (6869 bytes, 2000-09-28 12:45, crc32 aa606e2a, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Level2\Path.iff  (8568 bytes, 2000-09-25 14:07, crc32 f30ba7b5, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Level1\Stage.iff  (6162 bytes, 2000-09-28 12:44, crc32 e0c98293, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Goodstuff\Level1\path.iff  (8112 bytes, 2000-09-21 17:51, crc32 266c0005, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Bounds.iff  (523584 bytes, 2000-10-12 13:51, crc32 50458cb1, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Kiosk.meo  (4726 bytes, 2000-10-06 17:31, crc32 c9447355, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Adamselect.meo  (16862 bytes, 2000-10-06 17:31, crc32 23db8165, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Adamselect2.meo  (19060 bytes, 2000-10-06 17:31, crc32 ee3204a2, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\bridge.txt  (21429 bytes, 2000-10-06 17:31, crc32 2df77cbe, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Level.iff  (12836834 bytes, 2000-10-12 20:18, crc32 3d7c9d2d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Names.iff  (13349 bytes, 2000-10-12 20:41, crc32 2565c9ad, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Vocship.meo  (5216 bytes, 2000-10-06 17:31, crc32 b046393f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Vocship_st.iff  (1774 bytes, 2000-09-18 15:33, crc32 9a3e0261, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Water_high.iff  (524316 bytes, 2000-10-12 13:53, crc32 2800eab6, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Water_low.iff  (32796 bytes, 2000-10-12 13:53, crc32 43708ca9, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Water_medium.iff  (131100 bytes, 2000-10-12 13:53, crc32 e55051d4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Zijstraat_com.meo  (6442 bytes, 2000-10-06 17:31, crc32 a9d15c0b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Zijstraat_normal.meo  (4734 bytes, 2000-10-06 17:31, crc32 ff8d0391, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Scenery.iff  (415021 bytes, 2000-10-13 15:05, crc32 33f3d006, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\8Wallen\Stage.iff  (5087 bytes, 2000-09-28 12:39, crc32 6ab1441d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\8Wallen\path.iff  (7032 bytes, 2000-09-08 16:45, crc32 b7cd20af, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\7Brouwersgracht\Stage.iff  (5671 bytes, 2000-09-28 12:39, crc32 7ccfe5cc, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\7Brouwersgracht\path.iff  (8292 bytes, 2000-09-08 16:45, crc32 74853c45, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\7Brouwersgracht\Rondvaartboot1\path.iff  (780 bytes, 2000-09-26 17:10, crc32 7808bb63, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\6Jordaan\Stage.iff  (4332 bytes, 2000-09-28 12:39, crc32 de82c3c8, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\6Jordaan\path.iff  (7704 bytes, 2000-09-26 19:16, crc32 0c857b9d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\6Jordaan\Rondvaartboot1\path.iff  (528 bytes, 2000-09-26 16:50, crc32 b82a8c51, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\5Rijksmuseum\Stage.iff  (5008 bytes, 2000-09-28 12:39, crc32 66add9ad, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\5Rijksmuseum\path.iff  (5724 bytes, 2000-09-26 19:16, crc32 fdb98150, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\4GoudenBocht\Stage.iff  (5808 bytes, 2000-09-28 12:39, crc32 d4aa9310, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\4GoudenBocht\path.iff  (7032 bytes, 2000-09-08 16:45, crc32 68ddf805, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\4GoudenBocht\Rondvaartboot2\path.iff  (696 bytes, 2000-09-26 16:25, crc32 2fb6ef5c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\4GoudenBocht\Rondvaartboot1\path.iff  (1032 bytes, 2000-09-26 16:15, crc32 b8a71184, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\3Amstel\Stage.iff  (5941 bytes, 2000-09-28 12:39, crc32 529ffc24, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\3Amstel\path.iff  (6012 bytes, 2000-09-26 13:59, crc32 b9fee26d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\3Amstel\Rondvaartboot2\path.iff  (528 bytes, 2000-09-26 15:13, crc32 d8425c96, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\3Amstel\Rondvaartboot1\path.iff  (780 bytes, 2000-09-26 15:49, crc32 f30b5924, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\2Waterlooplein\Stage.iff  (6637 bytes, 2000-09-28 12:38, crc32 5a189c61, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\2Waterlooplein\path.iff  (6324 bytes, 2000-09-26 13:37, crc32 ea4fecf2, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\2Waterlooplein\Rondvaartboot1\path.iff  (360 bytes, 2000-09-06 11:45, crc32 2189e973, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\1CentraalStation\Stage.iff  (6511 bytes, 2000-09-28 12:38, crc32 6ef6f08a, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\1CentraalStation\path.iff  (5628 bytes, 2000-09-26 13:37, crc32 c881f416, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\1CentraalStation\Rondvaartboot1\path.iff  (696 bytes, 2000-09-06 11:21, crc32 f8d77687, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\0Sightseeing\Stage.iff  (2769 bytes, 2000-09-28 12:38, crc32 4fcf2d08, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\2autos.meo  (21292 bytes, 2000-09-18 15:32, crc32 1889b1d4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\2blauw.meo  (21292 bytes, 2000-09-18 15:32, crc32 f41159ac, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\2geel.meo  (21290 bytes, 2000-09-18 15:33, crc32 c892bef4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Afvalbaklores.meo  (1620 bytes, 2000-10-06 17:33, crc32 f2131540, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Bankje.meo  (7884 bytes, 2000-09-18 15:33, crc32 6240be37, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Citroen01.meo  (11986 bytes, 2000-10-06 17:33, crc32 767f1427, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Citroen02.meo  (11986 bytes, 2000-10-06 17:33, crc32 393c5428, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Citroen03.meo  (11986 bytes, 2000-10-06 17:33, crc32 f62fad28, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Citroen04.meo  (11986 bytes, 2000-10-06 17:33, crc32 5d01a051, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Classiclantarn.meo  (1070 bytes, 2000-10-06 17:33, crc32 ce05c6a4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Constructionschuit.meo  (7724 bytes, 2000-10-06 17:33, crc32 52e4eb87, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Constructionschuit2.meo  (4234 bytes, 2000-10-06 17:33, crc32 db551988, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Constructionschuit2_st.iff  (1217 bytes, 2000-08-28 15:38, crc32 2a460100, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Constructionschuit3.meo  (9346 bytes, 2000-10-06 17:33, crc32 a3982000, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Constructionschuit3_st.iff  (1135 bytes, 2000-08-28 15:40, crc32 dcf67758, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Hekje_lores.meo  (752 bytes, 2000-10-06 17:33, crc32 055c9520, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Left.meo  (4160 bytes, 2000-10-06 17:33, crc32 307ef74e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Lowfence.meo  (2306 bytes, 2000-10-06 17:33, crc32 6e3fe9bd, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Marktkraam.meo  (2300 bytes, 2000-09-26 19:31, crc32 33236e7f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Mensen1.meo  (738 bytes, 2000-10-06 17:33, crc32 ccb36f9e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Mensen2.meo  (738 bytes, 2000-10-06 17:33, crc32 0051788d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Mensen3.meo  (738 bytes, 2000-10-06 17:33, crc32 19273aec, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Overdektroebootje.meo  (2316 bytes, 2000-10-06 17:33, crc32 610da813, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Overdektroebootje_st.iff  (308 bytes, 2000-09-01 17:06, crc32 7fc13e68, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Park.meo  (3296 bytes, 2000-09-18 15:39, crc32 69e3e7dd, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Park1.meo  (1138 bytes, 2000-09-18 15:40, crc32 293b4388, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Right.meo  (4162 bytes, 2000-10-06 17:33, crc32 612e6f43, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Rondvaartboot.meo  (4392 bytes, 2000-10-06 17:33, crc32 b26dbd01, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Rondvaartboot2.meo  (3548 bytes, 2000-10-06 17:33, crc32 28f6d3e3, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Rondvaartboot2_st.iff  (578 bytes, 2000-08-28 15:44, crc32 b5640e75, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Schuitje.meo  (3048 bytes, 2000-10-06 17:33, crc32 99fa8309, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Sloep 1a.meo  (4174 bytes, 2000-10-06 17:33, crc32 6c138518, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Sloep 1a_st.iff  (341 bytes, 2000-08-28 15:46, crc32 e8e94ddd, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Spaceinvader.meo  (714 bytes, 2000-10-06 17:33, crc32 d30d60ff, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Tram.meo  (9174 bytes, 2000-09-18 15:50, crc32 c3d05cae, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Tramback.meo  (4790 bytes, 2000-09-18 15:50, crc32 e31d7a6f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Tramfront.meo  (4792 bytes, 2000-09-18 15:50, crc32 434a092e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Trashbigpile.meo  (1330 bytes, 2000-09-26 19:34, crc32 aba9c033, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Trashlores.meo  (1206 bytes, 2000-10-06 17:33, crc32 f4f9be76, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Tree1.meo  (1040 bytes, 2000-10-06 17:33, crc32 1d5b02e5, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Tree2.meo  (1040 bytes, 2000-10-06 17:33, crc32 943e2b32, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Tree3.meo  (2288 bytes, 2000-09-26 19:35, crc32 94fc6f15, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Vondelhek.meo  (1562 bytes, 2000-09-28 11:16, crc32 08cf39b5, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Vrachtschip.meo  (4416 bytes, 2000-10-06 17:33, crc32 4ab68e4b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot2a.meo  (8064 bytes, 2000-10-06 17:33, crc32 08f91b5b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot2a_st.iff  (319 bytes, 2000-09-07 11:08, crc32 9ef4e0dc, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot2b.meo  (6420 bytes, 2000-10-06 17:33, crc32 13fe9664, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot2b_st.iff  (323 bytes, 2000-09-07 11:09, crc32 c93313b1, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot2c.meo  (5832 bytes, 2000-10-06 17:33, crc32 c53dae6c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot2c_st.iff  (325 bytes, 2000-09-07 11:10, crc32 72fe837d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot3a.meo  (8064 bytes, 2000-10-06 17:33, crc32 c4a1c04e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot3a_st.iff  (319 bytes, 2000-09-07 11:08, crc32 9ef4e0dc, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot3b.meo  (6420 bytes, 2000-10-06 17:33, crc32 791869eb, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot3b_st.iff  (323 bytes, 2000-09-07 11:09, crc32 c93313b1, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot3c.meo  (5832 bytes, 2000-10-06 17:33, crc32 7e94590f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot3c_st.iff  (325 bytes, 2000-09-07 11:10, crc32 72fe837d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot4a.meo  (8064 bytes, 2000-10-06 17:33, crc32 ccb8cbe6, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot4a_st.iff  (319 bytes, 2000-09-07 11:08, crc32 9ef4e0dc, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot4b.meo  (6420 bytes, 2000-10-06 17:33, crc32 b6d99107, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot4b_st.iff  (323 bytes, 2000-09-07 11:09, crc32 c93313b1, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot4c.meo  (5832 bytes, 2000-10-06 17:33, crc32 ea2b91a4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboot4c_st.iff  (325 bytes, 2000-09-07 11:10, crc32 72fe837d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboota.meo  (8060 bytes, 2000-10-06 17:33, crc32 27dd4b79, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonboota_st.iff  (288 bytes, 2000-09-07 11:16, crc32 95963e5e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonbootb.meo  (6416 bytes, 2000-10-06 17:33, crc32 0dd3cd54, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonbootb_st.iff  (323 bytes, 2000-09-07 11:09, crc32 c93313b1, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonbootc.meo  (5828 bytes, 2000-10-06 17:33, crc32 3ec9b520, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woonbootc_st.iff  (325 bytes, 2000-09-07 11:10, crc32 72fe837d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woontjalk1.meo  (4778 bytes, 2000-10-06 17:33, crc32 4147ea6e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woontjalk1_st.iff  (821 bytes, 2000-08-28 16:15, crc32 52d4f1a9, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woontjalk2.meo  (4820 bytes, 2000-10-06 17:33, crc32 a43a4f13, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\Woontjalk2_st.iff  (821 bytes, 2000-08-28 16:15, crc32 52d4f1a9, flags 0x0080)
+InstallFile %MAINDIR%\Media\Locations\Amsterdam\Items\RondvaartBoot\Settings.bct  (432 bytes, 2000-09-25 11:58, crc32 afafba61, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Collision0.wav  (29100 bytes, 2000-09-12 10:59, crc32 a554633b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Collision1.wav  (91628 bytes, 2000-09-12 10:55, crc32 60e16224, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Collision2.wav  (68140 bytes, 2000-09-12 10:56, crc32 0b36afd8, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\EngineJet.iff  (757 bytes, 2000-08-15 14:20, crc32 fa87fd52, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Scrape.wav  (16364 bytes, 2000-09-12 10:59, crc32 ccf343ce, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\SmallCollision0.wav  (12218 bytes, 2000-09-12 10:59, crc32 3090308e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\SmallCollision1.wav  (11778 bytes, 2000-09-12 10:59, crc32 44794f78, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Splash.iff  (1044 bytes, 2000-08-07 13:33, crc32 03840de2, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Splash.wav  (119498 bytes, 2000-08-16 12:39, crc32 0ab003bf, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\SplashBig.wav  (115356 bytes, 2000-09-12 15:33, crc32 c9d7cd1d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Turboloop.wav  (52592 bytes, 2000-09-07 16:15, crc32 00ae9f82, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\SuperVlot\Settings.bct  (496 bytes, 2000-09-21 12:03, crc32 da07b5ac, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\SuperVlot\Supervlot.meo  (20926 bytes, 2000-10-06 17:31, crc32 5df79a58, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\SuperVlot\supervlot_st.iff  (1177 bytes, 2000-09-07 10:21, crc32 caff82d4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\SuperVlot\Motorloop.wav  (65214 bytes, 2000-09-07 16:15, crc32 06206d4e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Peter\Settings.bct  (395 bytes, 2000-09-21 12:03, crc32 ffd4b6ae, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Peter\Vento02.meo  (5108 bytes, 2000-10-06 17:31, crc32 9b88c4fd, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Peter\Vento02_st.iff  (523 bytes, 2000-10-06 17:31, crc32 74d3e1ef, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Peter\Motorloop.wav  (43970 bytes, 2000-09-18 14:15, crc32 cf8bde7d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Olga\Settings.bct  (439 bytes, 2000-09-21 12:03, crc32 ae7d3b42, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Olga\Du_olga_boot.meo  (8528 bytes, 2000-10-06 17:31, crc32 85a4ec8c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Olga\du_olga_boot_st.iff  (1097 bytes, 2000-08-15 17:30, crc32 c93403b7, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Olga\Motorloop.wav  (95494 bytes, 2000-09-07 16:15, crc32 c164435d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\MiniWoonboot\Settings.bct  (461 bytes, 2000-09-21 12:03, crc32 98e9b8ee, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\MiniWoonboot\Mini_woonboot.meo  (20858 bytes, 2000-10-06 17:31, crc32 e97d2b84, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\MiniWoonboot\mini_woonboot_st.iff  (916 bytes, 2000-09-07 10:22, crc32 076eaf11, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\MiniWoonboot\Motorloop.wav  (58550 bytes, 2000-10-06 17:31, crc32 232f02da, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Karl\Settings.bct  (490 bytes, 2000-09-21 12:03, crc32 18a3c779, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Karl\Du_karl_boot.meo  (18298 bytes, 2000-10-06 17:31, crc32 30cc065f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Karl\du_karl_boot_st.iff  (1095 bytes, 2000-09-06 17:26, crc32 dddc3278, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Karl\Motorloop.wav  (52828 bytes, 2000-09-07 16:15, crc32 77d3988e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Gondola\Settings.bct  (418 bytes, 2000-09-25 12:10, crc32 ee689efc, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Gondola\Gondelboot.meo  (26308 bytes, 2000-09-18 14:44, crc32 f2c308c7, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Gondola\gondelboot_st.iff  (1083 bytes, 2000-09-25 13:35, crc32 357c3c2c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Flag\Settings.bct  (483 bytes, 2000-09-21 12:03, crc32 0130fce0, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Flag\Motorloop.wav  (41938 bytes, 2000-09-07 16:15, crc32 d82747c7, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Flag\Boat03.meo  (9190 bytes, 2000-10-06 17:31, crc32 ee829253, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Flag\Boat03_st.iff  (459 bytes, 2000-08-16 17:28, crc32 f93e1cfd, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Esther\Settings.bct  (446 bytes, 2000-09-21 12:03, crc32 cdf7826d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Esther\Al_esther_boot.meo  (7564 bytes, 2000-10-06 17:31, crc32 3717ae46, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Esther\al_esther_boot_st.iff  (1156 bytes, 2000-08-15 17:20, crc32 4f7024e0, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Esther\Motorloop.wav  (48664 bytes, 2000-09-18 13:56, crc32 b584407c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Erik\Settings.bct  (437 bytes, 2000-09-21 12:03, crc32 2b61910e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Erik\Al_erik_boot.meo  (11684 bytes, 2000-10-06 17:31, crc32 130d0a61, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Erik\al_erik_boot_st.iff  (1083 bytes, 2000-08-15 16:05, crc32 713d8116, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Erik\Motorloop.wav  (86830 bytes, 2000-09-07 16:15, crc32 e7ac237c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Diablo\Settings.bct  (509 bytes, 2000-09-25 13:38, crc32 2f5fbec8, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Diablo\It_diablo_boot.meo  (17934 bytes, 2000-10-06 17:31, crc32 d72e4efd, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Diablo\it_diablo_boot_st.iff  (1062 bytes, 2000-10-06 17:31, crc32 ea09c7d9, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\Diablo\Motorloop.wav  (65790 bytes, 2000-09-07 16:15, crc32 81326000, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\BigRed\Settings.bct  (490 bytes, 2000-09-21 12:02, crc32 172fa64f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\BigRed\Boat02_01.meo  (9946 bytes, 2000-10-06 17:31, crc32 e6e4d258, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\BigRed\boat02_01_st.iff  (464 bytes, 2000-08-16 17:26, crc32 dde8fc2f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Boats\BigRed\Motorloop.wav  (68538 bytes, 2000-09-07 16:15, crc32 df0d37e4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryWater\Eend1.wav  (222252 bytes, 2000-06-21 15:52, crc32 ebb2e0c6, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryWater\Eend2.wav  (334780 bytes, 2000-06-21 17:10, crc32 239e2a71, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryWater\Eend3.wav  (214572 bytes, 2000-06-21 17:10, crc32 4d83be6e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryWater\EendLanden.wav  (176940 bytes, 2000-06-21 17:26, crc32 14134d51, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryWater\EendOpVliegen.wav  (470060 bytes, 2000-06-21 17:10, crc32 f00d7f6a, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryWater\Rondvaartbootlp1.wav  (62108 bytes, 2000-09-12 15:28, crc32 435ff245, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryWater\Rondvaartbootlp2.wav  (70226 bytes, 2000-09-12 15:28, crc32 7c2ff6d9, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryWater\Waterfietslp.wav  (412496 bytes, 2000-06-28 14:32, crc32 e1d70e3a, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\AmbientStad1.wav  (3688806 bytes, 2000-06-28 14:16, crc32 745d85c3, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Auto1.wav  (194604 bytes, 2000-06-27 14:42, crc32 7fab4f1e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Auto2.wav  (108836 bytes, 2000-06-27 14:42, crc32 3adc5b90, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Auto3.wav  (522284 bytes, 2000-06-27 14:42, crc32 4e9b3bab, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Bouw.wav  (705918 bytes, 2000-06-28 14:16, crc32 4c2959ba, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Draaiorgel.wav  (363142 bytes, 2000-08-01 16:01, crc32 4de7c210, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Fiets.wav  (411756 bytes, 2000-06-27 14:42, crc32 503c9c78, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Haven1.wav  (736300 bytes, 2000-06-28 14:16, crc32 9388696e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Haven2.wav  (300332 bytes, 2000-06-28 14:16, crc32 2dfb7f7c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Heien.wav  (910892 bytes, 2000-06-28 14:22, crc32 f04c7b75, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\KlokLoop.wav  (186364 bytes, 2000-09-12 15:25, crc32 de626cd1, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Trambel1.wav  (76928 bytes, 2000-09-12 15:25, crc32 0f55ee07, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Trambel2.wav  (69040 bytes, 2000-09-12 15:25, crc32 47f1ca2d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Audio Scenery\SceneryLand\Draaiorgel1.wav  (181594 bytes, 2000-09-12 15:25, crc32 8b1317da, flags 0x0080)
+InstallFile %MAINDIR%\Media\AwardScreen\camvictorymotion.mes  (136 bytes, 2000-08-30 15:32, crc32 f41f5da0, flags 0x0080)
+InstallFile %MAINDIR%\Media\AwardScreen\Victorystand.meo  (59260 bytes, 2000-10-06 17:30, crc32 0aa8391c, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Boeifinish.meo  (2882 bytes, 2000-09-26 19:22, crc32 596b42dd, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Boeifinish_st.iff  (253 bytes, 2000-09-01 15:57, crc32 c5e530c3, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Boeilinks.meo  (1986 bytes, 2000-09-26 19:22, crc32 c4f6daf6, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Boeilinks_st.iff  (253 bytes, 2000-09-01 15:57, crc32 c5e530c3, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Boeirechts.meo  (1988 bytes, 2000-09-26 19:22, crc32 fbb37bb4, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Boeirechts_st.iff  (253 bytes, 2000-09-01 15:57, crc32 c5e530c3, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\finishbuoy.fct  (194 bytes, 2000-08-10 11:32, crc32 bc385dbe, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Hpinleft_pointer.meo  (2612 bytes, 2000-09-26 19:22, crc32 8119c5a5, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Hpinleft_pointer_st.iff  (747 bytes, 2000-08-16 16:32, crc32 53645e84, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Hpinright_pointer.meo  (2614 bytes, 2000-09-26 19:22, crc32 932dc992, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Hpinright_pointer_st.iff  (747 bytes, 2000-08-16 16:32, crc32 53645e84, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Left_pointer.meo  (2460 bytes, 2000-09-26 19:22, crc32 b0169bd4, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Left_pointer_st.iff  (747 bytes, 2000-08-16 16:32, crc32 53645e84, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\leftbuoy.fct  (193 bytes, 2000-08-10 11:32, crc32 1363618e, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Right_pointer.meo  (2462 bytes, 2000-09-26 19:23, crc32 b269084d, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Right_pointer_st.iff  (747 bytes, 2000-08-16 16:32, crc32 53645e84, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\rightbuoy.fct  (194 bytes, 2000-08-10 11:12, crc32 fbf8adc2, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Tleft_pointer.meo  (2462 bytes, 2000-09-26 19:23, crc32 73d30ed3, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Tleft_pointer_st.iff  (747 bytes, 2000-08-16 16:32, crc32 53645e84, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Tright_pointer.meo  (2464 bytes, 2000-09-26 19:23, crc32 6fc63cce, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Tright_pointer_st.iff  (747 bytes, 2000-08-16 16:32, crc32 53645e84, flags 0x0080)
+InstallFile %MAINDIR%\Media\InGameInfo\Way_pointer.meo  (978 bytes, 2000-09-26 19:23, crc32 5d4aeb9a, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\MenuMusicLoop.wav  (1612628 bytes, 2000-09-01 18:42, crc32 2078f442, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\PanelDown.wav  (499884 bytes, 2000-09-12 15:49, crc32 fc711b83, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\PanelUp.wav  (54216 bytes, 2000-09-12 15:49, crc32 5dee64d7, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Academia.meo  (21446 bytes, 2000-09-18 15:05, crc32 fd2a2108, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Amstel.meo  (52294 bytes, 2000-10-06 17:31, crc32 e4fb06af, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Brouwers.meo  (21620 bytes, 2000-10-06 17:31, crc32 c979c228, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Cadoro.meo  (27688 bytes, 2000-09-18 15:05, crc32 a61a7186, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Centraal.meo  (28958 bytes, 2000-10-06 17:31, crc32 50113f26, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Fondea.meo  (23356 bytes, 2000-09-18 15:06, crc32 5c9746a4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Goudebocht.meo  (18858 bytes, 2000-10-06 17:31, crc32 32b7e37f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Jordaan.meo  (16476 bytes, 2000-10-06 17:31, crc32 c2b592eb, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Rialto.meo  (24646 bytes, 2000-09-18 15:06, crc32 ea7453e7, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Rijksmuseum.meo  (16940 bytes, 2000-10-06 17:31, crc32 762cb691, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Sanmarco.meo  (24686 bytes, 2000-09-18 15:07, crc32 245118e5, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Sanpaolo.meo  (28754 bytes, 2000-09-18 15:07, crc32 ff5e3f96, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Sanstefano.meo  (35190 bytes, 2000-09-18 15:07, crc32 95ae5969, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Santamaria.meo  (25206 bytes, 2000-09-18 15:07, crc32 2b3db24b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Wallen.meo  (31198 bytes, 2000-10-06 17:31, crc32 3134032e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Tracks\Waterlooplein.meo  (60274 bytes, 2000-10-06 17:31, crc32 c4126cc2, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_cd_loudest.meo  (17772 bytes, 2000-09-26 19:47, crc32 9f6a2b49, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_cd_medium.meo  (13474 bytes, 2000-09-26 19:47, crc32 f7faf834, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_cd_soft.meo  (11322 bytes, 2000-09-26 19:48, crc32 83e8e08b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_cd_softest.meo  (9180 bytes, 2000-09-26 19:48, crc32 1d0864eb, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_sfx_loud.meo  (18572 bytes, 2000-09-26 19:48, crc32 b8e73af0, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_sfx_loudest.meo  (20726 bytes, 2000-09-26 19:48, crc32 516a537d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Advanced.meo  (5462 bytes, 2000-09-26 19:45, crc32 7c3f537e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_sfx_softest.meo  (12134 bytes, 2000-09-26 19:49, crc32 43811240, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_sfx_medium.meo  (16428 bytes, 2000-09-26 19:49, crc32 419255ce, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Controls.meo  (13532 bytes, 2000-09-26 19:45, crc32 463400eb, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Controls_joystick.meo  (4826 bytes, 2000-09-26 19:45, crc32 3f1f9536, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Controls_keyboard.meo  (9218 bytes, 2000-09-26 19:45, crc32 63f75b8b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Difficulty_easy.meo  (2566 bytes, 2000-09-26 19:45, crc32 131524d1, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Difficulty_hard.meo  (2566 bytes, 2000-09-26 19:46, crc32 3de9114e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Difficulty_medium.meo  (2570 bytes, 2000-09-26 19:46, crc32 29814272, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Extrahelp.meo  (5804 bytes, 2000-09-26 19:46, crc32 e8a71ce0, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Profile.meo  (3498 bytes, 2000-09-26 19:46, crc32 d8395690, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Rotatemap.meo  (5204 bytes, 2000-09-26 19:46, crc32 4463b62e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound.meo  (11978 bytes, 2000-09-26 19:47, crc32 fcd893fb, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_cd_loud.meo  (15618 bytes, 2000-09-26 19:47, crc32 874fa1d8, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Sound_sfx_soft.meo  (14276 bytes, 2000-09-26 19:49, crc32 702f0411, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Options\Speakertje.meo  (5004 bytes, 2000-09-26 19:50, crc32 0f55a2b7, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\Champagne.meo  (7006 bytes, 2000-09-18 15:57, crc32 b1c43aa3, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\Champion.meo  (19162 bytes, 2000-09-18 15:57, crc32 a70ea660, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\Credits.meo  (5290 bytes, 2000-09-18 15:57, crc32 373b3c45, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\Exit.meo  (7940 bytes, 2000-09-18 15:57, crc32 32ae9548, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\Hiscore.meo  (27344 bytes, 2000-09-18 15:57, crc32 b5806585, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\Options.meo  (22428 bytes, 2000-09-18 15:58, crc32 cc102ab6, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\Sights.meo  (16746 bytes, 2000-09-18 15:58, crc32 7e68e725, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\Timetrial.meo  (14014 bytes, 2000-09-18 15:58, crc32 6d818876, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\main.mnu  (584 bytes, 2000-09-26 17:28, crc32 a57cbd8e, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\MainSel.wav  (149532 bytes, 2000-09-12 15:49, crc32 f2d94012, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Main\champagne.iff  (761 bytes, 2000-09-28 11:11, crc32 0ce3c64c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Al_erik_character.meo  (8666 bytes, 2000-10-06 17:31, crc32 c02e3660, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Al_esther_character.meo  (12170 bytes, 2000-10-06 17:31, crc32 2747a41c, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Du_karl_character.meo  (9914 bytes, 2000-10-06 17:31, crc32 3aa98c03, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Du_olga_character.meo  (12824 bytes, 2000-10-06 17:31, crc32 3f0a8b33, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Interface_kade.meo  (37916 bytes, 2000-10-06 17:31, crc32 551fb965, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\It_bella_character.meo  (12240 bytes, 2000-10-06 17:31, crc32 ee72fd58, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\It_diablo_character.meo  (13418 bytes, 2000-10-06 17:31, crc32 b2f17a92, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Italiaan.meo  (10428 bytes, 2000-10-06 17:31, crc32 0081388d, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\New_kapitein_iglo.meo  (9396 bytes, 2000-10-06 17:31, crc32 34c6c021, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Rasta.meo  (8764 bytes, 2000-10-06 17:31, crc32 01cbcbee, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Sp_anita_character.meo  (11304 bytes, 2000-10-06 17:31, crc32 cc538164, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Sp_theo_character.meo  (8558 bytes, 2000-10-06 17:31, crc32 f0af8900, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Zw_crusher_character.meo  (9012 bytes, 2000-10-06 17:31, crc32 c30e155a, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Hippie.meo  (9570 bytes, 2000-10-06 17:31, crc32 6a55daca, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Pepsi.meo  (11530 bytes, 2000-10-06 17:31, crc32 999eb460, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Sjonnie.meo  (9358 bytes, 2000-10-06 17:31, crc32 538a0aea, flags 0x0080)
+InstallFile %MAINDIR%\Media\Menu\Boats\Zw_jz_character.meo  (7670 bytes, 2000-10-06 17:31, crc32 4bac2a7b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\GoHMissileBoat.wav  (152364 bytes, 2000-08-31 10:57, crc32 15324b18, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\GoMineBoat.wav  (125906 bytes, 2000-08-31 10:59, crc32 2318402f, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\GoTorpedoBoat.wav  (107308 bytes, 2000-09-12 11:29, crc32 9bbbd082, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\HitHMissileBoat.wav  (182572 bytes, 2000-08-31 11:01, crc32 d4fdd1bf, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\HitTorpedoBoat.wav  (332332 bytes, 2000-08-31 12:20, crc32 e902a74b, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\HomingMisLoop.wav  (27800 bytes, 2000-09-12 11:29, crc32 0840ba76, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\Jump.wav  (128790 bytes, 2000-09-13 17:10, crc32 af9f32f4, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\MineExplo.wav  (250668 bytes, 2000-09-12 11:28, crc32 44f503f1, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\MineExplosion.iff  (760 bytes, 2000-08-14 18:19, crc32 fa73c953, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\Mines.meo  (3062 bytes, 2000-09-28 17:23, crc32 73257c85, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\Missile.meo  (5302 bytes, 2000-09-28 17:23, crc32 f6270f69, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\MissileExplosion.iff  (750 bytes, 2000-08-14 17:30, crc32 6ddc36b0, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\PickUpUp.wav  (39004 bytes, 2000-09-12 11:29, crc32 f7e292e9, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\Random.meo  (1504 bytes, 2000-09-28 17:23, crc32 d508d8a2, flags 0x0080)
+InstallFile %MAINDIR%\Media\Powerups\Spring.meo  (1816 bytes, 2000-09-28 17:23, crc32 9fb8e06d, flags 0x0080)
+InstallFile %MAINDIR%\Leesmij.hlp  (62686 bytes, 2000-09-27 14:38, crc32 8fe82627, flags 0x0080)
+InstallFile %MAINDIR%\leesmij.cnt  (3510 bytes, 2000-09-27 14:38, crc32 4a230b24, flags 0x0080)
+InstallFile %MAINDIR%\GrachtenRacer.exe  (1339392 bytes, 2000-10-13 10:40, crc32 a35dd4ed, flags 0x0080)
+InstallFile %MAINDIR%\softdrv2.dll  (172032 bytes, 2000-08-22 11:57, crc32 06fe7b8f, flags 0x0080)
+InstallFile %MAINDIR%\SoftDrv.dll  (237568 bytes, 2000-04-19 16:17, crc32 7bc9909a, flags 0x0080)
+InstallFile %SYS32%\A3d.dll  (51200 bytes, 1998-08-28 14:30, crc32 d8f6980f, flags 0x1081)
+InstallFile %SYS32%\a3dapi.dll  (471040 bytes, 2000-02-25 16:04, crc32 cf86e343, flags 0x0081)
+CreateFolderOf %WIN95PROGRAMS%\%GROUP%\%APPTITLE%.lnk
+CreateShortcut %WIN95PROGRAMS%\%GROUP%\%APPTITLE%.lnk -> %MAINDIR%\%EXENAME% args='' folder='%MAINDIR%'
+CreateFolderOf %WIN95PROGRAMS%\%GROUP%\%APPTITLE% Instellingen.lnk
+CreateShortcut %WIN95PROGRAMS%\%GROUP%\%APPTITLE% Instellingen.lnk -> %MAINDIR%\%EXENAME% args='/c' folder='%MAINDIR%'
+CreateFolderOf %DAVILEX_DIR%\%APPTITLE%.lnk
+CreateShortcut %DAVILEX_DIR%\%APPTITLE%.lnk -> %MAINDIR%\%EXENAME% args='' folder=''
+Call built-in:f19 [IfFileExists (inferred)] ['5', '', '', '%WIN95PROGRAMS%\\%GROUP%\\%SERVICE_TITLE%.LNK']
+  CreateFolderOf %WIN95PROGRAMS%\%GROUP%\%SERVICE_TITLE%.LNK
+  CreateShortcut %WIN95PROGRAMS%\%GROUP%\%SERVICE_TITLE%.LNK -> %SERVICE_DIR%\SERVICE.EXE args='' folder=''
+EndIf
+Set SHRTMNDIR = '%MAINDIR%'  (mode 20)
+CreateFolderOf %WIN95PROGRAMS%\%GROUP%\Verwijder %APPTITLE%.lnk
+CreateShortcut %WIN95PROGRAMS%\%GROUP%\Verwijder %APPTITLE%.lnk -> %UNINSTALL_PATH%\UNWISE.EXE args='%SHRTMNDIR%\\Install.log' folder=''
+If LINK_DESKTOP == 'A'
+  CreateFolderOf %DESKTOP%\%APPTITLE%.lnk
+  CreateShortcut %DESKTOP%\%APPTITLE%.lnk -> %MAINDIR%\%EXENAME% args='' folder='%MAINDIR%'
+EndIf
+Registry HKLM\Software\Microsoft\Windows\CurrentVersion\App Paths\%EXENAME%  (default) = '%MAINDIR%\\%EXENAME%'
+Registry HKLM\Software\Microsoft\Windows\Help  %SHORTNAME%.hlp = '%MAINDIR%'
+Registry HKLM\Software\Microsoft\Windows\Help  %SHORTNAME%.cnt = '%MAINDIR%'
+Registry HKLM\%REG_APPLANG%  Autorun = 'No'
+Set SHRTMAINDIR = '%MAINDIR%'  (mode 20)
+Registry HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\%APPTITLE%  UninstallString = '%SHARED_DIR%\\UNINST32.EXE %SHRTMAINDIR%\\%LOGNAME%'
+Registry HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\%APPTITLE%  DisplayName = '%APPTITLE%'
+Registry HKCU\%REG_APPEVENTS%  (default) = '%APPTITLE%'
+Registry HKCU\%REG_APPEVENTS%\Close\.Current  (default) = ''
+Registry HKCU\%REG_APPEVENTS%\Open\.Current  (default) = ''
+Call built-in:f30 [InstallDirectX (inferred)] ['0', '%INST%\\DIRECTX', '%INST%\\DIRECTX\\DSETUP.DLL', '268438079']
+Execute flags=2 %INST%\DirectX\mpfull.exe args='/Q:A /R:N /C:"mp2wrap.exe /Quiet /ISVInstall"' folder='%INST%\\DirectX'
+AddToInstallLog File Copy: %MAINDIR%\GRACHTENRACER.CFG\n
+AddToInstallLog File Copy: %MAINDIR%\HIGHSCORE.IFF\n
+AddToInstallLog File Copy: %MAINDIR%\LOG.TXT\n
+AddToInstallLog File Copy: %MAINDIR%\PROFILE.IFF\n
+EndOfInstallation
+; ---- included script / section mark
+Set TEST_BLANK = '%MAINDIR%\\INSTALL.LOG'
+If TEST_BLANK != ''
+  If UNINSTALL_PATH != ''
+    If BACKUPDIR != ''
+      Call built-in:f19 [IfFileExists (inferred)] ['4', '%UNINSTALL_PATH%', '']
+        MessageBox flags=47 title='Terugrollen?' text='Deze installatie is niet afgemaakt. Wilt u de wijzigingen die tijdens de gedeeltelijke installatie werden aangebracht, ongedaan maken?'
+          InstallLog mode=2
+          If CMDLINE contains '/S'
+            Set SILENT_OPTION = '/S'
+          EndIf
+          If CMDLINE contains '/s'
+            Set SILENT_OPTION = '/S'
+          EndIf
+          Execute flags=0 %UNINSTALL_PATH% args='%SILENT_OPTION% /A /R %INST_LOG_PATH%' folder=''
+        EndIf
+      EndIf
+    EndIf
+  EndIf
+EndIf

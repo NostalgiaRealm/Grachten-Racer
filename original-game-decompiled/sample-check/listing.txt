@@ -1,0 +1,1280 @@
+
+#### 0 0x004489a0 177 bytes game/ingameinfocontrol.cpp:1048
+MESize2 CInGameInfoControl::MapHeading(const METransform& p_matrix)
+{
+    MEVector2 heading;
+    heading = MEVector2(p_matrix.m_values[2], -p_matrix.m_values[10]);
+    if (MEExponent(heading.m_x * (heading.m_x + 0.0f) + heading.m_y * heading.m_y) <= -15) {
+        heading = MEVector2(p_matrix.m_values[1], -p_matrix.m_values[9]);
+    }
+    float scale = 1.0f / heading.Length();
+    heading.m_x = scale * heading.m_x;
+    heading.m_y = scale * heading.m_y;
+    return MESize2(-heading.m_x, -heading.m_y);
+}
+9a0 sub esp,0x10 | 9a3 mov eax,[esp+0x18] | 9a7 fld [eax+8] | 9aa fstp [esp+8] | 9ae fld [eax+0x28] | 9b1 fchs  | 9b3 fstp [esp+0xc] | 9b7 fld [esp+8] | 9bb fmul [esp+8] | 9bf fld [esp+0xc] | 9c3 fmul [esp+0xc] | 9c7 mov ecx,[esp+8] | 9cb mov edx,[esp+0xc] | 9cf mov [esp],ecx | 9d3 mov [esp+4],edx | 9d7 faddp st(1) | 9d9 fstp [esp+0x18] | 9dd mov ecx,[esp+0x18] | 9e1 shr ecx,0x17 | 9e4 and ecx,0xff | 9ea sub ecx,0x7f | 9ed cmp ecx,-0xf | 9f0 jg 0x448a12 | 9f2 fld [eax+4] | 9f5 fstp [esp+8] | 9f9 fld [eax+0x24] | 9fc mov edx,[esp+8] | a00 fchs  | a02 fstp [esp+0xc] | a06 mov eax,[esp+0xc] | a0a mov [esp],edx | a0e mov [esp+4],eax | a12 fld [esp+4] | a16 fld st(0) | a18 fmulp st(1) | a1a fld [esp] | a1e fmul [esp] | a22 mov eax,[esp+0x14] | a26 faddp st(1) | a28 fsqrt  | a2a fdivr [0x4ec560] ;1 | a30 fld st(0) | a32 fmul [esp] | a36 fstp [esp] | a3a fmul [esp+4] | a3e fld [esp] | a42 fchs  | a44 fstp [eax] | a46 fchs  | a48 fstp [eax+4] | a4b add esp,0x10 | a4e ret 8 | 
+
+#### 1 0x004a6480 33 bytes engine/meopengl.cpp:291
+void MEOpenGL::ClearDepth()
+{
+    g_glDepthMask(GL_TRUE);
+    g_glClearDepth(1.0);
+    g_glClear(GL_DEPTH_BUFFER_BIT);
+}
+480 push 1 | 482 call [0x5249e8] | 488 push 0x3ff00000 | 48d push 0 | 48f call [0x524928] | 495 push 0x100 | 49a call [0x52491c] | 4a0 ret  | 
+
+#### 2 0x00408e40 156 bytes game/unknowns.cpp:96
+int CStreambufUflow::xsputn(const char* p_s, int p_n)
+{
+    int _C;
+    int _M, _Ns;
+    for (_Ns = 0; 0 < p_n; )
+        if (*m_IPnext != 0 && 0 < (_M = *m_IPcnt))
+            {
+            if (p_n < _M)
+                _M = p_n;
+            memcpy(*m_IPnext, p_s, _M);
+            p_s += _M, _Ns += _M, p_n -= _M;
+            *m_IPcnt -= _M;
+            *m_IPnext += _M;
+            }
+        else if (-1 == (_C = overflow((unsigned char)*p_s)))
+            break;
+        else
+            ++p_s, ++_Ns, --p_n;
+    return (_Ns);
+}
+e40 push ecx | e44 mov esi,[esp+0x18] | e48 xor eax,eax | e4b test esi,esi | e4d mov ebx,ecx | e4f mov [esp+0x10],eax | e53 jle 0x408ed4 | e55 mov ebp,[esp+0x18] | e59 mov eax,[ebx+0x20] | e5c mov edi,[eax] | e5e test edi,edi | e60 je 0x408eab | e62 mov ecx,[ebx+0x30] | e65 mov eax,[ecx] | e67 test eax,eax | e69 jle 0x408eab | e6b cmp esi,eax | e6d jge 0x408e71 | e6f mov eax,esi | e71 mov ecx,eax | e73 mov esi,ebp | e75 mov edx,ecx | e77 add ebp,eax | e79 shr ecx,2 | e7c rep movsd es:[edi],[esi] | e7e mov ecx,edx | e80 and ecx,3 | e83 rep movsb bes:[edi],b[esi] | e85 mov ecx,[esp+0x10] | e89 mov edi,[esp+0x1c] | e8d add ecx,eax | e8f sub edi,eax | e91 mov [esp+0x10],ecx | e95 mov ecx,[ebx+0x30] | e98 mov [esp+0x1c],edi | e9c mov esi,[ecx] | e9e sub esi,eax | ea0 mov [ecx],esi | ea2 mov ecx,[ebx+0x20] | ea5 mov esi,edi | ea7 add [ecx],eax | ea9 jmp 0x408ecc | eab mov eax,[ebx] | ead xor ecx,ecx | eaf mov cl,b[ebp] | eb2 push ecx | eb3 mov ecx,ebx | eb5 call [eax+4] | eb8 cmp eax,-1 | ebb je 0x408ed0 | ebd mov ecx,[esp+0x10] | ec1 inc ebp | ec2 inc ecx | ec3 dec esi | ec4 mov [esp+0x10],ecx | ec8 mov [esp+0x1c],esi | ecc test esi,esi | ece jg 0x408e59 | ed0 mov eax,[esp+0x10] | ed8 pop ecx | ed9 ret 8 | 
+
+#### 3 0x004666d0 49 bytes game/gameinfoparams.cpp:592
+void WriteIffBool(MEIFFOStream& p_writer, bool p_value)
+{
+    if (!p_writer.m_binary) {
+        p_writer << p_value << " ";
+    }
+    else {
+        p_writer.write((const char*) &p_value, 1);
+    }
+}
+6d0 mov ecx,[esp+4] | 6d4 mov al,b[ecx+0x58] | 6d7 test al,al | 6d9 jne 0x4666f4 | 6db mov eax,[esp+8] | 6df push 0x50ea20 | 6e4 push eax | 6e5 call 0x466b10 ;??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@_N@Z | 6ea push eax | 6eb call 0x467fd0 ;??6std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@PBD@Z | 6f0 add esp,8 | 6f3 ret  | 6f4 lea edx,[esp+8] | 6f8 push 1 | 6fa push edx | 6fb call 0x4677c0 ;?write@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@PBDH@Z | 700 ret  | 
+
+#### 4 0x004980c0 192 bytes engine/mesphere.cpp:12
+void MESphere::Transform(const METransform& p_matrix)
+{
+    m_center = p_matrix.TransformPoint(m_center);
+    MEVector3 col0(p_matrix.Get(0, 0), p_matrix.Get(1, 0), p_matrix.Get(2, 0));
+    float x = (col0.m_y * col0.m_y + col0.m_z * col0.m_z) + col0.m_x * col0.m_x;
+    MEVector3 col1(p_matrix.Get(0, 1), p_matrix.Get(1, 1), p_matrix.Get(2, 1));
+    float y = (col1.m_y * col1.m_y + col1.m_z * col1.m_z) + col1.m_x * col1.m_x;
+    MEVector3 col2(p_matrix.Get(0, 2), p_matrix.Get(1, 2), p_matrix.Get(2, 2));
+    float z = (col2.m_y * col2.m_y + col2.m_z * col2.m_z) + col2.m_x * col2.m_x;
+    float scale = x > y ? x : y;
+    scale = scale > z ? scale : z;
+    m_radius *= sqrt(scale);
+}
+c0 sub esp,0x10 | c4 mov esi,[esp+0x18] | c9 mov edi,ecx | cb lea eax,[esp+0xc] | d0 push eax | d1 mov ecx,esi | d3 call 0x46a300 ;METransform::TransformPoint | d8 mov edx,[eax] | da mov ecx,edi | dc mov [ecx],edx | de mov edx,[eax+4] | e1 mov [ecx+4],edx | e4 mov eax,[eax+8] | e7 mov [ecx+8],eax | ea fld [esi] | ec fld [esi+0x10] | ef fld [esi+0x20] | f2 fld st(0) | f4 fmul st(1) | f6 fld st(2) | f8 fmul st(3) | fa faddp st(1) | fc fld st(3) | fe fmul st(4) | 100 faddp st(1) | 102 fstp st(3) | 104 fstp st(0) | 106 fstp st(0) | 108 fld [esi+4] | 10b fld [esi+0x14] | 10e fld [esi+0x24] | 111 fld st(0) | 113 fmul st(1) | 115 fld st(2) | 117 fmul st(3) | 119 faddp st(1) | 11b fld st(3) | 11d fmul st(4) | 11f faddp st(1) | 121 fstp [esp+0x1c] | 125 fstp st(0) | 127 fstp st(0) | 129 fstp st(0) | 12b fld [esi+8] | 12e fld [esi+0x18] | 131 fld [esi+0x28] | 134 fld st(0) | 136 fmul st(1) | 138 fld st(2) | 13a fmul st(3) | 13c faddp st(1) | 13e fld st(3) | 140 fmul st(4) | 142 faddp st(1) | 144 fstp [esp+8] | 148 fstp st(0) | 14a fstp st(0) | 14c fstp st(0) | 14e fcom [esp+0x1c] | 152 fnstsw ax | 154 test ah,0x41 | 157 je 0x49815f | 159 fstp st(0) | 15b fld [esp+0x1c] | 15f fcom [esp+8] | 163 fnstsw ax | 165 test ah,0x41 | 168 je 0x498170 | 16a fstp st(0) | 16c fld [esp+8] | 170 fsqrt  | 172 fmul [edi+0xc] | 175 fstp [edi+0xc] | 17a add esp,0x10 | 17d ret 4 | 
+
+#### 5 0x0040bf80 86 bytes game/highscoretable.cpp:149
+CHighScoreEntry::CHighScoreEntry(CString p_name, float p_time)
+    : m_name(p_name), m_time(p_time)
+{
+}
+f80 mov eax,fs:[0] | f86 push -1 | f88 push 0x4e2aa8 | f8d push eax | f8e mov fs:[0],esp | f96 mov esi,ecx | f98 lea eax,[esp+0x14] | f9c mov [esp+0xc],0 | fa4 push eax | fa5 call 0x4d6e24 ;??0CString@@QAE@ABV0@@Z | faa mov ecx,[esp+0x18] | fae mov [esp+0xc],0xffffffff | fb6 mov [esi+4],ecx | fb9 lea ecx,[esp+0x14] | fbd call 0x4d70af ;??1CString@@QAE@XZ | fc2 mov ecx,[esp+4] | fc6 mov eax,esi | fc8 mov fs:[0],ecx | fd0 add esp,0xc | fd3 ret 8 | 
+
+#### 6 0x00472580 66 bytes engine/meinputsystem.cpp:60
+void MEShutdown3D()
+{
+    if (g_world) {
+        g_world->Release();
+        g_world = NULL;
+    }
+    MEClearMaterials();
+    MEClearModels();
+    delete g_3dAPI;
+}
+580 mov ecx,[0x522fa4] | 586 test ecx,ecx | 588 je 0x4725a7 | 58a mov eax,[ecx+4] | 58d dec eax | 58e mov [ecx+4],eax | 591 jne 0x47259d | 593 test ecx,ecx | 595 je 0x47259d | 597 mov eax,[ecx] | 599 push 1 | 59b call [eax] | 59d mov [0x522fa4],0 | 5a7 call 0x4775e0 ;MEClearMaterials | 5ac call 0x47cfa0 ;MEClearModels | 5b1 mov ecx,[0x522e6c] | 5b7 test ecx,ecx | 5b9 je 0x4725c1 | 5bb mov edx,[ecx] | 5bd push 1 | 5bf call [edx] | 5c1 ret  | 
+
+#### 7 0x0042fc30 116 bytes game/boatcamera.cpp:16
+void CBoatCamera::SetTarget(MEControl* p_target)
+{
+    MECameraControl::SetTarget(p_target);
+    if (m_target) {
+        m_heading = GetTargetHeading();
+        m_height = m_target->m_matrix.GetPosition().m_y + m_heightAbove;
+    }
+}
+c31 mov esi,ecx | c34 mov edi,[esp+0xc] | c38 mov ecx,[esi+0xa0] | c3e cmp ecx,edi | c40 je 0x42fc70 | c42 test ecx,ecx | c44 je 0x42fc63 | c46 mov eax,[ecx+4] | c49 dec eax | c4a mov [ecx+4],eax | c4d jne 0x42fc59 | c4f test ecx,ecx | c51 je 0x42fc59 | c53 mov eax,[ecx] | c55 push 1 | c57 call [eax] | c59 mov [esi+0xa0],0 | c63 test edi,edi | c65 mov [esi+0xa0],edi | c6b je 0x42fc70 | c6d inc [edi+4] | c70 mov eax,[esi+0xa0] | c76 test eax,eax | c78 je 0x42fc9f | c7a mov ecx,esi | c7c call 0x42fcb0 ;CBoatCamera::GetTargetHeading | c81 mov ecx,[esi+0xa0] | c87 fstp [esi+0xb8] | c8d fld [ecx+0x80] | c93 fadd [esi+0xb0] | c99 fstp [esi+0xbc] | ca1 ret 4 | 
+
+#### 8 0x00406a40 33 bytes game/optionsmenu.cpp:8
+CString COptionsMenu::GetName()
+{
+    return "OptionsMenu";
+}
+a40 push ecx | a42 mov esi,[esp+0xc] | a46 push 0x50a33c ;'OptionsMenu' | a4b mov ecx,esi | a4d mov [esp+8],0 | a55 call 0x4d711d ;??0CString@@QAE@PBD@Z | a5a mov eax,esi | a5d pop ecx | a5e ret 4 | 
+
+#### 9 0x0047b530 53 bytes engine/me3dapi.cpp:1025
+const METransform* METransformQuery::Get() const
+{
+    return &operator*();
+}
+531 mov esi,[ecx] | 533 mov eax,0xc0c0c0c1 | 538 mov ecx,[ecx+4] | 53b mul esi | 53d shr edx,6 | 540 mov eax,edx | 542 shl eax,4 | 545 add eax,edx | 547 lea eax,[eax+eax*4] | 54a sub esi,eax | 54c mov eax,[ecx+8] | 54f cmp eax,edx | 551 ja 0x47b555 | 553 sub edx,eax | 555 mov ecx,[ecx+4] | 558 lea esi,[esi+esi*2] | 55b shl esi,4 | 55e mov eax,[ecx+edx*4] | 561 add eax,esi | 564 ret  | 
+
+#### 10 0x0045dd40 26 bytes game/path.cpp:24
+float CPathHit::GetWidth() const
+{
+    return (1.0f - m_t) * m_from->m_width + m_to->m_width * m_t;
+}
+d40 fld [0x4ec560] ;1 | d46 fsub [ecx+8] | d49 mov eax,[ecx] | d4b mov edx,[ecx+4] | d4e fmul [eax+8] | d51 fld [edx+8] | d54 fmul [ecx+8] | d57 faddp st(1) | d59 ret  | 
+
+#### 11 0x004921e0 147 bytes engine/med3d.cpp:955
+void MED3D::ToD3DMatrix(const METransform& p_transform, float* p_matrix)
+{
+    D3DMATRIX matrix(
+        p_transform.Get(0, 0), p_transform.Get(1, 0), p_transform.Get(2, 0), 0.0f,
+        p_transform.Get(0, 1), p_transform.Get(1, 1), p_transform.Get(2, 1), 0.0f,
+        p_transform.Get(0, 2), p_transform.Get(1, 2), p_transform.Get(2, 2), 0.0f,
+        p_transform.Get(0, 3), p_transform.Get(1, 3), p_transform.Get(2, 3), 1.0f
+    );
+    *(D3DMATRIX*) p_matrix = matrix;
+}
+1e0 sub esp,0x40 | 1e3 mov eax,[esp+0x44] | 1e9 mov edi,[esp+0x50] | 1ed fld [eax] | 1ef fstp [esp+8] | 1f3 fld [eax+0x10] | 1f6 fstp [esp+0xc] | 1fa fld [eax+0x20] | 1fd fstp [esp+0x10] | 201 fld [eax+4] | 204 fstp [esp+0x18] | 208 fld [eax+0x14] | 20b fstp [esp+0x1c] | 20f fld [eax+0x24] | 212 fstp [esp+0x20] | 216 fld [eax+8] | 219 fstp [esp+0x28] | 21d fld [eax+0x18] | 220 fstp [esp+0x2c] | 224 fld [eax+0x28] | 227 fstp [esp+0x30] | 22b fld [eax+0xc] | 22e fstp [esp+0x38] | 232 fld [eax+0x1c] | 235 fstp [esp+0x3c] | 239 fld [eax+0x2c] | 23c fstp [esp+0x40] | 240 mov ecx,0x10 | 245 lea esi,[esp+8] | 249 mov [esp+0x14],0 | 251 mov [esp+0x24],0 | 259 mov [esp+0x34],0 | 261 mov [esp+0x44],0x3f800000 | 269 rep movsd es:[edi],[esi] | 26d add esp,0x40 | 270 ret 8 | 
+
+#### 12 0x00486c50 66 bytes engine/mewindowskeyboard.cpp:39
+bool MEWindowsKeyboard::Read()
+{
+    for (int i = 0; i < 0x100; i++) {
+        unsigned int state = GetAsyncKeyState(i);
+        m_keysHeld[i] = (state >> 15) & 1;
+        m_keysPressed[i] = (state & 0x8001) != 0;
+    }
+    return MEKeyboard::Read();
+}
+c51 mov ebx,[0x4ec464] ;GetAsyncKeyState | c59 mov edi,ecx | c5b xor esi,esi | c5e call ebx | c60 movsx eax,ax | c63 mov ecx,eax | c65 shr ecx,0xf | c68 and cl,1 | c6b test eax,0x8001 | c70 setne dl | c73 mov b[edi+esi+0x30],cl | c77 mov b[edi+esi+0x130],dl | c7e inc esi | c7f cmp esi,0x100 | c85 jl 0x486c5d | c87 mov ecx,edi | c89 call 0x4732c0 ;MEKeyboard::Read | c91 ret  | 
+
+#### 13 0x0047f8b0 111 bytes engine/memodelcontrol.cpp:186
+void MEModelControl::Draw()
+{
+    MEControl::Draw();
+    if (m_loaded && m_model) {
+        g_3dAPI->PushModelTransform();
+        g_3dAPI->SetModelTransform(m_matrix);
+        MEModel* model = m_model;
+        int frame = m_frame;
+        if (model->m_frameCount > 0) {
+            if (frame == model->m_frameCount) {
+                model->m_frame = frame;
+            }
+            else {
+                model->m_frame = frame % model->m_frameCount;
+            }
+        }
+        m_model->Draw();
+        g_3dAPI->PopModelTransform();
+    }
+}
+8b1 mov esi,ecx | 8b3 call 0x47e360 ;MEControl::Draw | 8b8 mov al,b[esi+0x18] | 8bb test al,al | 8bd je 0x47f91d | 8bf mov eax,[esi+0xa0] | 8c5 test eax,eax | 8c7 je 0x47f91d | 8c9 mov ecx,[0x522e6c] | 8d0 call 0x479850 ;ME3DAPI::PushModelTransform | 8d5 mov ecx,[0x522e6c] | 8db lea edx,[esi+0x64] | 8de push edx | 8df mov eax,[ecx] | 8e1 call [eax+0x18] | 8e4 mov edi,[esi+0xa0] | 8ea mov eax,[esi+0xb4] | 8f0 mov ecx,[edi+0x4c] | 8f3 test ecx,ecx | 8f5 jle 0x47f906 | 8f7 cmp eax,ecx | 8f9 jne 0x47f900 | 8fb mov [edi+0x50],eax | 8fe jmp 0x47f906 | 900 cdq  | 901 idiv ecx | 903 mov [edi+0x50],edx | 906 mov ecx,[esi+0xa0] | 90c call 0x482420 ;MEModel::Draw | 911 mov ecx,[0x522e6c] | 917 call 0x479870 ;ME3DAPI::PopModelTransform | 91e ret  | 
+
+#### 14 0x004b0e10 198 bytes engine/medialog.cpp:328
+LRESULT CALLBACK MEDialog::HandleMessage(MEDialog* p_dialog, HWND p_hwnd, UINT p_msg, WPARAM p_wParam, LPARAM p_lParam)
+{
+    HWND control = (HWND) p_lParam;
+    if (!p_dialog->m_done) {
+        switch (p_msg) {
+        case WM_COMMAND:
+            switch (HIWORD(p_wParam)) {
+            case CBN_SELCHANGE:
+                if (GetWindowLongA(control, GWL_USERDATA) == c_comboBox) {
+                    p_dialog->OnComboBox(GetDlgCtrlID(control));
+                }
+                break;
+            case BN_CLICKED:
+                if (GetWindowLongA(control, GWL_USERDATA) == c_checkBox) {
+                    p_dialog->OnCheckBox(LOWORD(p_wParam));
+                }
+                else if (GetWindowLongA(control, GWL_USERDATA) == c_button) {
+                    p_dialog->OnButton(LOWORD(p_wParam));
+                }
+                break;
+            }
+
+        case WM_HSCROLL:
+            if (GetWindowLongA(control, GWL_USERDATA) == c_slider) {
+                p_dialog->OnSlider(GetDlgCtrlID(control));
+            }
+            break;
+        }
+    }
+    return DefWindowProcA(p_hwnd, p_msg, p_wParam, p_lParam);
+}
+e12 mov ebp,[esp+0x18] | e17 mov esi,[esp+0x10] | e1c mov edi,[esp+0x24] | e20 mov al,b[esi+0xc] | e23 test al,al | e25 jne 0x4b0ebd | e2b mov eax,[esp+0x1c] | e2f mov ebx,[0x4ec404] ;GetWindowLongA | e35 sub eax,0x111 | e3a je 0x4b0e43 | e3c sub eax,3 | e3f je 0x4b0ea4 | e41 jmp 0x4b0ebd | e43 mov eax,ebp | e45 shr eax,0x10 | e48 sub eax,0 | e4b je 0x4b0e6f | e4d dec eax | e4e jne 0x4b0ea4 | e50 push -0x15 | e53 call ebx | e55 cmp eax,2 | e58 jne 0x4b0ea4 | e5a mov ebp,[esi] | e5d call [0x4ec408] ;GetDlgCtrlID | e63 push eax | e64 mov ecx,esi | e66 call [ebp+8] | e69 mov ebp,[esp+0x20] | e6d jmp 0x4b0ea4 | e6f push -0x15 | e72 call ebx | e74 cmp eax,3 | e77 jne 0x4b0e8b | e79 mov eax,[esi] | e7b mov ecx,ebp | e7d and ecx,0xffff | e83 push ecx | e84 mov ecx,esi | e86 call [eax+0xc] | e89 jmp 0x4b0ea4 | e8b push -0x15 | e8e call ebx | e90 cmp eax,1 | e93 jne 0x4b0ea4 | e95 mov edx,[esi] | e97 mov eax,ebp | e99 and eax,0xffff | e9e mov ecx,esi | ea0 push eax | ea1 call [edx+4] | ea4 push -0x15 | ea7 call ebx | ea9 cmp eax,4 | eac jne 0x4b0ebd | eae mov ebx,[esi] | eb1 call [0x4ec408] ;GetDlgCtrlID | eb7 push eax | eb8 mov ecx,esi | eba call [ebx+0x10] | ebd mov ecx,[esp+0x1c] | ec1 mov edx,[esp+0x18] | ec7 push ecx | ec8 push edx | ec9 call [0x4ec40c] ;DefWindowProcA | ed3 ret 0x14 | 
+
+#### 15 0x0048c4b0 93 bytes engine/metextcontrol.cpp:297
+void METextControl::Draw()
+{
+    if (m_changed) {
+        Layout();
+    }
+    if (m_hasLayout) {
+        g_3dAPI->SetScreenSpace(1, 1);
+        g_3dAPI->SetModelTransform(m_matrix);
+        g_3dAPI->DrawFaceNow(&m_face);
+        g_3dAPI->SetScreenSpace(0, 1);
+    }
+}
+4b1 mov esi,ecx | 4b3 mov al,b[esi+0x101] | 4b9 test al,al | 4bb je 0x48c4c2 | 4bd call 0x48c510 ;METextControl::Layout | 4c2 mov al,b[esi+0x100] | 4c8 test al,al | 4ca je 0x48c50b | 4cc mov ecx,[0x522e6c] | 4d2 push 1 | 4d4 push 1 | 4d6 call 0x478ce0 ;ME3DAPI::SetScreenSpace | 4db mov ecx,[0x522e6c] | 4e1 lea edx,[esi+0x64] | 4e4 push edx | 4e5 mov eax,[ecx] | 4e7 call [eax+0x18] | 4ea mov ecx,[0x522e6c] | 4f0 add esi,0xd0 | 4f7 call 0x47a410 ;ME3DAPI::DrawFaceNow | 4fc mov ecx,[0x522e6c] | 502 push 1 | 504 push 0 | 506 call 0x478ce0 ;ME3DAPI::SetScreenSpace | 50c ret  | 
+
+#### 16 0x004a5750 62 bytes engine/megenesis.cpp:174
+void MEGenesis::SetDepthMode(bool p_test, bool p_write)
+{
+    if (p_test) {
+        m_flags &= ~4;
+    }
+    else {
+        m_flags |= 4;
+    }
+    if (p_write) {
+        m_flags &= ~8;
+    }
+    else {
+        m_flags |= 8;
+    }
+}
+750 mov al,b[esp+4] | 754 test al,al | 756 mov eax,[ecx+0x534] | 75c je 0x4a5762 | 75e and al,0xfb | 760 jmp 0x4a5764 | 762 or al,4 | 764 mov [ecx+0x534],eax | 76a mov al,b[esp+8] | 76e test al,al | 770 mov eax,[ecx+0x534] | 776 je 0x4a5783 | 778 and al,0xf7 | 77a mov [ecx+0x534],eax | 780 ret 8 | 783 or al,8 | 785 mov [ecx+0x534],eax | 78b ret 8 | 
+
+#### 17 0x0049cd90 181 bytes engine/mevideodialog.cpp:470
+void MEVideoDialog::KeepChoices()
+{
+    MEVideoListEntry* entry = &m_list[m_entryIndex];
+    MEVideoListDevice* mode = &entry->m_devices[m_deviceIndex];
+    MEVideoListDepth* depth = &mode->m_depths[m_depthIndex];
+    MEVideoListItem* item = &depth->m_items[m_modeIndex];
+
+    m_config.m_api = entry->m_api;
+    m_config.m_windowed = mode->m_canBeWindowed && IsChecked(0x3f2);
+    if (m_config.m_windowed) {
+        m_config.m_width = 640;
+        m_config.m_height = 480;
+    } else {
+        m_config.m_width = item->m_width;
+        m_config.m_height = item->m_height;
+    }
+    m_config.m_bitDepth = depth->m_bits;
+    m_config.m_device = mode->m_device;
+    m_config.m_glLibrary = mode->m_glLibrary;
+}
+d93 mov esi,ecx | d96 mov eax,[esi+0x50] | d99 mov ecx,[esi+0x18] | d9c lea eax,[eax+eax*2] | d9f lea ecx,[ecx+eax*8] | da2 mov eax,[esi+0x54] | da5 lea edx,[eax+eax*4] | da8 lea eax,[eax+edx*2] | dab mov edx,[ecx+0xc] | dae lea edi,[edx+eax*4] | db1 mov eax,[esi+0x58] | db4 mov edx,[edi+0x20] | db7 lea eax,[eax+eax*2] | dba lea ebx,[edx+eax*8] | dbd mov eax,[esi+0x5c] | dc0 mov edx,[ebx+0xc] | dc3 lea eax,[eax+eax*2] | dc6 lea ebp,[edx+eax*4] | dc9 mov eax,[ecx+4] | dcc mov [esi+0x24],eax | dcf mov al,b[edi+4] | dd2 test al,al | dd4 je 0x49cded | dd6 push 0x3f2 | ddb mov ecx,esi | ddd call 0x4b0b00 ;MEDialog::IsChecked | de2 test al,al | de4 je 0x49cded | de6 mov eax,1 | deb jmp 0x49cdef | ded xor eax,eax | def test al,al | df1 mov b[esi+0x34],al | df4 je 0x49ce06 | df6 mov [esi+0x28],0x280 | dfd mov [esi+0x2c],0x1e0 | e04 jmp 0x49ce12 | e06 mov ecx,[ebp+4] | e09 mov [esi+0x28],ecx | e0c mov edx,[ebp+8] | e0f mov [esi+0x2c],edx | e12 mov eax,[ebx+4] | e15 lea ecx,[edi+8] | e18 mov [esi+0x30],eax | e1b lea edx,[esi+0x38] | e1e mov eax,[ecx] | e20 add edi,0x18 | e23 mov [edx],eax | e26 mov eax,[ecx+4] | e29 mov [edx+4],eax | e2c mov eax,[ecx+8] | e2f mov [edx+8],eax | e32 mov ecx,[ecx+0xc] | e35 mov [edx+0xc],ecx | e38 lea ecx,[esi+0x48] | e3b call 0x4d719c ;??4CString@@QAEABV0@ABV0@@Z | e44 ret  | 
+
+#### 18 0x0044fea0 33 bytes game/textboxcontrol.cpp:138
+CString CTextBoxControl::GetName()
+{
+    return "TextBoxControl";
+}
+ea0 push ecx | ea2 mov esi,[esp+0xc] | ea6 push 0x50e4a8 ;'TextBoxControl' | eab mov ecx,esi | ead mov [esp+8],0 | eb5 call 0x4d711d ;??0CString@@QAE@PBD@Z | eba mov eax,esi | ebd pop ecx | ebe ret 4 | 
+
+#### 19 0x0041b150 172 bytes game/menumodule.cpp:483
+int CMenuModule::GetChoice()
+{
+    if (m_menu) {
+        C3DMenuControl::Item* current = m_menu->GetCurrentItem();
+        if (m_textBox) {
+            if (m_menu->GetPage() != m_shownPage) {
+                ShowPage();
+            }
+            if (current) {
+                int i;
+                for (i = m_menu->GetPage()->Count() - 1; i >= 0; i--) {
+                    if (m_menu->GetPage()->Get(i) == current) {
+                        break;
+                    }
+                }
+                m_textBox->SetHighlight(i);
+            }
+            else {
+                m_textBox->SetHighlight(-1);
+            }
+        }
+    }
+    return 0;
+}
+152 mov edi,ecx | 154 mov ecx,[edi+0x18] | 157 test ecx,ecx | 159 je 0x41b1f7 | 15f call 0x414c40 ;C3DMenuControl::GetCurrentItem | 164 mov ebx,eax | 166 mov eax,[edi+0x28] | 169 test eax,eax | 16b je 0x41b1f7 | 171 mov ecx,[edi+0x18] | 174 call 0x414c70 ;C3DMenuControl::GetPage | 179 cmp eax,[edi+0x20] | 17c je 0x41b185 | 17e mov ecx,edi | 180 call 0x41a6c0 ;CMenuModule::ShowPage | 185 test ebx,ebx | 187 je 0x41b1ed | 189 mov ecx,[edi+0x18] | 18c call 0x414c70 ;C3DMenuControl::GetPage | 191 mov ecx,[eax+0xc] | 194 add eax,8 | 197 test ecx,ecx | 199 jne 0x41b19f | 19b xor eax,eax | 19d jmp 0x41b1a7 | 19f mov eax,[eax+8] | 1a2 sub eax,ecx | 1a4 sar eax,2 | 1a8 lea esi,[eax-1] | 1ab test esi,esi | 1ad jl 0x41b1de | 1af mov ecx,[edi+0x18] | 1b2 call 0x414c70 ;C3DMenuControl::GetPage | 1b7 test esi,esi | 1b9 jl 0x41b1d5 | 1bb mov ecx,[eax+0xc] | 1be test ecx,ecx | 1c0 je 0x41b1d5 | 1c2 mov edx,[eax+0x10] | 1c5 sub edx,ecx | 1c7 sar edx,2 | 1ca cmp esi,edx | 1cc jae 0x41b1d5 | 1ce mov eax,ecx | 1d0 mov eax,[eax+esi*4] | 1d3 jmp 0x41b1d7 | 1d5 xor eax,eax | 1d7 cmp eax,ebx | 1d9 je 0x41b1de | 1db dec esi | 1dc jns 0x41b1af | 1de mov ecx,[edi+0x28] | 1e2 call 0x450290 ;CTextBoxControl::SetHighlight | 1e9 xor eax,eax | 1ec ret  | 1ed mov ecx,[edi+0x28] | 1f0 push -1 | 1f2 call 0x450290 ;CTextBoxControl::SetHighlight | 1f8 xor eax,eax | 1fb ret  | 
+
+#### 20 0x00413490 25 bytes game/gamestrings.cpp:6
+CThreeDwords::CThreeDwords(float p_x, float p_y, float p_z) :
+    m_x(p_x), m_y(p_y), m_z(p_z)
+{
+}
+490 mov edx,[esp+8] | 494 mov eax,ecx | 496 mov ecx,[esp+4] | 49a mov [eax],ecx | 49c mov ecx,[esp+0xc] | 4a0 mov [eax+4],edx | 4a3 mov [eax+8],ecx | 4a6 ret 0xc | 
+
+#### 21 0x00407bc0 136 bytes game/grachtenapp.cpp:1307
+void CGrachtenApp::HandleMusicVolumeChoice(int p_choice)
+{
+    switch (p_choice) {
+    case CHOICE_VOLUME_20:
+        m_config.m_audio.m_musicVolume = 0.2f;
+        break;
+    case CHOICE_VOLUME_40:
+        m_config.m_audio.m_musicVolume = 0.4f;
+        break;
+    case CHOICE_VOLUME_60:
+        m_config.m_audio.m_musicVolume = 0.6f;
+        break;
+    case CHOICE_VOLUME_80:
+        m_config.m_audio.m_musicVolume = 0.8f;
+        break;
+    case CHOICE_VOLUME_100:
+        m_config.m_audio.m_musicVolume = 1.0f;
+        break;
+    case CHOICE_VOLUME_BACK:
+        break;
+    default:
+        goto apply_volume;
+    }
+    OpenScreen(SCREEN_OPTIONS_MENU);
+apply_volume:
+    MESetVolume(2, m_config.m_audio.m_musicVolume);
+}
+bc0 mov eax,[esp+4] | bc5 add eax,0xffffff70 | bca mov esi,ecx | bcc cmp eax,5 | bcf ja 0x407c1b | bd1 jmp [eax*4+0x407c30] | bd8 mov [esi+0x12c],0x3e4ccccd | be2 jmp 0x407c12 | be4 mov [esi+0x12c],0x3ecccccd | bee jmp 0x407c12 | bf0 mov [esi+0x12c],0x3f19999a | bfa jmp 0x407c12 | bfc mov [esi+0x12c],0x3f4ccccd | c06 jmp 0x407c12 | c08 mov [esi+0x12c],0x3f800000 | c12 push 0x17 | c14 mov ecx,esi | c16 call 0x4060b0 ;CGrachtenApp::OpenScreen | c1b mov ecx,[esi+0x12c] | c21 push ecx | c22 push 2 | c24 call 0x472100 ;MESetVolume | c29 add esp,8 | c2d ret 4 | c30 fdivr [ebx+0x40] | c33 add ah,ah | c35 jnp 0x407c77 | c37 add al,dh | c39 jnp 0x407c7b | c3b add ah,bh | c3d jnp 0x407c7f | c3f add b[eax],cl | c41 jl 0x407c83 | c43 add b[edx],dl | c45 jl 0x407c87 | 
+
+#### 22 0x0048b1e0 57 bytes engine/mecameracontrol.cpp:28
+void MECameraControl::Update()
+{
+    if (m_target && !m_target->m_alive) {
+        MERelease(m_target);
+    }
+}
+1e1 mov esi,ecx | 1e3 mov eax,[esi+0xa0] | 1e9 test eax,eax | 1eb je 0x48b217 | 1ed mov cl,b[eax+0x60] | 1f0 test cl,cl | 1f2 jne 0x48b217 | 1f4 mov ecx,eax | 1f6 test ecx,ecx | 1f8 je 0x48b217 | 1fa mov eax,[ecx+4] | 1fd dec eax | 1fe mov [ecx+4],eax | 201 jne 0x48b20d | 203 test ecx,ecx | 205 je 0x48b20d | 207 mov eax,[ecx] | 209 push 1 | 20b call [eax] | 20d mov [esi+0xa0],0 | 218 ret  | 
+
+#### 23 0x0042c7d0 24 bytes engine/metransformaxes.cpp:27
+void METransform::SetAxisZ(const MEVector3& p_axis)
+{
+    m_values[2] = p_axis.m_x;
+    m_values[6] = p_axis.m_y;
+    m_values[10] = p_axis.m_z;
+}
+7d0 mov eax,[esp+4] | 7d4 mov edx,[eax] | 7d6 mov [ecx+8],edx | 7d9 mov edx,[eax+4] | 7dc mov [ecx+0x18],edx | 7df mov eax,[eax+8] | 7e2 mov [ecx+0x28],eax | 7e5 ret 4 | 
+
+#### 24 0x0042dc70 33 bytes game/awardmodule.cpp:54
+CString CAwardModule::GetName()
+{
+    return "Award";
+}
+c70 push ecx | c72 mov esi,[esp+0xc] | c76 push 0x50dbec ;'Award' | c7b mov ecx,esi | c7d mov [esp+8],0 | c85 call 0x4d711d ;??0CString@@QAE@PBD@Z | c8a mov eax,esi | c8d pop ecx | c8e ret 4 | 
+
+#### 25 0x00488040 33 bytes engine/medirectinputmouse.cpp:58
+CString MEDirectInputMouse::GetName()
+{
+    return "DirectInput Mouse";
+}
+40 push ecx | 42 mov esi,[esp+0xc] | 46 push 0x50f8f0 ;'DirectInput Mouse' | 4b mov ecx,esi | 4d mov [esp+8],0 | 55 call 0x4d711d ;??0CString@@QAE@PBD@Z | 5a mov eax,esi | 5d pop ecx | 5e ret 4 | 
+
+#### 26 0x0044cef0 33 bytes game/ripplingtextcontrol.cpp:16
+CString CRipplingTextControl::GetName()
+{
+    return "CRipplingTextControl";
+}
+ef0 push ecx | ef2 mov esi,[esp+0xc] | ef6 push 0x50e31c ;'CRipplingTextControl' | efb mov ecx,esi | efd mov [esp+8],0 | f05 call 0x4d711d ;??0CString@@QAE@PBD@Z | f0a mov eax,esi | f0d pop ecx | f0e ret 4 | 
+
+#### 27 0x00477cc0 36 bytes engine/mematerial.cpp:901
+void ReadIffFloatIf(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk,
+                      const MEIffID& p_id, float* p_out)
+{
+    if (p_chunk.m_id.m_id == p_id.m_id) {
+        ReadIffFloat(p_reader, p_out);
+    }
+}
+cc0 mov eax,[esp+8] | cc4 mov edx,[esp+0xc] | cc8 mov ecx,[eax+4] | ccb mov eax,[edx] | ccd cmp ecx,eax | ccf jne 0x477ce3 | cd1 mov eax,[esp+0x10] | cd5 mov ecx,[esp+4] | cd9 push eax | cda push ecx | cdb call 0x466120 ;ReadIffFloat | ce0 add esp,8 | ce3 ret  | 
+
+#### 28 0x0047da40 50 bytes engine/mecontainercontrol.cpp:158
+bool MEDrawsBefore(const MERefPtr<MEControl>& p_a, const MERefPtr<MEControl>& p_b)
+{
+    MEControl* b = p_b.m_ptr;
+    return p_a->GetDrawDepth() > b->GetDrawDepth();
+}
+a40 mov ecx,[esp+4] | a44 mov eax,[esp+8] | a49 mov ecx,[ecx] | a4b mov esi,[eax] | a4d mov edx,[ecx] | a4f call [edx+0x1c] | a52 mov eax,[esi] | a54 mov ecx,esi | a56 fstp [esp+0xc] | a5a call [eax+0x1c] | a5d fcomp [esp+0xc] | a62 fnstsw ax | a64 test ah,1 | a67 je 0x47da6f | a69 mov eax,1 | a6e ret  | a6f xor eax,eax | a71 ret  | 
+
+#### 29 0x0041e930 90 bytes engine/mepivotfocuscam.cpp:35
+MEPivotFocusCam::~MEPivotFocusCam()
+{
+    if (m_turnSound) {
+        delete m_turnSound;
+    }
+}
+930 push -1 | 932 push 0x4e3f28 | 937 mov eax,fs:[0] | 93d push eax | 93e mov fs:[0],esp | 945 push ecx | 947 mov esi,ecx | 949 mov [esp+4],esi | 94d mov [esi],0x4ecd14 | 953 mov ecx,[esi+0xec] | 959 mov [esp+0x10],0 | 961 test ecx,ecx | 963 je 0x41e96b | 965 mov eax,[ecx] | 967 push 1 | 969 call [eax] | 96b mov ecx,esi | 96d mov [esp+0x10],0xffffffff | 975 call 0x48b160 ;MECameraControl::~MECameraControl | 97a mov ecx,[esp+8] | 97f mov fs:[0],ecx | 986 add esp,0x10 | 989 ret  | 
+
+#### 30 0x00443470 27 bytes game/helptextcontrol.cpp:138
+void CHelpTextControl::Draw()
+{
+    m_textBox->Draw();
+    m_hintBox->Draw();
+}
+471 mov esi,ecx | 473 mov ecx,[esi+0xa0] | 479 mov eax,[ecx] | 47b call [eax+0xc] | 47e mov ecx,[esi+0xa4] | 484 mov edx,[ecx] | 486 call [edx+0xc] | 48a ret  | 
+
+#### 31 0x0043f930 33 bytes game/editcontrol.cpp:34
+CString CEditControl::GetName()
+{
+    return "CEditControl";
+}
+930 push ecx | 932 mov esi,[esp+0xc] | 936 push 0x50e0ac ;'CEditControl' | 93b mov ecx,esi | 93d mov [esp+8],0 | 945 call 0x4d711d ;??0CString@@QAE@PBD@Z | 94a mov eax,esi | 94d pop ecx | 94e ret 4 | 
+
+#### 32 0x00469ed0 66 bytes engine/meutil.cpp:204
+void MEPrintLastError()
+{
+    LPVOID message;
+    FormatMessage(
+        FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+        NULL,
+        GetLastError(),
+        MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
+        (LPTSTR) &message,
+        0,
+        NULL
+    );
+    MEDebugPrint("GetLastError returned: %s", message);
+    LocalFree(message);
+}
+ed0 push ecx | ed1 push 0 | ed3 lea eax,[esp+4] | ed7 push 0 | ed9 push eax | eda push 0x400 | edf call [0x4ec2b8] ;GetLastError | ee5 push eax | ee6 push 0 | ee8 push 0x1300 | eed call [0x4ec2bc] ;FormatMessageA | ef3 mov ecx,[esp] | ef7 push ecx | ef8 push 0x50eabc ;'GetLastError returned: %s' | efd call 0x469e30 ;MEDebugPrint | f02 mov edx,[esp+8] | f06 add esp,8 | f09 push edx | f0a call [0x4ec2c0] ;LocalFree | f10 pop ecx | f11 ret  | 
+
+#### 33 0x0046a2d0 33 bytes engine/memtransform.cpp:121
+void METransform::Translate(const MEVector3& p_offset)
+{
+    m_values[3] += p_offset.m_x;
+    m_values[7] += p_offset.m_y;
+    m_values[11] += p_offset.m_z;
+}
+2d0 mov eax,[esp+4] | 2d4 fld [eax] | 2d6 fadd [ecx+0xc] | 2d9 fstp [ecx+0xc] | 2dc fld [eax+4] | 2df fadd [ecx+0x1c] | 2e2 fstp [ecx+0x1c] | 2e5 fld [eax+8] | 2e8 fadd [ecx+0x2c] | 2eb fstp [ecx+0x2c] | 2ee ret 4 | 
+
+#### 34 0x004a4d10 33 bytes engine/megdi.cpp:20
+CString MEGDI::GetName()
+{
+    return "GDI";
+}
+d10 push ecx | d12 mov esi,[esp+0xc] | d16 push 0x50c3d8 ;'GDI' | d1b mov ecx,esi | d1d mov [esp+8],0 | d25 call 0x4d711d ;??0CString@@QAE@PBD@Z | d2a mov eax,esi | d2d pop ecx | d2e ret 4 | 
+
+#### 35 0x00475020 96 bytes engine/iffids/ids_00474ba0.cpp:224
+void ReadAudioConfig(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk, MEAudioConfig* p_config)
+{
+    if (!p_chunk.m_isGroup && p_chunk.m_id.m_id == g_idAUST.m_id) {
+        long value;
+        ReadIffInt(p_reader, &value);
+        p_config->m_driver = value;
+        ReadIffInt(p_reader, (long*) &p_config->m_voices);
+        ReadIffFloat(p_reader, &p_config->m_musicVolume);
+        ReadIffFloat(p_reader, &p_config->m_effectsVolume);
+    }
+    p_chunk.Close();
+}
+21 mov ebx,[esp+0xc] | 25 mov al,b[ebx+0x10] | 28 test al,al | 2a jne 0x475077 | 2c mov eax,[ebx+4] | 2f mov ecx,[0x522bcc] | 35 cmp eax,ecx | 37 jne 0x475077 | 3a mov esi,[esp+0xc] | 3e lea ecx,[esp+0x10] | 43 push ecx | 45 call 0x466060 ;ReadIffInt | 4a mov edi,[esp+0x20] | 4e mov edx,[esp+0x1c] | 52 lea eax,[edi+4] | 55 mov [edi],edx | 57 push eax | 59 call 0x466060 ;ReadIffInt | 5e lea ecx,[edi+8] | 61 push ecx | 63 call 0x466120 ;ReadIffFloat | 68 add edi,0xc | 6d call 0x466120 ;ReadIffFloat | 72 add esp,0x20 | 77 mov ecx,ebx | 79 call 0x465b90 ;MEIFFReadChunk::Close | 7f ret  | 
+
+#### 36 0x00460d30 339 bytes game/advancedcommands.cpp:44
+void CAdvancedDlg::OnDetails()
+{
+    CDetailDlg dialog;
+    dialog.DoModal();
+}
+d30 push -1 | d32 push 0x4e6a6f | d37 mov eax,fs:[0] | d3d push eax | d3e mov fs:[0],esp | d45 sub esp,0x32c | d4b push 0 | d4d lea ecx,[esp+4] | d51 call 0x4611a0 ;CDetailDlg::CDetailDlg | d56 lea ecx,[esp] | d5a mov [esp+0x334],0 | d65 call 0x4d872f ;?DoModal@CDialog@@UAEHXZ | d6a lea ecx,[esp+0x2f0] | d71 mov [esp+0x334],0xc | d7c call 0x4de1cb ;??1CComboBox@@UAE@XZ | d81 lea ecx,[esp+0x2b4] | d88 mov b[esp+0x334],0xb | d90 call 0x4de1cb ;??1CComboBox@@UAE@XZ | d95 lea ecx,[esp+0x278] | d9c mov b[esp+0x334],0xa | da4 call 0x4de1cb ;??1CComboBox@@UAE@XZ | da9 lea ecx,[esp+0x23c] | db0 mov b[esp+0x334],9 | db8 call 0x4de1cb ;??1CComboBox@@UAE@XZ | dbd lea ecx,[esp+0x200] | dc4 mov b[esp+0x334],8 | dcc call 0x4de1cb ;??1CComboBox@@UAE@XZ | dd1 lea ecx,[esp+0x1c4] | dd8 mov b[esp+0x334],7 | de0 call 0x4de165 ;??1CButton@@UAE@XZ | de5 lea ecx,[esp+0x188] | dec mov b[esp+0x334],6 | df4 call 0x4de165 ;??1CButton@@UAE@XZ | df9 lea ecx,[esp+0x14c] | e00 mov b[esp+0x334],5 | e08 call 0x4de12d ;??1CStatic@@UAE@XZ | e0d lea ecx,[esp+0x110] | e14 mov b[esp+0x334],4 | e1c call 0x4de12d ;??1CStatic@@UAE@XZ | e21 lea ecx,[esp+0xd4] | e28 mov b[esp+0x334],3 | e30 call 0x4de12d ;??1CStatic@@UAE@XZ | e35 lea ecx,[esp+0x98] | e3c mov b[esp+0x334],2 | e44 call 0x4de12d ;??1CStatic@@UAE@XZ | e49 lea ecx,[esp+0x5c] | e4d mov b[esp+0x334],1 | e55 call 0x4de12d ;??1CStatic@@UAE@XZ | e5a lea ecx,[esp] | e5e mov [esp+0x334],0xffffffff | e69 call 0x4d840d ;??1CDialog@@UAE@XZ | e6e mov ecx,[esp+0x32c] | e75 mov fs:[0],ecx | e7c add esp,0x338 | e82 ret  | 
+
+#### 37 0x0042a5a0 386 bytes game/leveleditor.cpp:1900
+bool CLevelEditor::FindPickup(int* p_index)
+{
+    CEditorPick pick(0);
+    if (PickWaterPoint(&pick)) {
+        MEVector2 point(pick.m_position.m_x, pick.m_position.m_z);
+        for (int i = 0; i < g_objectList.m_stage->m_pickups.size(); i++) {
+            const METransform& matrix = g_objectList.m_stage->m_pickups[i]->m_matrix;
+#pragma inline_depth(0)
+            MEVector3 position(matrix.m_values[3], matrix.m_values[7], matrix.m_values[11]);
+#pragma inline_depth()
+            MEVector2 other(g_objectList.m_stage->m_pickups[i]->m_matrix.GetPosition().m_x, position.m_z);
+            MEVector2 offset(point.m_x - other.m_x, point.m_y - other.m_y);
+            if (offset.Dot(offset) < 1.0f) {
+                *p_index = i;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+5a0 push -1 | 5a2 push 0x4e4b78 | 5a7 mov eax,fs:[0] | 5ad push eax | 5ae mov fs:[0],esp | 5b5 sub esp,0x3c | 5b8 mov eax,[0x51b1cc] | 5be mov esi,ecx | 5c0 mov [esp+0x1c],eax | 5c4 mov [esp+0x48],0 | 5cc mov [esp+0x20],eax | 5d0 lea ecx,[esp+0x30] | 5d4 mov b[esp+0x48],1 | 5d9 mov [esp+0x24],0 | 5e1 mov [esp+0x28],0 | 5e9 mov [esp+0x2c],0 | 5f1 call 0x404520 ;CThreeDwords::CThreeDwords | 5f6 mov [esp+0x3c],0 | 5fe lea eax,[esp+0x1c] | 602 mov ecx,esi | 604 push eax | 605 mov [esp+0x4c],2 | 60d call 0x42ab20 ;CLevelEditor::PickWaterPoint | 612 test al,al | 614 je 0x42a6ec | 61a fld [esp+0x24] | 61e mov ecx,[0x51fc7c] | 624 xor esi,esi | 626 fstp [esp+8] | 62a fld [esp+0x2c] | 62e fstp [esp+0xc] | 632 mov eax,[ecx+0x30] | 635 test eax,eax | 637 je 0x42a6ec | 63d mov edx,[ecx+0x34] | 640 sub edx,eax | 642 sar edx,2 | 645 cmp esi,edx | 647 jae 0x42a6ec | 64d mov ecx,eax | 64f mov eax,[ecx+esi*4] | 652 mov ecx,[eax+0x90] | 658 mov edx,[eax+0x80] | 65e mov eax,[eax+0x70] | 661 push ecx | 662 push edx | 663 push eax | 664 lea ecx,[esp+0x1c] | 668 call 0x413490 ;CThreeDwords::CThreeDwords | 66d mov ecx,[0x51fc7c] | 673 mov eax,[ecx+0x30] | 676 mov eax,[eax+esi*4] | 679 fld [eax+0x70] | 67c fld [esp+0x18] | 680 fld [esp+0xc] | 684 fsub st(1) | 686 fstp [esp+4] | 68a fstp st(0) | 68c fsubr [esp+8] | 690 fld st(0) | 692 fmul st(1) | 694 fld [esp+4] | 698 fmul [esp+4] | 69c faddp st(1) | 69e fcomp [0x4ec560] ;1 | 6a4 fnstsw ax | 6a6 test ah,1 | 6a9 fstp st(0) | 6ab jne 0x42a6b0 | 6ad inc esi | 6ae jmp 0x42a632 | 6b0 mov ecx,[esp+0x50] | 6b4 mov [ecx],esi | 6b6 lea ecx,[esp+0x20] | 6ba mov [esp+0x48],3 | 6c2 call 0x4d70af ;??1CString@@QAE@XZ | 6c7 lea ecx,[esp+0x1c] | 6cb mov [esp+0x48],0xffffffff | 6d3 call 0x4d70af ;??1CString@@QAE@XZ | 6d8 mov al,1 | 6db mov ecx,[esp+0x3c] | 6df mov fs:[0],ecx | 6e6 add esp,0x48 | 6e9 ret 4 | 6ec lea ecx,[esp+0x20] | 6f0 mov [esp+0x48],4 | 6f8 call 0x4d70af ;??1CString@@QAE@XZ | 6fd lea ecx,[esp+0x1c] | 701 mov [esp+0x48],0xffffffff | 709 call 0x4d70af ;??1CString@@QAE@XZ | 70e mov ecx,[esp+0x40] | 712 xor al,al | 715 mov fs:[0],ecx | 71c add esp,0x48 | 71f ret 4 | 
+
+#### 38 0x0047e7e0 433 bytes engine/meworld.cpp:73
+void MEWorld::AddLight(MELight* p_light)
+{
+    m_lights.push_back(p_light);
+}
+7e0 mov eax,[ecx+0xcc] | 7e6 sub esp,8 | 7ea lea esi,[ecx+0xc4] | 7f1 mov edi,eax | 7f3 mov ecx,[esi+0xc] | 7f6 sub ecx,eax | 7f8 sar ecx,2 | 7fb cmp ecx,1 | 7fe jae 0x47e8e7 | 804 mov edx,[esi+4] | 807 test edx,edx | 809 je 0x47e817 | 80b mov ecx,eax | 80d sub ecx,edx | 80f sar ecx,2 | 812 cmp ecx,1 | 815 ja 0x47e81c | 817 mov ecx,1 | 81c test edx,edx | 81e jne 0x47e824 | 820 xor eax,eax | 822 jmp 0x47e829 | 824 sub eax,edx | 826 sar eax,2 | 829 add eax,ecx | 82b test eax,eax | 82d mov [esp+0xc],eax | 831 jge 0x47e835 | 833 xor eax,eax | 836 lea edx,[eax*4] | 83e push edx | 83f call 0x4d75ac ;??2@YAPAXI@Z | 844 mov ebp,[esi+4] | 847 add esp,4 | 84a cmp ebp,edi | 84c mov [esp+0x10],eax | 850 mov ebx,eax | 852 je 0x47e868 | 856 call 0x44b920 ;?_Construct@std@@YAXPAPAVMEAudioSource@@ABQAV2@@Z | 85b add ebp,4 | 85e add esp,8 | 861 add ebx,4 | 864 cmp ebp,edi | 866 jne 0x47e854 | 868 lea eax,[esp+0x1c] | 86c mov ecx,esi | 86e push eax | 86f push 1 | 872 call 0x477c90 ;std::vector<MEAudioSource *,std::allocator<MEAudioSource *> >::_Ufill | 877 mov ecx,[esi+8] | 87a add ebx,4 | 87e push ecx | 880 mov ecx,esi | 882 call 0x477c60 ;std::vector<MEAudioSource *,std::allocator<MEAudioSource *> >::_Ucopy | 887 mov edx,[esi+8] | 88a mov eax,[esi+4] | 88d push edx | 88e push eax | 88f mov ecx,esi | 891 call 0x40ca20 ;std::vector<MEAudioSource *,std::allocator<MEAudioSource *> >::_Destroy | 896 mov ecx,[esi+4] | 899 push ecx | 89a call 0x4d75d5 ;??3@YAXPAX@Z | 89f mov edx,[esp+0x14] | 8a3 mov eax,[esp+0x18] | 8a7 add esp,4 | 8aa lea ecx,[edx+eax*4] | 8ad mov eax,[esi+4] | 8b1 mov [esi+0xc],ecx | 8b4 test eax,eax | 8b7 jne 0x47e8cd | 8b9 xor ecx,ecx | 8bb mov [esi+4],edx | 8bf lea eax,[edx+ecx*4+4] | 8c3 mov [esi+8],eax | 8c7 add esp,8 | 8ca ret 4 | 8cd mov ecx,[esi+8] | 8d0 mov [esi+4],edx | 8d3 sub ecx,eax | 8d6 sar ecx,2 | 8d9 lea eax,[edx+ecx*4+4] | 8dd mov [esi+8],eax | 8e1 add esp,8 | 8e4 ret 4 | 8e7 mov ecx,eax | 8e9 sub ecx,edi | 8eb sar ecx,2 | 8ee cmp ecx,1 | 8f1 jae 0x47e944 | 8f3 lea edx,[edi+4] | 8f6 mov ecx,esi | 8f8 push edx | 8f9 push eax | 8fb call 0x477c60 ;std::vector<MEAudioSource *,std::allocator<MEAudioSource *> >::_Ucopy | 900 mov eax,[esi+8] | 903 lea ecx,[esp+0x14] | 907 mov edx,eax | 909 push ecx | 90a sub edx,edi | 90c mov ecx,1 | 911 sar edx,2 | 914 sub ecx,edx | 916 push ecx | 917 push eax | 918 mov ecx,esi | 91a call 0x477c90 ;std::vector<MEAudioSource *,std::allocator<MEAudioSource *> >::_Ufill | 91f mov eax,[esi+8] | 922 cmp edi,eax | 924 je 0x47e980 | 926 mov edx,[esp+0x14] | 92a mov [edi],edx | 92c add edi,4 | 92f cmp edi,eax | 931 jne 0x47e926 | 933 mov eax,[esi+8] | 937 add eax,4 | 93a mov [esi+8],eax | 93e add esp,8 | 941 ret 4 | 944 push eax | 945 push eax | 946 add eax,-4 | 949 mov ecx,esi | 94b push eax | 94c call 0x477c60 ;std::vector<MEAudioSource *,std::allocator<MEAudioSource *> >::_Ucopy | 951 mov ecx,[esi+8] | 954 lea eax,[ecx-4] | 957 cmp edi,eax | 959 je 0x47e96a | 95b mov edx,[eax-4] | 95e sub eax,4 | 961 sub ecx,4 | 964 cmp eax,edi | 966 mov [ecx],edx | 968 jne 0x47e95b | 96a lea ecx,[edi+4] | 96d mov eax,edi | 96f cmp edi,ecx | 971 je 0x47e980 | 973 mov edx,[esp+0x14] | 977 mov [eax],edx | 979 add eax,4 | 97c cmp eax,ecx | 97e jne 0x47e973 | 980 mov eax,[esi+8] | 984 add eax,4 | 987 mov [esi+8],eax | 98b add esp,8 | 98e ret 4 | 
+
+#### 39 0x00487d90 295 bytes engine/medirectinputjoystick.cpp:304
+bool MEDirectInputJoystick::SetForce(float p_x, float p_y)
+{
+    if (!m_available || !m_forceFeedback) {
+        return false;
+    }
+
+    p_x *= 10000.0f;
+    p_y *= 10000.0f;
+    if (p_x < g_minForce) {
+        p_x = -10000.0f;
+    }
+    else if (p_x > 10000.0f) {
+        p_x = 10000.0f;
+    }
+    if (p_y < g_minForce) {
+        p_y = g_minForce;
+    }
+    else if (p_y > 10000.0f) {
+        p_y = 10000.0f;
+    }
+
+    LONG directions[2];
+    directions[0] = p_x;
+    directions[1] = p_y;
+    DICONSTANTFORCE force;
+    force.lMagnitude = sqrt(p_x * p_x + p_y * p_y);
+
+    MEDIEffect effect;
+    effect.dwSize = sizeof(MEDIEffect);
+    effect.dwFlags = DIEFF_CARTESIAN | DIEFF_OBJECTOFFSETS;
+    effect.cAxes = 2;
+    effect.rglDirection = directions;
+    effect.lpEnvelope = NULL;
+    effect.cbTypeSpecificParams = sizeof(DICONSTANTFORCE);
+    effect.lpvTypeSpecificParams = &force;
+    m_result = m_effect->SetParameters(&effect, DIEP_DIRECTION | DIEP_TYPESPECIFICPARAMS | DIEP_START);
+    return true;
+}
+d90 sub esp,0x40 | d94 mov esi,ecx | d96 mov al,b[esi+4] | d99 test al,al | d9b je 0x487eae | da1 mov al,b[esi+0x40] | da4 test al,al | da6 je 0x487eae | dac fld [esp+0x48] | db0 fmul [0x4eda48] ;10000 | db6 fstp [esp+0x48] | dba fld [esp+0x4c] | dbe fmul [0x4eda48] ;10000 | dc4 fld [esp+0x48] | dc8 fcomp [0x4ee8f0] ;-10000 | dce fnstsw ax | dd0 test ah,1 | dd3 je 0x487ddf | dd5 mov [esp+0x48],0xc61c4000 | ddd jmp 0x487df8 | ddf fld [esp+0x48] | de3 fcomp [0x4eda48] ;10000 | de9 fnstsw ax | deb test ah,0x41 | dee jne 0x487df8 | df0 mov [esp+0x48],0x461c4000 | df8 fcom [0x4ee8f0] ;-10000 | dfe fnstsw ax | e00 test ah,1 | e03 je 0x487e0f | e05 fstp st(0) | e07 fld [0x4ee8f0] ;-10000 | e0d jmp 0x487e24 | e0f fcom [0x4eda48] ;10000 | e15 fnstsw ax | e17 test ah,0x41 | e1a jne 0x487e24 | e1c fstp st(0) | e1e fld [0x4eda48] ;10000 | e24 fld [esp+0x48] | e28 call 0x4b7ea8 ;__ftol | e2d fld st(0) | e2f mov [esp+4],eax | e33 call 0x4b7ea8 ;__ftol | e38 fld [esp+0x48] | e3c fmul [esp+0x48] | e40 fld st(1) | e42 fmul st(2) | e44 mov [esp+8],eax | e48 faddp st(1) | e4a fsqrt  | e4c call 0x4b7ea8 ;__ftol | e51 mov [esp+0x48],eax | e55 lea eax,[esp+4] | e59 lea ecx,[esp+0x48] | e5d mov [esp+0x30],eax | e61 mov eax,[esi+0x34] | e64 mov [esp+0x3c],ecx | e68 lea ecx,[esp+0xc] | e6c mov [esp+0xc],0x38 | e74 mov [esp+0x10],0x12 | e7c mov [esp+0x28],2 | e84 mov [esp+0x34],0 | e8c mov [esp+0x38],4 | e94 mov edx,[eax] | e96 push 0x20000140 | e9b push ecx | e9c push eax | e9d fstp st(0) | e9f call [edx+0x18] | ea2 mov [esi+0x48],eax | ea5 mov al,1 | ea8 add esp,0x40 | eab ret 8 | eae xor al,al | eb1 add esp,0x40 | eb4 ret 8 | 
+
+#### 40 0x0042fb30 213 bytes game/staticcreditsmodule.cpp:41
+int CStaticCreditsModule::Update()
+{
+    CModule::Update();
+    g_game->Update();
+    g_world->Update();
+    g_3dAPI->BeginScene();
+    g_3dAPI->Clear(g_colorBlack);
+    g_world->Draw();
+    g_3dAPI->EndScene();
+    g_3dAPI->Flip();
+    MEReadInput();
+    if (!m_shutterRaised) {
+        m_shutter->Raise();
+        m_shutterRaised = true;
+    }
+    if (g_keyboard->m_keysHeld[VK_CONTROL] && g_keyboard->m_keysHeld[VK_MENU] && g_keyboard->m_keysHeld['L'] && g_keyboard->m_keysHeld['B']) {
+        return CHOICE_MOVING_CREDITS;
+    }
+    if (g_keyboard->IsKeyDown(VK_ESCAPE) && m_shutter->m_mode != 2 && m_shutter->m_mode != 3) {
+        m_shutter->Lower();
+    }
+    return m_shutter->m_mode == 3 ? CHOICE_CREDITS_DONE : 0;
+}
+b31 mov esi,ecx | b33 call 0x42f820 ;CModule::Update | b38 mov ecx,[0x5230c0] | b3e call 0x481610 ;CGame::Update | b43 mov ecx,[0x522fa4] | b49 mov eax,[ecx] | b4b call [eax+8] | b4e mov ecx,[0x522e6c] | b54 mov edx,[ecx] | b56 call [edx+0x38] | b59 mov ecx,[0x522e6c] | b5f push 0x523318 | b64 mov eax,[ecx] | b66 call [eax+0x20] | b69 mov ecx,[0x522fa4] | b6f mov edx,[ecx] | b71 call [edx+0xc] | b74 mov ecx,[0x522e6c] | b7a mov eax,[ecx] | b7c call [eax+0x3c] | b7f mov ecx,[0x522e6c] | b85 mov edx,[ecx] | b87 call [edx+0x40] | b8a call 0x472600 ;MEReadInput | b8f mov al,b[esi+0x1c] | b92 test al,al | b94 jne 0x42fba2 | b96 mov ecx,[esi+0x18] | b99 call 0x44f290 ;CShutterControl::Raise | b9e mov b[esi+0x1c],1 | ba2 mov eax,[0x5229c8] | ba7 mov cl,b[eax+0x41] | baa test cl,cl | bac je 0x42fbca | bae mov cl,b[eax+0x42] | bb1 test cl,cl | bb3 je 0x42fbca | bb5 mov cl,b[eax+0x7c] | bb8 test cl,cl | bba je 0x42fbca | bbc mov cl,b[eax+0x72] | bbf test cl,cl | bc1 je 0x42fbca | bc3 mov eax,0x15 | bc9 ret  | bca mov cl,b[eax+0x14b] | bd0 test cl,cl | bd2 je 0x42fbec | bd4 mov ecx,[esi+0x18] | bd7 mov eax,[ecx+0xa0] | bdd cmp eax,2 | be0 je 0x42fbec | be2 cmp eax,3 | be5 je 0x42fbec | be7 call 0x44f2b0 ;CShutterControl::Lower | bec mov eax,[esi+0x18] | bef xor ecx,ecx | bf1 mov esi,[eax+0xa0] | bf7 cmp esi,3 | bfb setne cl | bfe dec ecx | bff and ecx,0x16 | c02 mov eax,ecx | c04 ret  | 
+
+#### 41 0x00498f30 363 bytes engine/memodelpart.cpp:249
+void MEModelPart::UpdateBounds()
+{
+    m_box = m_face.GetBox();
+    m_vertexBox = m_box;
+    MEVector3 point(0.0f, 0.0f, 0.0f);
+    if (m_frames.size() == 0) {
+        return;
+    }
+    m_face.m_vertices->Lock(1);
+    for (int i = 0; i < m_frames.size(); i++) {
+        for (int v = m_face.m_vertexStart; v < m_face.GetVertexCount(); v++) {
+            point = m_frames[i].m_transform.TransformPoint(m_face.m_vertices->m_vertices[v].m_position);
+            if (i == 0 && v == m_face.m_vertexStart) {
+                m_box = MEBoundingBox(point);
+            } else {
+                m_box.AddPoint(point);
+            }
+        }
+    }
+    m_face.m_vertices->Unlock();
+}
+f30 sub esp,0x48 | f34 mov ebx,ecx | f37 lea eax,[esp+0x28] | f3c lea ecx,[ebx+0xc] | f3f push eax | f40 call 0x495b80 ;MEFace::GetBox | f45 lea edi,[ebx+0x4c] | f48 mov ecx,0xa | f4d mov esi,eax | f4f rep movsd es:[edi],[esi] | f51 lea edi,[ebx+0x74] | f54 mov ecx,0xa | f59 mov esi,eax | f5b rep movsd es:[edi],[esi] | f5d mov eax,[ebx+0x40] | f60 mov [esp+0x14],0 | f68 test eax,eax | f6a mov [esp+0x18],0 | f72 mov [esp+0x1c],0 | f7a je 0x499094 | f80 mov ecx,[ebx+0x44] | f83 sub ecx,eax | f85 mov eax,0x4ec4ec4f | f8a imul ecx | f8c sar edx,4 | f8f mov ecx,edx | f91 shr ecx,0x1f | f94 add edx,ecx | f96 je 0x499094 | f9c mov ecx,[ebx+0x14] | fa0 push 1 | fa2 mov edx,[ecx] | fa4 call [edx+0xc] | fa7 xor ebp,ebp | fa9 mov eax,[ebx+0x40] | fac test eax,eax | fae je 0x49908b | fb4 mov ecx,[ebx+0x44] | fb7 sub ecx,eax | fb9 mov eax,0x4ec4ec4f | fbe imul ecx | fc0 sar edx,4 | fc3 mov eax,edx | fc5 shr eax,0x1f | fc8 add edx,eax | fca cmp ebp,edx | fcc jae 0x49908b | fd2 mov edi,[ebx+0x18] | fd5 mov [esp+0x10],edi | fd9 lea esi,[edi+edi*8] | fdc shl esi,2 | fdf mov eax,[ebx+0x1c] | fe2 mov [esp+0x14],esi | fe6 test eax,eax | fe8 jg 0x498ff5 | fea mov ecx,[ebx+0x14] | fed mov eax,[ecx+8] | ff0 mov ecx,[ebx+0x18] | ff3 sub eax,ecx | ff5 cmp edi,eax | ff7 jge 0x499085 | ffd mov eax,[ebx+0x14] | 0 mov ecx,[ebx+0x40] | 3 mov edx,[eax+0xc] | 6 lea eax,[esp+0x24] | a add edx,esi | c push edx | d lea edx,[ebp+ebp*2] | 11 push eax | 12 lea eax,[ebp+edx*4] | 16 lea ecx,[ecx+eax*4+4] | 1a call 0x46a300 ;METransform::TransformPoint | 1f mov ecx,[eax] | 21 mov [esp+0x18],ecx | 25 mov edx,[eax+4] | 28 mov [esp+0x1c],edx | 2c mov eax,[eax+8] | 2f test ebp,ebp | 31 mov [esp+0x20],eax | 35 jne 0x49906b | 37 cmp edi,[ebx+0x18] | 3a jne 0x49906b | 3c lea ecx,[esp+0x18] | 40 push ecx | 41 lea ecx,[esp+0x34] | 45 call 0x4809f0 ;MEBoundingBox::MEBoundingBox | 4a mov ecx,0xa | 4f mov esi,eax | 51 lea edi,[ebx+0x4c] | 54 rep movsd es:[edi],[esi] | 56 mov edi,[esp+0x10] | 5a mov esi,[esp+0x14] | 5e inc edi | 5f add esi,0x24 | 62 mov [esp+0x10],edi | 66 jmp 0x498fdf | 6b lea edx,[esp+0x18] | 6f lea ecx,[ebx+0x4c] | 72 push edx | 73 call 0x480d10 ;MEBoundingBox::AddPoint | 78 inc edi | 79 add esi,0x24 | 7c mov [esp+0x10],edi | 80 jmp 0x498fdf | 85 inc ebp | 86 jmp 0x498fa9 | 8b mov ecx,[ebx+0x14] | 8e mov eax,[ecx] | 90 call [eax+0x10] | 97 add esp,0x48 | 9a ret  | 
+
+#### 42 0x004626c0 347 bytes game/troubledlg.cpp:31
+BOOL CTroubleDlg::OnInitDialog()
+{
+    CDialog::OnInitDialog();
+    SetWindowText(g_stringTable.GetString(10167));
+    m_text.SetWindowText(g_stringTable.GetString(10190));
+    m_playVideos.SetWindowText(g_stringTable.GetString(10191));
+    m_8BitTextures.SetWindowText(g_stringTable.GetString(10192));
+    m_mipMapping.SetWindowText(g_stringTable.GetString(10193));
+    m_directX7.SetWindowText(g_stringTable.GetString(10194));
+
+    m_playVideos.SetCheck(!theApp.m_config.GetSkipVideosByte());
+    m_8BitTextures.SetCheck(!theApp.m_config.m_display.m_no8BitTextures);
+    m_mipMapping.SetCheck(!theApp.m_config.m_display.m_noMipMapping);
+    m_directX7.SetCheck(!theApp.m_config.m_useDirectX5);
+
+    m_ok.SetWindowText(g_stringTable.GetString(0));
+    m_cancel.SetWindowText(g_stringTable.GetString(1));
+    return TRUE;
+}
+6c2 mov esi,ecx | 6c4 call 0x4d89b4 ;?OnInitDialog@CDialog@@UAEHXZ | 6c9 push 0x27b7 | 6ce mov ecx,0x5226e0 | 6d3 call 0x46d3a0 ;CStringTable::GetString | 6d8 push eax | 6d9 mov ecx,esi | 6db call 0x4d8c22 ;?SetWindowTextA@CWnd@@QAEXPBD@Z | 6e0 push 0x27ce | 6e5 mov ecx,0x5226e0 | 6ea call 0x46d3a0 ;CStringTable::GetString | 6ef push eax | 6f0 lea ecx,[esi+0xd4] | 6f6 call 0x4d8c22 ;?SetWindowTextA@CWnd@@QAEXPBD@Z | 6fb push 0x27cf | 700 mov ecx,0x5226e0 | 705 call 0x46d3a0 ;CStringTable::GetString | 70a push eax | 70b lea ecx,[esi+0x188] | 711 call 0x4d8c22 ;?SetWindowTextA@CWnd@@QAEXPBD@Z | 716 push 0x27d0 | 71b mov ecx,0x5226e0 | 720 call 0x46d3a0 ;CStringTable::GetString | 725 push eax | 726 lea ecx,[esi+0x1c4] | 72c call 0x4d8c22 ;?SetWindowTextA@CWnd@@QAEXPBD@Z | 731 push 0x27d1 | 736 mov ecx,0x5226e0 | 73b call 0x46d3a0 ;CStringTable::GetString | 740 push eax | 741 lea ecx,[esi+0x14c] | 747 call 0x4d8c22 ;?SetWindowTextA@CWnd@@QAEXPBD@Z | 74c push 0x27d2 | 751 mov ecx,0x5226e0 | 756 call 0x46d3a0 ;CStringTable::GetString | 75b push eax | 75c lea ecx,[esi+0x110] | 762 call 0x4d8c22 ;?SetWindowTextA@CWnd@@QAEXPBD@Z | 767 mov ecx,0x51ffa8 | 76c call 0x4624d0 ;CGameConfig::GetSkipVideos | 771 neg al | 773 mov edi,[0x4ec4a4] ;SendMessageA | 779 push 0 | 77b sbb eax,eax | 77d inc eax | 77e push eax | 77f mov eax,[esi+0x1a4] | 785 push 0xf1 | 78a push eax | 78b call edi | 78d mov al,b[0x51ffd0] | 792 mov edx,[esi+0x1e0] | 798 xor ecx,ecx | 79a push 0 | 79c test al,al | 79e sete cl | 7a1 push ecx | 7a2 push 0xf1 | 7a7 push edx | 7a8 call edi | 7aa mov cl,b[0x51ffd1] | 7b0 xor eax,eax | 7b2 test cl,cl | 7b4 mov ecx,[esi+0x168] | 7ba push 0 | 7bc sete al | 7bf push eax | 7c0 push 0xf1 | 7c5 push ecx | 7c6 call edi | 7c8 mov cl,b[0x51ffe8] | 7ce mov eax,[esi+0x12c] | 7d4 xor edx,edx | 7d6 push 0 | 7d8 test cl,cl | 7da sete dl | 7dd push edx | 7de push 0xf1 | 7e3 push eax | 7e4 call edi | 7e6 push 0 | 7e8 mov ecx,0x5226e0 | 7ed call 0x46d3a0 ;CStringTable::GetString | 7f2 push eax | 7f3 lea ecx,[esi+0x5c] | 7f6 call 0x4d8c22 ;?SetWindowTextA@CWnd@@QAEXPBD@Z | 7fb push 1 | 7fd mov ecx,0x5226e0 | 802 call 0x46d3a0 ;CStringTable::GetString | 807 push eax | 808 lea ecx,[esi+0x98] | 80e call 0x4d8c22 ;?SetWindowTextA@CWnd@@QAEXPBD@Z | 814 mov eax,1 | 81a ret  | 
+
+#### 43 0x00465160 206 bytes game/gameinfoparamsopen.cpp:60
+MEIFFReader::~MEIFFReader()
+{
+    if (m_file) {
+        fclose(m_file);
+    }
+}
+160 sub esp,0xc | 166 mov esi,ecx | 168 xor ebp,ebp | 16b mov eax,[esi+4] | 16e cmp eax,ebp | 170 je 0x46517b | 172 push eax | 173 call 0x4b75a8 ;_fclose | 178 add esp,4 | 17b mov edi,[esi+0x1c] | 17e mov ecx,[esi+0x28] | 181 add esi,0x18 | 184 cmp ecx,ebp | 186 mov eax,[edi] | 188 mov [esp+0x10],eax | 18c je 0x4651e4 | 18e mov ecx,eax | 190 cmp eax,ecx | 192 jne 0x4651e4 | 194 mov ebx,[edi+4] | 197 mov eax,[esi+8] | 19a cmp ebx,eax | 19c mov edi,ebx | 19e je 0x4651bf | 1a0 mov eax,[edi+8] | 1a3 mov ecx,esi | 1a5 push eax | 1a6 call 0x467ac0 ;?_Erase@?$_Tree@JU?$pair@$$CBJPAX@std@@U_Kfn@?$map@JPAXU?$less@J@std@@V?$allocator@PAX@2@@2@U?$less@J@2@V?$allocator@PAX@2@@std@@IAEXPAU_Node@12@@Z | 1ab mov edi,[edi] | 1ae call 0x4d75d5 ;??3@YAXPAX@Z | 1b3 mov eax,[esi+8] | 1b6 add esp,4 | 1b9 cmp edi,eax | 1bb mov ebx,edi | 1bd jne 0x4651a0 | 1bf mov ecx,[esi+4] | 1c2 mov edx,[esi+8] | 1c5 mov [ecx+4],edx | 1c8 mov eax,[esi+4] | 1cb mov [esi+0x10],ebp | 1ce mov ecx,esi | 1d0 mov [eax],eax | 1d2 mov eax,[esi+4] | 1d5 mov [eax+8],eax | 1d8 lea eax,[esp+0x14] | 1dc push eax | 1dd call 0x40ae00 ;?begin@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@?$map@PAUHWND__@@PAVMEDialog@@U?$less@PAUHWND__@@@std@@V?$allocator@PAVMEDialog@@@4@@3@U?$less@PAUHWND__@@@3@V?$allocator@PAVMEDialog@@@3@@std@@QAE?AViterator@12@XZ | 1e2 jmp 0x465208 | 1e4 cmp eax,edi | 1e6 je 0x465208 | 1e8 lea ecx,[esp+0x10] | 1ec mov ebx,eax | 1ee call 0x4b1390 ;?_Inc@const_iterator@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@?$map@PAUHWND__@@PAVMEDialog@@U?$less@PAUHWND__@@@std@@V?$allocator@PAVMEDialog@@@4@@3@U?$less@PAUHWND__@@@3@V?$allocator@PAVMEDialog@@@3@@std@@QAEXXZ | 1f3 lea ecx,[esp+0x18] | 1f8 push ecx | 1f9 mov ecx,esi | 1fb call 0x4b0f60 ;?erase@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@?$map@PAUHWND__@@PAVMEDialog@@U?$less@PAUHWND__@@@std@@V?$allocator@PAVMEDialog@@@4@@3@U?$less@PAUHWND__@@@3@V?$allocator@PAVMEDialog@@@3@@std@@QAE?AViterator@12@V312@@Z | 200 mov eax,[esp+0x10] | 204 cmp eax,edi | 206 jne 0x4651e8 | 208 mov edx,[esi+4] | 20b push edx | 20c call 0x4d75d5 ;??3@YAXPAX@Z | 211 mov eax,[esi+8] | 214 mov [esi+4],ebp | 217 push eax | 218 mov [esi+0x10],ebp | 21b call 0x4d75d5 ;??3@YAXPAX@Z | 220 add esp,8 | 223 mov [esi+8],ebp | 22a add esp,0xc | 22d ret  | 
+
+#### 44 0x0042cd50 303 bytes game/demomodule.cpp:46
+void CDemoModule::Open()
+{
+    CGameModule::Open();
+    m_shutter.m_ptr->ShowTexts(false);
+    m_asksToQuit = false;
+    m_canPause = false;
+    if (m_camera.m_ptr) {
+        m_camera.m_ptr->Kill();
+        if (m_camera.m_ptr) {
+            m_camera.m_ptr->ReleaseCount();
+            m_camera.m_ptr = NULL;
+        }
+    }
+    CDirectorCamera* camera = new CDirectorCamera();
+    if (m_camera.m_ptr != camera) {
+        if (m_camera.m_ptr) {
+            m_camera.m_ptr->ReleaseCount();
+            m_camera.m_ptr = NULL;
+        }
+        m_camera.m_ptr = camera;
+        if (camera) {
+            camera->AddRef();
+        }
+    }
+    g_world->AddChild(m_camera.m_ptr);
+    if (m_info.m_ptr) {
+        m_info.m_ptr->Kill();
+        if (m_info.m_ptr) {
+            m_info.m_ptr->Release();
+            m_info.m_ptr = NULL;
+        }
+    }
+    if (theApp.GetProfile()) {
+        m_savedDifficulty = theApp.GetProfile()->m_difficulty;
+        theApp.GetProfile()->m_difficulty = 2;
+    }
+    else {
+        m_savedDifficulty = 1;
+    }
+    g_game->Update();
+    g_game->Update();
+}
+d50 push -1 | d52 push 0x4e4dcb | d57 mov eax,fs:[0] | d5d push eax | d5e mov fs:[0],esp | d65 push ecx | d68 mov esi,ecx | d6a call 0x41fbf0 ;CGameModule::Open | d6f mov ecx,[esi+0x4c] | d72 xor ebx,ebx | d75 call 0x44f330 ;CShutterControl::ShowTexts | d7a mov ecx,[esi+0x3c] | d7d mov b[esi+0x1c],bl | d80 cmp ecx,ebx | d82 mov b[esi+0x19],bl | d85 je 0x42cd9b | d87 mov eax,[ecx] | d89 call [eax+4] | d8c mov ecx,[esi+0x3c] | d8f cmp ecx,ebx | d91 je 0x42cd9b | d93 call 0x404530 ;MEReferencable::ReleaseCount | d98 mov [esi+0x3c],ebx | d9c push 0xcc | da1 call 0x4d75ac ;??2@YAPAXI@Z | da6 add esp,4 | da9 mov [esp+0xc],eax | dad cmp eax,ebx | daf mov [esp+0x18],ebx | db3 je 0x42cdc0 | db5 mov ecx,eax | db7 call 0x43f2d0 ;CDirectorCamera::CDirectorCamera | dbc mov edi,eax | dbe jmp 0x42cdc2 | dc0 xor edi,edi | dc2 mov ecx,[esi+0x3c] | dc5 mov [esp+0x18],0xffffffff | dcd cmp ecx,edi | dcf je 0x42cde7 | dd1 cmp ecx,ebx | dd3 je 0x42cddd | dd5 call 0x404530 ;MEReferencable::ReleaseCount | dda mov [esi+0x3c],ebx | ddd cmp edi,ebx | ddf mov [esi+0x3c],edi | de2 je 0x42cde7 | de4 inc [edi+4] | de7 mov ecx,[esi+0x3c] | dea push ecx | deb mov ecx,[0x522fa4] | df1 call 0x47d600 ;MEContainerControl::AddChild | df6 mov ecx,[esi+0x34] | dfa cmp ecx,ebx | dfc je 0x42ce20 | dfe mov edx,[ecx] | e00 call [edx+4] | e03 mov ecx,[esi+0x34] | e06 cmp ecx,ebx | e08 je 0x42ce20 | e0a mov eax,[ecx+4] | e0d dec eax | e0e mov [ecx+4],eax | e11 jne 0x42ce1d | e13 cmp ecx,ebx | e15 je 0x42ce1d | e17 mov eax,[ecx] | e19 push 1 | e1b call [eax] | e1d mov [esi+0x34],ebx | e20 mov ecx,0x51feb0 | e25 call 0x405cc0 ;CGrachtenApp::GetProfile | e2a test eax,eax | e2c je 0x42ce51 | e2e mov ecx,0x51feb0 | e33 call 0x405cc0 ;CGrachtenApp::GetProfile | e38 mov ecx,[eax+8] | e3b mov [esi+0x60],ecx | e3e mov ecx,0x51feb0 | e43 call 0x405cc0 ;CGrachtenApp::GetProfile | e48 mov [eax+8],2 | e4f jmp 0x42ce58 | e51 mov [esi+0x60],1 | e58 mov ecx,[0x5230c0] | e5e call 0x481610 ;CGame::Update | e63 mov ecx,[0x5230c0] | e69 call 0x481610 ;CGame::Update | e6e mov ecx,[esp+0xc] | e74 mov fs:[0],ecx | e7b add esp,0x10 | e7e ret  | 
+
+#### 45 0x00497f30 212 bytes engine/meplane.cpp:18
+MEVector3 MEPlane::GetPoint() const
+{
+
+    return fabs(m_normal.m_x) > fabs(m_normal.m_y)
+        ? (fabs(m_normal.m_x) > fabs(m_normal.m_z) ? MEVector3(m_distance / m_normal.m_x, 0.0f, 0.0f)
+                                                   : MEVector3(0.0f, 0.0f, m_distance / m_normal.m_z))
+        : (fabs(m_normal.m_y) > fabs(m_normal.m_z) ? MEVector3(0.0f, m_distance / m_normal.m_y, 0.0f)
+                                                   : MEVector3(0.0f, 0.0f, m_distance / m_normal.m_z));
+}
+f30 sub esp,0xc | f33 fld [ecx] | f35 fabs  | f37 fld [ecx+4] | f3a fabs  | f3c fstp qword ptr [esp] | f40 fcom qword ptr [esp] | f44 fnstsw ax | f46 test ah,0x41 | f49 jne 0x497f9a | f4b fld [ecx+8] | f4e fabs  | f50 fxch st(1) | f52 fcompp  | f54 fnstsw ax | f56 test ah,0x41 | f59 jne 0x497f7a | f5b fld [ecx+0xc] | f5e fdiv [ecx] | f60 mov [esp+4],0 | f68 mov [esp+8],0 | f70 lea ecx,[esp] | f74 fstp [esp] | f78 jmp 0x497fea | f7a fld [ecx+0xc] | f7d fdiv [ecx+8] | f80 mov [esp],0 | f88 mov [esp+4],0 | f90 lea ecx,[esp] | f94 fstp [esp+8] | f98 jmp 0x497fea | f9a fstp st(0) | f9c fld [ecx+8] | f9f fabs  | fa1 fcomp qword ptr [esp] | fa5 fnstsw ax | fa7 test ah,1 | faa je 0x497fcc | fac fld [ecx+0xc] | faf fdiv [ecx+4] | fb2 mov [esp],0 | fba mov [esp+8],0 | fc2 lea ecx,[esp] | fc6 fstp [esp+4] | fca jmp 0x497fea | fcc fld [ecx+0xc] | fcf fdiv [ecx+8] | fd2 mov [esp],0 | fda mov [esp+4],0 | fe2 lea ecx,[esp] | fe6 fstp [esp+8] | fea mov eax,[esp+0x10] | fee mov edx,[ecx] | ff0 mov [eax],edx | ff2 mov edx,[ecx+4] | ff5 mov ecx,[ecx+8] | ff8 mov [eax+4],edx | ffb mov [eax+8],ecx | ffe add esp,0xc | 1 ret 4 | 
+
+#### 46 0x0043e290 245 bytes game/iffids/ids_0043adc0.cpp:790
+inline void WriteNodeLink(MEIFFOStream& p_writer, CCanalBoundsNode* p_node)
+{
+    MEIFFWriteChunk link(p_writer, g_idLINK, true);
+    bool written = p_writer.IsLinked(p_node);
+    unsigned long id = p_writer.GetLinkId(p_node);
+    MEIFFWriteChunk lkid(p_writer, g_idLKID, false);
+    WriteIffInt(p_writer, id);
+    lkid.End();
+    if (p_node && !written) {
+        WriteNodePlane(p_writer, p_node);
+    }
+    link.End();
+}
+290 sub esp,0xa0 | 296 lea ecx,[esp+0x78] | 29d mov esi,[esp+0xb0] | 2a5 push 1 | 2a7 push 0x520f4c | 2ad call 0x465c10 ;MEIFFWriteChunk::MEIFFWriteChunk | 2b2 mov edi,[esp+0xb8] | 2b9 mov ecx,esi | 2bc call 0x465700 ;MEIFFOStream::IsLinked | 2c2 mov ecx,esi | 2c4 mov bl,al | 2c6 call 0x465760 ;MEIFFOStream::GetLinkId | 2cb push 0 | 2cd push 0x520f48 | 2d3 lea ecx,[esp+0x6c] | 2d7 mov ebp,eax | 2d9 call 0x465c10 ;MEIFFWriteChunk::MEIFFWriteChunk | 2e0 call 0x466750 ;WriteIffInt | 2e5 add esp,8 | 2e8 lea ecx,[esp+0x60] | 2ec call 0x465d80 ;MEIFFWriteChunk::End | 2f1 test edi,edi | 2f3 je 0x43e36e | 2f5 test bl,bl | 2f7 jne 0x43e36e | 2f9 push 1 | 2fb push 0x520fcc | 301 lea ecx,[esp+0x44] | 305 call 0x465c10 ;MEIFFWriteChunk::MEIFFWriteChunk | 30a push 0 | 30c push 0x521118 | 312 lea ecx,[esp+0x1c] | 316 call 0x465c10 ;MEIFFWriteChunk::MEIFFWriteChunk | 31b mov eax,[edi] | 31d push eax | 31f call 0x4667d0 ;WriteIffFloat | 324 mov ecx,[edi+4] | 327 push ecx | 329 call 0x4667d0 ;WriteIffFloat | 32e mov edx,[edi+8] | 331 push edx | 333 call 0x4667d0 ;WriteIffFloat | 338 mov eax,[edi+0xc] | 33b push eax | 33d call 0x4667d0 ;WriteIffFloat | 342 add esp,0x20 | 345 lea ecx,[esp+0x10] | 349 call 0x465d80 ;MEIFFWriteChunk::End | 34e mov ecx,[edi+0x10] | 351 push ecx | 353 call 0x43e290 ;WriteNodeLink | 358 mov edx,[edi+0x14] | 35b push edx | 35d call 0x43e290 ;WriteNodeLink | 362 add esp,0x10 | 365 lea ecx,[esp+0x38] | 369 call 0x465d80 ;MEIFFWriteChunk::End | 36e lea ecx,[esp+0x88] | 375 call 0x465d80 ;MEIFFWriteChunk::End | 37e add esp,0xa0 | 384 ret  | 
+
+#### 47 0x00480b20 248 bytes engine/meboundingbox.cpp:48
+void MEBoundingBox::Update()
+{
+    UpdateSphere();
+}
+b20 fld [ecx] | b22 fcomp [ecx+4] | b25 sub esp,0xc | b28 fnstsw ax | b2a test ah,0x41 | b2d je 0x480bde | b33 fld [ecx+8] | b36 fcomp [ecx+0xc] | b39 fnstsw ax | b3b test ah,0x41 | b3e je 0x480bde | b44 fld [ecx+0x10] | b47 fcomp [ecx+0x14] | b4a fnstsw ax | b4c test ah,0x41 | b4f je 0x480bde | b55 fld [ecx] | b57 fadd [ecx+4] | b5a lea eax,[ecx+0x18] | b5e mov edx,eax | b60 fmul [0x4ecb84] ;0.5 | b66 fstp [esp+4] | b6a fld [ecx+0xc] | b6d fadd [ecx+8] | b70 mov esi,[esp+4] | b74 mov [edx],esi | b76 fmul [0x4ecb84] ;0.5 | b7c fstp [esp+8] | b80 fld [ecx+0x14] | b83 fadd [ecx+0x10] | b86 mov esi,[esp+8] | b8a mov [edx+4],esi | b8d fmul [0x4ecb84] ;0.5 | b93 fstp [esp+0xc] | b97 fld [ecx] | b99 fld [ecx+8] | b9c mov esi,[esp+0xc] | ba0 fstp [esp+8] | ba4 fld [ecx+0x10] | ba7 fstp [esp+0xc] | bab mov [edx+8],esi | baf fsub [eax] | bb1 fld [esp+4] | bb5 fsub [eax+4] | bb8 fld [esp+8] | bbc fsub [eax+8] | bbf fld st(0) | bc1 fmul st(1) | bc3 fld st(2) | bc5 fmul st(3) | bc7 faddp st(1) | bc9 fld st(3) | bcb fmul st(4) | bcd faddp st(1) | bcf fsqrt  | bd1 fstp st(3) | bd3 fstp st(0) | bd5 fstp st(0) | bd7 fstp [ecx+0x24] | bda add esp,0xc | bdd ret  | bde mov [esp],0 | be6 mov edx,[esp] | bea lea eax,[ecx+0x18] | bed mov [esp+4],0 | bf5 mov [esp+8],0 | bfd mov [ecx+0x24],0 | c04 mov [eax],edx | c06 mov edx,[esp+4] | c0a mov [eax+4],edx | c0d mov edx,[esp+8] | c11 mov [eax+8],edx | c14 add esp,0xc | c17 ret  | 
+
+#### 48 0x00421880 440 bytes game/racemodule.cpp:75
+void CRaceModule::Open()
+{
+    m_countdownSound = g_audioManager->GetStereoSource("Media\\Countdown.wav", NULL, false);
+    m_goSound = g_audioManager->GetStereoSource("Media\\Go!.wav", NULL, false);
+    m_waypointSound = g_audioManager->GetStereoSource("Media\\Waypoint.wav", NULL, false);
+    m_lapSound = g_audioManager->GetStereoSource("Media\\Lap.wav", NULL, false);
+    CGameModule::Open();
+
+    m_middleText = new METextControl(
+        0.5f,
+        0.25f,
+        0.04f,
+        0.05f,
+        0.006f,
+        "",
+        g_colorWhite,
+        "Media\\textures\\Font_Shadow.bmp",
+        true,
+        true,
+        1
+    );
+    m_middleTextTime = 0;
+    g_world->AddChild(m_middleText);
+
+    if (theApp.GetProfile() && !theApp.GetProfile()->KnowsHelp("PickUp")) {
+        m_explainsPickUps = true;
+    }
+    else {
+        m_explainsPickUps = false;
+    }
+    m_hadPickUp = false;
+    m_lastPickUp = 5;
+}
+880 push -1 | 882 push 0x4e41e3 | 887 mov eax,fs:[0] | 88d push eax | 88e mov fs:[0],esp | 895 sub esp,8 | 89a xor ebx,ebx | 89d mov esi,ecx | 8a0 mov ecx,[0x522ae8] | 8a7 push 0x50cf24 ;'Media\\Countdown.wav' | 8ac call 0x473fe0 ;MEAudioManager::GetStereoSource | 8b2 mov [esi+0x70],eax | 8b5 mov ecx,[0x522ae8] | 8bc push 0x50cf14 ;'Media\\Go!.wav' | 8c1 call 0x473fe0 ;MEAudioManager::GetStereoSource | 8c7 mov [esi+0x74],eax | 8ca mov ecx,[0x522ae8] | 8d1 push 0x50cf00 ;'Media\\Waypoint.wav' | 8d6 call 0x473fe0 ;MEAudioManager::GetStereoSource | 8dc mov [esi+0x78],eax | 8df mov ecx,[0x522ae8] | 8e6 push 0x50cef0 ;'Media\\Lap.wav' | 8eb call 0x473fe0 ;MEAudioManager::GetStereoSource | 8f0 mov ecx,esi | 8f2 mov [esi+0x7c],eax | 8f5 call 0x41fbf0 ;CGameModule::Open | 8fa push 0x10c | 8ff call 0x4d75ac ;??2@YAPAXI@Z | 904 mov edi,eax | 906 add esp,4 | 909 mov [esp+0xc],edi | 90d cmp edi,ebx | 90f mov [esp+0x1c],ebx | 913 je 0x42195b | 915 mov eax,[0x523314] | 91a push 1 | 91c push 1 | 91e push 1 | 920 push 0x50c594 ;'Media\\textures\\Font_Shadow.bmp' | 925 push eax | 926 push ecx | 927 mov ecx,esp | 929 mov [esp+0x28],esp | 92d push 0x520028 | 932 call 0x4d711d ;??0CString@@QAE@PBD@Z | 937 push 0x3bc49ba6 | 93c push 0x3d4ccccd | 941 push 0x3d23d70a | 946 push 0x3e800000 | 94b push 0x3f000000 | 950 mov ecx,edi | 952 call 0x48c130 ;METextControl::METextControl | 957 mov edi,eax | 959 jmp 0x42195d | 95b xor edi,edi | 95d mov ecx,[esi+0x80] | 963 mov [esp+0x1c],0xffffffff | 96b cmp ecx,edi | 96d je 0x421999 | 96f cmp ecx,ebx | 971 je 0x42198c | 973 mov eax,[ecx+4] | 976 dec eax | 977 mov [ecx+4],eax | 97a jne 0x421986 | 97c cmp ecx,ebx | 97e je 0x421986 | 980 mov edx,[ecx] | 982 push 1 | 984 call [edx] | 986 mov [esi+0x80],ebx | 98c cmp edi,ebx | 98e mov [esi+0x80],edi | 994 je 0x421999 | 996 inc [edi+4] | 999 mov eax,[esi+0x80] | 99f mov [esi+0x84],ebx | 9a5 mov ecx,[0x522fa4] | 9ab push eax | 9ac call 0x47d600 ;MEContainerControl::AddChild | 9b1 mov ecx,0x51feb0 | 9b6 call 0x405cc0 ;CGrachtenApp::GetProfile | 9bb test eax,eax | 9bd je 0x421a0e | 9bf push 0x50cee8 ;'PickUp' | 9c4 lea ecx,[esp+0x10] | 9c8 call 0x4d711d ;??0CString@@QAE@PBD@Z | 9cd lea eax,[esp+0xc] | 9d1 mov ecx,0x51feb0 | 9d6 push eax | 9d7 mov [esp+0x20],1 | 9df call 0x405cc0 ;CGrachtenApp::GetProfile | 9e4 mov ecx,eax | 9e6 call 0x40d5f0 ;CProfile::KnowsHelp | 9eb test al,al | 9ed lea ecx,[esp+0xc] | 9f1 mov [esp+0x1c],0xffffffff | 9f9 sete bl | 9fc call 0x4d70af ;??1CString@@QAE@XZ | a01 test bl,bl | a03 je 0x421a0e | a05 mov b[esi+0x88],1 | a0c jmp 0x421a15 | a0e mov b[esi+0x88],0 | a15 mov ecx,[esp+0x14] | a19 mov b[esi+0x89],0 | a20 mov [esi+0x8c],5 | a2c mov fs:[0],ecx | a34 add esp,0x14 | a37 ret  | 
+
+#### 49 0x0044f140 333 bytes game/shuttercontrol.cpp:135
+CShutterControl::~CShutterControl()
+{
+    if (m_upSound) {
+        m_upSound->Release(false);
+        m_upSound = NULL;
+    }
+    if (m_downSound) {
+        m_downSound->Release(false);
+        m_downSound = NULL;
+    }
+}
+140 push -1 | 142 push 0x4e6470 | 147 mov eax,fs:[0] | 14d push eax | 14e mov fs:[0],esp | 155 push ecx | 159 mov esi,ecx | 15c mov [esp+0x10],esi | 160 mov [esi],0x4ed954 | 166 mov ecx,[esi+0xcc] | 16c xor ebx,ebx | 16e cmp ecx,ebx | 170 mov [esp+0x1c],4 | 178 je 0x44f186 | 17b call 0x4746b0 ;MEAudioSource::Release | 180 mov [esi+0xcc],ebx | 186 mov ecx,[esi+0xd0] | 18c cmp ecx,ebx | 18e je 0x44f19c | 191 call 0x4746b0 ;MEAudioSource::Release | 196 mov [esi+0xd0],ebx | 19c mov ecx,[esi+0xc8] | 1a2 mov b[esp+0x1c],3 | 1a7 cmp ecx,ebx | 1a9 je 0x44f1c4 | 1ab mov eax,[ecx+4] | 1ae dec eax | 1af mov [ecx+4],eax | 1b2 jne 0x44f1be | 1b4 cmp ecx,ebx | 1b6 je 0x44f1be | 1b8 mov eax,[ecx] | 1ba push 1 | 1bc call [eax] | 1be mov [esi+0xc8],ebx | 1c4 mov ecx,[esi+0xc4] | 1ca mov b[esp+0x1c],2 | 1cf cmp ecx,ebx | 1d1 je 0x44f1ec | 1d3 mov eax,[ecx+4] | 1d6 dec eax | 1d7 mov [ecx+4],eax | 1da jne 0x44f1e6 | 1dc cmp ecx,ebx | 1de je 0x44f1e6 | 1e0 mov edx,[ecx] | 1e2 push 1 | 1e4 call [edx] | 1e6 mov [esi+0xc4],ebx | 1ec mov ecx,[esi+0xc0] | 1f2 mov b[esp+0x1c],1 | 1f7 cmp ecx,ebx | 1f9 je 0x44f214 | 1fb mov eax,[ecx+4] | 1fe dec eax | 1ff mov [ecx+4],eax | 202 jne 0x44f20e | 204 cmp ecx,ebx | 206 je 0x44f20e | 208 mov eax,[ecx] | 20a push 1 | 20c call [eax] | 20e mov [esi+0xc0],ebx | 214 mov ebp,[esi+0xb8] | 21a mov edi,[esi+0xb4] | 220 cmp edi,ebp | 222 mov b[esp+0x1c],bl | 226 je 0x44f24a | 228 mov ecx,[edi] | 22a cmp ecx,ebx | 22c je 0x44f243 | 22e mov eax,[ecx+4] | 231 dec eax | 232 mov [ecx+4],eax | 235 jne 0x44f241 | 237 cmp ecx,ebx | 239 je 0x44f241 | 23b mov edx,[ecx] | 23d push 1 | 23f call [edx] | 241 mov [edi],ebx | 243 add edi,4 | 246 cmp edi,ebp | 248 jne 0x44f228 | 24a mov eax,[esi+0xb4] | 250 push eax | 251 call 0x4d75d5 ;??3@YAXPAX@Z | 256 add esp,4 | 259 mov ecx,esi | 25b mov [esi+0xb4],ebx | 261 mov [esi+0xb8],ebx | 267 mov [esi+0xbc],ebx | 26d mov [esp+0x1c],0xffffffff | 275 call 0x47de20 ;MEControl::~MEControl | 27a mov ecx,[esp+0x14] | 282 mov fs:[0],ecx | 289 add esp,0x10 | 28c ret  | 
+
+#### 50 0x0043f700 306 bytes game/directorcamera.cpp:97
+void CDirectorCamera::ChangeCamera()
+{
+    if (m_target == NULL || g_game->m_time - m_targetStart > m_targetDuration) {
+        CObjectEntry* pFirst = g_objectList.m_block.m_first;
+        int count;
+        if (pFirst == NULL) {
+            count = 0;
+        }
+        else {
+            count = g_objectList.m_block.m_last - pFirst;
+        }
+        MEControl* pControl = (MEControl*) pFirst[MERandom(count)].m_boat;
+        SetTarget(pControl);
+    }
+    else {
+        SetTarget(m_target);
+    }
+    int chance = MERandom(100);
+    if (chance < 20 && m_activeCamera != 0) {
+        m_activeCamera = 0;
+        m_chaseCamera->SetDistance(MERandomFloat(g_maxDistance - g_minDistance) + g_minDistance);
+        m_cameraStart = g_game->m_time;
+    }
+    else if (chance < 40 && m_activeCamera != 2) {
+        m_activeCamera = 2;
+        m_cameraStart = g_game->m_time;
+    }
+    else {
+        m_activeCamera = 1;
+        m_cameraStart = g_game->m_time;
+    }
+    m_cameraDuration = MERandom(6000) + 3000;
+}
+701 mov esi,ecx | 704 mov eax,[esi+0xa0] | 70a test eax,eax | 70c je 0x43f733 | 70e mov ecx,[0x5230c0] | 714 mov edi,[esi+0xc4] | 71a mov edx,[ecx+0x10] | 71d mov ecx,[esi+0xc8] | 723 sub edx,edi | 725 cmp edx,ecx | 727 ja 0x43f733 | 729 mov edx,[esi] | 72b push eax | 72c mov ecx,esi | 72e call [edx+0x44] | 731 jmp 0x43f775 | 733 mov edi,[0x51fc84] | 739 test edi,edi | 73b jne 0x43f741 | 73d xor edx,edx | 73f jmp 0x43f75a | 741 mov ecx,[0x51fc88] | 747 mov eax,0x4ec4ec4f | 74c sub ecx,edi | 74e imul ecx | 750 sar edx,4 | 753 mov eax,edx | 755 shr eax,0x1f | 758 add edx,eax | 75a push edx | 75b call 0x46b720 ;MERandom | 760 lea ecx,[eax+eax*2] | 763 add esp,4 | 766 lea edx,[eax+ecx*4] | 769 mov eax,[esi] | 76b mov ecx,esi | 76d mov edi,[edi+edx*4+8] | 772 call [eax+0x44] | 775 push 0x64 | 777 call 0x46b720 ;MERandom | 77c add esp,4 | 77f cmp eax,0x14 | 782 jge 0x43f7d4 | 784 mov ecx,[esi+0xb8] | 78a test ecx,ecx | 78c je 0x43f7d4 | 78e mov [esi+0xb8],0 | 798 mov edi,[esi+0xac] | 79e fld [0x4ed400] ;15 | 7a4 fsub [0x4ed3fc] ;0 | 7aa push ecx | 7ab fstp [esp] | 7ae call 0x46b740 ;MERandomFloat | 7b3 fadd [0x4ed3fc] ;0 | 7b9 mov ecx,edi | 7bb fstp [esp] | 7be call 0x43e630 ;CChaseCamera::SetDistance | 7c3 mov ecx,[0x5230c0] | 7c9 mov edx,[ecx+0x10] | 7cc mov [esi+0xbc],edx | 7d2 jmp 0x43f817 | 7d4 cmp eax,0x28 | 7d7 jge 0x43f7fe | 7d9 mov ecx,[esi+0xb8] | 7df mov eax,2 | 7e4 cmp ecx,eax | 7e6 je 0x43f7fe | 7e8 mov [esi+0xb8],eax | 7ee mov eax,[0x5230c0] | 7f3 mov ecx,[eax+0x10] | 7f6 mov [esi+0xbc],ecx | 7fc jmp 0x43f817 | 7fe mov [esi+0xb8],1 | 808 mov edx,[0x5230c0] | 80e mov eax,[edx+0x10] | 811 mov [esi+0xbc],eax | 817 push 0x1770 | 81c call 0x46b720 ;MERandom | 821 add esp,4 | 824 add eax,0xbb8 | 829 mov [esi+0xc0],eax | 831 ret  | 
+
+#### 51 0x004343d0 356 bytes game/bridgebounds.cpp:226
+bool CBridgeBounds::CollideSpan(CBridgeSpan* p_span, MECollisionTree* p_ray, MEHit* p_hit)
+{
+    if (!p_span->CollideSphere(&p_ray->m_sphere, p_ray->m_children.size() > 0 ? NULL : p_hit)) {
+        return false;
+    }
+    if (p_ray->m_children.empty()) {
+        return true;
+    }
+    if (!p_hit) {
+        for (int i = 0; i < p_ray->m_children.size(); i++) {
+            if (CollideSpan(p_span, &p_ray->m_children[i], NULL)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    bool found = false;
+    MEHit hit;
+    for (int j = 0; j < p_ray->m_children.size(); j++) {
+        if (CollideSpan(p_span, &p_ray->m_children[j], &hit)) {
+            if (!found || hit.m_depth > p_hit->m_depth) {
+                found = true;
+                *p_hit = hit;
+            }
+        }
+    }
+    return found;
+}
+3d0 sub esp,0x28 | 3d5 mov ebp,[esp+0x38] | 3d9 mov [esp+0xc],ecx | 3dd xor ebx,ebx | 3e0 mov ecx,[ebp+0x14] | 3e4 cmp ecx,ebx | 3e6 jne 0x4343ec | 3e8 xor eax,eax | 3ea jmp 0x4343f4 | 3ec mov eax,[ebp+0x18] | 3ef sub eax,ecx | 3f1 sar eax,5 | 3f4 mov esi,[esp+0x44] | 3f8 xor ecx,ecx | 3fa mov edi,[esp+0x3c] | 3fe cmp ecx,eax | 400 sbb edx,edx | 402 mov ecx,edi | 404 not edx | 406 and edx,esi | 408 push edx | 40a call 0x433420 ;CBridgeSpan::CollideSphere | 40f test al,al | 411 jne 0x43441f | 416 xor al,al | 419 add esp,0x28 | 41c ret 0xc | 41f mov eax,[ebp+0x14] | 422 cmp eax,ebx | 424 je 0x434433 | 426 mov ecx,[ebp+0x18] | 429 sub ecx,eax | 42b test ecx,0xffffffe0 | 431 jne 0x43443f | 436 mov al,1 | 439 add esp,0x28 | 43c ret 0xc | 43f cmp esi,ebx | 441 jne 0x434471 | 443 xor esi,esi | 445 mov eax,[ebp+0x14] | 448 test eax,eax | 44a je 0x434413 | 44c mov edx,[ebp+0x18] | 44f sub edx,eax | 451 sar edx,5 | 454 cmp ebx,edx | 456 jae 0x434413 | 458 mov ecx,[esp+0x14] | 45c add eax,esi | 45e push 0 | 460 push eax | 462 call 0x4343d0 ;CBridgeBounds::CollideSpan | 467 test al,al | 469 jne 0x434433 | 46b inc ebx | 46c add esi,0x20 | 46f jmp 0x434445 | 471 mov b[esp+0x40],0 | 476 mov [esp+0x18],0 | 47e mov [esp+0x1c],0 | 486 mov [esp+0x20],0 | 48e mov [esp+0x24],0 | 496 mov [esp+0x28],0 | 49e mov [esp+0x2c],0 | 4a6 mov [esp+0x30],0 | 4ae mov [esp+0x34],ebx | 4b2 mov [esp+0x10],ebx | 4b6 mov eax,[ebp+0x14] | 4b9 test eax,eax | 4bb je 0x434526 | 4bd mov ecx,[ebp+0x18] | 4c0 sub ecx,eax | 4c2 mov eax,[esp+0x10] | 4c6 sar ecx,5 | 4c9 cmp eax,ecx | 4cb jae 0x434526 | 4cd mov eax,[ebp+0x14] | 4d0 mov ecx,[esp+0x14] | 4d4 lea edx,[esp+0x18] | 4d8 add eax,ebx | 4da push edx | 4db push eax | 4dd call 0x4343d0 ;CBridgeBounds::CollideSpan | 4e2 test al,al | 4e4 je 0x434518 | 4e6 mov al,b[esp+0x40] | 4ea test al,al | 4ec je 0x4344fc | 4ee fld [esp+0x30] | 4f2 fcomp [esi+0x18] | 4f5 fnstsw ax | 4f7 test ah,0x41 | 4fa jne 0x434518 | 4fc mov edi,[esp+0x44] | 500 mov ecx,8 | 505 lea esi,[esp+0x18] | 509 mov b[esp+0x40],1 | 50e rep movsd es:[edi],[esi] | 510 mov edi,[esp+0x3c] | 514 mov esi,[esp+0x44] | 518 mov ecx,[esp+0x10] | 51c inc ecx | 51d add ebx,0x20 | 520 mov [esp+0x10],ecx | 524 jmp 0x4344b6 | 526 mov al,b[esp+0x40] | 52e add esp,0x28 | 531 ret 0xc | 
+
+#### 52 0x004622d0 288 bytes game/gameconfig.cpp:28
+void CGameConfig::SetDefaults()
+{
+    bool hardware = false;
+    EnumerateDevices();
+    if (GetFirstDriver() != NULL) {
+        for (DdDeviceData* device = GetFirstDriver()->m_firstDevice; device != NULL; device = device->m_next) {
+            if (device->m_hardware != 0) {
+                hardware = true;
+                break;
+            }
+        }
+    }
+    if (!hardware) {
+        m_display.m_api = 3;
+        m_display.m_width = 320;
+        m_display.m_height = 240;
+    }
+    else {
+        m_display.m_api = 0;
+        m_display.m_width = 640;
+        m_display.m_height = 480;
+    }
+    m_display.m_bitDepth = 16;
+    m_display.m_windowed = false;
+    m_audio.m_driver = 1;
+    m_audio.m_voices = 12;
+    m_audio.m_musicVolume = 1.0f;
+    m_audio.m_effectsVolume = 1.0f;
+    int detail = 0;
+    if (hardware) {
+        switch (MEGetCPUInfo(1)) {
+        case 4:
+        case 12:
+        case 13:
+            detail = MEGetCPUSpeed() < 300 ? 0 : 1;
+            break;
+        case 5:
+        case 6:
+        case 7:
+        case 14:
+        case 15:
+            detail = MEGetCPUSpeed() < 400 ? 1 : 2;
+            break;
+        }
+    }
+    switch (detail) {
+    case 0:
+        m_viewDistance = 0;
+        m_effects = 0;
+        m_sceneryDetail = 0;
+        m_waterDetail = 0;
+        m_textureDetail = 1;
+        break;
+    case 1:
+        m_viewDistance = 1;
+        m_effects = 1;
+        m_sceneryDetail = 1;
+        m_waterDetail = 1;
+        m_textureDetail = 1;
+        break;
+    case 2:
+        m_viewDistance = 2;
+        m_effects = 2;
+        m_sceneryDetail = 2;
+        m_waterDetail = 2;
+        m_textureDetail = 1;
+        break;
+    }
+}
+2d4 mov esi,ecx | 2d6 xor bl,bl | 2d8 call 0x4a1fd0 ;EnumerateDevices | 2dd call 0x4a24b0 ;GetFirstDriver | 2e2 test eax,eax | 2e4 je 0x462309 | 2e6 call 0x4a24b0 ;GetFirstDriver | 2eb mov eax,[eax+0x364] | 2f1 test eax,eax | 2f3 je 0x462309 | 2f5 mov ecx,[eax+0x114] | 2fb test ecx,ecx | 2fd jne 0x46231f | 2ff mov eax,[eax+0x128] | 305 test eax,eax | 307 jne 0x4622f5 | 309 mov [esi],3 | 30f mov [esi+4],0x140 | 316 mov [esi+8],0xf0 | 31d jmp 0x462335 | 31f mov bl,1 | 321 mov [esi],0 | 327 mov [esi+4],0x280 | 32e mov [esi+8],0x1e0 | 335 mov ebp,1 | 33a mov eax,0x3f800000 | 33f xor edi,edi | 341 mov [esi+0xc],0x10 | 348 test bl,bl | 34a mov b[esi+0x10],0 | 34e mov [esi+0x2c],ebp | 351 mov [esi+0x30],0xc | 358 mov [esi+0x34],eax | 35b mov [esi+0x38],eax | 35e je 0x46239e | 361 call 0x472670 ;MEGetCPUInfo | 366 add eax,-4 | 369 add esp,4 | 36c cmp eax,0xb | 36f ja 0x46239e | 371 xor ecx,ecx | 373 mov cl,b[eax+0x4623e4] | 379 jmp [ecx*4+0x4623d8] | 380 call 0x472ed0 ;MEGetCPUSpeed | 385 cmp eax,0x12c | 38a sbb edi,edi | 38c inc edi | 38d jmp 0x46239e | 38f call 0x472ed0 ;MEGetCPUSpeed | 394 cmp eax,0x190 | 399 sbb edi,edi | 39b add edi,2 | 39e xor eax,eax | 3a0 sub edi,eax | 3a2 je 0x4623af | 3a4 dec edi | 3a5 je 0x4623c3 | 3a7 dec edi | 3a8 jne 0x4623be | 3aa mov eax,2 | 3af mov [esi+0x44],eax | 3b2 mov [esi+0x48],eax | 3b5 mov [esi+0x4c],eax | 3b8 mov [esi+0x50],eax | 3bb mov [esi+0x54],ebp | 3c2 ret  | 3c3 mov [esi+0x44],ebp | 3c6 mov [esi+0x48],ebp | 3c9 mov [esi+0x4c],ebp | 3cc mov [esi+0x50],ebp | 3cf mov [esi+0x54],ebp | 3d6 ret  | 3d7 nop  | 3d8 and b[ebx],0x46 | 3db add b[edi-0x61ffb9dd],cl | 3e1 and eax,[esi] | 3e4 add b[ecx],al | 3e6 add [ecx],eax | 3e8 add al,b[edx] | 3ea add al,b[edx] | 3ec add b[eax],al | 3ee add [ecx],eax | 
+
+#### 53 0x004a3d90 522 bytes engine/audio/mea3daudio.cpp:140
+HRESULT MEA3DAudioManager::Init(HWND p_hwnd)
+{
+    HRESULT result = S_OK;
+    try {
+        switch (A3dDetectHardware()) {
+        case 0:
+            MEDebugPrint("A3DAudio::No audio hardware found\n");
+            break;
+        case 1:
+            MEDebugPrint("A3DAudio::A3D audio hardware found\n");
+            break;
+        case 2:
+            MEDebugPrint("A3DAudio::Generic audio hardware found\n");
+            break;
+        }
+
+        result = A3dRegister();
+        if (FAILED(result)) {
+            throw "Failed to register the A3D library";
+        }
+
+        result = CoCreateInstance(CLSID_A3dApi, NULL, CLSCTX_INPROC_SERVER, IID_IA3d5, (void**) &m_device);
+        if (FAILED(result)) {
+            switch (result) {
+            case REGDB_E_CLASSNOTREG:
+                MEDebugPrint("A3DAudio::A specified class is not registered in the registration database\n");
+                break;
+            case CLASS_E_NOAGGREGATION:
+                MEDebugPrint("A3DAudio::This class cannot be created as part of an aggregate\n");
+                break;
+            case E_NOINTERFACE:
+                MEDebugPrint("A3DAudio::The specified class does not implement the requested interface\n");
+                break;
+            }
+            throw "Failed to CoCreate() IID_IA3d5 interface";
+        }
+
+        if (p_hwnd == NULL) {
+            throw "Unable to retrieve the window handle";
+        }
+
+        result = m_device->InitEx(0, 0, 0, p_hwnd, 1);
+        if (FAILED(result)) {
+            throw "Failed to Initialize IID_IA3d5 interface";
+        }
+
+        result = m_device->QueryInterface(IID_IA3dListener, (void**) &m_a3dListener);
+        if (FAILED(result)) {
+            throw "Failed to create listener";
+        }
+
+        DWORD bufferLength = 0;
+        DWORD unk = 0;
+        result = m_device->GetStreamingProperties(&bufferLength, &unk);
+        if (FAILED(result)) {
+            throw "Failed to get streaming properties";
+        }
+        printf("CA3DAudioManager::AudioInit() info - Default streaming buffer length: %d\n", bufferLength);
+
+        result = m_device->SetStreamingProperties(bufferLength, 1);
+        if (FAILED(result)) {
+            MEDebugPrint(
+                "A3DAudio::CA3DAudioManager::AudioInit() warning - Failed to set the streaming properties.  Continuing "
+                "anyways.\n"
+            );
+        }
+    }
+    catch (const char* p_error) {
+        MEDebugPrint("A3DAudio::CA3DAudioManager:AudioInit() error - %s.\n", p_error);
+    }
+
+    if (m_device) {
+        m_device->SetCoordinateSystem(1);
+    }
+    return result;
+}
+d91 mov ebp,esp | d93 push -1 | d95 push 0x4e99c0 | d9a mov eax,fs:[0] | da0 push eax | da1 mov fs:[0],esp | da8 sub esp,0x30 | dae mov ebx,ecx | db0 xor edi,edi | db2 mov [ebp-0x10],esp | db5 mov [ebp-0x38],ebx | db8 mov [ebp-0x14],edi | dbb mov [ebp-4],edi | dbe call 0x4b19c0 ;A3dDetectHardware | dc3 sub eax,edi | dc5 je 0x4a3ddb | dc7 dec eax | dc8 je 0x4a3dd4 | dca dec eax | dcb jne 0x4a3de8 | dcd push 0x5118ec | dd2 jmp 0x4a3de0 | dd4 push 0x5118c8 | dd9 jmp 0x4a3de0 | ddb push 0x5118a4 | de0 call 0x469e30 ;MEDebugPrint | de5 add esp,4 | de8 call 0x4b18e0 ;A3dRegister | ded cmp eax,edi | def mov [ebp-0x14],eax | df2 jge 0x4a3e09 | df4 lea eax,[ebp-0x1c] | df7 push 0x4fff58 | dfc push eax | dfd mov [ebp-0x1c],0x511880 ;'Failed to register the A3D library' | e04 call 0x4b8198 ;__CxxThrowException@8 | e09 lea esi,[ebx+0x38] | e0d push 0x4eed80 | e12 push 1 | e15 push 0x4eed30 | e1a call [0x4ec52c] ;CoCreateInstance | e20 cmp eax,edi | e22 mov [ebp-0x14],eax | e25 jge 0x4a3e6c | e27 cmp eax,0x80004002 | e2c je 0x4a3e4a | e2e cmp eax,0x80040110 | e33 je 0x4a3e43 | e35 cmp eax,0x80040154 | e3a jne 0x4a3e57 | e3c push 0x511834 | e41 jmp 0x4a3e4f | e43 push 0x5117f4 | e48 jmp 0x4a3e4f | e4a push 0x5117a8 | e4f call 0x469e30 ;MEDebugPrint | e54 add esp,4 | e57 lea ecx,[ebp-0x20] | e5a push 0x4fff58 | e5f push ecx | e60 mov [ebp-0x20],0x51177c ;'Failed to CoCreate() IID_IA3d5 interface' | e67 call 0x4b8198 ;__CxxThrowException@8 | e6c mov ecx,[ebp+8] | e6f cmp ecx,edi | e71 jne 0x4a3e88 | e73 lea edx,[ebp-0x24] | e76 push 0x4fff58 | e7b push edx | e7c mov [ebp-0x24],0x511754 ;'Unable to retrieve the window handle' | e83 call 0x4b8198 ;__CxxThrowException@8 | e88 mov eax,[esi] | e8a push 1 | e8c push ecx | e8e mov edx,[eax] | e92 push eax | e93 call [edx+0xa8] | e99 cmp eax,edi | e9b mov [ebp-0x14],eax | e9e jge 0x4a3eb5 | ea0 lea eax,[ebp-0x28] | ea3 push 0x4fff58 | ea8 push eax | ea9 mov [ebp-0x28],0x511728 ;'Failed to Initialize IID_IA3d5 interface' | eb0 call 0x4b8198 ;__CxxThrowException@8 | eb5 mov eax,[esi] | eb7 lea edx,[ebx+0x3c] | eba push edx | ebb push 0x4eedd0 | ec0 mov ecx,[eax] | ec2 push eax | ec3 call [ecx] | ec5 cmp eax,edi | ec7 mov [ebp-0x14],eax | eca jge 0x4a3ee1 | ecc lea eax,[ebp-0x2c] | ecf push 0x4fff58 | ed4 push eax | ed5 mov [ebp-0x2c],0x51170c ;'Failed to create listener' | edc call 0x4b8198 ;__CxxThrowException@8 | ee1 mov eax,[esi] | ee3 lea edx,[ebp-0x30] | ee6 push edx | ee7 lea edx,[ebp-0x18] | eea mov [ebp-0x18],edi | eed mov [ebp-0x30],edi | ef0 mov ecx,[eax] | ef2 push edx | ef3 push eax | ef4 call [ecx+0xb4] | efa cmp eax,edi | efc mov [ebp-0x14],eax | eff jge 0x4a3f16 | f01 lea eax,[ebp-0x34] | f04 push 0x4fff58 | f09 push eax | f0a mov [ebp-0x34],0x5116e8 ;'Failed to get streaming properties' | f11 call 0x4b8198 ;__CxxThrowException@8 | f16 mov ecx,[ebp-0x18] | f19 push ecx | f1a push 0x51169c | f1f call 0x4b9b1e ;_printf | f24 mov esi,[esi] | f26 mov eax,[ebp-0x18] | f29 add esp,8 | f2c mov edx,[esi] | f2e push 1 | f30 push eax | f32 call [edx+0xb8] | f38 mov esi,eax | f3a cmp esi,edi | f3c mov [ebp-0x14],esi | f3f jge 0x4a3f6f | f41 push 0x51162c | f46 call 0x469e30 ;MEDebugPrint | f4b add esp,4 | f4e jmp 0x4a3f6f | f50 mov ecx,[ebp-0x3c] | f53 push ecx | f54 push 0x5115f8 | f59 call 0x469e30 ;MEDebugPrint | f5e add esp,8 | f61 mov eax,0x4a3f67 | f66 ret  | f67 mov ebx,[ebp-0x38] | f6a mov esi,[ebp-0x14] | f6d xor edi,edi | f6f mov eax,[ebx+0x38] | f72 mov [ebp-4],0xffffffff | f79 cmp eax,edi | f7b je 0x4a3f85 | f7d mov edx,[eax] | f7f push 1 | f81 push eax | f82 call [edx+0x5c] | f85 mov ecx,[ebp-0xc] | f88 mov eax,esi | f8c mov fs:[0],ecx | f94 mov esp,ebp | f97 ret 4 | 
+
+#### 54 0x00457c60 1012 bytes game/watercontrol.cpp:1410
+float CWaterControl::GetHeight(const MEVector3& p_position)
+{
+    MEVector3 local = m_worldToGrid.TransformPoint(p_position);
+    int x = local.m_x;
+    int y = local.m_z;
+    if (x >= 0 && x < m_gridSize && y >= 0 && y < m_gridSize) {
+        float fx = local.m_x - x;
+        float fy = local.m_z - y;
+        int left = x / 8 * 8;
+        int top = y / 8 * 8;
+        CWaterNode* tree = m_nodes;
+        CWaterNode* node = tree->Find(m_gridSize, left, top);
+        if (node) {
+            x -= left;
+            y -= top;
+            CWaterBuffer* buffer = BufferOf(node);
+            int phase = RipplePhase(this);
+
+            int height;
+            if (buffer->m_data) {
+                CWaterCells* cells = buffer->m_data;
+                height = Blend(cells->m_cells[GenerationIndex(cells->m_current, 1)][y][x],
+                               cells->m_cells[GenerationIndex(cells->m_current, 0)][y][x], phase);
+            }
+            else {
+                height = 0;
+            }
+
+
+            return ((height * (1.0f - fx)
+                     + Blend(PreviousHeight(buffer, x + 1, y), CurrentHeight(buffer, x + 1, y), phase) * fx) * (1.0f - fy)
+                    + (Blend(PreviousHeight(buffer, x, y + 1), CurrentHeight(buffer, x, y + 1), phase) * (1.0f - fx)
+                       + Blend(PreviousHeight(buffer, x + 1, y + 1), CurrentHeight(buffer, x + 1, y + 1), phase) * fx) * fy)
+                * m_waveHeight * (1.0f / 127.0f);
+        }
+    }
+    return 0.0f;
+}
+c60 sub esp,0x5c | c63 mov eax,[esp+0x60] | c6a mov esi,ecx | c6d lea ecx,[esp+0x60] | c71 push eax | c72 push ecx | c73 lea ecx,[esi+0xf4] | c79 mov [esp+0x1c],esi | c7d call 0x46a300 ;METransform::TransformPoint | c82 fld [esp+0x60] | c86 call 0x4b7ea8 ;__ftol | c8b fld [esp+0x68] | c8f mov ebp,eax | c91 mov [esp+0x70],ebp | c95 call 0x4b7ea8 ;__ftol | c9a mov ebx,eax | c9c test ebp,ebp | c9e mov [esp+0x5c],ebx | ca2 jl 0x458044 | ca8 mov ecx,[esi+0xa0] | cae cmp ebp,ecx | cb0 jge 0x458044 | cb6 test ebx,ebx | cb8 jl 0x458044 | cbe cmp ebx,ecx | cc0 jge 0x458044 | cc6 mov eax,ebp | cc8 cdq  | cc9 fild [esp+0x70] | ccd and edx,7 | cd0 add eax,edx | cd2 fsubr [esp+0x60] | cd6 mov esi,eax | cd8 mov eax,ebx | cda cdq  | cdb fstp [esp+0x10] | cdf fild [esp+0x5c] | ce3 and edx,7 | ce6 add eax,edx | ce8 mov edx,[esp+0x14] | cec fsubr [esp+0x68] | cf0 mov edi,eax | cf2 mov eax,[edx+0x124] | cf8 sar edi,3 | cfb fstp [esp+0x5c] | cff sar esi,3 | d02 shl edi,3 | d05 shl esi,3 | d0a push ecx | d0b mov ecx,eax | d0d call 0x453ed0 ;CWaterNode::Find | d12 test eax,eax | d14 je 0x458044 | d1a sub ebp,esi | d1c sub ebx,edi | d1e cmp word ptr [eax+0x14],0xffff | d24 jne 0x457d2b | d26 mov edi,[eax+0x16] | d29 jmp 0x457d2d | d2b xor edi,edi | d2d mov eax,[0x5230c0] | d32 mov [esp+0x58],0 | d3a mov ecx,[eax+0x10] | d3d mov eax,[esp+0x14] | d41 mov [esp+0x54],ecx | d45 fild qword ptr [esp+0x54] | d49 fmul [0x4ecb90] ;0.001 | d4f fsub [eax+0x15c] | d55 fmul [0x4eda54] ;256 | d5b fdiv [eax+0x160] | d61 call 0x4b7ea8 ;__ftol | d66 mov esi,eax | d68 test esi,esi | d6a mov [esp+0x70],esi | d6e jge 0x457d74 | d70 xor esi,esi | d72 jmp 0x457d81 | d74 cmp esi,0x100 | d7a jle 0x457d85 | d7c mov esi,0x100 | d81 mov [esp+0x70],esi | d85 mov eax,[edi] | d87 test eax,eax | d89 je 0x457dcd | d8b mov esi,[eax+0xc] | d8e mov ecx,ebx | d90 lea edx,[esi*8] | d97 sub ecx,edx | d99 lea edx,[eax+ecx*8+0x50] | d9d movsx ecx,b[edx+ebp] | da1 mov edx,0x100 | da6 sub edx,[esp+0x70] | daa imul ecx,edx | dad lea edx,[ebx+esi*8] | db0 mov esi,[esp+0x70] | db4 lea eax,[eax+edx*8+0x10] | db8 movsx edx,b[eax+ebp] | dbc imul edx,esi | dbf add ecx,edx | dc1 sar ecx,8 | dc4 movsx eax,cl | dc7 mov [esp+0x54],eax | dcb jmp 0x457dd5 | dcd mov [esp+0x54],0 | dd5 lea ecx,[esp+0x18] | dd9 lea edx,[esp+0x1c] | ddd lea eax,[ebp+1] | de0 push ecx | de1 push edx | de2 mov ecx,edi | de4 mov [esp+0x78],eax | de8 mov [esp+0x20],ebx | dec mov [esp+0x24],eax | df0 call 0x4537b0 ;CWaterBuffer::FindBuffer | df5 test eax,eax | df7 je 0x457e20 | df9 mov eax,[eax] | dfb test eax,eax | dfd je 0x457e20 | dff mov ecx,[eax+0xc] | e02 mov edx,[esp+0x18] | e06 lea ecx,[edx+ecx*8] | e09 mov edx,[esp+0x1c] | e0d lea eax,[eax+ecx*8+0x10] | e11 add eax,edx | e13 test eax,eax | e15 je 0x457e20 | e17 movsx edx,b[eax] | e1a mov [esp+0x4c],edx | e1e jmp 0x457e28 | e20 mov [esp+0x4c],0 | e28 mov eax,[esp+0x70] | e2c lea ecx,[esp+0x20] | e30 lea edx,[esp+0x24] | e34 push ecx | e35 push edx | e36 mov ecx,edi | e38 mov [esp+0x28],ebx | e3c mov [esp+0x2c],eax | e40 call 0x4537b0 ;CWaterBuffer::FindBuffer | e45 test eax,eax | e47 je 0x457e72 | e49 mov eax,[eax] | e4b test eax,eax | e4d je 0x457e72 | e4f mov ecx,[eax+0xc] | e52 mov edx,[esp+0x20] | e56 shl ecx,3 | e59 sub edx,ecx | e5b lea eax,[eax+edx*8+0x50] | e5f mov edx,[esp+0x24] | e63 add eax,edx | e65 test eax,eax | e67 je 0x457e72 | e69 movsx eax,b[eax] | e6c mov [esp+0x50],eax | e70 jmp 0x457e7a | e72 mov [esp+0x50],0 | e7a lea ecx,[esp+0x28] | e7e lea edx,[esp+0x2c] | e82 inc ebx | e83 push ecx | e84 push edx | e85 mov ecx,edi | e87 mov [esp+0x30],ebx | e8b mov [esp+0x34],ebp | e8f call 0x4537b0 ;CWaterBuffer::FindBuffer | e94 test eax,eax | e96 je 0x457ebf | e98 mov eax,[eax] | e9a test eax,eax | e9c je 0x457ebf | e9e mov ecx,[eax+0xc] | ea1 mov edx,[esp+0x28] | ea5 lea ecx,[edx+ecx*8] | ea8 mov edx,[esp+0x2c] | eac lea eax,[eax+ecx*8+0x10] | eb0 add eax,edx | eb2 test eax,eax | eb4 je 0x457ebf | eb6 movsx edx,b[eax] | eb9 mov [esp+0x44],edx | ebd jmp 0x457ec7 | ebf mov [esp+0x44],0 | ec7 lea eax,[esp+0x30] | ecb lea ecx,[esp+0x34] | ecf push eax | ed0 push ecx | ed1 mov ecx,edi | ed3 mov [esp+0x38],ebx | ed7 mov [esp+0x3c],ebp | edb call 0x4537b0 ;CWaterBuffer::FindBuffer | ee0 xor ebp,ebp | ee2 cmp eax,ebp | ee4 je 0x457f0f | ee6 mov eax,[eax] | ee8 cmp eax,ebp | eea je 0x457f0f | eec mov edx,[eax+0xc] | eef mov ecx,[esp+0x30] | ef3 shl edx,3 | ef6 sub ecx,edx | ef8 mov edx,[esp+0x34] | efc lea eax,[eax+ecx*8+0x50] | f00 add eax,edx | f02 cmp eax,ebp | f04 je 0x457f0f | f06 movsx edx,b[eax] | f09 mov [esp+0x48],edx | f0d jmp 0x457f13 | f0f mov [esp+0x48],ebp | f13 mov eax,[esp+0x70] | f17 lea ecx,[esp+0x38] | f1b lea edx,[esp+0x3c] | f1f push ecx | f20 push edx | f21 mov ecx,edi | f23 mov [esp+0x40],ebx | f27 mov [esp+0x44],eax | f2b call 0x4537b0 ;CWaterBuffer::FindBuffer | f30 cmp eax,ebp | f32 je 0x457f55 | f34 mov eax,[eax] | f36 cmp eax,ebp | f38 je 0x457f55 | f3a mov ecx,[eax+0xc] | f3d mov edx,[esp+0x38] | f41 lea ecx,[edx+ecx*8] | f44 mov edx,[esp+0x3c] | f48 lea eax,[eax+ecx*8+0x10] | f4c add eax,edx | f4e cmp eax,ebp | f50 je 0x457f55 | f52 movsx ebp,b[eax] | f55 mov edx,[esp+0x70] | f59 lea eax,[esp+0x40] | f5d lea ecx,[esp+0x70] | f61 push eax | f62 push ecx | f63 mov ecx,edi | f65 mov [esp+0x48],ebx | f69 mov [esp+0x78],edx | f6d call 0x4537b0 ;CWaterBuffer::FindBuffer | f72 test eax,eax | f74 je 0x457f9b | f76 mov eax,[eax] | f78 test eax,eax | f7a je 0x457f9b | f7c mov edx,[eax+0xc] | f7f mov ecx,[esp+0x40] | f83 shl edx,3 | f86 sub ecx,edx | f88 mov edx,[esp+0x70] | f8c lea eax,[eax+ecx*8+0x50] | f90 add eax,edx | f92 test eax,eax | f94 je 0x457f9b | f96 movsx ecx,b[eax] | f99 jmp 0x457f9d | f9b xor ecx,ecx | f9d mov edx,[esp+0x44] | fa1 mov eax,0x100 | fa6 sub eax,esi | fa8 imul edx,esi | fab fld [0x4ec560] ;1 | fb1 fsub [esp+0x10] | fb5 mov edi,eax | fb7 imul edi,[esp+0x48] | fbc add edx,edi | fbe mov edi,eax | fc0 sar edx,8 | fc3 imul edi,ecx | fc6 movsx edx,dl | fc9 imul eax,[esp+0x50] | fce mov [esp+0x70],edx | fd2 mov edx,ebp | fd4 imul edx,esi | fd7 fild [esp+0x70] | fdb fmul st(1) | fdd add edx,edi | fe0 sar edx,8 | fe3 movsx ecx,dl | fe6 mov edx,[esp+0x48] | fea mov [esp+0x6c],ecx | fee fild [esp+0x6c] | ff2 imul edx,esi | ff5 fmul [esp+0xc] | ff9 faddp st(1) | ffb add edx,eax | ffd mov ecx,[esp+0x10] | 1 sar edx,8 | 4 movsx eax,dl | 7 fmul [esp+0x58] | b mov [esp+0x6c],eax | 10 fild [esp+0x68] | 16 fmul [esp] | 1a fild [esp+0x44] | 1e fmul st(3) | 20 faddp st(1) | 22 fld [0x4ec560] ;1 | 28 fsub [esp+0x4c] | 2c fmulp st(1) | 2e faddp st(1) | 30 fmul [ecx+0xb0] | 36 fmul [0x4eda4c] ;0.00787402 | 3c fstp st(1) | 3e add esp,0x5c | 41 ret 4 | 44 fld [0x4eca34] ;0 | 4e add esp,0x5c | 51 ret 4 | 
+
+#### 55 0x0047cb00 932 bytes engine/medisplayconfig.cpp:20
+void MEDisplayConfig::CreateAPI(HWND p_hwnd)
+{
+    switch (m_api) {
+    case ME_API_D3D:
+        new MED3D(p_hwnd, m_width, m_height, m_windowed, m_bitDepth, m_device == GUID_NULL ? NULL : &m_device, (GUID*) &IID_IDirect3DTnLHalDevice);
+        break;
+    case ME_API_DX5:
+        new MEDX5(p_hwnd, m_width, m_height, m_windowed, m_bitDepth, m_device == GUID_NULL ? NULL : &m_device);
+        break;
+    case ME_API_OPENGL:
+        new MEOpenGL(p_hwnd, m_width, m_height, m_windowed, m_bitDepth, m_glLibrary);
+        break;
+    case ME_API_GENESIS:
+        new MEGenesis(p_hwnd, m_width, m_height, m_windowed);
+        break;
+    case ME_API_GDI:
+        new MEGDI(p_hwnd);
+        break;
+    }
+
+    if (!g_3dAPI->m_ok) {
+        delete g_3dAPI;
+        g_3dAPI = NULL;
+        m_api = ME_API_D3D;
+        m_width = 640;
+        m_height = 480;
+        m_bitDepth = 16;
+        m_device = GUID_NULL;
+        m_windowed = false;
+        new MED3D(p_hwnd, m_width, m_height, m_windowed, m_bitDepth, m_device == GUID_NULL ? NULL : &m_device, (GUID*) &IID_IDirect3DTnLHalDevice);
+        if (!g_3dAPI->m_ok) {
+            delete g_3dAPI;
+            g_3dAPI = NULL;
+            m_api = ME_API_OPENGL;
+            m_glLibrary = "opengl32.dll";
+            new MEOpenGL(p_hwnd, m_width, m_height, m_windowed, m_bitDepth, m_glLibrary);
+            if (!g_3dAPI->m_ok) {
+                delete g_3dAPI;
+                g_3dAPI = NULL;
+                m_api = ME_API_GENESIS;
+                m_width = 320;
+                m_height = 240;
+                new MEGenesis(p_hwnd, m_width, m_height, m_windowed);
+                if (!g_3dAPI->m_ok) {
+                    return;
+                }
+            }
+        }
+    }
+
+    if (m_no8BitTextures) {
+        g_3dAPI->Disable8BitTextures();
+    }
+    if (m_noMipMapping) {
+        g_3dAPI->m_noMipMapping = true;
+    }
+}
+b00 push -1 | b02 push 0x4e8228 | b07 mov eax,fs:[0] | b0d push eax | b0e mov fs:[0],esp | b15 push ecx | b18 mov ebp,ecx | b1c mov eax,[ebp] | b1f cmp eax,4 | b22 ja 0x47cc9b | b28 jmp [eax*4+0x47ce90] | b2f push 0x5e8 | b34 call 0x4d75ac ;??2@YAPAXI@Z | b39 add esp,4 | b3c mov [esp+0x10],eax | b40 test eax,eax | b42 mov [esp+0x1c],0 | b4a je 0x47cc93 | b50 lea edx,[ebp+0x14] | b53 mov ecx,4 | b58 mov edi,0x4f22a8 | b5d mov esi,edx | b5f xor ebx,ebx | b61 push 0x4ef600 | b66 repe cmpsd [esi],es:[edi] | b68 sete bl | b6b dec ebx | b6c and ebx,edx | b6e mov dl,b[ebp+0x10] | b71 mov ecx,ebx | b73 push ecx | b74 mov ecx,[ebp+0xc] | b77 push ecx | b78 mov ecx,[ebp+8] | b7b push edx | b7c mov edx,[ebp+4] | b7f push ecx | b80 mov ecx,[esp+0x38] | b84 push edx | b85 push ecx | b86 mov ecx,eax | b88 call 0x48fc90 ;MED3D::MED3D | b8d jmp 0x47cc93 | b92 push 0x634 | b97 call 0x4d75ac ;??2@YAPAXI@Z | b9c add esp,4 | b9f mov [esp+0x10],eax | ba3 test eax,eax | ba5 mov [esp+0x1c],1 | bad je 0x47cc93 | bb3 lea edx,[ebp+0x14] | bb6 mov ecx,4 | bbb mov edi,0x4f22a8 | bc0 mov esi,edx | bc2 xor ebx,ebx | bc4 repe cmpsd [esi],es:[edi] | bc6 sete bl | bc9 dec ebx | bca and ebx,edx | bcc mov edx,[ebp+0xc] | bcf mov ecx,ebx | bd1 push ecx | bd2 mov cl,b[ebp+0x10] | bd5 push edx | bd6 mov edx,[ebp+8] | bd9 push ecx | bda mov ecx,[ebp+4] | bdd push edx | bde mov edx,[esp+0x34] | be2 push ecx | be3 push edx | be4 mov ecx,eax | be6 call 0x4a6840 ;MEDX5::MEDX5 | beb jmp 0x47cc93 | bf0 push 0x430 | bf5 call 0x4d75ac ;??2@YAPAXI@Z | bfa add esp,4 | bfd mov [esp+0x10],eax | c01 test eax,eax | c03 mov [esp+0x1c],2 | c0b je 0x47cc93 | c11 mov ecx,[ebp+0x24] | c14 mov dl,b[ebp+0x10] | c17 push ecx | c18 mov ecx,[ebp+0xc] | c1b push ecx | c1c mov ecx,[ebp+8] | c1f push edx | c20 mov edx,[ebp+4] | c23 push ecx | c24 mov ecx,[esp+0x34] | c28 push edx | c29 push ecx | c2a mov ecx,eax | c2c call 0x4a5950 ;MEOpenGL::MEOpenGL | c31 jmp 0x47cc93 | c33 push 0x53c | c38 call 0x4d75ac ;??2@YAPAXI@Z | c3d add esp,4 | c40 mov [esp+0x10],eax | c44 test eax,eax | c46 mov [esp+0x1c],3 | c4e je 0x47cc93 | c50 mov dl,b[ebp+0x10] | c53 mov ecx,[ebp+8] | c56 push edx | c57 mov edx,[ebp+4] | c5a push ecx | c5b mov ecx,[esp+0x2c] | c5f push edx | c60 push ecx | c61 mov ecx,eax | c63 call 0x4a52a0 ;MEGenesis::MEGenesis | c68 jmp 0x47cc93 | c6a push 0x488 | c6f call 0x4d75ac ;??2@YAPAXI@Z | c74 add esp,4 | c77 mov [esp+0x10],eax | c7b test eax,eax | c7d mov [esp+0x1c],4 | c85 je 0x47cc93 | c87 mov edx,[esp+0x24] | c8b mov ecx,eax | c8d push edx | c8e call 0x4a4ad0 ;MEGDI::MEGDI | c93 mov [esp+0x1c],0xffffffff | c9b mov ecx,[0x522e6c] | ca1 mov al,b[ecx+4] | ca4 test al,al | ca6 jne 0x47ce5b | cac test ecx,ecx | cae je 0x47ccb6 | cb0 mov eax,[ecx] | cb2 push 1 | cb4 call [eax] | cb6 lea ebx,[ebp+0x14] | cb9 mov [0x522e6c],0 | cc3 mov [ebp],0 | cca mov [ebp+4],0x280 | cd1 mov [ebp+8],0x1e0 | cd8 mov [ebp+0xc],0x10 | cdf mov edx,[0x4f22a8] | ce5 mov ecx,ebx | ce7 push 0x5e8 | cec mov [ecx],edx | cee mov eax,[0x4f22ac] | cf3 mov [ecx+4],eax | cf6 mov edx,[0x4f22b0] | cfc mov [ecx+8],edx | cff mov eax,[0x4f22b4] | d04 mov b[ebp+0x10],0 | d08 mov [ecx+0xc],eax | d0b call 0x4d75ac ;??2@YAPAXI@Z | d10 add esp,4 | d13 mov [esp+0x10],eax | d17 test eax,eax | d19 mov [esp+0x1c],5 | d21 je 0x47cd5d | d23 mov ecx,4 | d28 mov edi,0x4f22a8 | d2d mov esi,ebx | d2f xor edx,edx | d31 repe cmpsd [esi],es:[edi] | d33 sete dl | d36 dec edx | d37 push 0x4ef600 | d3c and edx,ebx | d3e mov ecx,edx | d40 mov dl,b[ebp+0x10] | d43 push ecx | d44 mov ecx,[ebp+0xc] | d47 push ecx | d48 mov ecx,[ebp+8] | d4b push edx | d4c mov edx,[ebp+4] | d4f push ecx | d50 mov ecx,[esp+0x38] | d54 push edx | d55 push ecx | d56 mov ecx,eax | d58 call 0x48fc90 ;MED3D::MED3D | d5d mov ecx,[0x522e6c] | d63 or edi,0xffffffff | d66 mov [esp+0x1c],edi | d6a mov al,b[ecx+4] | d6d test al,al | d6f jne 0x47ce5b | d75 test ecx,ecx | d77 je 0x47cd7f | d79 mov edx,[ecx] | d7b push 1 | d7d call [edx] | d7f lea esi,[ebp+0x24] | d82 mov [0x522e6c],0 | d8c push 0x50f3c4 ;'opengl32.dll' | d91 mov ecx,esi | d93 mov [ebp],2 | d9a call 0x4d71ec ;??4CString@@QAEABV0@PBD@Z | d9f push 0x430 | da4 call 0x4d75ac ;??2@YAPAXI@Z | da9 add esp,4 | dac mov [esp+0x10],eax | db0 test eax,eax | db2 mov [esp+0x1c],6 | dba je 0x47cddb | dbc mov esi,[esi] | dbe mov ecx,[ebp+0xc] | dc1 mov dl,b[ebp+0x10] | dc5 push ecx | dc6 mov ecx,[ebp+8] | dc9 push edx | dca mov edx,[ebp+4] | dcd push ecx | dce mov ecx,[esp+0x34] | dd2 push edx | dd3 push ecx | dd4 mov ecx,eax | dd6 call 0x4a5950 ;MEOpenGL::MEOpenGL | ddb mov ecx,[0x522e6c] | de1 mov [esp+0x1c],edi | de5 mov al,b[ecx+4] | de8 test al,al | dea jne 0x47ce5b | dec test ecx,ecx | dee je 0x47cdf6 | df0 mov edx,[ecx] | df2 push 1 | df4 call [edx] | df6 mov [0x522e6c],0 | e00 push 0x53c | e05 mov [ebp],3 | e0c mov [ebp+4],0x140 | e13 mov [ebp+8],0xf0 | e1a call 0x4d75ac ;??2@YAPAXI@Z | e1f add esp,4 | e22 mov [esp+0x10],eax | e26 test eax,eax | e28 mov [esp+0x1c],7 | e30 je 0x47ce4a | e32 mov cl,b[ebp+0x10] | e35 mov edx,[ebp+8] | e38 push ecx | e39 mov ecx,[ebp+4] | e3c push edx | e3d mov edx,[esp+0x2c] | e41 push ecx | e42 push edx | e43 mov ecx,eax | e45 call 0x4a52a0 ;MEGenesis::MEGenesis | e4a mov ecx,[0x522e6c] | e50 mov [esp+0x1c],edi | e54 mov al,b[ecx+4] | e57 test al,al | e59 je 0x47ce7b | e5b mov al,b[ebp+0x28] | e5e test al,al | e60 je 0x47ce6d | e62 mov eax,[ecx] | e64 call [eax+0x68] | e67 mov ecx,[0x522e6c] | e6d mov al,b[ebp+0x29] | e70 test al,al | e72 je 0x47ce7b | e74 mov b[ecx+0x3b8],1 | e7b mov ecx,[esp+0x14] | e83 mov fs:[0],ecx | e8a add esp,0x10 | e8d ret 4 | e90 das  | e91 retf  | e92 inc edi | e93 add b[edx-0xfffb835],dl | e99 retf  | e9a inc edi | e9b add b[ebx],dh | e9d int3  | e9e inc edi | e9f add b[edx-0x34],ch | ea2 inc edi | 
+
+#### 56 0x004a6840 744 bytes engine/medx5.cpp:42
+MEDX5::MEDX5(HWND p_hwnd, int p_width, int p_height, bool p_windowed, int p_depth, GUID* p_driver)
+    : ME3DSWAPI(p_hwnd, p_width, p_height, p_windowed, p_depth),
+      m_ddraw(NULL), m_primary(NULL), m_surface(NULL), m_zbuffer(NULL),
+      m_d3d(NULL), m_device(NULL), m_d3dViewport(NULL)
+{
+    memset(&m_rgb8, 0, sizeof(m_rgb8));
+    memset(&m_rgb16, 0, sizeof(m_rgb16));
+    memset(&m_rgba16, 0, sizeof(m_rgba16));
+    memset(&m_rgb32, 0, sizeof(m_rgb32));
+    memset(&m_rgba32, 0, sizeof(m_rgba32));
+    memset(&m_deviceDesc, 0, sizeof(m_deviceDesc));
+
+    MEDebugPrint("DX5: Create width = %d, height = %d, bpp = %d, windowed = %d\n", p_width, p_height, p_depth, p_windowed);
+    if (!CreateDirectDraw(p_driver) || !CreateSurfaces() || !CreateZBuffer() ||
+        !CreateDevice() || !CreateViewport() || !FindTextureFormats()) {
+        ReleaseObjects();
+        MEDebugPrint("DX5: Initialization failed.\n");
+        return;
+    }
+
+    ResetTransforms();
+    SetRenderStates();
+    Initialize();
+    m_ok = true;
+}
+840 push -1 | 842 push 0x4e9cb8 | 847 mov eax,fs:[0] | 84d push eax | 84e mov fs:[0],esp | 855 sub esp,0x70 | 858 mov eax,[esp+0x90] | 85f mov edx,[esp+0x84] | 867 mov ebx,[esp+0x90] | 870 mov esi,ecx | 873 mov ecx,[esp+0x98] | 87a push eax | 87b mov eax,[esp+0x94] | 883 push ecx | 884 push edx | 885 push eax | 886 mov ecx,esi | 888 mov [esp+0x24],esi | 88c call 0x4b1af0 ;ME3DSWAPI::ME3DSWAPI | 891 xor ebp,ebp | 893 mov ecx,8 | 898 xor eax,eax | 89a lea edi,[esi+0x564] | 8a0 mov [esi+0x47c],ebp | 8a6 mov [esi+0x480],ebp | 8ac mov [esi+0x484],ebp | 8b2 mov [esi+0x488],ebp | 8b8 mov [esi+0x48c],ebp | 8be mov [esi+0x490],ebp | 8c4 mov [esi+0x560],ebp | 8ca mov [esi],0x4ef0f4 | 8d0 rep stosd es:[edi],eax | 8d2 mov ecx,8 | 8d7 lea edi,[esi+0x584] | 8dd rep stosd es:[edi],eax | 8df mov ecx,8 | 8e4 lea edi,[esi+0x5a4] | 8ea rep stosd es:[edi],eax | 8ec mov ecx,8 | 8f1 lea edi,[esi+0x5c4] | 8f7 rep stosd es:[edi],eax | 8f9 mov ecx,8 | 8fe lea edi,[esi+0x5e4] | 904 mov edx,[esp+0x98] | 90b and ebx,0xff | 911 rep stosd es:[edi],eax | 913 mov ecx,0x33 | 918 lea edi,[esi+0x494] | 91e rep stosd es:[edi],eax | 920 mov ecx,[esp+0xa0] | 927 mov eax,[esp+0x94] | 92f push ecx | 930 push edx | 931 push eax | 932 push 0x511c24 | 937 mov [esp+0x9c],ebp | 93e call 0x469e30 ;MEDebugPrint | 943 mov ecx,[esp+0xb8] | 94a add esp,0x14 | 94d push ecx | 94e mov ecx,esi | 950 call 0x4a6d10 ;MEDX5::CreateDirectDraw | 955 test al,al | 957 je 0x4a69e2 | 95d mov ecx,esi | 95f call 0x4a7930 ;MEDX5::CreateSurfaces | 964 test al,al | 966 je 0x4a69e2 | 968 mov edx,[esi+0xc] | 96b mov ecx,0x1b | 970 xor eax,eax | 972 lea edi,[esp+0x14] | 976 rep stosd es:[edi],eax | 978 mov eax,[esi+0x10] | 97b mov [esp+0x20],edx | 97f mov [esp+0x1c],eax | 983 mov eax,[esi+0x47c] | 989 lea edi,[esi+0x488] | 990 lea edx,[esp+0x18] | 994 mov [esp+0x18],0x6c | 99c mov [esp+0x1c],0x47 | 9a4 mov [esp+0x80],0x24000 | 9af mov [esp+0x30],0x10 | 9b7 mov ecx,[eax] | 9ba push edx | 9bb push eax | 9bc call [ecx+0x18] | 9bf mov ebx,eax | 9c1 cmp ebx,ebp | 9c3 je 0x4a6a10 | 9c6 call 0x4af0f0 ;MEGetDirectXErrorText | 9cb add esp,4 | 9ce push eax | 9cf push 0x511c0c ;'CreateSurface Z buffer' | 9d5 push 0x511bf0 | 9da call 0x469e30 ;MEDebugPrint | 9df add esp,0x10 | 9e2 mov ecx,esi | 9e4 call 0x4a6c30 ;MEDX5::ReleaseObjects | 9e9 push 0x511bd0 | 9ee call 0x469e30 ;MEDebugPrint | 9f3 add esp,4 | 9f6 mov ecx,[esp+0x80] | 9fd mov eax,esi | a03 mov fs:[0],ecx | a0a add esp,0x7c | a0d ret 0x18 | a10 mov eax,[esi+0x484] | a16 mov edx,[edi] | a18 push edx | a19 push eax | a1a mov ecx,[eax] | a1c call [ecx+0xc] | a1f mov edi,eax | a21 cmp edi,ebp | a23 je 0x4a6a37 | a26 call 0x4af0f0 ;MEGetDirectXErrorText | a2b add esp,4 | a2e push eax | a2f push 0x511bb4 ;'AddAttachedSurface Z buffer' | a35 jmp 0x4a69d5 | a37 mov ecx,esi | a39 call 0x4a6e10 ;MEDX5::CreateDevice | a3e test al,al | a40 je 0x4a69e2 | a42 mov ecx,esi | a44 call 0x4a7860 ;MEDX5::CreateViewport | a49 test al,al | a4b je 0x4a69e2 | a4d mov ecx,esi | a4f call 0x4a7bb0 ;MEDX5::FindTextureFormats | a54 test al,al | a56 je 0x4a69e2 | a58 mov eax,[esi+0x490] | a5e lea edx,[esp+0x14] | a62 mov [esp+0x14],0x3f800000 | a6a mov [esp+0x18],0 | a72 mov [esp+0x1c],0 | a7a mov [esp+0x20],0 | a82 mov [esp+0x24],0 | a8a mov [esp+0x28],0x3f800000 | a92 mov [esp+0x2c],0 | a9a mov [esp+0x30],0 | aa2 mov [esp+0x34],0 | aaa mov [esp+0x38],0 | ab2 mov [esp+0x3c],0x3f800000 | aba mov [esp+0x40],0 | ac2 mov [esp+0x44],0 | aca mov [esp+0x48],0 | ad2 mov [esp+0x4c],0 | ada mov [esp+0x50],0x3f800000 | ae2 mov ecx,[eax] | ae4 push edx | ae5 push 2 | ae7 push eax | ae8 call [ecx+0x68] | aeb mov eax,[esi+0x490] | af1 lea edx,[esp+0x14] | af5 push edx | af6 push 1 | af8 mov ecx,[eax] | afa push eax | afb call [ecx+0x68] | afe mov eax,[esi+0x490] | b04 lea edx,[esp+0x14] | b08 push edx | b09 push 3 | b0b mov ecx,[eax] | b0d push eax | b0e call [ecx+0x68] | b11 mov ecx,esi | b13 call 0x4a7ff0 ;MEDX5::SetRenderStates | b18 mov ecx,esi | b1a call 0x478f30 ;ME3DAPI::Initialize | b1f mov b[esi+4],1 | b23 jmp 0x4a69f6 | 
+
+#### 57 0x00440b90 997 bytes game/fixedcamera.cpp:124
+void CFixedCamera::SetTarget(MEControl* p_target)
+{
+    ((CRefHolder*) &m_target)->SetRef(p_target);
+    if (!m_target) {
+        return;
+    }
+
+
+    CCameraVector back = Negated(AxisZOf(m_target->m_matrix));
+    back.m_y = 0.0f;
+    if (IsTiny(back)) {
+        back = MEVector3(0.0f, 0.0f, 1.0f);
+    }
+    else {
+        NormalizeView(back);
+    }
+
+    MEVector3 target = m_target->m_matrix.GetPosition();
+    target.m_y = g_minHeight;
+    MEVector3 direction =
+        METransform(MEVector3(MERandomFloat(g_maxSideAngle * 2) - g_maxSideAngle, 0.0f, 0.0f), MEVector3(0.0f, 0.0f, 0.0f))
+            .TransformPoint(back);
+    float distance = MERandomFloat(g_maxDistance - g_minDistance) + g_minDistance;
+    float height = MERandomFloat(g_maxHeight - g_minHeight) + g_minHeight;
+    MEVector3 eye = distance * direction + target;
+    eye.m_y = height;
+
+    CCameraHit hit;
+    if (GetCanalBounds()->IntersectsLine(target, eye, (MEHit*) &hit, NULL)) {
+        eye = hit.m_point;
+    }
+    if (GetBridgeBounds()->IntersectsLine(target, eye, (MEHit*) &hit, NULL)) {
+        eye = hit.m_point;
+    }
+
+
+    distance = Difference(target, eye).Length();
+    if (distance < g_nearest) {
+        distance = g_nearest;
+    }
+    eye = Sum((distance - g_nearest) / distance * Difference(eye, target), target);
+
+    METransform matrix = m_matrix;
+    matrix.SetPosition(eye);
+    m_matrix = matrix;
+    m_justPlaced = true;
+    Update();
+}
+b90 mov eax,[esp+4] | b94 sub esp,0xdc | b9b mov ebx,ecx | b9e push eax | b9f lea esi,[ebx+0xa0] | ba5 mov ecx,esi | ba7 call 0x441410 ;CRefHolder::SetRef | bac mov eax,[esi] | bae test eax,eax | bb0 je 0x440f6a | bb6 mov ecx,[eax+0x8c] | bbc mov edx,[eax+0x7c] | bbf mov eax,[eax+0x6c] | bc2 push ecx | bc3 push edx | bc4 push eax | bc5 lea ecx,[esp+0x14] | bc9 call 0x413490 ;CThreeDwords::CThreeDwords | bce fld [esp+0x10] | bd2 push ecx | bd3 fchs  | bd5 fstp [esp] | bd8 fld [esp+0x10] | bdc push ecx | bdd fchs  | bdf fstp [esp] | be2 fld [esp+0x10] | be6 push ecx | be7 lea ecx,[esp+0x3c] | beb fchs  | bed fstp [esp] | bf0 call 0x413490 ;CThreeDwords::CThreeDwords | bf5 lea ecx,[esp+0x30] | bf9 mov [esp+0x34],0 | c01 call 0x423230 ;LengthSquared | c06 fstp [esp+0x14] | c0a mov ecx,[esp+0x14] | c0e shr ecx,0x17 | c11 and ecx,0xff | c17 sub ecx,0x7f | c1a cmp ecx,-0xf | c1d jg 0x440c51 | c1f mov [esp+8],0 | c27 mov edx,[esp+8] | c2b mov [esp+0xc],0 | c33 mov eax,[esp+0xc] | c37 mov [esp+0x10],0x3f800000 | c3f mov ecx,[esp+0x10] | c43 mov [esp+0x30],edx | c47 mov [esp+0x34],eax | c4b mov [esp+0x38],ecx | c4f jmp 0x440c82 | c51 lea ecx,[esp+0x30] | c55 call 0x423230 ;LengthSquared | c5a fsqrt  | c5c fdivr [0x4ec560] ;1 | c62 fld [esp+0x30] | c66 fmul st(1) | c68 fstp [esp+0x30] | c6c fld st(0) | c6e fmul [esp+0x34] | c72 fstp [esp+0x34] | c76 fld [esp+0x38] | c7a fmul st(1) | c7c fstp [esp+0x38] | c80 fstp st(0) | c82 mov eax,[esi] | c84 mov edx,[0x4ed4ec] | c8a add eax,0x64 | c8d push ecx | c8e mov [esp+0xc],0 | c96 mov [esp+0x10],0 | c9e fld [eax+0x2c] | ca1 fld [eax+0xc] | ca4 fstp [esp+0x28] | ca8 mov [esp+0x2c],edx | cac mov [esp+0x14],0 | cb4 fstp [esp+0x30] | cb8 fld [0x52139c] ;0 | cbe fadd st(0),st(0) | cc0 fstp [esp] | cc3 call 0x46b740 ;MERandomFloat | cc8 fsub [0x52139c] ;0 | cce add esp,4 | cd1 lea eax,[esp+0x30] | cd5 lea ecx,[esp+0x78] | cd9 lea edx,[esp+8] | cdd push eax | cde push ecx | cdf lea eax,[esp+0x44] | ce3 push edx | ce4 fstp [esp+0x48] | ce8 push eax | ce9 lea ecx,[esp+0xc4] | cf0 mov [esp+0x50],0 | cf8 mov [esp+0x54],0 | d00 call 0x46a140 ;METransform::METransform | d05 mov ecx,eax | d07 call 0x46a300 ;METransform::TransformPoint | d0c fld [0x4ed4f8] ;50 | d12 fsub [0x4ed4f4] ;10 | d18 push ecx | d19 fstp [esp] | d1c call 0x46b740 ;MERandomFloat | d21 fadd [0x4ed4f4] ;10 | d27 fstp [esp+0x18] | d2b fld [0x4ed4f0] ;10 | d31 fsub [0x4ed4ec] ;3 | d37 fstp [esp] | d3a call 0x46b740 ;MERandomFloat | d3f fadd [0x4ed4ec] ;3 | d45 mov ecx,[esp+0x18] | d49 add esp,4 | d4c lea edx,[esp+0x3c] | d50 push ecx | d51 push edx | d52 fstp [esp+0x50] | d56 lea ecx,[esp+0x80] | d5d call 0x41f070 ;MEVector3 operator*(float p_scale) const | d62 fld [esp+0x3c] | d66 fadd [esp+0x24] | d6a mov eax,[esp+0x48] | d6e lea ecx,[esp+0x58] | d72 mov [esp+0x1c],eax | d76 mov [esp+0x4c],0 | d7e fstp [esp+0x18] | d82 fld [esp+0x44] | d86 fadd [esp+0x2c] | d8a mov [esp+0x50],0 | d92 mov [esp+0x54],0 | d9a fstp [esp+0x20] | d9e call 0x404520 ;CThreeDwords::CThreeDwords | da3 mov ecx,[0x51fc78] | da9 lea eax,[esp+0x4c] | dad push 0 | daf mov [esp+0x68],0 | db7 mov [esp+0x6c],0 | dbf mov ecx,[ecx+0x10] | dc2 push eax | dc3 lea eax,[esp+0x20] | dc7 mov edx,[ecx] | dc9 push eax | dca lea eax,[esp+0x30] | dce push eax | dcf call [edx+0x2c] | dd2 test al,al | dd4 je 0x440dee | dd6 mov ecx,[esp+0x4c] | dda mov edx,[esp+0x50] | dde mov eax,[esp+0x54] | de2 mov [esp+0x18],ecx | de6 mov [esp+0x1c],edx | dea mov [esp+0x20],eax | dee mov ecx,[0x51fc78] | df4 lea eax,[esp+0x4c] | df8 push 0 | dfa push eax | dfb mov ecx,[ecx+0x18] | dfe lea eax,[esp+0x20] | e02 push eax | e03 lea eax,[esp+0x30] | e07 mov edx,[ecx] | e09 push eax | e0a call [edx+0x2c] | e0d test al,al | e0f je 0x440e29 | e11 mov ecx,[esp+0x4c] | e15 mov edx,[esp+0x50] | e19 mov eax,[esp+0x54] | e1d mov [esp+0x18],ecx | e21 mov [esp+0x1c],edx | e25 mov [esp+0x20],eax | e29 fld [esp+0x2c] | e2d fsub [esp+0x20] | e31 push ecx | e32 fstp [esp] | e35 fld [esp+0x2c] | e39 fsub [esp+0x20] | e3d push ecx | e3e fstp [esp] | e41 fld [esp+0x2c] | e45 fsub [esp+0x20] | e49 push ecx | e4a lea ecx,[esp+0x14] | e4e fstp [esp] | e51 call 0x413490 ;CThreeDwords::CThreeDwords | e56 fld [esp+0x10] | e5a fmul [esp+0x10] | e5e fld [esp+0xc] | e62 fmul [esp+0xc] | e66 faddp st(1) | e68 fld [esp+8] | e6c fmul [esp+8] | e70 faddp st(1) | e72 fsqrt  | e74 fst [esp+0x14] | e78 fcomp [0x4ed500] ;2 | e7e fnstsw ax | e80 test ah,1 | e83 je 0x440e8f | e85 mov ecx,[0x4ed500] | e8b mov [esp+0x14],ecx | e8f fld [esp+0x20] | e93 fsub [esp+0x2c] | e99 push ecx | e9a fstp [esp] | e9d fld [esp+0x28] | ea1 fsub [esp+0x34] | ea5 push ecx | ea6 fstp [esp] | ea9 fld [esp+0x28] | ead fsub [esp+0x34] | eb1 push ecx | eb2 lea ecx,[esp+0x80] | eb9 fstp [esp] | ebc call 0x413490 ;CThreeDwords::CThreeDwords | ec1 fld [esp+0x1c] | ec5 fsub [0x4ed500] ;2 | ecb push ecx | ecc lea edx,[esp+0x48] | ed0 lea ecx,[esp+0x78] | ed4 fdiv [esp+0x20] | ed8 fstp [esp] | edb push edx | edc call 0x41f070 ;MEVector3 operator*(float p_scale) const | ee1 fld [esp+0x4c] | ee5 fadd [esp+0x34] | ee9 push ecx | eea fstp [esp] | eed fld [esp+0x4c] | ef1 fadd [esp+0x34] | ef5 push ecx | ef6 fstp [esp] | ef9 fld [esp+0x4c] | efd fadd [esp+0x34] | f01 push ecx | f02 lea ecx,[esp+0x1c] | f06 fstp [esp] | f09 call 0x413490 ;CThreeDwords::CThreeDwords | f0e mov ecx,[esp+0x14] | f12 mov eax,[esp+0x10] | f16 mov edx,[esp+0x18] | f1a lea ebp,[ebx+0x64] | f1d mov [esp+0x24],ecx | f21 mov ecx,0xc | f26 mov esi,ebp | f28 lea edi,[esp+0x8c] | f2f mov [esp+0x20],eax | f33 lea eax,[esp+0x20] | f37 rep movsd es:[edi],[esi] | f39 push eax | f3a lea ecx,[esp+0x90] | f41 mov [esp+0x2c],edx | f45 call 0x46a870 ;METransform::SetPosition | f4a mov edx,[ebx] | f4c mov ecx,0xc | f51 lea esi,[esp+0x8c] | f58 mov edi,ebp | f5a rep movsd es:[edi],[esi] | f5c mov ecx,ebx | f5e mov b[ebx+0xac],1 | f65 call [edx+8] | f6c add esp,0xdc | f72 ret 4 | 
+
+#### 58 0x0043ccd0 600 bytes game/canalbounds.cpp:321
+bool CCanalBounds::CollideCircle(CCanalBoundsNode* p_node, const MEVector2& p_center, float p_radiusSquared, MEHit* p_hit)
+{
+    bool found = false;
+    m_visited.push_back(p_node);
+    for (std::vector<CCanalBoundsPoint>::iterator it = p_node->m_points.begin(); it != p_node->m_points.end(); it++) {
+        MEVector2 offset = p_center - it->m_position;
+        float along = offset.m_y * it->m_direction.m_y + offset.m_x * it->m_direction.m_x;
+        float distance = offset.Dot(offset) - Square(along);
+        if (distance > p_radiusSquared) {
+            continue;
+        }
+        if (along < 0.0f) {
+            MEVector2 corner = it->m_position - p_center;
+            distance = corner.Dot(corner);
+            if (distance > p_radiusSquared) {
+                continue;
+            }
+            along = 0.0f;
+        }
+        if (along > it->m_length) {
+            MEVector2 corner = it->m_next - p_center;
+            distance = corner.Dot(corner);
+            if (distance > p_radiusSquared) {
+                continue;
+            }
+            along = it->m_length;
+        }
+        if (it->m_neighbour == NULL) {
+            if (!p_hit) {
+                return true;
+            }
+            float depth = sqrt(p_radiusSquared) - (distance < 0.0f ? 0.0 : sqrt(distance));
+            if (!found || depth > p_hit->m_depth) {
+                MEVector2 step = along * it->m_direction;
+                MEVector2 point(step.m_x + it->m_position.m_x, step.m_y + it->m_position.m_y);
+                p_hit->m_point = MEVector3(point.m_x, 0.0f, point.m_y);
+                p_hit->m_normal = MEVector3(it->m_normal.m_x, 0.0f, it->m_normal.m_y);
+                p_hit->m_depth = depth;
+                p_hit->m_control = this;
+            }
+            found = true;
+        }
+        else if (std::find(m_visited.begin(), m_visited.end(), it->m_neighbour) == m_visited.end()
+                 && CollideCircle(it->m_neighbour, p_center, p_radiusSquared, p_hit)) {
+            found = true;
+        }
+    }
+    return found;
+}
+cd0 sub esp,0x30 | cd3 mov edx,[ecx+0xa8] | cd9 mov [esp+4],ecx | cde add ecx,0xa0 | ce6 lea eax,[esp+0x40] | ceb push eax | cec push edx | ced mov b[esp+0x1b],0 | cf2 call 0x4a0da0 ;?insert@?$vector@PAVCCanalBoundsNode@@V?$allocator@PAVCCanalBoundsNode@@@std@@@std@@QAEPAPAVCCanalBoundsNode@@PAPAV3@ABQAV3@@Z | cf7 mov eax,[esp+0x44] | cfb mov edi,[eax+0x1c] | cfe mov ecx,[eax+0x20] | d01 cmp edi,ecx | d03 je 0x43cf0e | d09 mov ebx,[esp+0x48] | d0d mov ebp,[esp+0x50] | d11 lea esi,[edi+0x18] | d14 fld [ebx] | d16 fsub [edi] | d18 fld [ebx+4] | d1b fsub [esi-0x14] | d1e fld st(1) | d20 fmul [esi-4] | d23 fld st(1) | d25 fmul [esi] | d27 faddp st(1) | d29 fstp [esp+0x48] | d2d fld st(0) | d2f fmul st(1) | d31 fld st(2) | d33 fmul st(3) | d35 faddp st(1) | d37 fld [esp+0x48] | d3b fmul [esp+0x48] | d3f fsubp st(1) | d41 fstp [esp+0x50] | d45 fstp st(0) | d47 fstp st(0) | d49 fld [esp+0x50] | d4d fcomp [esp+0x4c] | d51 fnstsw ax | d53 test ah,0x41 | d56 je 0x43cefb | d5c fld [esp+0x48] | d60 fcomp [0x4eca34] ;0 | d66 fnstsw ax | d68 test ah,1 | d6b je 0x43cda4 | d6d fld [edi] | d6f fsub [ebx] | d71 fld [esi-0x14] | d74 fsub [ebx+4] | d77 fld st(0) | d79 fmul st(1) | d7b fld st(2) | d7d fmul st(3) | d7f faddp st(1) | d81 fstp [esp+0x50] | d85 fstp st(0) | d87 fstp st(0) | d89 fld [esp+0x50] | d8d fcomp [esp+0x4c] | d91 fnstsw ax | d93 test ah,0x41 | d96 je 0x43cefb | d9c mov [esp+0x48],0 | da4 fld [esp+0x48] | da8 fcomp [esi+4] | dab fnstsw ax | dad test ah,0x41 | db0 jne 0x43cde9 | db2 fld [esi-0xc] | db5 fsub [ebx] | db7 fld [esi-8] | dba fsub [ebx+4] | dbd fld st(0) | dbf fmul st(1) | dc1 fld st(2) | dc3 fmul st(3) | dc5 faddp st(1) | dc7 fstp [esp+0x50] | dcb fstp st(0) | dcd fstp st(0) | dcf fld [esp+0x50] | dd3 fcomp [esp+0x4c] | dd7 fnstsw ax | dd9 test ah,0x41 | ddc je 0x43cefb | de2 mov eax,[esi+4] | de5 mov [esp+0x48],eax | de9 mov edx,[esi-0x10] | dec test edx,edx | dee jne 0x43cebe | df4 test ebp,ebp | df6 je 0x43cf1c | dfc fld [esp+0x50] | e00 fcomp [0x4eca34] ;0 | e06 fnstsw ax | e08 test ah,1 | e0b je 0x43ce15 | e0d fld qword ptr [0x4ed348] ;0 | e13 jmp 0x43ce1b | e15 fld [esp+0x50] | e19 fsqrt  | e1b fld [esp+0x4c] | e1f fsqrt  | e21 mov al,b[esp+0x13] | e25 test al,al | e27 fsubrp st(1) | e29 je 0x43ce39 | e2b fcom [ebp+0x18] | e2e fnstsw ax | e30 test ah,0x41 | e33 jne 0x43ceba | e39 fld [esp+0x48] | e3d fmul [esi-4] | e40 fld [esp+0x48] | e44 fmul [esi] | e46 mov ecx,ebp | e48 mov [esp+0x2c],0 | e50 mov eax,[esp+0x2c] | e54 mov [esp+0x38],0 | e5c fstp [esp+0x1c] | e60 fadd [edi] | e62 fld [esp+0x1c] | e66 fadd [esi-0x14] | e69 fstp [esp+0x24] | e6d fstp [esp+0x28] | e71 mov edx,[esp+0x28] | e75 fld [esp+0x24] | e79 mov [ecx],edx | e7b fstp [esp+0x30] | e7f mov edx,[esp+0x30] | e83 mov [ecx+4],eax | e86 lea eax,[ebp+0xc] | e89 mov [ecx+8],edx | e8c mov edx,[esp+0x38] | e90 fld [esi+8] | e93 fstp [esp+0x34] | e97 mov ecx,[esp+0x34] | e9b fld [esi+0xc] | e9e mov [eax],ecx | ea0 fstp [esp+0x3c] | ea4 mov ecx,[esp+0x3c] | ea8 mov [eax+4],edx | eab mov edx,[esp+0x14] | eaf fstp [ebp+0x18] | eb2 mov [eax+8],ecx | eb5 mov [ebp+0x1c],edx | eb8 jmp 0x43cef6 | eba fstp st(0) | ebc jmp 0x43cef6 | ebe mov eax,[esp+0x14] | ec2 mov ecx,[eax+0xa8] | ec8 mov eax,[eax+0xa4] | ece cmp eax,ecx | ed0 je 0x43cee1 | ed2 cmp [eax],edx | ed4 je 0x43cedd | ed6 add eax,4 | ed9 cmp eax,ecx | edb jne 0x43ced2 | edd cmp eax,ecx | edf jne 0x43cefb | ee1 mov eax,[esp+0x4c] | ee5 mov ecx,[esp+0x14] | eea push eax | eec push edx | eed call 0x43ccd0 ;CCanalBounds::CollideCircle | ef2 test al,al | ef4 je 0x43cefb | ef6 mov b[esp+0x13],1 | efb mov ecx,[esp+0x44] | eff add edi,0x2c | f02 add esi,0x2c | f05 cmp edi,[ecx+0x20] | f08 jne 0x43cd14 | f0e mov al,b[esp+0x13] | f16 add esp,0x30 | f19 ret 0x10 | f1f mov al,1 | f22 add esp,0x30 | f25 ret 0x10 | 
+
+#### 59 0x0041c640 919 bytes game/newprofilemenu.cpp:91
+void CNewProfileMenu::Open()
+{
+    MEWorld* world = new MEWorld();
+    if (g_world != world) {
+#pragma inline_depth(0)
+        ((MERefPtr<MEReferencable>*) &g_world)->Clear();
+#pragma inline_depth()
+        g_world = world;
+        if (world) {
+            world->AddRef();
+        }
+    }
+    MenuWorld()->AddChild(new MEBackground(g_colorWhite, "Background.bmp"));
+
+    CTextBoxControl* box = new CTextBoxControl(
+        "textbox.bmp", "textbox_alpha.bmp", "Media\\textures\\Font_Shadow.bmp", g_profileTextSize, g_profileTitleSize
+    );
+    MERefPtr<CTextBoxControl>& title = m_titleBox;
+    if (title != box) {
+#pragma inline_depth(0)
+        title.Clear();
+#pragma inline_depth()
+        title.m_ptr = box;
+        if (box) {
+            box->AddRef();
+        }
+    }
+    CTextBoxControl* colors = title;
+    colors->m_titleTopColor = g_profileTitleColor;
+    colors->m_titleBottomColor = g_profileTitleColor;
+    SetLineSpace(TitleBox(this), g_lineSpace);
+    SetBoxBorder(TitleBox(this), g_3dAPI->m_viewport);
+    TitleBox(this)->SetTitle(std::string(g_stringTable.GetString(0x27a6)), false);
+    TitleBox(this)->AddColumn(0.5f, 0, false);
+    TitleBox(this)->AddRow(g_profileRowColor, g_profileRowColor, true);
+    MEVector2 size = TitleBox(this)->GetSize();
+    float top = (1.0f - size.m_y) * 0.5f;
+    float left = (1.0f - size.m_x) * 0.5f;
+    MEVector2 position(left, top);
+    PlaceBox(TitleBox(this), position);
+    MenuWorld()->AddChild(TitleBox(this));
+
+
+    CEditControl* edit = new CEditControl(
+        (left + 0.0f) + g_editOffset.m_x,
+        (top + 0.0f) + g_editOffset.m_y,
+        g_profileTextSize.m_x,
+        g_profileTextSize.m_y,
+        g_editUnk,
+        "",
+        g_profileRowColor,
+        "Media\\textures\\Font_Shadow.bmp",
+        true,
+        false,
+        0,
+        15
+    );
+    if (m_edit != edit) {
+        if (m_edit) {
+            m_edit->ReleaseCount();
+            m_edit.m_ptr = NULL;
+        }
+        m_edit.m_ptr = edit;
+        if (edit) {
+            edit->AddRef();
+        }
+    }
+    MenuWorld()->AddChild(m_edit);
+    m_shutter = new CShutterControl();
+    MenuWorld()->AddChild(m_shutter);
+}
+640 push -1 | 642 push 0x4e3cbf | 647 mov eax,fs:[0] | 64d push eax | 64e mov fs:[0],esp | 655 sub esp,0x30 | 65c mov ebx,ecx | 65e push 0xe4 | 663 call 0x4d75ac ;??2@YAPAXI@Z | 668 add esp,4 | 66b mov [esp+0x18],eax | 66f xor edi,edi | 671 cmp eax,edi | 673 mov [esp+0x48],edi | 677 je 0x41c684 | 679 mov ecx,eax | 67b call 0x47e4e0 ;MEWorld::MEWorld | 680 mov esi,eax | 682 jmp 0x41c686 | 684 xor esi,esi | 686 mov eax,[0x522fa4] | 68b or ebp,0xffffffff | 68e cmp eax,esi | 690 mov [esp+0x48],ebp | 694 je 0x41c6ad | 696 mov ecx,0x522fa4 | 69b call 0x41b700 ;MERefPtr<MEReferencable>::Clear | 6a0 cmp esi,edi | 6a2 mov [0x522fa4],esi | 6a8 je 0x41c6ad | 6aa inc [esi+4] | 6ad push 0xa8 | 6b2 call 0x4d75ac ;??2@YAPAXI@Z | 6b7 add esp,4 | 6ba mov [esp+0x18],eax | 6be cmp eax,edi | 6c0 mov [esp+0x48],1 | 6c8 je 0x41c6df | 6ca mov ecx,[0x523314] | 6d0 push 0x50c950 ;'Background.bmp' | 6d5 push ecx | 6d6 mov ecx,eax | 6d8 call 0x48aec0 ;MEBackground::MEBackground | 6dd jmp 0x41c6e1 | 6df xor eax,eax | 6e1 mov ecx,[0x522fa4] | 6e7 push eax | 6e8 mov [esp+0x4c],ebp | 6ec call 0x47d600 ;MEContainerControl::AddChild | 6f1 push 0x198 | 6f6 call 0x4d75ac ;??2@YAPAXI@Z | 6fb add esp,4 | 6fe mov [esp+0x18],eax | 702 cmp eax,edi | 704 mov [esp+0x48],2 | 70c je 0x41c730 | 70e push 0x5209f0 | 713 push 0x5209f8 | 718 push 0x4ecc44 ;'Media\\textures\\Font_Shadow.bmp' | 71d push 0x4ecc30 ;'textbox_alpha.bmp' | 722 push 0x4ecc24 ;'textbox.bmp' | 727 mov ecx,eax | 729 call 0x44f9e0 ;CTextBoxControl::CTextBoxControl | 72e mov edi,eax | 730 mov eax,[ebx+0x18] | 733 lea esi,[ebx+0x18] | 736 cmp eax,edi | 738 mov [esp+0x48],ebp | 73c je 0x41c74e | 73e mov ecx,esi | 740 call 0x41b700 ;MERefPtr<MEReferencable>::Clear | 745 test edi,edi | 747 mov [esi],edi | 749 je 0x41c74e | 74b inc [edi+4] | 74e mov eax,[esi] | 750 mov edx,[0x5209e8] | 756 push 0x27a6 | 75b mov [eax+0x139],edx | 761 mov ecx,[0x5209e8] | 767 mov [eax+0x13d],ecx | 76d mov eax,[esi] | 76f fld [0x4ecc64] ;0.00416667 | 775 fstp [eax+0x124] | 77b mov eax,[0x522e6c] | 780 mov ecx,[esi] | 782 mov edx,[eax+0x28] | 785 mov ebp,[eax+0x20] | 788 mov edi,[eax+0x1c] | 78b sub edx,ebp | 78d mov [esp+0x18],edx | 791 mov edx,[eax+0x24] | 794 fild [esp+0x18] | 798 sub edx,edi | 79a mov eax,[0x4ecc6c] | 79f mov [esp+0x18],edx | 7a3 mov [esp+0x24],eax | 7a7 fidiv [esp+0x18] | 7ab mov edx,eax | 7ad fdivr [0x4ecc6c] ;0.009375 | 7b3 mov [ecx+0xcc],edx | 7b9 fstp [esp+0x28] | 7bd mov eax,[esp+0x28] | 7c1 mov [ecx+0xd0],eax | 7c7 mov ecx,0x5226e0 | 7cc call 0x46d3a0 ;CStringTable::GetString | 7d1 mov cl,b[esp+0x13] | 7d5 push 0 | 7d7 mov b[esp+0x34],cl | 7db lea ecx,[esp+0x34] | 7df mov ebp,eax | 7e1 call 0x409a80 ;?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z | 7e6 mov edi,ebp | 7e8 or ecx,0xffffffff | 7eb xor eax,eax | 7ed repne scasb al,bes:[edi] | 7ef not ecx | 7f1 dec ecx | 7f2 push ecx | 7f4 lea ecx,[esp+0x38] | 7f8 call 0x4172e0 ;?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z | 7fd mov ecx,[esi] | 7ff xor ebp,ebp | 801 lea edx,[esp+0x30] | 806 push edx | 807 mov [esp+0x50],3 | 80f call 0x450330 ;CTextBoxControl::SetTitle | 814 or edi,0xffffffff | 817 push 1 | 819 lea ecx,[esp+0x34] | 81d mov [esp+0x4c],edi | 821 call 0x409a80 ;?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z | 826 mov ecx,[esi] | 82a push 0x3f000000 | 82f call 0x450490 ;CTextBoxControl::AddColumn | 834 mov ecx,[esi] | 836 push 1 | 838 push 0x5209ec | 83d push 0x5209ec | 842 call 0x4506a0 ;CTextBoxControl::AddRow | 847 mov ecx,[esi] | 849 lea eax,[esp+0x28] | 84d push eax | 84e call 0x4500a0 ;CTextBoxControl::GetSize | 853 fld [0x4ec560] ;1 | 859 fsub [esp+0x2c] | 85d fmul [0x4ecb84] ;0.5 | 863 fst [esp+0x14] | 867 fld [0x4ec560] ;1 | 86d fsub [esp+0x28] | 871 mov eax,[esi] | 873 fmul [0x4ecb84] ;0.5 | 879 mov b[eax+0xb0],1 | 880 fst [esp+0x18] | 884 fstp [esp+0x20] | 888 mov ecx,[esp+0x20] | 88c fstp [esp+0x24] | 890 mov edx,[esp+0x24] | 894 mov [eax+0xa8],ecx | 89a mov [eax+0xac],edx | 8a0 mov esi,[esi] | 8a2 mov ecx,[0x522fa4] | 8a9 call 0x47d600 ;MEContainerControl::AddChild | 8ae push 0x118 | 8b3 call 0x4d75ac ;??2@YAPAXI@Z | 8b8 mov esi,eax | 8ba add esp,4 | 8bd mov [esp+0x1c],esi | 8c1 cmp esi,ebp | 8c3 mov [esp+0x48],4 | 8cb je 0x41c92a | 8cd mov eax,[0x5209ec] | 8d2 push 0xf | 8d6 push 1 | 8d8 push 0x4ecc44 ;'Media\\textures\\Font_Shadow.bmp' | 8dd push eax | 8de push ecx | 8df mov ecx,esp | 8e1 mov [esp+0x3c],esp | 8e5 push 0x520028 | 8ea call 0x4d711d ;??0CString@@QAE@PBD@Z | 8ef mov ecx,[0x4ecc68] | 8f5 mov edx,[0x5209fc] | 8fb fld [esp+0x30] | 8ff mov eax,[0x5209f8] | 904 push ecx | 905 fadd [0x5209e4] ;0 | 90b push edx | 90c push eax | 90d push ecx | 90e fstp [esp] | 911 fld [esp+0x44] | 915 fadd [0x5209e0] ;0 | 91b push ecx | 91c mov ecx,esi | 91e fstp [esp] | 921 call 0x43f860 ;CEditControl::CEditControl | 926 mov esi,eax | 928 jmp 0x41c92c | 92a xor esi,esi | 92c mov ecx,[ebx+0x1c] | 92f mov [esp+0x48],edi | 933 cmp ecx,esi | 935 je 0x41c94d | 937 cmp ecx,ebp | 939 je 0x41c943 | 93b call 0x404530 ;MEReferencable::ReleaseCount | 940 mov [ebx+0x1c],ebp | 943 cmp esi,ebp | 945 mov [ebx+0x1c],esi | 948 je 0x41c94d | 94a inc [esi+4] | 94d mov eax,[ebx+0x1c] | 950 mov ecx,[0x522fa4] | 956 push eax | 957 call 0x47d600 ;MEContainerControl::AddChild | 95c push 0xd4 | 961 call 0x4d75ac ;??2@YAPAXI@Z | 966 add esp,4 | 969 mov [esp+0x20],eax | 96d cmp eax,ebp | 96f mov [esp+0x48],5 | 977 je 0x41c984 | 979 mov ecx,eax | 97b call 0x44ea60 ;CShutterControl::CShutterControl | 980 mov esi,eax | 982 jmp 0x41c986 | 984 xor esi,esi | 986 mov ecx,[ebx+0x20] | 989 mov [esp+0x48],edi | 98d cmp ecx,esi | 98f je 0x41c9b5 | 991 cmp ecx,ebp | 993 je 0x41c9ab | 995 mov eax,[ecx+4] | 998 dec eax | 999 mov [ecx+4],eax | 99c jne 0x41c9a8 | 99e cmp ecx,ebp | 9a0 je 0x41c9a8 | 9a2 mov edx,[ecx] | 9a4 push 1 | 9a6 call [edx] | 9a8 mov [ebx+0x20],ebp | 9ab cmp esi,ebp | 9ad mov [ebx+0x20],esi | 9b0 je 0x41c9b5 | 9b2 inc [esi+4] | 9b5 mov eax,[ebx+0x20] | 9b8 mov ecx,[0x522fa4] | 9be push eax | 9bf call 0x47d600 ;MEContainerControl::AddChild | 9c4 mov ecx,[esp+0x40] | 9cb mov fs:[0],ecx | 9d3 add esp,0x3c | 9d6 ret  | 
