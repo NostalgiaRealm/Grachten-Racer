@@ -6,7 +6,7 @@ Guide for any AI or developer working in this folder. [README.md](README.md) is 
 
 | folder | what |
 |---|---|
-| `original-game-decompiled/` | the decompiled programs, **reference, never edit**. `grachtenracer/` is an unmodified copy of https://github.com/NL-Retro-Decomps/grachtenracer, revision `189d6251205b7284ccfc72b53b789a7d03488e24`, MIT. Do not open issues or pull requests there unless Rick asks |
+| `original-game-decompiled/` | the decompiled programs, **reference, never edit**. `grachtenracer/` is an unmodified copy of https://github.com/NL-Retro-Decomps/grachtenracer, revision `189d6251205b7284ccfc72b53b789a7d03488e24`, MIT. This repository is a fork of it, with its history joined at that revision. Do not open issues or pull requests there unless Rick asks: `gh pr create` needs `--repo NostalgiaRealm/Grachten-Racer`. Take in newer work with `git fetch upstream` and `git merge -X subtree=original-game-decompiled/grachtenracer upstream/main`, never with GitHub's *Sync fork* button; then update the revision here |
 | `port/` | the C++ side. `CMakeLists.txt` copies the decompiled source, puts `port/src/` over it and patches single places, each with its reason. `platform/` draws, plays and saves; `host/` talks with JavaScript; `editions/kameleon/` and `editions/thamesracer/` are the other games (their files come from `update.py`: run it after changing the same file in `port/src/`) |
 | `source/` | the page: `main.js` starts, `app.js` runs, `engine/` loads files and calls the program, `input/`, `ui/`, `settings.js`, `strings.js` (five languages) |
 | `game-data/` | made, never edit: packed files and compiled programs, with `SHA256SUMS` |

@@ -58,6 +58,12 @@ const bundle = await build({
 const script = put('src', 'main.js', bundle.outputFiles[0].contents);
 const style = put('src', 'style.css', readFileSync(join(root, 'source/style.css')));
 if (existsSync(join(root, 'source/assets'))) cpSync(join(root, 'source/assets'), join(out, 'assets'), { recursive: true });
+// The licenses ask for their text in every copy: the website, and through it each package.
+const licenses = [
+  ['The game program: Grachten Racer decompilation, https://github.com/NL-Retro-Decomps/grachtenracer', 'original-game-decompiled/grachtenracer/LICENSE'],
+  ['The films: pl_mpeg, https://github.com/phoboslab/pl_mpeg', 'port/third_party/pl_mpeg/LICENSE'],
+].map(([what, file]) => `${what}\n\n${readFileSync(join(root, file), 'utf8').trim()}\n`);
+writeFileSync(join(out, 'assets/licenses.txt'), licenses.join(`\n${'-'.repeat(80)}\n\n`));
 const icon = join(root, 'source/favicon.ico');
 if (existsSync(icon)) cpSync(icon, join(out, 'favicon.ico'));
 

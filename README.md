@@ -75,4 +75,4 @@ The last one needs a Mac. The packages are not signed by a known company, so Win
 
 ## Rights
 
-The three games and their pictures, sounds and texts belong to their owners. The decompiled source is under the MIT license of the Grachten Racer decomp contributors ([license](original-game-decompiled/grachtenracer/LICENSE)). The steering wheel is a CC0 drawing by looneybits ([source](source/assets/touch/ATTRIBUTION.md)).
+The three games and their pictures, sounds and texts belong to their owners. The decompiled source is under the MIT license of the Grachten Racer decomp contributors ([license](original-game-decompiled/grachtenracer/LICENSE)), and the film decoder [pl_mpeg](port/third_party/pl_mpeg/LICENSE) is MIT too. Both texts are in the website and in every download. The steering wheel is a CC0 drawing by looneybits ([source](source/assets/touch/ATTRIBUTION.md)).

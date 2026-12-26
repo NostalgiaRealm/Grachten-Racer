@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- The license texts of the decompilation (MIT) and of the film decoder pl_mpeg (MIT) are in the website and in every download: `LICENSE.grachtenracer.txt` next to the program, `LICENSE.txt` in the web zip, and `assets/licenses.txt` in the game itself.
+- The repository is a fork of [NL-Retro-Decomps/grachtenracer](https://github.com/NL-Retro-Decomps/grachtenracer), with its history.
+
+The game is the same as in 1.0.0.
+
 ## 1.0.0
 
 First release.

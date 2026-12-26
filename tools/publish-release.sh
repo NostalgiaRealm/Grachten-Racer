@@ -14,6 +14,7 @@
 set -euo pipefail
 
 version="${1:?version, e.g. 1.1.4}"
+repo="${GITHUB_REPO:-NostalgiaRealm/Grachten-Racer}"
 latest=true
 check_only=
 gitlab_only=
@@ -37,7 +38,7 @@ cd "$dir"
 if [ -z "$check_only" ]; then
 if [ -z "$gitlab_only" ]; then
 # SKIP_MAC=1 publishes without waiting for the macOS workflow; its upload adds the .dmg files later.
-[ -n "${SKIP_MAC:-}" ] || gh release download "v$version" --repo NostalgiaRealm/Grachten-Racer --clobber --pattern '*.dmg' --pattern 'integrity-darwin*'
+[ -n "${SKIP_MAC:-}" ] || gh release download "v$version" --repo "$repo" --clobber --pattern '*.dmg' --pattern 'integrity-darwin*'
 ls -1 | grep -v -e '^SHA256SUMS.txt$' -e '\.blockmap$' -e '\.yml$' | LC_ALL=C sort | xargs -d '\n' sha256sum > SHA256SUMS.txt
 echo "$version: $(wc -l < SHA256SUMS.txt) files, $(grep -h Tree integrity-*.json | sort -u | wc -l) distinct game tree hash"
 fi
@@ -54,8 +55,8 @@ open(out, 'w').write(t)
 PY
 
 if [ -z "$gitlab_only" ]; then
-gh release upload "v$version" ./* --repo NostalgiaRealm/Grachten-Racer --clobber
-gh release edit "v$version" --repo NostalgiaRealm/Grachten-Racer --draft=false --latest="$latest" \
+gh release upload "v$version" ./* --repo "$repo" --clobber
+gh release edit "v$version" --repo "$repo" --draft=false --latest="$latest" \
   --title "Grachten Racer v$version" --notes-file "$work/notes.md" >/dev/null
 fi
 
