@@ -433,11 +433,11 @@ parts['behave-options'] = ['full', async (g) => {
   await g.until((s) => s.screen !== 1, 140000);
   const began = engine.state().tick;
   await g.record('options', ['demoAfterSeconds'], Math.round((began - from) / 10000) * 10);
-  // Then the next demo, on another track or with other boats.
+  // Then the next demo, on another track, with other boats, or the same again from its loading on.
   const key = (s) => s.track + s.race.boats.map((b) => b.name);
-  await g.until((s) => s.race?.state === 2, 20000);
+  await g.until((s) => s.race?.state === 2, 40000);
   const demo = key(engine.state());
-  await g.until((s) => !s.race || (s.race.boats.length && key(s) !== demo), 330000);
+  await g.until((s) => !s.race || (s.race.boats.length && (key(s) !== demo || s.race.state !== 2)), 330000);
   await g.record('options', ['demoLastsSeconds'], Math.round((engine.state().tick - began) / 10000) * 10);
 }];
 parts['behave-scores'] = ['full', async (g) => {
@@ -501,7 +501,10 @@ parts['behave-sounds'] = ['help', async (g) => {
   engine.gr_test(0, 1); engine.gr_test(2, 45); g.sail(true); at = played.length;
   let type = 0;
   while (engine.state().race.state === 2) {
-    engine.gr_test(1, type); type = (type + 1) % 5; await g.run(1500); g.key(17, 1); await g.run(150); g.key(17, 0); await g.run(1500); g.key(17, 1); await g.run(150); g.key(17, 0); await g.run(1500);
+    engine.gr_test(1, type); type = (type + 1) % 5;
+    // Not after the finish: the same key closes the results.
+    for (let i = 0; i < 2; i++) { await g.run(1500); if (engine.state().race.state === 2) { g.key(17, 1); await g.run(150); g.key(17, 0); } }
+    if (engine.state().race.state === 2) await g.run(1500);
   }
   g.sail(false); await g.until((s) => s.race.state === 7, 20000); await g.run(1500);
   const P = 'Media/Powerups/';

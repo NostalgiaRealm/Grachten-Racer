@@ -62,13 +62,13 @@ These are the original's design, or harmless. None blocks the game.
 |---|---|---|
 | Played for real | the Amstel race of the Amsterdam championship, new player, Joe Average, easiest level: lost, sailed again, top three; closed and opened again | see the release notes of the version |
 | Loaded and sailed for a moment | all tracks of the three games (20, 28 and 12), sightseeing and hidden tracks included | no failure |
-| Browsers | Chromium, Firefox and WebKit (Playwright): settings, touch, controller, pause, the versions, developer tools, saves | pass |
+| Browsers | Chromium, Firefox and WebKit (Playwright): settings, touch, controller, pause, focus lost and back, a failed download tried again, the versions, developer tools, saves | pass |
 | Languages | the six of Thames Racer in three browsers: title, film, menus, names, podium, a win kept in another language | pass |
 | Music | starts, next track, pause, stops, a missing file; recorded: 0.005% of the samples at the limit | pass in three browsers |
 | Memory errors | added tracks and lists with AddressSanitizer | none |
 | Graphics settings | 20 stops of the render scale, MSAA 2×, 4× and 8× where the card has it | pass |
 | Flicker | all tracks, menus, pause, water; 40 runs. A faulty build fails, as it must | pass |
-| Android | Chrome 158 on the Android 16 emulator, real touches: the three games, turned during a race, Chrome closed and opened | pass, 60 FPS |
+| Android | Chrome 158 on the Android 16 emulator, real touches: the three games, turned during a race, Chrome closed and opened; the Home button stops game and sound, and coming back resumes them | pass, 60 FPS |
 | Speed | 1920×1080: 110 pictures a second on average. As a phone, 8 times slower, 800×360 at 2×: 191 on average, 122 in the slowest 1% | far over 30 |
 | Memory | engine 64 MB, page about 140 to 165 MB | |
 | Host that refuses requests | 429 with and without `Retry-After`, 503; 8 requests per 4 s, while a start needs 20 and a race 19 more | pass in three browsers |

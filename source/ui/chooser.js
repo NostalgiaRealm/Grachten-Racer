@@ -31,6 +31,14 @@ export function choose(root, editions, settings) {
       focus = (i + buttons.length) % buttons.length;
       buttons[focus].focus({ preventScroll: true });
     };
+    // A mouse at rest also enters what appears under it, and must not take the choice from a
+    // controller or the keyboard: only one that moved since the last time counts.
+    let mouse = null;
+    const moved = (e) => {
+      const was = mouse;
+      mouse = [e.clientX, e.clientY];
+      return was !== null && (was[0] !== mouse[0] || was[1] !== mouse[1]);
+    };
     const finish = (edition, language, boat) => {
       if (done) return;
       done = true;
@@ -62,7 +70,7 @@ export function choose(root, editions, settings) {
         };
         button.addEventListener('click', pick);
         boat.querySelector('.hull').addEventListener('click', pick);
-        boat.addEventListener('pointerenter', () => { if (open === null) setFocus(buttons.indexOf(button)); });
+        boat.addEventListener('pointermove', (e) => { if (moved(e) && open === null) setFocus(buttons.indexOf(button)); });
         if (open === null) buttons.push(button);
         if (open && open !== edition) boat.classList.add('waits');
         if (open === edition) {
@@ -74,7 +82,7 @@ export function choose(root, editions, settings) {
             b.lang = language.code;
             b.textContent = language.label;
             b.addEventListener('click', () => finish(edition, language, boat));
-            b.addEventListener('pointerenter', () => setFocus(buttons.indexOf(b)));
+            b.addEventListener('pointermove', (e) => { if (moved(e)) setFocus(buttons.indexOf(b)); e.stopPropagation(); });
             buttons.push(b);
             box.append(b);
           });

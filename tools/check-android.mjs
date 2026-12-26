@@ -82,7 +82,7 @@ async function drive(name) {
 try {
   await page.setContent('<meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;height:100vh;background:#123"></body>');
   at = await place();
-  for (const [index, edition] of ['grachtenracer', 'kameleon'].entries()) {
+  for (const [index, edition] of ['grachtenracer', 'thamesracer', 'kameleon'].entries()) {
     if (process.env.EDITION && process.env.EDITION !== edition) continue;
     await rotate(0);
     await page.goto(server.url);
@@ -90,8 +90,9 @@ try {
     await sleep(700);
     picture(`${edition}-chooser`);
     await tap(`#chooser button >> nth=${index}`);
+    if (edition === 'thamesracer') { await sleep(900); picture(`${edition}-languages`); await tap('#chooser .languages button >> nth=1'); }
     await page.waitForFunction(() => window.grachten?.panel, null, { timeout: 90000 });
-    if (index === 0) await until(page, '(s) => s.mode === 1', 60000); // the Kameleon game has no film
+    if (edition !== 'kameleon') await until(page, '(s) => s.mode === 1', 60000); // the Kameleon game has no film
     else await until(page, '(s) => s.screen === 1 && s.mode === 4', 60000);
     await sleep(1500);
     at = await place(540, 1000); // the first tap may have opened full screen

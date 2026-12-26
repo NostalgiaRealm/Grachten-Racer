@@ -57,6 +57,8 @@ await until(page, (s) => s.race?.state === 2);
 await page.waitForTimeout(6000);
 await page.screenshot({ path: `${out}/race.png` });
 check(true, `race, ${await page.locator('#fps').textContent()}`);
+const music = await page.evaluate(() => { const m = grachten.engine.audio.music; return m && [m.element.currentTime, m.element.duration, m.element.paused]; });
+check(music && music[0] > 2 && music[1] > 300 && !music[2], `music: ${JSON.stringify(music)}`);
 await app.close();
 ({ app, page } = await start());
 await page.locator('#chooser button').first().click();

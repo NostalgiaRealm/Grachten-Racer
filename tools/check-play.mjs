@@ -16,7 +16,7 @@ const LATE = Number(process.env.LATE || 150); // seconds
 const shots = join(root, 'work/play', `${edition}-${engine}`);
 rmSync(shots, { recursive: true, force: true });
 mkdirSync(shots, { recursive: true });
-const server = await serve(join(root, 'dist/web'));
+const server = await serve(join(root, process.env.DIST || 'dist/web'));
 const profile = mkdtempSync(join(tmpdir(), 'grachten-play-'));
 const driver = readFileSync(join(root, 'tools/lib/driver.js'), 'utf8').replace('export function drive', 'window.drive = function drive');
 const started = Date.now();

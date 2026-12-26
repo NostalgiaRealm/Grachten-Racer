@@ -40,7 +40,7 @@ for start in $(seq "$starts"); do
     shot "start$start-$at"
   done
   if [ "$start" = 1 ]; then
-    xdotool mousemove 353 598 click 1; sleep 5; shot "in1-film"
+    xdotool mousemove 240 450 click 1; sleep 5; shot "in1-film"
     xdotool key e; sleep 3; shot "in2-text"
     xdotool key Return; sleep 2; shot "in3-menu"
     # Quick race, first championship, track and boat.

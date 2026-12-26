@@ -73,7 +73,7 @@ for (const { status, limit, seconds, retryAfter } of [
     const wrong = packs.filter(([file, sum]) => [...createHash('sha256').update(gunzipSync(readFileSync(join(folder, 'data', file)))).digest()].join() !== sum);
     check(packs.length > 5 && !wrong.length, `${packs.length} packs in memory, ${wrong.length} differ from the release`);
     check(names.includes('PROFILE.IFF'), `saved: ${names}`);
-    const errors = page.problems.filter((p) => !/status of (429|503)/.test(p));
+    const errors = page.problems.filter((p) => !/status of (429|503)/.test(p) && !(limit && /blocked because of a disallowed MIME type/.test(p)));
     check(!errors.length, `no errors ${errors.slice(0, 2).join(' | ')}`);
     await page.context().close();
   } catch (error) { check(false, String(error).split('\n')[0]); }
@@ -83,3 +83,4 @@ for (const { status, limit, seconds, retryAfter } of [
 await browser.close();
 inner.close();
 process.exitCode = failed ? 1 : 0;
+process.exit(process.exitCode || 0); // a stopped download can keep a connection open

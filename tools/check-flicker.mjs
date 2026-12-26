@@ -4,14 +4,14 @@
 // pause: the paused race with its map, and the question before leaving. still: a boat that lies
 // still in the water of Amsterdam, for the textures of the water that start again.
 //   node tools/check-flicker.mjs [track,...|menus|pause|still] [steps] [chromium|firefox|webkit]
-// EDITION=kameleon; FAULTY=1 for a build that matches boats wrongly (FAULTY=ON
+// EDITION=kameleon or thamesracer; FAULTY=1 for a build that matches boats wrongly (FAULTY=ON
 // tools/build-engine.sh), which has to fail. The worst pictures go to work/flicker/.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { launch, openDev, root } from './lib/browser.mjs';
 import { serve } from './serve.mjs';
 
 const edition = process.env.EDITION || 'grachtenracer';
-const count = edition === 'kameleon' ? 12 : 20;
+const count = { kameleon: 12, thamesracer: 28 }[edition] || 20;
 const which = process.argv[2] || 'all';
 const jobs = which === 'all' ? [...Array(count).keys(), 'menus', 'pause', 'still'] : which.split(',').map((n) => (/^[a-z]/.test(n) ? n : Number(n)));
 const steps = Number(process.argv[3] || 300);

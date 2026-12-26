@@ -89,8 +89,15 @@ const parts = {
     check(String(still) === String(await at()), 'and all stands still');
     await press('p');
     // Focus gone: nothing stays held and the game waits.
-    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
-    check(await page.evaluate(() => !document.hasFocus() || true), 'blur');
+    const focus = (on) => page.evaluate((on) => { document.hasFocus = () => on; window.dispatchEvent(new Event(on ? 'focus' : 'blur')); }, on);
+    await focus(false);
+    await page.waitForTimeout(200);
+    const left = await at();
+    await page.waitForTimeout(700);
+    check(String(left) === String(await at()), 'without the focus all stands still');
+    await focus(true);
+    await page.waitForTimeout(700);
+    check(String(left) !== String(await at()), 'and it goes on when the focus is back');
     await page.keyboard.up('ArrowUp');
     await page.screenshot({ path: join(pictures, 'keys-race.png') });
     await press('Escape');
@@ -258,7 +265,28 @@ const parts = {
   },
 
   async controller(check) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    // A German browser starts at the version that speaks German; A twice and it runs.
+    const german = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'de-DE' });
+    await german.addInitScript(GAMEPAD);
+    const first = await openGame(browser, server.url, '', { context: german, chooser: true });
+    await first.locator('#chooser button').first().waitFor({ timeout: 60000 });
+    await first.waitForTimeout(600);
+    const press = async (n) => { await first.evaluate((n) => padButton(n, true), n); await first.waitForTimeout(90); await first.evaluate((n) => padButton(n, false), n); await first.waitForTimeout(500); };
+    await press(0); await press(1); await press(0);
+    check((await first.evaluate(() => document.activeElement.lang)) === 'de', 'A opens the languages, B closes them, and German is ready');
+    await press(0);
+    await first.waitForFunction(() => window.grachten?.panel, null, { timeout: 60000 });
+    check((await first.title()) === 'Speedboat Raser Europa', 'A chooses the language');
+    // A mouse at rest over another boat takes nothing from a controller.
+    await first.mouse.move(1000, 430);
+    await first.goto(server.url);
+    await first.locator('#chooser button').first().waitFor({ timeout: 60000 });
+    await first.waitForTimeout(1200);
+    check((await first.evaluate(() => document.activeElement.innerText)).startsWith('Thames Racer'), 'a mouse at rest does not choose another version');
+    await first.mouse.move(1010, 440, { steps: 4 });
+    check((await first.evaluate(() => document.activeElement.innerText)).startsWith('De Schippers'), 'one that moves does');
+    await german.close();
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'nl-NL' });
     await context.addInitScript(GAMEPAD);
     let page = await openGame(browser, server.url, '', { context, chooser: true });
     const button = async (n, wait = 200) => {
