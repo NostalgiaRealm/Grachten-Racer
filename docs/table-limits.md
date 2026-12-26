@@ -73,6 +73,19 @@ None of these is reached with the shipped data in normal play, as far as reading
 
 | O11 | `MEPolygon::Clip` copies the first corner behind the last one. With 20 corners that is row 21 of 20, and the flag after it lands in the pointer to DirectDrawCreateEx (0x523eec) | 0x499ed0, engine/mepolygon.cpp:143, 155 | needs 20 corners; clipping triangles gives about 9 |
 
+## Thames Racer: added championships and tracks
+
+| ID | Dutch | Thames | where it goes | verdict |
+|---|---|---|---|---|
+| Championship | 4 | 6 | vectors; menu, unlocking, saved by name | fits |
+| Track | 20 | 28 | vectors; high scores two lists of 10 per track | fits |
+| Sightseeing | 2 | 4 | vector | fits |
+| Way points, boats, pick-ups | | the same ranges | | fits |
+| Water nodes, largest link | 25,008 | 25,008 (London 8,479) | 91,750 nodes, 16 bits | fits |
+| Corners in ME00 text models (59 models of London use this format; O7 above) | none | 3 or 4 | 20 x 4 | fits |
+
+This was run: `tools/check-memory.mjs` and `MEMORY_CHECK=1 tools/check-tracks.mjs` use a build that stops at every access outside an object. All 28 lists full (560 rows), every menu, moving credits, high scores, podium, saving; and the six races and two tours of London. No error. An error made on purpose is caught.
+
 ## Faults in tables that change results
 
 | # | what | source |

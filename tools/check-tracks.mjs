@@ -1,6 +1,8 @@
 // Opens every track with only its own files in memory, lets the computer steer for a while and
 // reports errors, missing files and how many pictures a second the frames would allow.
 //   node tools/check-tracks.mjs [edition] [seconds] [track,track...]
+// MEMORY_CHECK=1 uses the program that stops at any access outside an object; build it first with
+// MEMORY_CHECK=ON tools/build-engine.sh [edition]
 import { launch, openDev, root } from './lib/browser.mjs';
 import { serve } from './serve.mjs';
 
@@ -8,7 +10,7 @@ const edition = process.argv[2] || 'grachtenracer';
 const seconds = Number(process.argv[3] || 25);
 const server = await serve(root);
 const browser = await launch(process.env.BROWSER_ENGINE);
-const query = `?edition=${edition}&w=320&h=240`;
+const query = `?edition=${edition}&w=320&h=240${process.env.MEMORY_CHECK ? '&memory' : ''}`;
 const list = await openDev(browser, server.url, query);
 const tracks = await list.evaluate(() => engine.tracks());
 await list.close();
@@ -47,7 +49,7 @@ const work = async () => {
       const s = engine.state();
       return { mean: (total / frames).toFixed(2), most: most.toFixed(0), metres: Math.round(away), state: s.race?.state, misses: files.misses, heap: engine.module.HEAPU8.length >> 20 };
     }, [t, screen, Math.round(seconds * 1000 / 16)]).catch((e) => ({ crashed: String(e).slice(0, 600) }));
-    const bad = result.crashed || page.problems.length || result.misses.length || !(result.metres > 100);
+    const bad = result.crashed || page.problems.length || result.misses.length || !(result.metres > Math.min(100, (seconds - 6) * 12));
     failed += bad ? 1 : 0;
     console.log(`${bad ? 'FAIL' : 'ok  '} ${t} ${championship}: ${track} ${JSON.stringify(result)} ${bad ? page.problems.slice(0, 4).join(' | ') : ''}`);
     await page.close();

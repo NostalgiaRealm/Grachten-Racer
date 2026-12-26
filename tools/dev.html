@@ -5,7 +5,7 @@ import { Engine } from '/source/engine/engine.js';
 import { GameFiles } from '/source/engine/files.js';
 const q = new URLSearchParams(location.search);
 const edition = q.get('edition') || 'grachtenracer';
-const site = `/build/engine/${edition}${q.has('faulty') ? '-faulty' : ''}/site/grachtenracer`;
+const site = `/build/engine/${edition}${q.has('faulty') ? '-faulty' : ''}${q.has('memory') ? '-memory' : ''}/site/grachtenracer`;
 const { default: createEngine } = await import(`${site}.js`);
 const files = await GameFiles.open('/build/data/', edition + '.json');
 await files.ready(Object.keys(files.manifest.groups));

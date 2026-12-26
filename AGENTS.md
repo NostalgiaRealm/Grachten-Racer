@@ -7,15 +7,15 @@ Guide for any AI or developer working in this folder. [README.md](README.md) is 
 | folder | what |
 |---|---|
 | `original-game-decompiled/` | the decompiled programs, **reference, never edit**. `grachtenracer/` is an unmodified copy of https://github.com/NL-Retro-Decomps/grachtenracer, revision `189d6251205b7284ccfc72b53b789a7d03488e24`, MIT. Do not open issues or pull requests there unless Rick asks |
-| `port/` | the C++ side. `CMakeLists.txt` copies the decompiled source, puts `port/src/` over it and patches single places, each with its reason. `platform/` draws, plays and saves; `host/` talks with JavaScript; `editions/kameleon/` is the second game (its files come from `update.py`: run it after changing the same file in `port/src/`) |
+| `port/` | the C++ side. `CMakeLists.txt` copies the decompiled source, puts `port/src/` over it and patches single places, each with its reason. `platform/` draws, plays and saves; `host/` talks with JavaScript; `editions/kameleon/` and `editions/thamesracer/` are the other games (their files come from `update.py`: run it after changing the same file in `port/src/`) |
 | `source/` | the page: `main.js` starts, `app.js` runs, `engine/` loads files and calls the program, `input/`, `ui/`, `settings.js`, `strings.js` (five languages) |
 | `game-data/` | made, never edit: packed files and compiled programs, with `SHA256SUMS` |
 | `electron/`, `desktop/`, `electron-builder.json` | the packages |
 | `tools/` | builds and checks; `tools/site/` the website's route and card |
-| `docs/` | [the specification](docs/request.txt), [parity](docs/functional-parity.md), [differences](docs/intentional-differences.md), [screens](docs/original-screens.md), [hidden content](docs/hidden-content.md), [tables](docs/table-limits.md), [Kameleon](docs/kameleon.md), [hosting](docs/hosting.md), [releasing](docs/releasing.md) |
+| `docs/` | [the specification](docs/request.txt), [parity](docs/functional-parity.md), [differences](docs/intentional-differences.md), [screens](docs/original-screens.md), [hidden content](docs/hidden-content.md), [tables](docs/table-limits.md), [Kameleon](docs/kameleon.md), [Thames Racer](docs/thamesracer.md), [hosting](docs/hosting.md), [releasing](docs/releasing.md) |
 | `work/`, `build/`, `dist/`, `release/`, `toolchain/` | not in git |
 
-The original discs are in `/mnt/Storage/Cloud/YouTube/Games/Grachten Racer (2000, PC)/`, read-only. That copy lacks the CD's three music tracks.
+The original discs are in `/mnt/Storage/Cloud/YouTube/Games/Grachten Racer (2000, PC)/`, read-only. That copy lacks the CD's three music tracks; they come from Thames Racer, in `Thames Racer (2001, PC)` next to it.
 
 ## Build
 
@@ -32,9 +32,12 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 | `$Q node tools/check-page.mjs [chromium\|firefox\|webkit] [part]` | the page: settings, touch, controller, pause, editions, developer tools, saves | 3 min a browser |
 | `$Q node tools/check-play.mjs` | the first race played for real: lost, retried, top three, closed, opened again | 20 min |
 | `$Q node tools/check-tracks.mjs [edition]` | every track loads and drives | 2 min |
+| `$Q node tools/check-languages.mjs [browser]` | the six languages of Thames Racer | 1 min |
+| `$Q node tools/check-music.mjs [browser] [edition]` | the music of the races | 1 min |
+| `MEMORY_CHECK=ON tools/build-engine.sh thamesracer`, then `$Q node tools/check-memory.mjs` | accesses outside an object, with full lists | 1 min |
 | `$Q node tools/check-flicker.mjs [track\|menus\|pause\|still\|all] [steps] [browser]` | nothing is in one picture only; `FAULTY=1` must fail | 1 min and up |
 | `$Q node tools/check-steps.mjs` | the same race at other step sizes | 1 min |
-| `$Q node tools/capture-screens.mjs [part]`, `npm run screens` | the port's side of all 259 original screens, and the comparison | 5 min |
+| `$Q node tools/capture-screens.mjs [part]`, `npm run screens` | the port's side of all 312 original screens, and the comparison | 5 min |
 | `$Q node tools/check-rate-limit.mjs [browser]` | a host that refuses requests | 1.5 min |
 | `$Q node tools/check-upgrade.mjs OLD NEW` | a website update with real browser profiles | 1.5 min |
 | `ANDROID_SERIAL=... $Q node tools/check-android.mjs` | Chrome on Android with real taps | 1.5 min |
@@ -49,7 +52,7 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 - **Files:** the game reads files at once, so each screen's packs are loaded first (`groupsFor` in `source/engine/engine.js`). A file outside them is a `MISS`, which fails the checks.
 - **Half a pixel:** DirectX 7 drew half a pixel to the lower right. `gr_test(5, 1)` does so too, for comparing pictures only.
 - **Wine:** Chromium can hang there while closing and keep the storage. `electron/main.mjs` therefore ends itself, and `storageIsFree` waits at the start.
-- **Editions:** a German one exists, *Speedboat Raser Europa* (2001), next to *Thames Racer*. An older note said that no German disc is known; that is wrong.
+- **Editions:** *Thames Racer* (2001) holds six languages; *Speedboat Raser Europa* is its German title. An older note said that no German disc is known; that is wrong.
 
 Controller, in a race: left stick or D-pad steers, RT throttle, LT brake, A use, B throw away, RB look back, Y camera, Start pause, Back Esc. In menus: D-pad or stick, A or Start chooses, B or Back goes back, Y help. X skips a film. Names: letters on the screen, X deletes, Start is done. L3 opens the settings, R3 hides the port's buttons.
 

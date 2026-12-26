@@ -1,6 +1,10 @@
 # Grachten Racer in the browser
 
-Race a speedboat through the canals of Amsterdam and Venice. A port of Davilex's *Grachten Racer* (Windows, 2000) to the browser, phones, Windows, Linux and macOS, together with *De Schippers van de Kameleon* (2003), which was built on the same program.
+Race a speedboat through the canals of Amsterdam and Venice and over the Thames. A port of three Davilex games for Windows to the browser, phones, Windows, Linux and macOS:
+
+- *Grachten Racer* (2000), Dutch
+- *Thames Racer* (2001), the international edition with London as well, in English, German, French, Spanish, Italian and Dutch. Also sold as *Speedboat Raser Europa* and *Venezia Racing*
+- *De Schippers van de Kameleon* (2003), Dutch, built on the same program
 
 **Play: <https://games.nostalgiarealm.com/grachtenracer/>** · Downloads: [GitHub](https://github.com/NostalgiaRealm/Grachten-Racer/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/Grachten-Racer/-/releases) · [Changelog](CHANGELOG.md)
 
@@ -23,7 +27,7 @@ The game itself is the original code: the source from the [decompilation by NL R
 | port settings | cogwheel | L3 | cogwheel |
 | hide the port's buttons | F9 | R3 | three fingers |
 
-The names of the keys are those of the original (`Opties`, `Besturing`). No controller vibrates: the original's code for it is never used.
+No controller vibrates: the original's code for it is never used.
 
 ## What was tested
 
@@ -71,4 +75,4 @@ The last one needs a Mac. The packages are not signed by a known company, so Win
 
 ## Rights
 
-*Grachten Racer* and *De Schippers van de Kameleon* and their pictures, sounds and texts belong to their owners. The decompiled source is under the MIT license of the Grachten Racer decomp contributors ([license](original-game-decompiled/grachtenracer/LICENSE)). The steering wheel is a CC0 drawing by looneybits ([source](source/assets/touch/ATTRIBUTION.md)).
+The three games and their pictures, sounds and texts belong to their owners. The decompiled source is under the MIT license of the Grachten Racer decomp contributors ([license](original-game-decompiled/grachtenracer/LICENSE)). The steering wheel is a CC0 drawing by looneybits ([source](source/assets/touch/ATTRIBUTION.md)).

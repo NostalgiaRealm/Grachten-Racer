@@ -21,6 +21,12 @@ if(EMSCRIPTEN)
     add_link_options(-fwasm-exceptions)
 endif()
 
+option(MEMORY_CHECK "Stop at every access outside an object (AddressSanitizer), for tools/check-tracks.mjs" OFF)
+if(MEMORY_CHECK)
+    add_compile_options(-fsanitize=address -g1)
+    add_link_options(-fsanitize=address)
+endif()
+
 include(cmake/sources.cmake)
 
 # In GCC the vector would be gone before its first use: only VC6 keeps it to the

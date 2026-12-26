@@ -1,6 +1,6 @@
 # Hosting the game
 
-`dist/web/` is the whole website: about 90 plain files, 64 MB. The game runs in the player's browser, so the server only hands out files. No database, no Node.js, no special headers.
+`dist/web/` is the whole website: about 150 plain files, 149 MB. The game runs in the player's browser, so the server only hands out files. No database, no Node.js, no special headers.
 
 ## On your own server
 
@@ -14,13 +14,14 @@
 | `.wasm` | `application/wasm` | with another type the game starts slower |
 | `.json` | `application/json` | |
 | `.gz` | `application/octet-stream`, **without** `Content-Encoding: gzip` | the game unpacks these itself |
+| `.mp3` | `audio/mpeg` | the music |
 | `.webp`, `.svg`, `.jpg` | the usual image types | |
 
 - **HTTPS** is needed for controllers and saved games in some browsers. `http://localhost` works too.
 - **Caching:** files in `src/`, `engine/`, `data/` and `music/` have a hash in their name and never change: `Cache-Control: public, max-age=31536000, immutable`. `index.html`, `favicon.ico` and `assets/` keep their names: `no-cache`.
 - **Errors:** never let a 404 or an error page be cached (`no-store`), and never answer a missing file with the start page.
 - **Compression:** gzip for `.js`, `.css`, `.json`, `.wasm`, `.svg` and `.html`. Leave `.gz` alone.
-- **Byte ranges** are not needed for the game itself. The music, if a build has it, starts sooner with them.
+- **Byte ranges** are not needed for the game itself. The music starts sooner with them, and Safari wants them.
 - **Request limits:** a cold start asks for about 20 files, another city for about 20 more. On 429 or 503 the game waits, tells the player, and goes on.
 - **Updates:** copy the new files first and `index.html` last, and keep the old files: open tabs still use them.
 

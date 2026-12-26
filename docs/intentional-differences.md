@@ -23,9 +23,13 @@ Everything else should be as in the original. Differences in single screens: `di
 - Saves are in the browser (or the program's folder), a set for each edition, in the original's file formats.
 - A won championship is written at once. The original writes it when the program closes, so a crash loses it, and a page has no such moment.
 
+## Sound
+
+- The music of the races is MP3 instead of CD audio, taken from the disc of Thames Racer ([why](thamesracer.md#music)). It pauses with the port's own pause. The Kameleon game has no such music.
+
 ## Choosing and leaving
 
-- The first screen asks for the version. The Kameleon game is a separate Windows game; here it is the second version, with its own rules and saves.
+- The first screen asks for the version. The Kameleon game and Thames Racer are separate Windows games; here they are versions, with their own rules and saves. Thames Racer's language is chosen there too, instead of in the installer.
 - *Einde* goes back to that screen on the web and closes the window in the desktop program.
 - The game pauses when the page is hidden. The original stops drawing but lets the clock go on.
 

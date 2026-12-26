@@ -8,7 +8,7 @@ The original ran in Wine 11.23, not on Windows 98.
 
 | what | result | how |
 |---|---|---|
-| Screens | 259 of 259 pictures compared, 0 open problems, 232 with an explained small difference | `npm run screens`, [screens.json](screens.json) |
+| Screens | 312 of 312 pictures compared, 0 open problems; 53 of them are Thames Racer's, [with the Dutch program](thamesracer.md#compared-with-the-original) | `npm run screens`, [screens.json](screens.json) |
 | First save of a new player, unlocking, winning and losing a championship, options, sounds of each screen | the same, apart from the differences below | `behavior` in screens.json |
 | Fixed tables | none is smaller than the numbers a player can choose | [table-limits.md](table-limits.md) |
 | Files the game never loads | the same list | [hidden-content.md](hidden-content.md) |
@@ -36,6 +36,7 @@ Each is in `port/CMakeLists.txt` with its reason.
 | Spray | less on slow computers, and the end of a list was passed | the same everywhere |
 | Damaged files | a cut-off save or texture kept the game from starting, or crashed it | skipped, the game starts |
 | Menu of the hidden tracks | asked for a city | asks for a track |
+| English intro of Thames Racer | looked for in a folder that does not exist, so it never came | plays |
 | Podium | a long name ran into its points | room for both |
 | Credits | a name was spelled in two ways | one way |
 | Sound of a boat that is gone | used memory that was free | stops |
@@ -60,11 +61,14 @@ These are the original's design, or harmless. None blocks the game.
 | kind | what | result |
 |---|---|---|
 | Played for real | the Amstel race of the Amsterdam championship, new player, Joe Average, easiest level: lost, sailed again, top three; closed and opened again | see the release notes of the version |
-| Loaded and sailed for a moment | all 20 tracks of both games, sightseeing and hidden tracks included | no failure |
-| Browsers | Chromium, Firefox and WebKit (Playwright): settings, touch, controller, pause, both games, developer tools, saves | pass |
+| Loaded and sailed for a moment | all tracks of the three games (20, 28 and 12), sightseeing and hidden tracks included | no failure |
+| Browsers | Chromium, Firefox and WebKit (Playwright): settings, touch, controller, pause, the versions, developer tools, saves | pass |
+| Languages | the six of Thames Racer in three browsers: title, film, menus, names, podium, a win kept in another language | pass |
+| Music | starts, next track, pause, stops, a missing file; recorded: 0.005% of the samples at the limit | pass in three browsers |
+| Memory errors | added tracks and lists with AddressSanitizer | none |
 | Graphics settings | 20 stops of the render scale, MSAA 2×, 4× and 8× where the card has it | pass |
 | Flicker | all tracks, menus, pause, water; 40 runs. A faulty build fails, as it must | pass |
-| Android | Chrome 158 on the Android 16 emulator, real touches: both games, turned during a race, Chrome closed and opened | pass, 60 FPS |
+| Android | Chrome 158 on the Android 16 emulator, real touches: the three games, turned during a race, Chrome closed and opened | pass, 60 FPS |
 | Speed | 1920×1080: 110 pictures a second on average. As a phone, 8 times slower, 800×360 at 2×: 191 on average, 122 in the slowest 1% | far over 30 |
 | Memory | engine 64 MB, page about 140 to 165 MB | |
 | Host that refuses requests | 429 with and without `Retry-After`, 503; 8 requests per 4 s, while a start needs 20 and a race 19 more | pass in three browsers |

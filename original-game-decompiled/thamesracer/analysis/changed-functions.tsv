@@ -1,0 +1,49 @@
+dutch	size	thames	size	file	function
+401870	655	403430	323	src/game/gameinfo.cpp	CGameInfo::CGameInfo() :
+404f30	216	405480	222	src/game/grachtenapp.cpp	CGrachtenApp::CGrachtenApp()
+405030	1794	405640	2812	src/game/grachtenapp.cpp	BOOL CGrachtenApp::InitInstance()
+405890	325	406290	325	src/game/grachtenapp.cpp	bool CGrachtenApp::Start()
+4060b0	2424	406ab0	2740	src/game/grachtenapp.cpp	void CGrachtenApp::OpenScreen(int p_screen)
+407940	636	408470	636	src/game/grachtenapp.cpp	void CGrachtenApp::HandleOptionsChoice(int p_choice)
+4084f0	56	45ff60	55	src/game/grachtenapp.h	// ??1?$vector@VCString@@V?$allocator@VCString@@@std@@@std@@QAE@XZ
+40ca50	6	40d530	6	src/game/mainwindow.h	// CMainWindow::GetMessageMap
+40ca60	271	40d540	307	src/game/mainwindow.cpp	CMainWindow::CMainWindow()
+40cb90	11	40d6a0	11	src/game/mainwindow.cpp	CMainWindow::~CMainWindow()
+416820	982	417250	982	src/game/charactermenu.cpp	void CCharacterMenu::ShowValues()
+429930	923	42a490	710	src/game/leveleditor.cpp	void CLevelEditor::SaveScenery()
+42a040	837	42aad0	631	src/game/leveleditor.cpp	void CLevelEditor::SaveStage()
+42b0b0	1011	42ba70	811	src/game/leveleditor.cpp	void CLevelEditor::PlaceBoat(const MEVector2* p_point, const MEVector2* p_direction)
+42ddd0	2669	42e6b0	3552	src/game/awardmodule.cpp	void CAwardModule::Open()
+43f640	178	440220	201	src/game/directorcamera.cpp	void CDirectorCamera::Update()
+442410	57	442e30	64	src/game/helicamera.cpp	CHeliCamera::CHeliCamera() : MECameraControl(NULL), m_velocity(0.0f, 0.0f, 0.0f), m_justPlaced(true)
+4424a0	11	442ec0	11	src/game/helicamera.cpp	CHeliCamera::~CHeliCamera()
+4425b0	1813	442fd0	1848	src/game/helicamera.cpp	void CHeliCamera::Update()
+44ea60	1673	44f4c0	1824	src/game/shuttercontrol.cpp	CShutterControl::CShutterControl() :
+44fe90	7	4e2267	1	src/engine/metextcontrol.cpp	float METextControl::GetDrawDepth()
+455520	7	4e1c87	1	src/game/watercontrol.cpp	float CWaterControl::GetDrawDepth()
+4608e0	6	4e1652	1	src/game/advanceddlg.h	// CAdvancedDlg::GetMessageMap
+461190	6	4e156b	1	src/game/detaildlg.h	// CDetailDlg::GetMessageMap
+4622d0	288	462a70	368	src/game/gameconfig.cpp	void CGameConfig::SetDefaults()
+462510	6	4e136f	1	src/game/troubledlg.h	// CTroubleDlg::GetMessageMap
+473880	653	4741f0	656	src/engine/audio/meaudio.cpp	MEAudioManager::MEAudioManager(const char* p_configFile)
+4834f0	7	4e0efb	1	src/engine/melightcontrol.cpp	float MEDirectionalLightControl::GetDrawDepth()
+485000	7	4d9ba1	1	src/engine/melensflarecontrol.cpp	float MELensFlareControl::GetDrawDepth()
+486a00	7	4d6de0	1	src/engine/meskyboxcontrol.cpp	float MESkyBoxControl::GetDrawDepth()
+487330	258	487d60	258	src/engine/medirectinputkeyboard.cpp	MEDirectInputKeyboard::MEDirectInputKeyboard(HWND p_hwnd, HINSTANCE p_instance, bool p_exclusive)
+4877b0	297	4881e0	297	src/engine/medirectinputjoystick.cpp	MEDirectInputJoystick::MEDirectInputJoystick(HWND p_hwnd, HINSTANCE p_instance, bool p_forceFeedback, bool p_e
+487930	572	488360	572	src/engine/medirectinputjoystick.cpp	bool MEDirectInputJoystick::Init(bool p_exclusive)
+487d90	295	4887c0	295	src/engine/medirectinputjoystick.cpp	bool MEDirectInputJoystick::SetForce(float p_x, float p_y)
+487f60	216	488990	216	src/engine/medirectinputmouse.cpp	MEDirectInputMouse::MEDirectInputMouse(HWND p_hwnd, HINSTANCE p_instance, bool p_exclusive)
+489150	7	4d6ccc	1	src/engine/meparticlesystem.cpp	float MEParticleSystem::GetDrawDepth()
+48afe0	7	4ca392	1	src/engine/mebackground.cpp	float MEBackground::GetDrawDepth()
+48fc90	498	490780	499	src/engine/med3d.cpp	MED3D::MED3D(HWND p_hwnd, int p_width, int p_height, bool p_windowed, int p_depth, GUID* p_driver, GUID* p_dev
+4900e0	474	490bd0	516	src/engine/med3d.cpp	bool MED3D::CreateDirectDraw(GUID* p_driver)
+490580	4062	4910a0	4009	src/engine/med3d.cpp	bool MED3D::CreateDevice(GUID* p_device)
+491560	419	492050	527	src/engine/med3d.cpp	bool MED3D::CreateZBuffer()
+49afc0	1421	49bde0	1421	src/engine/mevideodialog.cpp	void MEVideoDialog::AddDirect3DEntry()
+4a1ec0	127	4a2ac0	127	src/engine/med3denum.cpp	void FreeDriverList()
+4a1f40	144	4a2b40	144	src/engine/med3denum.cpp	HRESULT SelectDefaultDevice()
+4a2040	364	4a2c40	433	src/engine/med3denum.cpp	BOOL WINAPI DriverEnumCallback(GUID* p_guid, LPSTR p_description, LPSTR p_name, LPVOID p_context, void* p_moni
+4a21b0	432	4a2e00	432	src/engine/med3denum.cpp	HRESULT WINAPI DeviceEnumCallback(LPSTR p_description, LPSTR p_name, MED3DDeviceDesc7* p_desc, void* p_context
+4a24b0	6	4a4100	1	src/engine/med3denum.cpp	DdDriverData* GetFirstDriver()
+4b1cf0	3	4d6cb0	3	src/engine/me3dswapi.cpp	void ME3DSWAPI::DrawLines(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount,

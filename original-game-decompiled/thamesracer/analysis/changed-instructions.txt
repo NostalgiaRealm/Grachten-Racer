@@ -1,0 +1,6878 @@
+A 0x401870 655 bytes  B 0x403430 323 bytes
+src/game/gameinfo.cpp
+CGameInfo::CGameInfo() :
+@@ -1,173 +1,92 @@
+ push -1
+-push <A4e1f7e>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+-sub esp, 0x68
+-mov al, byte ptr [esp + 1]
+-push ebx
++sub esp, 0x50
++push edi
++mov edi, dword ptr [esp + 0x64]
++push edi
++lea ecx, [esp + 0x20]
++call <MEIFFReader::MEIFFReader>
++mov al, byte ptr [esp + 0x1c]
++mov dword ptr [esp + 0x5c], 0
++test al, al
++jne .L
++lea ecx, [esp + 0x1c]
++mov dword ptr [esp + 0x5c], 0xffffffff
++call <MEIFFReader::~MEIFFReader>
++xor al, al
++pop edi
++mov ecx, dword ptr [esp + 0x50]
++mov dword ptr fs:[0], ecx
++add esp, 0x5c
++ret
++mov eax, dword ptr [esp + 0x74]
++mov ecx, dword ptr [esp + 0x70]
++push eax
++push ecx
++lea ecx, [esp + 0x24]
++call <void MEIFFReader::SetProgress>
++lea edx, [esp + 0x1c]
++lea ecx, [esp + 4]
++push edx
++call <MEIFFReadChunk::MEIFFReadChunk>
++mov ecx, dword ptr [esp + 0x68]
++mov eax, dword ptr [esp + 8]
++cmp eax, dword ptr [ecx]
++je .L
++lea edx, [esp + 0x74]
+ push esi
+-mov esi, ecx
+-xor ebx, ebx
+-push edi
+-mov dword ptr [esp + 0x20], esi
+-mov byte ptr [esi], al
+-mov dword ptr [esi + 4], ebx
+-mov dword ptr [esi + 8], ebx
+-mov dword ptr [esi + 0xc], ebx
+-mov cl, byte ptr [esp + 0xd]
+-mov dword ptr [esp + 0x7c], ebx
+-mov byte ptr [esi + 0x10], cl
+-mov dword ptr [esi + 0x14], ebx
+-mov dword ptr [esi + 0x18], ebx
+-mov dword ptr [esi + 0x1c], ebx
+-mov edx, dword ptr [<// _afxPchNil>]
+-lea edi, [esi + 0x20]
+-mov dword ptr [esp + 0x1c], edi
+-mov dword ptr [edi], edx
+-lea ecx, [edi + 4]
+-mov byte ptr [esp + 0x7c], 2
+-call <METransform::METransform>
+-mov byte ptr [edi + 0x34], bl
+-mov eax, dword ptr [<// _afxPchNil>]
+-mov dword ptr [edi + 0x38], eax
+-mov cl, byte ptr [esp + 0xd]
+-mov dword ptr [edi + 0x40], ebx
+-mov byte ptr [edi + 0x3c], cl
+-mov dword ptr [edi + 0x44], ebx
+-mov dword ptr [edi + 0x48], ebx
+-lea edx, [esp + 0xd]
+-lea ecx, [edi + 0x4c]
+ push edx
+-mov byte ptr [esp + 0x80], 4
+-call <CKeyDef::CKeyDef>
+-lea eax, [esp + 0xe]
+-lea ecx, [edi + 0x5c]
++call <CString MEIffID::GetText>
++mov esi, eax
++lea eax, [esp + 0x68]
++lea ecx, [esp + 0xc]
+ push eax
+-mov byte ptr [esp + 0x80], 5
+-call <CKeyDef::CKeyDef>
+-mov ecx, dword ptr [<// _afxPchNil>]
+-lea edi, [esi + 0x8c]
+-mov dword ptr [esp + 0x1c], edi
+-mov dword ptr [edi], ecx
+-lea ecx, [edi + 4]
+-mov byte ptr [esp + 0x7c], 7
+-call <METransform::METransform>
+-mov byte ptr [edi + 0x34], bl
+-mov edx, dword ptr [<// _afxPchNil>]
+-mov dword ptr [edi + 0x38], edx
+-lea eax, [esp + 0xe]
+-lea ecx, [edi + 0x3c]
+-push eax
+-mov byte ptr [esp + 0x80], 8
+-call <CKeyDef::CKeyDef>
+-lea ecx, [esp + 0xd]
+-mov byte ptr [esp + 0x7c], 9
+-push ecx
+-lea ecx, [edi + 0x4c]
+-call <CKeyDef::CKeyDef>
+-lea edx, [esp + 0xf]
+-lea ecx, [edi + 0x5c]
+-push edx
+-mov byte ptr [esp + 0x80], 0xa
+-call <CKeyDef::CKeyDef>
+-mov al, byte ptr [esp + 0xf]
+-mov byte ptr [esi + 0xfc], al
+-mov dword ptr [esi + 0x100], ebx
+-mov dword ptr [esi + 0x104], ebx
+-mov dword ptr [esi + 0x108], ebx
+-lea ecx, [esp + 0x1c]
+-mov byte ptr [esp + 0x7c], 0xc
+-push ecx
+-call <CString GetModulePath>
+-add esp, 4
+-push '\\Media\\GameInfo.iff'
+-lea edx, [esp + 0x1c]
+-push eax
+-push edx
+-mov byte ptr [esp + 0x88], 0xd
+-call <// ??H@YG?AVCString@@ABV0@PBD@Z>
+-mov edi, dword ptr [eax]
+-lea ecx, [esp + 0x3c]
+-push edi
+-mov byte ptr [esp + 0x80], 0xe
+-call <MEIFFReader::MEIFFReader>
+-mov al, byte ptr [esp + 0x3c]
+-mov byte ptr [esp + 0x7c], 0xf
+-cmp al, bl
+-jne .L
+-lea ecx, [esp + 0x3c]
+-mov byte ptr [esp + 0x7c], 0xe
+-call <MEIFFReader::~MEIFFReader>
+-jmp .L
+-push 0x3dcccccd
+-push ebx
+-lea ecx, [esp + 0x44]
+-call <void MEIFFReader::SetProgress>
+-lea eax, [esp + 0x3c]
+-lea ecx, [esp + 0x24]
+-push eax
+-call <MEIFFReadChunk::MEIFFReadChunk>
+-mov ecx, dword ptr [esp + 0x28]
+-mov eax, dword ptr [<MEIffID g_idGINF>]
+-cmp ecx, eax
+-je .L
+-lea edx, [esp + 0x14]
+-push ebp
+-push edx
+-mov ecx, <MEIffID g_idGINF>
++mov byte ptr [esp + 0x64], 1
+ call <CString MEIffID::GetText>
+-mov ebp, eax
+-lea eax, [esp + 0x14]
+-lea ecx, [esp + 0x2c]
+-push eax
+-mov byte ptr [esp + 0x84], 0x10
+-call <CString MEIffID::GetText>
+-mov ecx, dword ptr [ebp]
++mov ecx, dword ptr [esi]
+ mov edx, dword ptr [eax]
+ push ecx
+ push edx
+ push edi
+ push 'ERROR: %s, unexpected chunk %s, expected %s.\n'
+-mov byte ptr [esp + 0x90], 0x11
++mov byte ptr [esp + 0x70], 2
+ call <void MEDebugPrint>
+ add esp, 0x10
+-lea ecx, [esp + 0x14]
+-mov byte ptr [esp + 0x80], 0x10
++lea ecx, [esp + 0x68]
++mov byte ptr [esp + 0x60], 1
+ call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x18]
+-mov byte ptr [esp + 0x80], 0xf
++lea ecx, [esp + 0x78]
++mov byte ptr [esp + 0x60], 0
+ call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x40]
+-mov byte ptr [esp + 0x80], 0xe
++lea ecx, [esp + 0x20]
++mov dword ptr [esp + 0x60], 0xffffffff
+ call <MEIFFReader::~MEIFFReader>
+-pop ebp
+-jmp .L
+-lea eax, [esp + 0x24]
+-push esi
+-lea ecx, [esp + 0x40]
++pop esi
++xor al, al
++pop edi
++mov ecx, dword ptr [esp + 0x50]
++mov dword ptr fs:[0], ecx
++add esp, 0x5c
++ret
++mov eax, dword ptr [esp + 0x6c]
++lea ecx, [esp + 4]
+ push eax
++lea edx, [esp + 0x20]
+ push ecx
++push edx
+ call <void ReadGameInfo>
+ add esp, 0xc
+-lea ecx, [esp + 0x24]
++lea ecx, [esp + 4]
+ call <void MEIFFReadChunk::Close>
+-lea ecx, [esp + 0x3c]
+-mov byte ptr [esp + 0x7c], 0xe
++lea ecx, [esp + 0x1c]
++mov dword ptr [esp + 0x5c], 0xffffffff
+ call <MEIFFReader::~MEIFFReader>
+-mov bl, 1
+-lea ecx, [esp + 0x18]
+-mov byte ptr [esi + 0xf8], bl
+-mov byte ptr [esp + 0x7c], 0xd
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x1c]
+-mov byte ptr [esp + 0x7c], 0xc
+-call <// ??1CString@@QAE@XZ>
+-mov ecx, dword ptr [esp + 0x74]
+-mov eax, esi
++mov ecx, dword ptr [esp + 0x54]
++mov al, 1
+ pop edi
+-pop esi
+-pop ebx
+ mov dword ptr fs:[0], ecx
+-add esp, 0x74
++add esp, 0x5c
+ ret
+
+A 0x404f30 216 bytes  B 0x405480 222 bytes
+src/game/grachtenapp.cpp
+CGrachtenApp::CGrachtenApp()
+@@ -1,6 +1,6 @@
+ push -1
+-push <A4e2394>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+ sub esp, 0x28
+@@ -29,15 +29,16 @@
+ lea ecx, [esp + 0x10]
+ mov byte ptr [esi + 0x154], 1
+ mov dword ptr [esi + 0x15c], ebx
+ mov dword ptr [esi + 0x160], ebx
+-mov dword ptr [esi + 0x164], eax
+-mov dword ptr [esi + 0x168], ebx
++mov dword ptr [esi + 0x164], ebx
++mov dword ptr [esi + 0x168], eax
++mov dword ptr [esi + 0x16c], ebx
+ push ecx
+-mov dword ptr [esi + 0x16c], eax
+-mov byte ptr [esi + 0x170], bl
+-mov dword ptr [esi + 0x174], ebx
+-mov dword ptr [esi], <class CGrachtenApp : public CWinApp {>
++mov dword ptr [esi + 0x170], eax
++mov byte ptr [esi + 0x174], bl
++mov dword ptr [esi + 0x178], ebx
++mov dword ptr [esi], <ADDR>
+ call dword ptr [<GlobalMemoryStatus>]
+ mov edx, dword ptr [esp + 0x1c]
+ mov ecx, dword ptr [esp + 0x30]
+ mov dword ptr [esi + 0x158], edx
+
+A 0x405030 1794 bytes  B 0x405640 2812 bytes
+src/game/grachtenapp.cpp
+BOOL CGrachtenApp::InitInstance()
+@@ -1,21 +1,22 @@
+ mov eax, dword ptr fs:[0]
+ push -1
+-push <A4e2452>
++push <ADDR>
+ push eax
+ mov dword ptr fs:[0], esp
+-sub esp, 0x2ac
++sub esp, 0x2b0
+ push ebx
+ push ebp
+ push esi
+ push edi
++mov ebx, 1
+ push 'GrachtenRacerSemaphore'
+-push 1
++push ebx
+ mov esi, ecx
+ push 0x1f0003
+ call dword ptr [<OpenSemaphoreA>]
+ test eax, eax
+-mov dword ptr [esi + 0x174], eax
++mov dword ptr [esi + 0x178], eax
+ je .L
+ lea ecx, [esp + 0x10]
+ push ecx
+ push 0
+@@ -30,14 +31,218 @@
+ push eax
+ call dword ptr [<SetForegroundWindow>]
+ push 0
+ call <// _exit>
++call <void MEDeleteLog>
++push '====================== GRACHTENRACER STARTED ======================\n'
++call <void MEDebugPrint>
++lea ecx, [esp + 0x1c]
++push ecx
++call <CString GetModulePath>
++add esp, 8
++push '\\Language.cfg'
++lea edx, [esp + 0x14]
++push eax
++push edx
++mov dword ptr [esp + 0x2d4], 0
++call <// ??H@YG?AVCString@@ABV0@PBD@Z>
++mov eax, dword ptr [eax]
++push <ADDR>
++push eax
++call <// _fopen>
++add esp, 8
++lea ecx, [esp + 0x10]
++mov edi, eax
++call <// ??1CString@@QAE@XZ>
++or ebp, 0xffffffff
++lea ecx, [esp + 0x18]
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++test edi, edi
++je .L
++mov ax, word ptr [<ADDR>]
++mov cl, byte ptr [<ADDR>]
++push edi
++push ebx
++lea edx, [esp + 0x20]
++push 2
++push edx
++mov word ptr [esp + 0x28], ax
++mov byte ptr [esp + 0x2a], cl
++call <// _fwrite>
++add esp, 0x10
++cmp eax, ebx
++jne .L
++lea eax, [esp + 0x18]
++lea ecx, [esp + 0x10]
++push eax
++call <// ??0CString@@QAE@PBD@Z>
++mov ecx, dword ptr [esp + 0x10]
++push <ADDR>
++push ecx
++mov dword ptr [esp + 0x2d0], ebx
++call <// __mbsicmp>
++add esp, 8
++test eax, eax
++jne .L
++lea ecx, [esp + 0x10]
++mov dword ptr [esi + 0x15c], eax
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++push edi
++call <// _fclose>
++add esp, 4
++jmp .L
++mov edx, dword ptr [esp + 0x10]
++push <ADDR>
++push edx
++call <// __mbsicmp>
++add esp, 8
++test eax, eax
++jne .L
++lea ecx, [esp + 0x10]
++mov dword ptr [esi + 0x15c], ebx
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++push edi
++call <// _fclose>
++add esp, 4
++jmp .L
++mov eax, dword ptr [esp + 0x10]
++push <ADDR>
++push eax
++call <// __mbsicmp>
++add esp, 8
++test eax, eax
++jne .L
++lea ecx, [esp + 0x10]
++mov dword ptr [esi + 0x15c], 2
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++push edi
++call <// _fclose>
++add esp, 4
++jmp .L
++mov ecx, dword ptr [esp + 0x10]
++push <ADDR>
++push ecx
++call <// __mbsicmp>
++add esp, 8
++test eax, eax
++jne .L
++lea ecx, [esp + 0x10]
++mov dword ptr [esi + 0x15c], 4
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++push edi
++call <// _fclose>
++add esp, 4
++jmp .L
++mov edx, dword ptr [esp + 0x10]
++push <ADDR>
++push edx
++call <// __mbsicmp>
++add esp, 8
++test eax, eax
++jne .L
++lea ecx, [esp + 0x10]
++mov dword ptr [esi + 0x15c], 5
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++push edi
++call <// _fclose>
++add esp, 4
++jmp .L
++mov eax, dword ptr [esp + 0x10]
++push <ADDR>
++push eax
++call <// __mbsicmp>
++add esp, 8
++test eax, eax
++jne .L
++lea ecx, [esp + 0x10]
++mov dword ptr [esi + 0x15c], 3
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++push edi
++call <// _fclose>
++add esp, 4
++jmp .L
++lea ecx, [esp + 0x14]
++push ecx
++call <CString GetModulePath>
++add esp, 4
++mov eax, dword ptr [eax]
++lea edx, [esp + 0x18]
++push eax
++push edx
++push 'Unknown language "%s" in %s\\Language.cfg file, using default language\n'
++mov byte ptr [esp + 0x2d4], 2
++call <void MEDebugPrint>
++add esp, 0xc
++lea ecx, [esp + 0x14]
++mov byte ptr [esp + 0x2c8], 1
++call <// ??1CString@@QAE@XZ>
++lea ecx, [esp + 0x10]
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++push edi
++call <// _fclose>
++add esp, 4
++jmp .L
++lea eax, [esp + 0x14]
++push eax
++call <CString GetModulePath>
++add esp, 4
++mov eax, dword ptr [eax]
++mov dword ptr [esp + 0x2c8], 3
++push eax
++push 'Invalid %s\\Language.cfg file, using default language\n'
++call <void MEDebugPrint>
++add esp, 8
++lea ecx, [esp + 0x14]
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++push edi
++call <// _fclose>
++add esp, 4
++jmp .L
++lea ecx, [esp + 0x14]
++push ecx
++call <CString GetModulePath>
++add esp, 4
++mov eax, dword ptr [eax]
++mov dword ptr [esp + 0x2c8], 4
++push eax
++push 'Unable to open %s\\Language.cfg file, using default language\n'
++call <void MEDebugPrint>
++add esp, 8
++lea ecx, [esp + 0x14]
++mov dword ptr [esp + 0x2c8], ebp
++call <// ??1CString@@QAE@XZ>
++mov eax, dword ptr [esi + 0x15c]
++cmp eax, 5
++ja .L
++jmp dword ptr [eax*4 + .L]
++push 'Language set to German\n'
++jmp .L
++push 'Language set to English\n'
++jmp .L
++push 'Language set to French\n'
++jmp .L
++push 'Language set to Spanish\n'
++jmp .L
++push 'Language set to Italian\n'
++jmp .L
++push 'Language set to Dutch\n'
++call <void MEDebugPrint>
++add esp, 4
+ push 0xbc
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+ mov dword ptr [esp + 0x14], eax
+ test eax, eax
+-mov dword ptr [esp + 0x2c4], 0
++mov dword ptr [esp + 0x2c8], 5
+ je .L
+ mov ecx, eax
+ call <CMainWindow::CMainWindow>
+ jmp .L
+@@ -45,87 +250,107 @@
+ mov dword ptr [esi + 0x1c], eax
+ mov eax, dword ptr [eax + 0x1c]
+ push 'GrachtenRacerSemaphore'
+ push eax
+-or ebp, 0xffffffff
+-push eax
+-push 0
+-mov dword ptr [esp + 0x2d4], ebp
++push eax
++push 0
++mov dword ptr [esp + 0x2d8], ebp
+ call dword ptr [<CreateSemaphoreA>]
+-mov dword ptr [esi + 0x174], eax
+-call <void MEDeleteLog>
+-push '====================== GRACHTENRACER STARTED ======================\n'
+-call <void MEDebugPrint>
++mov dword ptr [esi + 0x178], eax
+ mov ecx, 0x25
+ xor eax, eax
+ lea edi, [esp + 0xa4]
+-add esp, 4
++lea edx, [esp + 0xa4]
+ rep stosd dword ptr es:[edi], eax
+-lea ecx, [esp + 0xa0]
+-mov dword ptr [esp + 0xa0], 0x94
+-push ecx
++push edx
++mov dword ptr [esp + 0xa8], 0x94
+ call dword ptr [<GetVersionExA>]
+-mov eax, dword ptr [esp + 0xa8]
+-mov ecx, dword ptr [esp + 0xa4]
+-lea edx, [esp + 0xb4]
+-push edx
+-push eax
+-push ecx
++mov ecx, dword ptr [esp + 0xac]
++mov edx, dword ptr [esp + 0xa8]
++lea eax, [esp + 0xb8]
++push eax
++push ecx
++push edx
+ push 'OS: Major version: %d, minor version: %d, service packs: %s\n'
+ call <void MEDebugPrint>
+ call <void MEDebugCPUInfo>
+ call <bool MEInitialize>
+ push 2
+ call <float MEGetVolume>
+-fstp dword ptr [esi + 0x16c]
++fstp dword ptr [esi + 0x170]
+ push 2
+ call <bool MEIsMuted>
+-lea edx, [esp + 0x28]
+-mov byte ptr [esi + 0x170], al
+-push edx
++mov byte ptr [esi + 0x174], al
++lea eax, [esp + 0x28]
++push eax
+ call <CString GetModulePath>
+ add esp, 0x1c
+ push <A50a0ec>
+-push eax
+-lea eax, [esp + 0x1c]
+-mov dword ptr [esp + 0x2cc], 1
+-push eax
++lea ecx, [esp + 0x18]
++mov ebx, 6
++push eax
++push ecx
++mov dword ptr [esp + 0x2d4], ebx
+ call <// ??H@YG?AVCString@@ABV0@PBD@Z>
+ push eax
+ mov ecx, <METextureCache g_textureCache; // name guessed>
+-mov byte ptr [esp + 0x2c8], 2
++mov byte ptr [esp + 0x2cc], 7
+ call <// ??4CString@@QAEABV0@ABV0@@Z>
+ lea ecx, [esp + 0x14]
+-mov byte ptr [esp + 0x2c4], 1
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x10]
+-mov dword ptr [esp + 0x2c4], ebp
++mov byte ptr [esp + 0x2c8], bl
++call <// ??1CString@@QAE@XZ>
++lea ecx, [esp + 0x10]
++mov dword ptr [esp + 0x2c8], ebp
+ call <// ??1CString@@QAE@XZ>
+ push 'Media\\TextureDB.dat'
++lea ecx, [esp + 0x1c]
++call <// ??0CString@@QAE@PBD@Z>
++mov ebx, 8
++push 'Media\\TextureDB.idx'
++lea ecx, [esp + 0x14]
++mov dword ptr [esp + 0x2cc], ebx
++call <// ??0CString@@QAE@PBD@Z>
++lea edx, [esp + 0x18]
++lea eax, [esp + 0x10]
++push edx
++push eax
++mov ecx, <METextureCache g_textureCache; // name guessed>
++mov byte ptr [esp + 0x2d0], 9
++call <bool METextureCache::LoadIndex>
++lea ecx, [esp + 0x10]
++mov byte ptr [esp + 0x2c8], bl
++call <// ??1CString@@QAE@XZ>
+ lea ecx, [esp + 0x18]
+-call <// ??0CString@@QAE@PBD@Z>
+-mov ebx, 3
+-push 'Media\\TextureDB.idx'
+-lea ecx, [esp + 0x14]
+-mov dword ptr [esp + 0x2c8], ebx
+-call <// ??0CString@@QAE@PBD@Z>
+-lea ecx, [esp + 0x14]
+-lea edx, [esp + 0x10]
+-push ecx
+-push edx
+-mov ecx, <METextureCache g_textureCache; // name guessed>
+-mov byte ptr [esp + 0x2cc], 4
+-call <bool METextureCache::LoadIndex>
+-lea ecx, [esp + 0x10]
+-mov byte ptr [esp + 0x2c4], bl
+-call <// ??1CString@@QAE@XZ>
+-mov dword ptr [esp + 0x2c4], ebp
+-lea ecx, [esp + 0x14]
++mov dword ptr [esp + 0x2c8], ebp
+ call <// ??1CString@@QAE@XZ>
+ call <void SetGameStrings>
+-push '\\media\\language.iff'
++mov eax, dword ptr [esi + 0x15c]
++cmp eax, 5
++ja .L
++jmp dword ptr [eax*4 + .L]
++push '\\Media\\Language_german.iff'
+ mov ecx, <CStringTable g_stringTable; // name guessed>
+ call <bool CStringTable::Load>
++jmp .L
++push '\\Media\\Language_english.iff'
++mov ecx, <CStringTable g_stringTable; // name guessed>
++call <bool CStringTable::Load>
++jmp .L
++push '\\Media\\Language_french.iff'
++mov ecx, <CStringTable g_stringTable; // name guessed>
++call <bool CStringTable::Load>
++jmp .L
++push '\\Media\\Language_spanish.iff'
++mov ecx, <CStringTable g_stringTable; // name guessed>
++call <bool CStringTable::Load>
++jmp .L
++push '\\Media\\Language_italian.iff'
++mov ecx, <CStringTable g_stringTable; // name guessed>
++call <bool CStringTable::Load>
++jmp .L
++push 'Unknown language setting in registry\n'
++call <void MEDebugPrint>
++add esp, 4
+ mov ecx, esi
+ call <bool CGrachtenApp::IsCDPresent>
+ test al, al
+ jne .L
+@@ -137,73 +362,73 @@
+ push eax
+ call <// ?AfxMessageBox@@YGHPBDII@Z>
+ push 0
+ call <// _exit>
+-mov eax, dword ptr [esi + 0x1c]
+-push eax
++mov ecx, dword ptr [esi + 0x1c]
++push ecx
+ push 0
+ call <bool CreateInputDevices>
+-mov ecx, dword ptr [<MEMouse* g_mouse;>]
+-add esp, 8
+-mov dword ptr [<MEInputDevice* g_activeInput;>], ecx
+-lea ecx, [esp + 0x30]
++mov edx, dword ptr [<MEMouse* g_mouse;>]
++add esp, 8
++lea ecx, [esp + 0x34]
++mov dword ptr [<MEInputDevice* g_activeInput;>], edx
+ push '\\highscore.iff'
+ call <MEIFFReader::MEIFFReader>
+-mov al, byte ptr [esp + 0x30]
+-mov dword ptr [esp + 0x2c4], 5
++mov al, byte ptr [esp + 0x34]
++mov dword ptr [esp + 0x2c8], 0xa
+ test al, al
+ je .L
+ push 0x3dcccccd
+ push 0
+-lea ecx, [esp + 0x38]
++lea ecx, [esp + 0x3c]
+ call <void MEIFFReader::SetProgress>
+-lea edx, [esp + 0x30]
+-lea ecx, [esp + 0x18]
+-push edx
++lea eax, [esp + 0x34]
++lea ecx, [esp + 0x1c]
++push eax
+ call <MEIFFReadChunk::MEIFFReadChunk>
+-mov eax, dword ptr [esp + 0x1c]
+-mov ecx, dword ptr [<MEIffID g_appIdHIGH>]
+-cmp eax, ecx
+-je .L
+-lea ecx, [esp + 0x10]
+-push ecx
++mov ecx, dword ptr [esp + 0x20]
++mov eax, dword ptr [<MEIffID g_appIdHIGH>]
++cmp ecx, eax
++je .L
++lea edx, [esp + 0x10]
+ mov ecx, <MEIffID g_appIdHIGH>
++push edx
+ call <CString MEIffID::GetText>
+ mov edi, eax
+-lea edx, [esp + 0x14]
+-mov bl, 6
+-push edx
+-lea ecx, [esp + 0x20]
+-mov byte ptr [esp + 0x2c8], bl
++lea eax, [esp + 0x14]
++mov bl, 0xb
++push eax
++lea ecx, [esp + 0x24]
++mov byte ptr [esp + 0x2cc], bl
+ call <CString MEIffID::GetText>
+ mov ecx, dword ptr [edi]
+ mov edx, dword ptr [eax]
+ push ecx
+ push edx
+ push '\\highscore.iff'
+ push 'ERROR: %s, unexpected chunk %s, expected %s.\n'
+-mov byte ptr [esp + 0x2d4], 7
++mov byte ptr [esp + 0x2d8], 0xc
+ call <void MEDebugPrint>
+ add esp, 0x10
+ lea ecx, [esp + 0x14]
+-mov byte ptr [esp + 0x2c4], bl
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x10]
+-mov byte ptr [esp + 0x2c4], 5
++mov byte ptr [esp + 0x2c8], bl
++call <// ??1CString@@QAE@XZ>
++lea ecx, [esp + 0x10]
++mov byte ptr [esp + 0x2c8], 0xa
+ call <// ??1CString@@QAE@XZ>
+ jmp .L
+ lea eax, [esi + 0xe4]
+-lea ecx, [esp + 0x18]
+-push eax
+-lea edx, [esp + 0x34]
++lea ecx, [esp + 0x1c]
++push eax
++lea edx, [esp + 0x38]
+ push ecx
+ push edx
+ call <void ReadHighScores>
+ add esp, 0xc
+-lea ecx, [esp + 0x18]
++lea ecx, [esp + 0x1c]
+ call <void MEIFFReadChunk::Close>
+-lea ecx, [esp + 0x30]
+-mov dword ptr [esp + 0x2c4], ebp
++lea ecx, [esp + 0x34]
++mov dword ptr [esp + 0x2c8], ebp
+ call <MEIFFReader::~MEIFFReader>
+ mov eax, dword ptr [esi + 0xdc]
+ mov ecx, dword ptr [esi + 0xd8]
+ lea edi, [esi + 0xd4]
+@@ -211,43 +436,43 @@
+ push ecx
+ mov ecx, edi
+ call <// ?erase@?$vector@UCProfile@@V?$allocator@UCProfile@@@std@@@std@@QAEPAUCProfile@@PAU3@0@Z>
+ push '\\profile.iff'
+-lea ecx, [esp + 0x34]
++lea ecx, [esp + 0x38]
+ call <MEIFFReader::MEIFFReader>
+-mov al, byte ptr [esp + 0x30]
+-mov ebx, 8
++mov al, byte ptr [esp + 0x34]
++mov ebx, 0xd
+ test al, al
+-mov dword ptr [esp + 0x2c4], ebx
++mov dword ptr [esp + 0x2c8], ebx
+ je .L
+ push 0x3dcccccd
+ push 0
+-lea ecx, [esp + 0x38]
++lea ecx, [esp + 0x3c]
+ call <void MEIFFReader::SetProgress>
+-lea eax, [esp + 0x30]
+-lea ecx, [esp + 0x18]
++lea eax, [esp + 0x34]
++lea ecx, [esp + 0x1c]
+ push eax
+ call <MEIFFReadChunk::MEIFFReadChunk>
+-mov ecx, dword ptr [esp + 0x1c]
++mov ecx, dword ptr [esp + 0x20]
+ mov eax, dword ptr [<MEIffID g_appIdLIST>]
+ cmp ecx, eax
+ je .L
+ lea edx, [esp + 0x14]
+-lea ecx, [esp + 0x1c]
++lea ecx, [esp + 0x20]
+ push edx
+ call <CString MEIffID::GetText>
+ mov eax, dword ptr [eax]
+-mov byte ptr [esp + 0x2c4], 9
++mov byte ptr [esp + 0x2c8], 0xe
+ push eax
+ push '\\profile.iff'
+ push 'ERROR: %s, unexpected chunk %s, expected a list.\n'
+ call <void MEDebugPrint>
+ add esp, 0xc
+ lea ecx, [esp + 0x14]
+-mov byte ptr [esp + 0x2c4], bl
+-call <// ??1CString@@QAE@XZ>
+-mov dword ptr [esp + 0x2c4], ebp
+-lea ecx, [esp + 0x30]
++mov byte ptr [esp + 0x2c8], bl
++call <// ??1CString@@QAE@XZ>
++mov dword ptr [esp + 0x2c8], ebp
++lea ecx, [esp + 0x34]
+ call <MEIFFReader::~MEIFFReader>
+ lea ebp, [esi + 0xf8]
+ push '\\GrachtenRacer.cfg'
+ mov ecx, ebp
+@@ -265,13 +490,13 @@
+ mov ecx, dword ptr [esi + 0x1c]
+ push 2
+ call <// ?ShowWindow@CWnd@@QAEHH@Z>
+ mov eax, dword ptr [esi + 0x1c]
+-lea ecx, [esp + 0x134]
++lea ecx, [esp + 0x138]
+ push eax
+ call <CAdvancedDlg::CAdvancedDlg>
+-lea ecx, [esp + 0x134]
+-mov dword ptr [esp + 0x2c4], 0xf
++lea ecx, [esp + 0x138]
++mov dword ptr [esp + 0x2c8], 0x12
+ call <// ?DoModal@CDialog@@UAEHXZ>
+ mov ecx, ebp
+ call <void CGameConfig::UpdateAPI>
+ push '\\GrachtenRacer.cfg'
+@@ -305,11 +530,26 @@
+ mov eax, dword ptr [esi + 0x1c]
+ mov ecx, dword ptr [eax + 0x1c]
+ push ecx
+ call ebx
+-lea ecx, [esp + 0x134]
+-mov dword ptr [esp + 0x2c4], 0xffffffff
+-call <// CAdvancedDlg::~CAdvancedDlg>
++lea ecx, [esp + 0x284]
++mov dword ptr [esp + 0x2c8], 0x17
++call <// ??1CButton@@UAE@XZ>
++lea ecx, [esp + 0x248]
++mov byte ptr [esp + 0x2c8], 0x16
++call <// ??1CButton@@UAE@XZ>
++lea ecx, [esp + 0x20c]
++mov byte ptr [esp + 0x2c8], 0x15
++call <// ??1CButton@@UAE@XZ>
++lea ecx, [esp + 0x1d0]
++mov byte ptr [esp + 0x2c8], 0x14
++call <// ??1CButton@@UAE@XZ>
++lea ecx, [esp + 0x194]
++mov byte ptr [esp + 0x2c8], 0x13
++call <// ??1CButton@@UAE@XZ>
++lea ecx, [esp + 0x138]
++mov dword ptr [esp + 0x2c8], 0xffffffff
++call <// ??1CDialog@@UAE@XZ>
+ mov edx, dword ptr [esi + 0x74]
+ mov ecx, dword ptr [esi + 0x1c]
+ push edx
+ call <// ?ShowWindow@CWnd@@QAEHH@Z>
+@@ -325,43 +565,43 @@
+ push 0
+ push "Unable to initialize, please reconfigure the game or if that doesn't work, reinstall it."
+ call <// ?AfxMessageBox@@YGHPBDII@Z>
+ jmp .L
+-lea ecx, [esp + 0x18]
++lea ecx, [esp + 0x1c]
+ call <bool MEIFFReadChunk::NextChunk>
+ test al, al
+ je .L
+-lea ecx, [esp + 0x30]
+-push ecx
+-lea ecx, [esp + 0x8c]
++lea ecx, [esp + 0x34]
++push ecx
++lea ecx, [esp + 0x70]
+ call <MEIFFReadChunk::MEIFFReadChunk>
+-lea ecx, [esp + 0x68]
++lea ecx, [esp + 0x84]
+ call <CProfile::CProfile>
+-lea edx, [esp + 0x68]
+-lea eax, [esp + 0x88]
+-push edx
+-lea ecx, [esp + 0x34]
+-push eax
+-push ecx
+-mov byte ptr [esp + 0x2d0], 0xa
++lea edx, [esp + 0x84]
++lea eax, [esp + 0x6c]
++push edx
++lea ecx, [esp + 0x38]
++push eax
++push ecx
++mov byte ptr [esp + 0x2d4], 0xf
+ call <void ReadProfileEntry>
+-mov edx, dword ptr [esp + 0x98]
++mov edx, dword ptr [esp + 0x7c]
+ mov eax, dword ptr [<MEIffID g_appIdPLYR>]
+ add esp, 0xc
+ cmp edx, eax
+ jne .L
+ mov eax, dword ptr [edi + 8]
+-lea ecx, [esp + 0x68]
++lea ecx, [esp + 0x84]
+ push ecx
+ push eax
+ mov ecx, edi
+ call <// ?insert@?$vector@UCProfile@@V?$allocator@UCProfile@@@std@@@std@@QAEPAUCProfile@@PAU3@ABU3@@Z>
+-lea ecx, [esp + 0x88]
++lea ecx, [esp + 0x6c]
+ call <void MEIFFReadChunk::Close>
+-lea ecx, [esp + 0x68]
+-mov byte ptr [esp + 0x2c4], bl
++lea ecx, [esp + 0x84]
++mov byte ptr [esp + 0x2c8], bl
+ call <// CProfile::~CProfile>
+-lea ecx, [esp + 0x18]
++lea ecx, [esp + 0x1c]
+ call <bool MEIFFReadChunk::NextChunk>
+ test al, al
+ jne .L
+ jmp .L
+@@ -370,37 +610,31 @@
+ push edx
+ call <CString MEIffID::GetText>
+ mov ebp, eax
+ lea eax, [esp + 0x14]
+-lea ecx, [esp + 0x8c]
+-push eax
+-mov byte ptr [esp + 0x2c8], 0xb
++lea ecx, [esp + 0x70]
++push eax
++mov byte ptr [esp + 0x2cc], 0x10
+ call <CString MEIffID::GetText>
+ mov ecx, dword ptr [ebp]
+ mov edx, dword ptr [eax]
+ push ecx
+ push edx
+ push '\\profile.iff'
+ push 'ERROR: %s, unexpected chunk %s, expected %s.\n'
+-mov byte ptr [esp + 0x2d4], 0xc
++mov byte ptr [esp + 0x2d8], 0x11
+ call <void MEDebugPrint>
+ add esp, 0x10
+ lea ecx, [esp + 0x14]
+-mov byte ptr [esp + 0x2c4], 0xb
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x10]
+-mov byte ptr [esp + 0x2c4], 0xa
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x78]
+-mov byte ptr [esp + 0x2c4], 0xe
+-call <// ??1?$vector@VCString@@V?$allocator@VCString@@@std@@@std@@QAE@XZ>
+-lea ecx, [esp + 0x6c]
+-mov byte ptr [esp + 0x2c4], 0xd
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x68]
+-mov byte ptr [esp + 0x2c4], bl
+-call <// ??1CString@@QAE@XZ>
+-mov dword ptr [esp + 0x2c4], 0xffffffff
++mov byte ptr [esp + 0x2c8], 0x10
++call <// ??1CString@@QAE@XZ>
++lea ecx, [esp + 0x10]
++mov byte ptr [esp + 0x2c8], 0xf
++call <// ??1CString@@QAE@XZ>
++lea ecx, [esp + 0x84]
++mov byte ptr [esp + 0x2c8], bl
++call <// CProfile::~CProfile>
++mov dword ptr [esp + 0x2c8], 0xffffffff
+ jmp .L
+ call <// ?AfxGetThread@@YGPAVCWinThread@@XZ>
+ mov ebp, dword ptr [<PeekMessageA>]
+ mov edi, eax
+@@ -448,13 +682,40 @@
+ mov ecx, esi
+ call <void CGrachtenApp::HandleChoice>
+ test bl, bl
+ je .L
+-mov ecx, dword ptr [esp + 0x2bc]
++mov ecx, dword ptr [esp + 0x2c0]
+ pop edi
+ pop esi
+ pop ebp
+ xor eax, eax
+ pop ebx
+ mov dword ptr fs:[0], ecx
+-add esp, 0x2b8
++add esp, 0x2bc
+ ret
++lea ecx, [ecx]
++aad 0x59
++inc eax
++add byte ptr [edx - 0x46ffbfa7], dh
++pop ecx
++inc eax
++add al, al
++pop ecx
++inc eax
++add bh, al
++pop ecx
++inc eax
++add dh, cl
++pop ecx
++inc eax
++add bh, dl
++pop ebx
++inc eax
++add byte ptr [ebp + 0x5b], dh
++inc eax
++add byte ptr [esi - 0x68ffbfa5], al
++pop ebx
++inc eax
++add byte ptr [eax - 0x46ffbfa5], ch
++pop ebx
++inc eax
++.byte 0x00
+
+A 0x405890 325 bytes  B 0x406290 325 bytes
+src/game/grachtenapp.cpp
+bool CGrachtenApp::Start()
+@@ -33,9 +33,9 @@
+ xor al, al
+ pop esi
+ ret
+ mov ecx, edi
+-call <int CGameConfig::GetTextureDetail>
++call <int CGameConfig::GetViewDistance>
+ sub eax, 0
+ je .L
+ dec eax
+ je .L
+@@ -63,9 +63,9 @@
+ push 1
+ push 0
+ push 'Media\\Menu\\MenuMusicLoop.wav'
+ call <MEStereoAudioSource* MEAudioManager::GetStereoSource>
+-mov dword ptr [esi + 0x15c], eax
++mov dword ptr [esi + 0x160], eax
+ mov eax, dword ptr [esi + 0x12c]
+ push eax
+ push 2
+ call <void MESetVolume>
+@@ -90,13 +90,13 @@
+ mov dword ptr [esi + 0xc8], eax
+ call <CCharacterInfo* CGameInfo::GetFirstCharacter>
+ mov dword ptr [esi + 0xcc], eax
+ mov dword ptr [esi + 0xc0], 0
+-mov ecx, dword ptr [<undefined4 g_nextScreen>]
++mov ecx, dword ptr [<ADDR>]
+ push ecx
+ mov ecx, esi
+ call <void CGrachtenApp::OpenScreen>
+ pop edi
+-mov dword ptr [<undefined4 g_nextScreen>], 1
++mov dword ptr [<ADDR>], 1
+ mov al, 1
+ pop esi
+ ret
+
+A 0x4060b0 2424 bytes  B 0x406ab0 2740 bytes
+src/game/grachtenapp.cpp
+void CGrachtenApp::OpenScreen(int p_screen)
+@@ -1,16 +1,18 @@
+ push -1
+-push <A4e26af>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+-push ecx
+-push ebx
++sub esp, 0x18
++push ebx
++push ebp
+ push esi
+ mov esi, ecx
+ xor ebx, ebx
+ push edi
+ mov ecx, dword ptr [esi + 0xd0]
++mov dword ptr [esp + 0x10], ebx
+ cmp ecx, ebx
+ je .L
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x10]
+@@ -22,36 +24,36 @@
+ call dword ptr [edx]
+ mov dword ptr [esi + 0xd0], ebx
+ call <void MEReleaseUnusedModels>
+ call <void MEReleaseUnusedMaterials>
+-mov eax, dword ptr [esp + 0x20]
++mov eax, dword ptr [esp + 0x38]
+ cmp eax, 0x1d
+ mov dword ptr [esi + 0xc0], eax
+ ja .L
+ jmp dword ptr [eax*4 + .L]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ cmp ecx, ebx
+ je .L
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x24]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x2c]
+ jmp .L
+ push 0xa4
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], ebx
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], ebx
+ je .L
+ mov ecx, eax
+ call <CMainMenu::CMainMenu>
+ jmp .L
+ xor eax, eax
+-mov dword ptr [esp + 0x18], 0xffffffff
++mov dword ptr [esp + 0x30], 0xffffffff
+ mov dword ptr [esi + 0xd0], eax
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ cmp ecx, ebx
+ je .L
+ mov eax, dword ptr [ecx]
+ push 1
+@@ -59,31 +61,31 @@
+ jmp .L
+ push 0x8c
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 1
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 1
+ je .L
+ mov ecx, eax
+ call <CChampionshipMenu::CChampionshipMenu>
+ jmp .L
+ push 0x98
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 2
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 2
+ je .L
+ mov ecx, eax
+ call <CCharacterMenu::CCharacterMenu>
+ jmp .L
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ cmp ecx, ebx
+ je .L
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x24]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x2c]
+ push ebx
+ push 1
+@@ -92,71 +94,72 @@
+ mov ecx, dword ptr [esi + 0xc8]
+ push ecx
+ mov ecx, <CObjectList g_objectList;>
+ call <void CObjectList::SetSources>
+-mov eax, dword ptr [esi + 0x168]
+-lea edi, [esi + 0x168]
+-cmp eax, ebx
+-je .L
+-mov ecx, edi
+-call <// MERefPtr<MEReferencable>::Clear>
++mov ecx, dword ptr [esi + 0x16c]
++lea edi, [esi + 0x16c]
++cmp ecx, ebx
++je .L
++call <int MEReferencable::ReleaseCount>
++mov ecx, edi
+ mov dword ptr [edi], ebx
++call <void CRefHolder::AddRefHolder>
+ push 0x90
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 3
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 3
+ je .L
+ mov ecx, eax
+ call <CChampionshipRaceModule::CChampionshipRaceModule>
+ jmp .L
+ xor eax, eax
+-mov dword ptr [esp + 0x18], 0xffffffff
++mov dword ptr [esp + 0x30], 0xffffffff
+ mov dword ptr [esi + 0xd0], eax
+ jmp .L
+ push 0x7c
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 4
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 4
+ je .L
+ mov ecx, eax
+ call <CAwardModule::CAwardModule>
+ jmp .L
+ push 0x8c
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 5
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 5
+ je .L
+ mov ecx, eax
+ call <CChampionshipMenu::CChampionshipMenu>
+ jmp .L
+ push 0x90
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 6
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 6
+ je .L
+ mov ecx, eax
+ call <CTrackMenu::CTrackMenu>
+ jmp .L
+ push 0x98
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-mov dword ptr [esp + 0x18], 7
+-jmp .L
+-mov ecx, dword ptr [esi + 0x15c]
++mov dword ptr [esp + 0x38], eax
++mov dword ptr [esp + 0x30], 7
++jmp .L
++mov ecx, dword ptr [esi + 0x160]
+ cmp ecx, ebx
+ je .L
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x24]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x2c]
+ push ebx
+ push 1
+@@ -165,10 +168,10 @@
+ mov ecx, dword ptr [esi + 0xc8]
+ push ecx
+ mov ecx, <CObjectList g_objectList;>
+ call <void CObjectList::SetSources>
+-mov ecx, dword ptr [esi + 0x168]
+-lea edi, [esi + 0x168]
++mov ecx, dword ptr [esi + 0x16c]
++lea edi, [esi + 0x16c]
+ cmp ecx, ebx
+ je .L
+ call <int MEReferencable::ReleaseCount>
+ mov ecx, edi
+@@ -176,11 +179,11 @@
+ call <void CRefHolder::AddRefHolder>
+ push 0x90
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 8
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 8
+ je .L
+ mov ecx, eax
+ call <CRaceModule::CRaceModule>
+ jmp .L
+@@ -189,27 +192,27 @@
+ push 0x90
+ mov dword ptr [esi + 0xc4], eax
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 9
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 9
+ je .L
+ mov ecx, eax
+ call <CTrackMenu::CTrackMenu>
+ jmp .L
+ push 0x98
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-mov dword ptr [esp + 0x18], 0xa
+-jmp .L
+-mov ecx, dword ptr [esi + 0x15c]
++mov dword ptr [esp + 0x38], eax
++mov dword ptr [esp + 0x30], 0xa
++jmp .L
++mov ecx, dword ptr [esi + 0x160]
+ cmp ecx, ebx
+ je .L
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x24]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x2c]
+ push ebx
+ push 1
+@@ -218,10 +221,10 @@
+ mov ecx, dword ptr [esi + 0xc8]
+ push ecx
+ mov ecx, <CObjectList g_objectList;>
+ call <void CObjectList::SetSources>
+-mov ecx, dword ptr [esi + 0x168]
+-lea edi, [esi + 0x168]
++mov ecx, dword ptr [esi + 0x16c]
++lea edi, [esi + 0x16c]
+ cmp ecx, ebx
+ je .L
+ call <int MEReferencable::ReleaseCount>
+ mov ecx, edi
+@@ -229,11 +232,11 @@
+ call <void CRefHolder::AddRefHolder>
+ push 0x60
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0xb
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 0xb
+ je .L
+ mov ecx, eax
+ call <CGameModule::CGameModule>
+ jmp .L
+@@ -242,31 +245,31 @@
+ push 0x90
+ mov dword ptr [esi + 0xc4], eax
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0xc
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 0xc
+ je .L
+ mov ecx, eax
+ call <CTrackMenu::CTrackMenu>
+ jmp .L
+ push 0x98
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-mov dword ptr [esp + 0x18], 0xd
++mov dword ptr [esp + 0x38], eax
++mov dword ptr [esp + 0x30], 0xd
+ cmp eax, ebx
+ je .L
+ mov ecx, eax
+ call <CCharacterMenu::CCharacterMenu>
+ jmp .L
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ cmp ecx, ebx
+ je .L
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x24]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x2c]
+ push 1
+ push ebx
+@@ -275,10 +278,10 @@
+ mov ecx, dword ptr [esi + 0xc8]
+ push ecx
+ mov ecx, <CObjectList g_objectList;>
+ call <void CObjectList::SetSources>
+-mov ecx, dword ptr [esi + 0x168]
+-lea edi, [esi + 0x168]
++mov ecx, dword ptr [esi + 0x16c]
++lea edi, [esi + 0x16c]
+ cmp ecx, ebx
+ je .L
+ call <int MEReferencable::ReleaseCount>
+ mov ecx, edi
+@@ -286,53 +289,53 @@
+ call <void CRefHolder::AddRefHolder>
+ push 0x90
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0xe
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 0xe
+ je .L
+ mov ecx, eax
+ call <CRaceModule::CRaceModule>
+ jmp .L
+ push 0x8c
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0xf
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 0xf
+ je .L
+ mov ecx, eax
+ call <CLevelEditor::CLevelEditor>
+ jmp .L
+ xor eax, eax
+-mov ecx, dword ptr [esi + 0x15c]
+-mov dword ptr [esp + 0x18], 0xffffffff
++mov ecx, dword ptr [esi + 0x160]
++mov dword ptr [esp + 0x30], 0xffffffff
+ cmp ecx, ebx
+ mov dword ptr [esi + 0xd0], eax
+ je .L
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x24]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x2c]
+ jmp .L
+ push 0x20
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0x10
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 0x10
+ je .L
+ mov ecx, eax
+ call <CStaticCreditsModule::CStaticCreditsModule>
+ jmp .L
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ cmp ecx, ebx
+ je .L
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x24]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x2c]
+ push ebx
+ push ebx
+@@ -341,29 +344,29 @@
+ mov eax, dword ptr [esi + 0xc8]
+ mov ecx, <CObjectList g_objectList;>
+ push eax
+ call <void CObjectList::SetSources>
+-mov ecx, dword ptr [esi + 0x168]
++mov ecx, dword ptr [esi + 0x16c]
+ cmp ecx, ebx
+ je .L
+ call <int MEReferencable::ReleaseCount>
+-mov dword ptr [esi + 0x168], ebx
++mov dword ptr [esi + 0x16c], ebx
+ push 0x78
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0x11
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 0x11
+ je .L
+ mov ecx, eax
+ call <CCreditsModule::CCreditsModule>
+ jmp .L
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ cmp ecx, ebx
+ je .L
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x24]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x2c]
+ push ebx
+ push ebx
+@@ -372,29 +375,29 @@
+ mov ecx, dword ptr [esi + 0xc8]
+ push ecx
+ mov ecx, <CObjectList g_objectList;>
+ call <void CObjectList::SetSources>
+-mov ecx, dword ptr [esi + 0x168]
++mov ecx, dword ptr [esi + 0x16c]
+ cmp ecx, ebx
+ je .L
+ call <int MEReferencable::ReleaseCount>
+-mov dword ptr [esi + 0x168], ebx
++mov dword ptr [esi + 0x16c], ebx
+ push 0x7c
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0x12
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 0x12
+ je .L
+ mov ecx, eax
+ call <CHighScoreModule::CHighScoreModule>
+ jmp .L
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ cmp ecx, ebx
+ je .L
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x24]
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0x2c]
+ push ebx
+ push ebx
+@@ -403,57 +406,125 @@
+ mov ecx, dword ptr [esi + 0xc8]
+ push ecx
+ mov ecx, <CObjectList g_objectList;>
+ call <void CObjectList::SetSources>
+-mov ecx, dword ptr [esi + 0x168]
++mov ecx, dword ptr [esi + 0x16c]
+ cmp ecx, ebx
+ je .L
+ call <int MEReferencable::ReleaseCount>
+-mov dword ptr [esi + 0x168], ebx
++mov dword ptr [esi + 0x16c], ebx
+ push 0x6c
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0x13
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 0x13
+ je .L
+ mov ecx, eax
+ call <CDemoModule::CDemoModule>
+ jmp .L
+ xor eax, eax
+ cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0xffffffff
++mov dword ptr [esp + 0x30], 0xffffffff
+ je .L
+ mov dword ptr [eax + 0x64], 0x493e0
+ mov dword ptr [esi + 0xd0], eax
+ jmp .L
++mov edx, dword ptr [<// _afxPchNil>]
++mov dword ptr [esp + 0x38], edx
++mov eax, dword ptr [esi + 0x15c]
++mov dword ptr [esp + 0x30], 0x14
++cmp eax, 5
++ja .L
++jmp dword ptr [eax*4 + .L]
++push <ADDR>
++jmp .L
++push <ADDR>
++jmp .L
++push <ADDR>
++jmp .L
++push <ADDR>
++jmp .L
++push <ADDR>
++jmp .L
++push <ADDR>
++lea ecx, [esp + 0x3c]
++call <// ??4CString@@QAEABV0@PBD@Z>
+ push 0x54
+ call <// ??2@YAPAXI@Z>
++mov ebp, eax
++add esp, 4
++mov dword ptr [esp + 0x20], ebp
++test ebp, ebp
++mov byte ptr [esp + 0x30], 0x15
++je .L
++push '/Intro.mpg'
++lea ecx, [esp + 0x20]
++call <// ??0CString@@QAE@PBD@Z>
+ mov edi, eax
+-add esp, 4
+-mov dword ptr [esp + 0x20], edi
++mov dword ptr [esp + 0x10], 1
++push 'Media/Movies/'
++lea ecx, [esp + 0x1c]
++mov byte ptr [esp + 0x34], 0x16
++call <// ??0CString@@QAE@PBD@Z>
++mov dword ptr [esp + 0x10], 3
++lea ecx, [esp + 0x38]
++lea edx, [esp + 0x14]
++push ecx
++push eax
++push edx
++mov dword ptr [esp + 0x3c], 0x17
++call <// ??H@YG?AVCString@@ABV0@0@Z>
++mov ebx, 7
++mov dword ptr [esp + 0x10], ebx
++push ecx
++mov dword ptr [esp + 0x34], 0x18
++mov ecx, esp
++mov dword ptr [esp + 0x28], esp
++push edi
++push eax
++push ecx
++call <// ??H@YG?AVCString@@ABV0@0@Z>
++mov ecx, ebp
++call <CMovieModule::CMovieModule>
++jmp .L
++xor eax, eax
++test bl, 4
++mov dword ptr [esi + 0xd0], eax
++mov dword ptr [esp + 0x30], 0x1a
++je .L
++and ebx, 0xfffffffb
++lea ecx, [esp + 0x14]
++mov dword ptr [esp + 0x10], ebx
++call <// ??1CString@@QAE@XZ>
++test bl, 2
++mov dword ptr [esp + 0x30], 0x19
++je .L
++and ebx, 0xfffffffd
++lea ecx, [esp + 0x18]
++mov dword ptr [esp + 0x10], ebx
++call <// ??1CString@@QAE@XZ>
++test bl, 1
++mov dword ptr [esp + 0x30], 0x14
++je .L
++lea ecx, [esp + 0x1c]
++call <// ??1CString@@QAE@XZ>
++lea ecx, [esp + 0x38]
++mov dword ptr [esp + 0x30], 0xffffffff
++call <// ??1CString@@QAE@XZ>
++xor ebx, ebx
++jmp .L
++push 0x54
++call <// ??2@YAPAXI@Z>
++mov edi, eax
++add esp, 4
++mov dword ptr [esp + 0x38], edi
+ cmp edi, ebx
+-mov dword ptr [esp + 0x18], 0x14
++mov dword ptr [esp + 0x30], 0x1c
+ je .L
+ push ecx
+ mov ecx, esp
+-mov dword ptr [esp + 0x10], esp
+-push 'Media/Movies/Intro.mpg'
+-call <// ??0CString@@QAE@PBD@Z>
+-mov ecx, edi
+-call <CMovieModule::CMovieModule>
+-jmp .L
+-push 0x54
+-call <// ??2@YAPAXI@Z>
+-mov edi, eax
+-add esp, 4
+-mov dword ptr [esp + 0x20], edi
+-cmp edi, ebx
+-mov dword ptr [esp + 0x18], 0x15
+-je .L
+-push ecx
+-mov ecx, esp
+-mov dword ptr [esp + 0x10], esp
++mov dword ptr [esp + 0x28], esp
+ push 'Media/Movies/Winner.mpg'
+ call <// ??0CString@@QAE@PBD@Z>
+ mov ecx, edi
+ call <CMovieModule::CMovieModule>
+@@ -461,172 +532,183 @@
+ push 0x9c
+ call <// ??2@YAPAXI@Z>
+ mov edi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x20], edi
++mov dword ptr [esp + 0x38], edi
+ cmp edi, ebx
+-mov dword ptr [esp + 0x18], 0x16
++mov dword ptr [esp + 0x30], 0x1d
+ je .L
+ mov ecx, edi
+ call <CSimpleMenu::CSimpleMenu>
+-mov dword ptr [edi], <class COptionsMenu : public CSimpleMenu {>
++mov dword ptr [edi], <ADDR>
+ jmp .L
+ push 0x9c
+ call <// ??2@YAPAXI@Z>
+ mov edi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x20], edi
++mov dword ptr [esp + 0x38], edi
+ cmp edi, ebx
+-mov dword ptr [esp + 0x18], 0x17
++mov dword ptr [esp + 0x30], 0x1e
+ je .L
+ mov ecx, edi
+ call <CSimpleMenu::CSimpleMenu>
+-mov dword ptr [edi], <class CProfileMenu : public CSimpleMenu {>
++mov dword ptr [edi], 'Ðw@'
+ jmp .L
+ push 0x28
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x18], 0x18
++mov dword ptr [esp + 0x38], eax
++cmp eax, ebx
++mov dword ptr [esp + 0x30], 0x1f
+ je .L
+ mov ecx, eax
+ call <CNewProfileMenu::CNewProfileMenu>
+ jmp .L
+ xor eax, eax
+-mov ecx, dword ptr [esi + 0x15c]
+-mov dword ptr [esp + 0x18], 0xffffffff
++mov ecx, dword ptr [esi + 0x160]
++mov dword ptr [esp + 0x30], 0xffffffff
+ cmp ecx, ebx
+ mov dword ptr [esi + 0xd0], eax
+ je .L
+ jmp .L
+ push 0x9c
+ call <// ??2@YAPAXI@Z>
+ mov edi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x20], edi
++mov dword ptr [esp + 0x38], edi
+ cmp edi, ebx
+-mov dword ptr [esp + 0x18], 0x19
++mov dword ptr [esp + 0x30], 0x20
+ je .L
+ mov ecx, edi
+ call <CSimpleMenu::CSimpleMenu>
+-mov dword ptr [edi], <class CDifficultyMenu : public CSimpleMenu {>
++mov dword ptr [edi], 'ðw@'
+ jmp .L
+ push 0x9c
+ call <// ??2@YAPAXI@Z>
+ mov edi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x20], edi
++mov dword ptr [esp + 0x38], edi
+ cmp edi, ebx
+-mov dword ptr [esp + 0x18], 0x1a
++mov dword ptr [esp + 0x30], 0x21
+ je .L
+ mov ecx, edi
+ call <CSimpleMenu::CSimpleMenu>
+-mov dword ptr [edi], <class CControlsMenu : public CSimpleMenu {>
++mov dword ptr [edi], <ADDR>
+ jmp .L
+ xor edi, edi
+-mov ecx, dword ptr [esi + 0x15c]
+-mov dword ptr [esp + 0x18], 0xffffffff
++mov ecx, dword ptr [esi + 0x160]
++mov dword ptr [esp + 0x30], 0xffffffff
+ cmp ecx, ebx
+ mov dword ptr [esi + 0xd0], edi
+ je .L
+ jmp .L
+ push 0xa0
+ call <// ??2@YAPAXI@Z>
+ mov edi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x20], edi
++mov dword ptr [esp + 0x38], edi
+ cmp edi, ebx
+-mov dword ptr [esp + 0x18], 0x1b
++mov dword ptr [esp + 0x30], 0x22
+ je .L
+ mov ecx, edi
+ call <CSimpleMenu::CSimpleMenu>
+ mov byte ptr [edi + 0x9c], 1
+-mov dword ptr [edi], <class CSoundVolumeMenu : public CSimpleMenu {>
++mov dword ptr [edi], <ADDR>
+ jmp .L
+ xor edi, edi
+-mov dword ptr [esp + 0x18], 0xffffffff
++mov dword ptr [esp + 0x30], 0xffffffff
+ mov dword ptr [esi + 0xd0], edi
+ jmp .L
+ push 0xa0
+ call <// ??2@YAPAXI@Z>
+ mov edi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x20], edi
++mov dword ptr [esp + 0x38], edi
+ cmp edi, ebx
+-mov dword ptr [esp + 0x18], 0x1c
++mov dword ptr [esp + 0x30], 0x23
+ je .L
+ mov ecx, edi
+ call <CSimpleMenu::CSimpleMenu>
+-mov byte ptr [edi + 0x9c], bl
+-mov dword ptr [edi], <class CSoundVolumeMenu : public CSimpleMenu {>
++mov byte ptr [edi + 0x9c], 0
++mov dword ptr [edi], <ADDR>
+ jmp .L
+ xor edi, edi
+-mov ecx, dword ptr [esi + 0x15c]
+-mov dword ptr [esp + 0x18], 0xffffffff
++mov ecx, dword ptr [esi + 0x160]
++mov dword ptr [esp + 0x30], 0xffffffff
+ cmp ecx, ebx
+ mov dword ptr [esi + 0xd0], edi
+ je .L
+ mov edx, dword ptr [ecx]
+ push 1
+ call dword ptr [edx + 0x1c]
+ call <bool MEClearInput>
+-mov ecx, dword ptr [esi + 0xd0]
+-cmp ecx, ebx
+-je .L
+-mov eax, dword ptr [ecx]
++mov esi, dword ptr [esi + 0xd0]
++cmp esi, ebx
++je .L
++mov eax, dword ptr [esi]
++mov ecx, esi
+ call dword ptr [eax + 0xc]
+-mov ecx, dword ptr [esp + 0x10]
++mov ecx, dword ptr [esp + 0x28]
+ pop edi
+ pop esi
++pop ebp
+ mov dword ptr fs:[0], ecx
+ pop ebx
+-add esp, 0x10
++add esp, 0x24
+ ret 4
+-nop
+-push ss
+-popal
+-inc eax
+-add byte ptr [ecx], bh
+-popal
+-inc eax
+-add byte ptr [ebp - 0x4dffbf9f], al
+-popal
+-inc eax
+-add al, bl
+-popal
+-inc eax
+-add byte ptr [ecx + 0x62], ah
+-inc eax
+-add byte ptr [ebx - 0x47ffbf9e], cl
+-bound eax, qword ptr [eax]
+-in eax, 0x62
+-inc eax
+-add byte ptr [ebx], al
+-arpl word ptr [eax], ax
+-and dword ptr [ebx + 0x40], 0
+-mov esi, 0xdc004063
+-arpl word ptr [eax], ax
+-pop ecx
+-inc eax
+-add byte ptr [esi - 0x3cffbf9c], dl
+-inc eax
+-add byte ptr [ebx + 0x65], al
+-inc eax
+-add byte ptr [ebp + 0x65c60040], bl
+-inc eax
+-add byte ptr [ecx], bh
+-inc ax
+-add byte ptr [esi + 0x67380040], ch
+-inc eax
+-add byte ptr [ebp + 0x67], dh
+-inc eax
+-add byte ptr [edx - 0x18ffbf99], dh
+-inc eax
+-add byte ptr [eax + ebp*2], bl
+-inc eax
+-add byte ptr [edx + 0x68], ah
+-inc eax
+-add byte ptr [edi - 0x17ffbf98], dl
+-push 0x69320040
++sbb eax, 0x4000406b
++imul eax, dword ptr [eax], -0x74
++imul eax, dword ptr [eax], -0x47
++imul eax, dword ptr [eax], -0x21
++imul eax, dword ptr [eax], 0x6d
++insb byte ptr es:[edi], dx
++inc eax
++add byte ptr [edi - 0x3bffbf94], dl
++insb byte ptr es:[edi], dx
++inc eax
++add cl, dh
++insb byte ptr es:[edi], dx
++inc eax
++add byte ptr [edi], cl
++insd dword ptr es:[edi], dx
++inc eax
++add byte ptr [edi - 0x35ffbf93], cl
++insd dword ptr es:[edi], dx
++inc eax
++add al, ch
++insd dword ptr es:[edi], dx
++inc eax
++add byte ptr [ebp + 0x6e], ah
++inc eax
++add byte ptr [edx - 0x30ffbf92], ah
++outsb dx, byte ptr [esi]
++inc eax
++add byte ptr [edi + 0x6f], cl
++inc eax
++add byte ptr [eax - 0x2dffbf91], ch
++outsd dx, dword ptr [esi]
++inc eax
++add byte ptr [ebp + 0x70], al
++inc eax
++add byte ptr [eax + 0x44004070], bh
++jno <ADDR>
++add byte ptr [esi - 0x2cffbf8e], dl
++jb <ADDR>
++add byte ptr [eax], cl
++jae <ADDR>
++add byte ptr [0x83004073], bh
++jae <ADDR>
++add byte ptr [eax + 0x9004073], bh
++je <ADDR>
++add byte ptr [ebx + 0x74], dl
++inc eax
++add byte ptr [eax + 0x71], ch
++inc eax
++add byte ptr [edi + 0x71], ch
++inc eax
++add byte ptr [esi + 0x71], dh
++inc eax
++add byte ptr [ebp + 0x71], bh
++inc eax
++add byte ptr [ecx + esi*2 + 0x718b0040], al
+ inc eax
+ .byte 0x00
+
+A 0x407940 636 bytes  B 0x408470 636 bytes
+src/game/grachtenapp.cpp
+void CGrachtenApp::HandleOptionsChoice(int p_choice)
+@@ -170,15 +170,15 @@
+ call <void CGrachtenApp::OpenScreen>
+ mov ecx, <CObjectList g_objectList;>
+ call <void CObjectList::Reset>
+ call <void DeleteGameInfo>
+-mov ecx, dword ptr [esi + 0x15c]
++mov ecx, dword ptr [esi + 0x160]
+ test ecx, ecx
+ je .L
+ mov eax, dword ptr [ecx]
+ push 1
+ call dword ptr [eax]
+-mov dword ptr [esi + 0x15c], 0
++mov dword ptr [esi + 0x160], 0
+ call <void MEShutdown3D>
+ call <void MEDeleteAudioManager>
+ mov ecx, dword ptr [<MEMouse* g_mouse;>]
+ test ecx, ecx
+@@ -208,22 +208,18 @@
+ call dword ptr [<PostQuitMessage>]
+ pop edi
+ pop esi
+ ret 4
+-fidivr dword ptr [ecx + 0x40]
+-add al, ch
+-jns <A407bdf>
+-add dh, dh
+-jns <A407be3>
+-add byte ptr [edx + edi*2], al
++or al, byte ptr [ebp - 0x7ae7ffc0]
+ inc eax
+-add byte ptr [ecx + 0x7a], bh
++add byte ptr [esi], ah
++test dword ptr [eax], eax
++xor al, 0x85
+ inc eax
+-add dh, ch
+-jp <A407bef>
+-add ah, bh
+-jp <A407bf3>
+-add byte ptr [edx], cl
+-jnp <A407bf7>
+-add ah, cl
+-jns <A407bfb>
+-.byte 0x00
++add byte ptr [ecx + 0x1e004085], ch
++xchg byte ptr [eax], al
++sub al, 0x86
++inc eax
++add byte ptr [edx], bh
++xchg byte ptr [eax], al
++cld
++test byte ptr [eax], al
+
+A 0x4084f0 56 bytes  B 0x45ff60 55 bytes
+src/game/grachtenapp.h
+// ??1?$vector@VCString@@V?$allocator@VCString@@@std@@@std@@QAE@XZ
+@@ -1,25 +1,25 @@
+ push ebx
++mov ebx, ecx
+ push esi
+ push edi
+-mov edi, ecx
+-mov ebx, dword ptr [edi + 8]
+-mov esi, dword ptr [edi + 4]
+-cmp esi, ebx
++mov edi, dword ptr [esp + 0x10]
++mov eax, dword ptr [ebx + 8]
++cmp edi, eax
++mov esi, edi
+ je .L
+-mov ecx, esi
+-call <// ??1CString@@QAE@XZ>
+-add esi, 4
+-cmp esi, ebx
++mov eax, dword ptr [esi + 8]
++mov ecx, ebx
++push eax
++call .L
++mov esi, dword ptr [esi]
++push edi
++call <// ??3@YAXPAX@Z>
++mov eax, dword ptr [ebx + 8]
++add esp, 4
++cmp esi, eax
++mov edi, esi
+ jne .L
+-mov eax, dword ptr [edi + 4]
+-push eax
+-call <// ??3@YAXPAX@Z>
+-add esp, 4
+-xor eax, eax
+-mov dword ptr [edi + 4], eax
+-mov dword ptr [edi + 8], eax
+-mov dword ptr [edi + 0xc], eax
+ pop edi
+ pop esi
+ pop ebx
+-ret
++ret 4
+
+A 0x40ca50 6 bytes  B 0x40d530 6 bytes
+src/game/mainwindow.h
+// CMainWindow::GetMessageMap
+@@ -1,2 +1,2 @@
+-mov eax, <// CMainWindow::messageMap>
++mov eax, <ADDR>
+ ret
+
+A 0x40ca60 271 bytes  B 0x40d540 307 bytes
+src/game/mainwindow.cpp
+CMainWindow::CMainWindow()
+@@ -1,6 +1,6 @@
+ push -1
+-push <A4e2b38>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+ sub esp, 0x18
+@@ -10,77 +10,87 @@
+ mov esi, ecx
+ push edi
+ mov dword ptr [esp + 0x14], esi
+ call <// ??0CFrameWnd@@QAE@XZ>
+-xor edi, edi
+ mov eax, 0x32
++xor ebx, ebx
+ mov dword ptr [esp + 0x20], eax
+ mov dword ptr [esp + 0x24], eax
+-push edi
+-push edi
+-lea eax, [esp + 0x20]
+-push edi
++lea eax, [esp + 0x10]
++mov ecx, <CGrachtenApp theApp;>
+ push eax
++mov dword ptr [esp + 0x34], ebx
++mov dword ptr [esi], <ADDR>
++mov dword ptr [esp + 0x1c], ebx
++mov dword ptr [esp + 0x20], ebx
++call <ADDR>
++mov eax, dword ptr [eax]
++push ebx
++push ebx
++lea ecx, [esp + 0x20]
++push ebx
++push ecx
+ push 0xa0000
+-push 'GrachtenRacer'
+-push edi
+-push edi
++push eax
++push ebx
++push ebx
+ push 0x7f00
+-push edi
+-mov dword ptr [esp + 0x58], edi
+-mov dword ptr [esi], <class CMainWindow : public CFrameWnd {>
+-mov dword ptr [esp + 0x40], edi
+-mov dword ptr [esp + 0x44], edi
++push ebx
++mov byte ptr [esp + 0x58], 1
+ call dword ptr [<LoadCursorA>]
+ push eax
+-push edi
++push ebx
+ call <// ?AfxRegisterWndClass@@YGPBDIPAUHICON__@@PAUHBRUSH__@@0@Z>
+ push eax
+ push 0x300
+ mov ecx, esi
+ call <// ?CreateEx@CWnd@@QAEHKPBD0KABUtagRECT@@PAV1@IPAX@Z>
++lea ecx, [esp + 0x10]
++mov byte ptr [esp + 0x30], bl
++call <// ??1CString@@QAE@XZ>
+ call <// ?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ>
+ mov eax, dword ptr [eax + 0xc]
+ push 0x65
+ push eax
+ call dword ptr [<LoadIconA>]
+-mov ecx, dword ptr [esi + 0x1c]
++mov edx, dword ptr [esi + 0x1c]
+ push eax
+ push 1
+ push 0x80
+-push ecx
++push edx
+ call dword ptr [<SendMessageA>]
++push ebx
+ mov ebx, dword ptr [<GetSystemMetrics>]
+-push edi
+ call ebx
+ push 1
+ mov edi, eax
+ call ebx
+-mov ecx, eax
++mov ebp, eax
+ mov eax, dword ptr [<A51ffac>]
+ cmp edi, eax
+-mov dword ptr [esp + 0x10], ecx
+-mov ebp, edi
++mov dword ptr [esp + 0x10], edi
+ jl .L
+-mov ebp, eax
++mov dword ptr [esp + 0x10], eax
+ mov ebx, dword ptr [<A51ffb0>]
+-cmp ecx, ebx
++cmp ebp, ebx
+ jge .L
+-mov ebx, ecx
++mov ebx, ebp
++mov edx, dword ptr [esp + 0x10]
+ mov eax, edi
++sub eax, edx
+ push 1
+-sub eax, ebp
+ cdq
+ sub eax, edx
+ mov ecx, eax
+-mov eax, dword ptr [esp + 0x14]
++mov eax, ebp
+ sub eax, ebx
+ cdq
+ sub eax, edx
++mov edx, dword ptr [esp + 0x14]
+ sar eax, 1
+ sar ecx, 1
+ lea edi, [eax + ebx]
+-lea edx, [ecx + ebp]
++add edx, ecx
+ sub edi, eax
+ sub edx, ecx
+ push edi
+ push edx
+
+A 0x40cb90 11 bytes  B 0x40d6a0 11 bytes
+src/game/mainwindow.cpp
+CMainWindow::~CMainWindow()
+@@ -1,2 +1,2 @@
+-mov dword ptr [ecx], <class CMainWindow : public CFrameWnd {>
++mov dword ptr [ecx], <ADDR>
+ jmp <// ??1CFrameWnd@@UAE@XZ>
+
+A 0x416820 982 bytes  B 0x417250 982 bytes
+src/game/charactermenu.cpp
+void CCharacterMenu::ShowValues()
+@@ -1,7 +1,7 @@
+ mov eax, dword ptr fs:[0]
+ push -1
+-push <A4e37d3>
++push <ADDR>
+ push eax
+ mov dword ptr fs:[0], esp
+ sub esp, 0x30
+ push ebx
+@@ -77,28 +77,28 @@
+ fidiv dword ptr [esp + 0x24]
+ mov dword ptr [esp + 0x24], 0x3c19999a
+ mov eax, dword ptr [esp + 0x24]
+ mov dword ptr [ecx + 0xcc], eax
+-fdivr dword ptr [<A4ecae0>]
++fdivr dword ptr [<ADDR>]
+ fstp dword ptr [esp + 0x28]
+ mov edx, dword ptr [esp + 0x28]
+ mov dword ptr [ecx + 0xd0], edx
+ mov ecx, dword ptr [ebp]
+ call <void CTextBoxControl::AddColumn>
+ mov ecx, dword ptr [ebp]
+ push 0
+ push 0
+-push 0x3e11eb85
+-call <void CTextBoxControl::AddColumn>
+-mov ecx, dword ptr [ebp]
+-push 0
+-push 0
+-push 0x3c9ba5e3
+-call <void CTextBoxControl::AddColumn>
+-mov ecx, dword ptr [ebp]
+-push 0
+-push 0
+-push 0x3e11eb85
++push 0x3e2f1aa0
++call <void CTextBoxControl::AddColumn>
++mov ecx, dword ptr [ebp]
++push 0
++push 0
++push 0x3c9ba5e3
++call <void CTextBoxControl::AddColumn>
++mov ecx, dword ptr [ebp]
++push 0
++push 0
++push 0x3de978d5
+ call <void CTextBoxControl::AddColumn>
+ mov ecx, dword ptr [ebp]
+ push 0
+ push 0
+@@ -258,9 +258,9 @@
+ push edx
+ call <MEVector2 CTextBoxControl::GetSize>
+ fld dword ptr [<A4ec560>]
+ fsub dword ptr [eax + 4]
+-fsub dword ptr [<A4ecadc>]
++fsub dword ptr [<ADDR>]
+ mov eax, dword ptr [ebp]
+ mov dword ptr [esp + 0x18], 0x3ccccccd
+ mov ecx, dword ptr [esp + 0x18]
+ fstp dword ptr [esp + 0x1c]
+
+A 0x429930 923 bytes  B 0x42a490 710 bytes
+src/game/leveleditor.cpp
+void CLevelEditor::SaveScenery()
+@@ -1,11 +1,11 @@
+ mov eax, dword ptr fs:[0]
+ push -1
+-push <A4e49e8>
++push <ADDR>
+ push eax
+ mov eax, dword ptr [<CObjectList g_objectList;>]
+ mov dword ptr fs:[0], esp
+-sub esp, 0x2b4
++sub esp, 0x2b0
+ test eax, eax
+ push ebx
+ push ebp
+ push esi
+@@ -53,143 +53,95 @@
+ push 0x180e
+ push ecx
+ push '.iff'
+ push 0
+-lea ecx, [esp + 0xe4]
++lea ecx, [esp + 0xe0]
+ call <// ??0CFileDialog@@QAE@HPBD0K0PAVCWnd@@@Z>
+ push edi
+-lea ecx, [esp + 0x1c]
+-mov dword ptr [esp + 0x2d0], 0
++lea ecx, [esp + 0x18]
++mov dword ptr [esp + 0x2cc], 0
+ call <// ??0CString@@QAE@ABV0@@Z>
+-mov ecx, dword ptr [esp + 0x18]
+-mov byte ptr [esp + 0x2cc], bl
+-mov dword ptr [esp + 0x154], ecx
+-lea ecx, [esp + 0xcc]
++mov ecx, dword ptr [esp + 0x14]
++mov byte ptr [esp + 0x2c8], bl
++mov dword ptr [esp + 0x150], ecx
++lea ecx, [esp + 0xc8]
+ call <// ?DoModal@CFileDialog@@UAEHXZ>
+ cmp eax, ebx
+ jne .L
+ push ecx
+-lea ecx, [esp + 0xd0]
++lea ecx, [esp + 0xcc]
+ mov edx, esp
+-mov dword ptr [esp + 0x18], esp
++mov dword ptr [esp + 0x14], esp
+ push edx
+ call <// ?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+ lea eax, [esp + 0x14]
+ push eax
+ call <CString MEGetFolder>
+ add esp, 8
+ push eax
+ mov ecx, edi
+-mov byte ptr [esp + 0x2d0], 2
++mov byte ptr [esp + 0x2cc], 2
+ call <// ??4CString@@QAEABV0@ABV0@@Z>
+ lea ecx, [esp + 0x10]
+-mov byte ptr [esp + 0x2cc], bl
++mov byte ptr [esp + 0x2c8], bl
+ call <// ??1CString@@QAE@XZ>
+ push ecx
+ mov ecx, esp
+-mov dword ptr [esp + 0x18], esp
++mov dword ptr [esp + 0x14], esp
+ push ecx
+-lea ecx, [esp + 0xd4]
++lea ecx, [esp + 0xd0]
+ call <// ?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+ lea edx, [esp + 0x14]
+ push edx
+ call <CString MEGetFileName>
+ add esp, 8
+ push eax
+ mov ecx, esi
+-mov byte ptr [esp + 0x2d0], 3
++mov byte ptr [esp + 0x2cc], 3
+ call <// ??4CString@@QAEABV0@ABV0@@Z>
+ lea ecx, [esp + 0x10]
+-mov byte ptr [esp + 0x2cc], bl
++mov byte ptr [esp + 0x2c8], bl
+ call <// ??1CString@@QAE@XZ>
+ lea eax, [esp + 0x10]
+-lea ecx, [esp + 0xcc]
++lea ecx, [esp + 0xc8]
+ push eax
+ call <// ?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+ mov eax, dword ptr [eax]
+ mov esi, dword ptr [<CObjectList g_objectList;>]
+ push ebx
+ push 0
+ push eax
+-lea ecx, [esp + 0x2c]
+-mov byte ptr [esp + 0x2d8], 4
++lea ecx, [esp + 0x28]
++mov byte ptr [esp + 0x2d4], 4
+ call <MEIFFOStream::MEIFFOStream>
+-mov ecx, dword ptr [esp + 0x20]
+-mov byte ptr [esp + 0x2cc], 5
++mov ecx, dword ptr [esp + 0x1c]
++mov byte ptr [esp + 0x2c8], 5
+ mov edx, dword ptr [ecx + 4]
+-mov eax, dword ptr [esp + edx + 0x24]
++mov eax, dword ptr [esp + edx + 0x20]
+ test eax, eax
+ je .L
+-lea eax, [esp + 0x98]
+-mov dword ptr [esp + 0x14], eax
+-lea ecx, [esp + 0x80]
+-mov byte ptr [esp + 0x2cc], 6
+-call <// ??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$allocator@K@2@@2@U?$less@PAX@2@V?$alloc>
+-lea ecx, [esp + 0x78]
+-mov byte ptr [esp + 0x2cc], 4
+-call <// std::basic_ofstream<char,std::char_traits<char> >::~basic_ofstream<char,std::char_traits<char> >>
++lea eax, [esp + 0x94]
++mov dword ptr [esp + 0x18], eax
++mov byte ptr [esp + 0x2c8], 6
+ jmp .L
+-lea ecx, [esp + 0x20]
++lea ecx, [esp + 0x1c]
+ push esi
+ push ecx
+ call <void WriteScenery>
++lea edx, [esp + 0x9c]
+ add esp, 8
+-lea ecx, [esp + 0x98]
+-mov byte ptr [esp + 0x2cc], 4
+-call <// ??1MEIFFOStream@@UAE@XZ>
+-lea ecx, [esp + 0x98]
+-call <// ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
++mov dword ptr [esp + 0x18], edx
++mov byte ptr [esp + 0x2c8], 7
++lea ecx, [esp + 0x7c]
++call <// ??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$allocator@K@2@@2@U?$less@PAX@2@V?$alloc>
++lea ecx, [esp + 0x74]
++mov byte ptr [esp + 0x2c8], 4
++call <// std::basic_ofstream<char,std::char_traits<char> >::~basic_ofstream<char,std::char_traits<char> >>
++lea ecx, [esp + 0x94]
++mov dword ptr [esp + 0x94], <// class std::basic_ios<char, struct std::char_traits<char>>>
++call <// ??1ios_base@std@@UAE@XZ>
+ lea ecx, [esp + 0x10]
+-mov byte ptr [esp + 0x2cc], bl
+-call <// ??1CString@@QAE@XZ>
+-lea edx, [esp + 0x14]
+-lea ecx, [esp + 0xcc]
+-push edx
+-call <// ?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+-push '.bin'
+-push eax
+-lea eax, [esp + 0x18]
+-mov byte ptr [esp + 0x2d4], 7
+-push eax
+-call <// ??H@YG?AVCString@@ABV0@PBD@Z>
+-mov eax, dword ptr [eax]
+-mov esi, dword ptr [<CObjectList g_objectList;>]
+-push ebx
+-push ebx
+-push eax
+-lea ecx, [esp + 0x2c]
+-mov byte ptr [esp + 0x2d8], 8
+-call <MEIFFOStream::MEIFFOStream>
+-mov ecx, dword ptr [esp + 0x20]
+-mov byte ptr [esp + 0x2cc], 9
+-mov edx, dword ptr [ecx + 4]
+-mov eax, dword ptr [esp + edx + 0x24]
+-test eax, eax
+-je .L
+-lea eax, [esp + 0x98]
+-mov dword ptr [esp + 0x1c], eax
+-mov byte ptr [esp + 0x2cc], 0xa
+-jmp .L
+-lea ecx, [esp + 0x20]
+-push esi
+-push ecx
+-call <void WriteScenery>
+-lea edx, [esp + 0xa0]
+-add esp, 8
+-mov dword ptr [esp + 0x1c], edx
+-mov byte ptr [esp + 0x2cc], 0xb
+-lea ecx, [esp + 0x80]
+-call <// ??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$allocator@K@2@@2@U?$less@PAX@2@V?$alloc>
+-lea ecx, [esp + 0x78]
+-mov byte ptr [esp + 0x2cc], 8
+-call <// std::basic_ofstream<char,std::char_traits<char> >::~basic_ofstream<char,std::char_traits<char> >>
+-lea ecx, [esp + 0x98]
+-call <// ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
+-lea ecx, [esp + 0x10]
+-mov byte ptr [esp + 0x2cc], 7
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x14]
+-mov byte ptr [esp + 0x2cc], bl
++mov byte ptr [esp + 0x2c8], bl
+ call <// ??1CString@@QAE@XZ>
+ mov byte ptr [ebp + 0x34], 0
+ mov ecx, dword ptr [<ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>]
+ push 0
+@@ -201,22 +153,22 @@
+ call dword ptr [edx + 0xc]
+ mov ecx, dword ptr [<CGame* g_game;>]
+ push 0
+ call <void CGame::SetPaused>
+-lea ecx, [esp + 0x18]
++lea ecx, [esp + 0x14]
+ mov dword ptr [ebp + 0x1c], 0xfa
+-mov byte ptr [esp + 0x2cc], 0
++mov byte ptr [esp + 0x2c8], 0
+ call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x178]
+-mov dword ptr [esp + 0x2cc], 0xc
++lea ecx, [esp + 0x174]
++mov dword ptr [esp + 0x2c8], 8
+ call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0xcc]
+-mov dword ptr [esp + 0x2cc], 0xffffffff
++lea ecx, [esp + 0xc8]
++mov dword ptr [esp + 0x2c8], 0xffffffff
+ call <// ??1CDialog@@UAE@XZ>
+-mov ecx, dword ptr [esp + 0x2c4]
++mov ecx, dword ptr [esp + 0x2c0]
+ pop edi
+ pop esi
+ pop ebp
+ mov dword ptr fs:[0], ecx
+ pop ebx
+-add esp, 0x2c0
++add esp, 0x2bc
+ ret
+
+A 0x42a040 837 bytes  B 0x42aad0 631 bytes
+src/game/leveleditor.cpp
+void CLevelEditor::SaveStage()
+@@ -1,13 +1,12 @@
+ mov eax, dword ptr fs:[0]
+ push -1
+-push <A4e4b0d>
++push <ADDR>
+ push eax
+ mov eax, dword ptr [<A51fc7c>]
+ mov dword ptr fs:[0], esp
+-sub esp, 0x2b4
++sub esp, 0x2b0
+ test eax, eax
+-push ebx
+ push esi
+ push edi
+ mov edi, ecx
+ je .L
+@@ -18,17 +17,16 @@
+ add esp, 8
+ test eax, eax
+ je .L
+ mov ecx, dword ptr [<CGame* g_game;>]
+-mov ebx, 1
+-push ebx
++push 1
+ call <void CGame::SetPaused>
+ mov ecx, dword ptr [<MEInputDevice* g_activeInput;>]
+ push 0
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0xc]
+ mov ecx, dword ptr [<ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>]
+-push ebx
++push 1
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x44]
+ mov eax, dword ptr [edi + 0x44]
+ lea esi, [edi + 0x44]
+@@ -48,153 +46,104 @@
+ push 0x180e
+ push ecx
+ push '.iff'
+ push 0
+-lea ecx, [esp + 0xe0]
++lea ecx, [esp + 0xd8]
+ call <// ??0CFileDialog@@QAE@HPBD0K0PAVCWnd@@@Z>
+ lea ecx, [edi + 0x40]
+-mov dword ptr [esp + 0x2c8], 0
++mov dword ptr [esp + 0x2c0], 0
+ push ecx
+-lea ecx, [esp + 0x18]
++lea ecx, [esp + 0x10]
+ call <// ??0CString@@QAE@ABV0@@Z>
+-mov edx, dword ptr [esp + 0x14]
+-lea ecx, [esp + 0xc8]
+-mov byte ptr [esp + 0x2c8], bl
+-mov dword ptr [esp + 0x150], edx
++mov edx, dword ptr [esp + 0xc]
++lea ecx, [esp + 0xc0]
++mov byte ptr [esp + 0x2c0], 1
++mov dword ptr [esp + 0x148], edx
+ call <// ?DoModal@CFileDialog@@UAEHXZ>
+-cmp eax, ebx
++cmp eax, 1
+ jne .L
+ push ecx
+-lea ecx, [esp + 0xcc]
++lea ecx, [esp + 0xc4]
+ mov eax, esp
+-mov dword ptr [esp + 0x14], esp
++mov dword ptr [esp + 0xc], esp
+ push eax
+ call <// ?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+-lea ecx, [esp + 0x10]
++lea ecx, [esp + 0xc]
+ push ecx
+ call <CString MEGetFileName>
+ add esp, 8
+ push eax
+ mov ecx, esi
+-mov byte ptr [esp + 0x2cc], 2
++mov byte ptr [esp + 0x2c4], 2
+ call <// ??4CString@@QAEABV0@ABV0@@Z>
+-lea ecx, [esp + 0xc]
+-mov byte ptr [esp + 0x2c8], bl
++lea ecx, [esp + 8]
++mov byte ptr [esp + 0x2c0], 1
+ call <// ??1CString@@QAE@XZ>
+-lea edx, [esp + 0xc]
+-lea ecx, [esp + 0xc8]
++lea edx, [esp + 8]
++lea ecx, [esp + 0xc0]
+ push edx
+ call <// ?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+ mov eax, dword ptr [eax]
+ mov esi, dword ptr [<A51fc7c>]
+-push ebx
++push 1
+ push 0
+ push eax
+-lea ecx, [esp + 0x28]
+-mov byte ptr [esp + 0x2d4], 3
++lea ecx, [esp + 0x20]
++mov byte ptr [esp + 0x2cc], 3
+ call <MEIFFOStream::MEIFFOStream>
+-mov eax, dword ptr [esp + 0x1c]
+-mov byte ptr [esp + 0x2c8], 4
++mov eax, dword ptr [esp + 0x14]
++mov byte ptr [esp + 0x2c0], 4
+ mov ecx, dword ptr [eax + 4]
+-mov eax, dword ptr [esp + ecx + 0x20]
++mov eax, dword ptr [esp + ecx + 0x18]
+ test eax, eax
+ je .L
+-lea edx, [esp + 0x94]
++lea edx, [esp + 0x8c]
+ mov dword ptr [esp + 0x10], edx
+-lea ecx, [esp + 0x7c]
+-mov byte ptr [esp + 0x2c8], 5
+-call <// ??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$allocator@K@2@@2@U?$less@PAX@2@V?$alloc>
+-lea ecx, [esp + 0x74]
+-mov byte ptr [esp + 0x2c8], 3
+-call <// std::basic_ofstream<char,std::char_traits<char> >::~basic_ofstream<char,std::char_traits<char> >>
++mov byte ptr [esp + 0x2c0], 5
+ jmp .L
+-lea eax, [esp + 0x1c]
++lea eax, [esp + 0x14]
+ push esi
+ push eax
+ call <void WriteStage>
++lea ecx, [esp + 0x94]
+ add esp, 8
+-lea ecx, [esp + 0x94]
+-mov byte ptr [esp + 0x2c8], 3
+-call <// ??1MEIFFOStream@@UAE@XZ>
+-lea ecx, [esp + 0x94]
+-call <// ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
+-lea ecx, [esp + 0xc]
+-mov byte ptr [esp + 0x2c8], bl
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x10]
+-push ecx
+-lea ecx, [esp + 0xcc]
+-call <// ?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+-push '.bin'
+-lea edx, [esp + 0x10]
+-push eax
+-push edx
+-mov byte ptr [esp + 0x2d4], 6
+-call <// ??H@YG?AVCString@@ABV0@PBD@Z>
+-mov eax, dword ptr [eax]
+-mov esi, dword ptr [<A51fc7c>]
+-push ebx
+-push ebx
+-push eax
+-lea ecx, [esp + 0x28]
+-mov byte ptr [esp + 0x2d4], 7
+-call <MEIFFOStream::MEIFFOStream>
+-mov eax, dword ptr [esp + 0x1c]
+-mov byte ptr [esp + 0x2c8], 8
+-mov ecx, dword ptr [eax + 4]
+-mov eax, dword ptr [esp + ecx + 0x20]
+-test eax, eax
+-je .L
+-lea edx, [esp + 0x94]
+-mov dword ptr [esp + 0x18], edx
+-mov byte ptr [esp + 0x2c8], 9
+-jmp .L
+-lea eax, [esp + 0x1c]
+-push esi
+-push eax
+-call <void WriteStage>
+-lea ecx, [esp + 0x9c]
+-add esp, 8
+-mov dword ptr [esp + 0x18], ecx
+-mov byte ptr [esp + 0x2c8], 0xa
+-lea ecx, [esp + 0x7c]
++mov dword ptr [esp + 0x10], ecx
++mov byte ptr [esp + 0x2c0], 6
++lea ecx, [esp + 0x74]
+ call <// ??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$allocator@K@2@@2@U?$less@PAX@2@V?$alloc>
+-lea ecx, [esp + 0x74]
+-mov byte ptr [esp + 0x2c8], 7
++lea ecx, [esp + 0x6c]
++mov byte ptr [esp + 0x2c0], 3
+ call <// std::basic_ofstream<char,std::char_traits<char> >::~basic_ofstream<char,std::char_traits<char> >>
+-lea ecx, [esp + 0x94]
+-call <// ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
+-lea ecx, [esp + 0xc]
+-mov byte ptr [esp + 0x2c8], 6
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x10]
+-mov byte ptr [esp + 0x2c8], bl
++lea ecx, [esp + 0x8c]
++mov dword ptr [esp + 0x8c], <// class std::basic_ios<char, struct std::char_traits<char>>>
++call <// ??1ios_base@std@@UAE@XZ>
++lea ecx, [esp + 8]
++mov byte ptr [esp + 0x2c0], 1
+ call <// ??1CString@@QAE@XZ>
+ mov byte ptr [edi + 0x35], 0
+ mov ecx, dword ptr [<ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>]
+ push 0
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x44]
+ mov ecx, dword ptr [<MEInputDevice* g_activeInput;>]
+-push ebx
++push 1
+ mov eax, dword ptr [ecx]
+ call dword ptr [eax + 0xc]
+ mov ecx, dword ptr [<CGame* g_game;>]
+ push 0
+ call <void CGame::SetPaused>
+-lea ecx, [esp + 0x14]
++lea ecx, [esp + 0xc]
+ mov dword ptr [edi + 0x1c], 0xfa
+-mov byte ptr [esp + 0x2c8], 0
++mov byte ptr [esp + 0x2c0], 0
+ call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x174]
+-mov dword ptr [esp + 0x2c8], 0xb
++lea ecx, [esp + 0x16c]
++mov dword ptr [esp + 0x2c0], 7
+ call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0xc8]
+-mov dword ptr [esp + 0x2c8], 0xffffffff
++lea ecx, [esp + 0xc0]
++mov dword ptr [esp + 0x2c0], 0xffffffff
+ call <// ??1CDialog@@UAE@XZ>
+-mov ecx, dword ptr [esp + 0x2c0]
++mov ecx, dword ptr [esp + 0x2b8]
+ pop edi
++mov dword ptr fs:[0], ecx
+ pop esi
+-mov dword ptr fs:[0], ecx
+-pop ebx
+-add esp, 0x2c0
++add esp, 0x2bc
+ ret
+
+A 0x42b0b0 1011 bytes  B 0x42ba70 811 bytes
+src/game/leveleditor.cpp
+void CLevelEditor::PlaceBoat(const MEVector2* p_point, const MEVector2* p_direction)
+@@ -1,10 +1,10 @@
+ push -1
+-push <A4e4ce6>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+-sub esp, 0x2fc
++sub esp, 0x250
+ push ebx
+ push ebp
+ mov ebp, ecx
+ xor ebx, ebx
+@@ -33,44 +33,44 @@
+ call dword ptr [eax + 4]
+ mov dword ptr [ebp + 0x68], ebx
+ lea ecx, [esp + 0x34]
+ call <METransform::METransform>
+-mov esi, dword ptr [esp + 0x31c]
++mov esi, dword ptr [esp + 0x270]
+ mov ecx, esi
+ call <float MEVector2::LengthSquared>
+ fsqrt
+-lea edx, [esp + 0x20]
++lea edx, [esp + 0x18]
+ fstp dword ptr [esp + 0xc]
+ mov ecx, dword ptr [esp + 0xc]
+ push ecx
+ push edx
+ mov ecx, esi
+ call <MEVector2 MEVector2::operator/>
+-fld dword ptr [esp + 0x20]
++fld dword ptr [esp + 0x18]
+ fchs
+-fld dword ptr [esp + 0x24]
++fld dword ptr [esp + 0x1c]
+ fstp dword ptr [esp + 0x34]
+-lea edx, [esp + 0x28]
++lea edx, [esp + 0x24]
+ mov dword ptr [esp + 0x44], 0
+ fstp dword ptr [esp + 0x54]
+-fld dword ptr [esp + 0x20]
+-fld dword ptr [esp + 0x24]
+-fstp dword ptr [esp + 0x30]
+-mov eax, dword ptr [esp + 0x30]
++fld dword ptr [esp + 0x18]
++fld dword ptr [esp + 0x1c]
++fstp dword ptr [esp + 0x2c]
++mov eax, dword ptr [esp + 0x2c]
+ push edx
+ fstp dword ptr [esp + 0x40]
+ mov dword ptr [esp + 0x60], eax
+-mov eax, dword ptr [esp + 0x31c]
++mov eax, dword ptr [esp + 0x270]
+ mov dword ptr [esp + 0x3c], 0
+ mov dword ptr [esp + 0x4c], 0x3f800000
+ mov ecx, dword ptr [eax]
+ mov dword ptr [esp + 0x5c], 0
+ fld dword ptr [eax + 4]
+-mov dword ptr [esp + 0x2c], ecx
++mov dword ptr [esp + 0x28], ecx
+ lea ecx, [esp + 0x38]
+-fstp dword ptr [esp + 0x34]
++fstp dword ptr [esp + 0x30]
+ mov dword ptr [esp + 0x50], 0
+-mov dword ptr [esp + 0x30], 0
++mov dword ptr [esp + 0x2c], 0
+ call <void METransform::SetPosition>
+ mov ecx, dword ptr [<CGame* g_game;>]
+ push 1
+ call <void CGame::SetPaused>
+@@ -82,9 +82,9 @@
+ push 1
+ mov edx, dword ptr [ecx]
+ call dword ptr [edx + 0x44]
+ mov eax, dword ptr [<A51fecc>]
+-lea ecx, [esp + 0x110]
++lea ecx, [esp + 0x64]
+ push eax
+ mov eax, dword ptr [<static CString g_boatFilter>]
+ push eax
+ push 0x180e
+@@ -92,70 +92,70 @@
+ push '.bct'
+ push 1
+ call <// ??0CFileDialog@@QAE@HPBD0K0PAVCWnd@@@Z>
+ lea ecx, [esp + 0xc]
+-mov dword ptr [esp + 0x310], ebx
++mov dword ptr [esp + 0x264], ebx
+ push ecx
+ call <CString GetModulePath>
+ add esp, 4
+ push <static CString g_mediaBoats>
+-lea edx, [esp + 0x20]
+-push eax
+-push edx
+-mov byte ptr [esp + 0x31c], 1
++lea edx, [esp + 0x18]
++push eax
++push edx
++mov byte ptr [esp + 0x270], 1
+ call <// ??H@YG?AVCString@@ABV0@0@Z>
+ lea ecx, [esp + 0xc]
+-mov byte ptr [esp + 0x310], 3
+-call <// ??1CString@@QAE@XZ>
+-mov eax, dword ptr [esp + 0x1c]
+-lea ecx, [esp + 0x110]
+-mov dword ptr [esp + 0x198], eax
++mov byte ptr [esp + 0x264], 3
++call <// ??1CString@@QAE@XZ>
++mov eax, dword ptr [esp + 0x14]
++lea ecx, [esp + 0x64]
++mov dword ptr [esp + 0xec], eax
+ call <// ?DoModal@CFileDialog@@UAEHXZ>
+ cmp eax, 1
+ jne .L
+ push edi
+ push 0x18c
+ call <// ??2@YAPAXI@Z>
+ mov edi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x1c], edi
++mov dword ptr [esp + 0x34], edi
+ cmp edi, ebx
+-mov byte ptr [esp + 0x314], 4
++mov byte ptr [esp + 0x268], 4
+ je .L
+ push 0x10
+ call <// ??2@YAPAXI@Z>
+ mov esi, eax
+ add esp, 4
+ mov dword ptr [esp + 0x14], esi
+ cmp esi, ebx
+-mov byte ptr [esp + 0x314], 5
++mov byte ptr [esp + 0x268], 5
+ je .L
+ mov ecx, esi
+ call <CController::CController>
+ mov dword ptr [esi + 8], ebx
+ mov dword ptr [esi], <class CUserController : public CController {>
+ jmp .L
+ xor esi, esi
+-lea ecx, [esp + 0x18]
+-mov byte ptr [esp + 0x314], 4
++lea ecx, [esp + 0x24]
++mov byte ptr [esp + 0x268], 4
+ push ecx
+-lea ecx, [esp + 0x118]
++lea ecx, [esp + 0x6c]
+ mov dword ptr [esp + 0x18], 1
+ call <// ?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+ mov eax, dword ptr [eax]
+ push esi
+ push eax
+ mov ecx, edi
+-mov byte ptr [esp + 0x31c], 6
++mov byte ptr [esp + 0x270], 6
+ call <CBoatControl::CBoatControl>
+ jmp .L
+ xor eax, eax
+ mov dword ptr [ebp + 0x68], eax
+ mov al, byte ptr [esp + 0x14]
+ test al, 1
+-mov dword ptr [esp + 0x314], 3
+-je .L
+-lea ecx, [esp + 0x18]
++mov dword ptr [esp + 0x268], 3
++je .L
++lea ecx, [esp + 0x24]
+ call <// ??1CString@@QAE@XZ>
+ mov eax, dword ptr [ebp + 0x68]
+ mov ecx, 0xc
+ lea esi, [esp + 0x38]
+@@ -164,66 +164,23 @@
+ mov edx, dword ptr [ebp + 0x68]
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push edx
+ call <void MEContainerControl::AddChild>
+-lea eax, [esp + 0x1c]
+-lea ecx, [esp + 0x114]
+-push eax
+-call <// ?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+-push '.bin'
+-lea ecx, [esp + 0x1c]
+-push eax
+-push ecx
+-mov byte ptr [esp + 0x320], 8
+-call <// ??H@YG?AVCString@@ABV0@PBD@Z>
+-mov eax, dword ptr [eax]
+-mov esi, dword ptr [ebp + 0x68]
+-push 1
+-push 1
+-push eax
+-lea ecx, [esp + 0x74]
+-mov byte ptr [esp + 0x320], 9
+-call <MEIFFOStream::MEIFFOStream>
+-mov edx, dword ptr [esp + 0x68]
+-mov byte ptr [esp + 0x314], 0xa
+-pop edi
+-mov eax, dword ptr [edx + 4]
+-cmp dword ptr [esp + eax + 0x68], ebx
+-je .L
+-lea ecx, [esp + 0xdc]
+-mov byte ptr [esp + 0x310], 9
+-call <// ??1MEIFFOStream@@UAE@XZ>
+-lea ecx, [esp + 0xdc]
+-call <// ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
+-jmp .L
+-lea ecx, [esp + 0x64]
+-push esi
+-push ecx
+-call <void WriteBoatControl>
+-add esp, 8
+-lea ecx, [esp + 0x64]
+-mov byte ptr [esp + 0x310], 9
+-call <// ??_DMEIFFOStream@@QAEXXZ>
+-lea ecx, [esp + 0x14]
+-mov byte ptr [esp + 0x310], 8
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x18]
+-mov byte ptr [esp + 0x310], 3
+-call <// ??1CString@@QAE@XZ>
+ mov eax, dword ptr [ebp + 0x5c]
+ mov byte ptr [eax + 0xa4], bl
+ mov eax, dword ptr [ebp + 0x60]
+ mov byte ptr [eax + 0xa4], 1
+ mov ecx, dword ptr [ebp + 0x60]
++mov edx, dword ptr [ebp + 0x68]
++mov eax, dword ptr [ecx]
++push edx
++call dword ptr [eax + 0x44]
+ mov eax, dword ptr [ebp + 0x68]
+-mov edx, dword ptr [ecx]
+-push eax
+-call dword ptr [edx + 0x44]
+-mov ecx, dword ptr [ebp + 0x68]
+-push ecx
+ mov ecx, dword ptr [ebp + 0x6c]
++push eax
+ call <void CInGameInfoControl::SetTarget>
+ mov eax, dword ptr [ebp + 0x64]
++pop edi
+ mov byte ptr [eax + 0x19], bl
+ mov ecx, dword ptr [<ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>]
+ push ebx
+ mov edx, dword ptr [ecx]
+@@ -234,21 +191,21 @@
+ call dword ptr [eax + 0xc]
+ mov ecx, dword ptr [<CGame* g_game;>]
+ push ebx
+ call <void CGame::SetPaused>
+-lea ecx, [esp + 0x1c]
++lea ecx, [esp + 0x14]
+ mov dword ptr [ebp + 0x1c], 0xfa
+-mov byte ptr [esp + 0x310], bl
+-call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x1bc]
+-mov dword ptr [esp + 0x310], 0xb
++mov byte ptr [esp + 0x264], bl
+ call <// ??1CString@@QAE@XZ>
+ lea ecx, [esp + 0x110]
+-mov dword ptr [esp + 0x310], 0xffffffff
++mov dword ptr [esp + 0x264], 8
++call <// ??1CString@@QAE@XZ>
++lea ecx, [esp + 0x64]
++mov dword ptr [esp + 0x264], 0xffffffff
+ call <// ??1CDialog@@UAE@XZ>
+-mov ecx, dword ptr [esp + 0x308]
++mov ecx, dword ptr [esp + 0x25c]
+ pop esi
+ pop ebp
+ pop ebx
+ mov dword ptr fs:[0], ecx
+-add esp, 0x308
++add esp, 0x25c
+ ret 8
+
+A 0x42ddd0 2669 bytes  B 0x42e6b0 3552 bytes
+src/game/awardmodule.cpp
+void CAwardModule::Open()
+@@ -1,58 +1,58 @@
+ push -1
+-push <A4e504a>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+-sub esp, 0x74
++sub esp, 0xac
+ push ebx
+ push ebp
+ push esi
++mov esi, ecx
+ push edi
+-mov ebp, ecx
+-xor esi, esi
+-mov edi, 1
++xor ebx, ebx
+ push 0xe4
+-mov dword ptr [esp + 0x30], ebp
+-mov dword ptr [esp + 0x20], esi
+-mov dword ptr [ebp + 0x5c], edi
+-call <// ??2@YAPAXI@Z>
+-add esp, 4
+-mov dword ptr [esp + 0x20], eax
+-cmp eax, esi
+-mov dword ptr [esp + 0x8c], esi
++mov dword ptr [esp + 0x60], esi
++xor edi, edi
++mov dword ptr [esp + 0x28], ebx
++mov dword ptr [esi + 0x5c], 1
++call <// ??2@YAPAXI@Z>
++add esp, 4
++mov dword ptr [esp + 0x10], eax
++cmp eax, edi
++mov dword ptr [esp + 0xc4], edi
+ je .L
+ mov ecx, eax
+ call <MEWorld::MEWorld>
+-mov esi, eax
+-mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+-or ebx, 0xffffffff
+-cmp ecx, esi
+-mov dword ptr [esp + 0x8c], ebx
++mov edi, eax
++mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
++or ebp, 0xffffffff
++cmp ecx, edi
++mov dword ptr [esp + 0xc4], ebp
+ je .L
+ test ecx, ecx
+ je .L
+ call <int MEReferencable::ReleaseCount>
+ mov ecx, <MEWorld* g_world; // name guessed>
+-mov dword ptr [<MEWorld* g_world; // name guessed>], esi
++mov dword ptr [<MEWorld* g_world; // name guessed>], edi
+ call <void CRefHolder::AddRefHolder>
+ push 0xd4
+-mov dword ptr [ebp + 0x24], 0x3f860a92
+-call <// ??2@YAPAXI@Z>
+-add esp, 4
+-mov dword ptr [esp + 0x20], eax
++mov dword ptr [esi + 0x24], 0x3f860a92
++call <// ??2@YAPAXI@Z>
++add esp, 4
++mov dword ptr [esp + 0x10], eax
+ test eax, eax
+-mov dword ptr [esp + 0x8c], edi
++mov dword ptr [esp + 0xc4], 1
+ je .L
+ mov ecx, eax
+ call <CShutterControl::CShutterControl>
+ mov edi, eax
+ jmp .L
+ xor edi, edi
+-mov ecx, dword ptr [ebp + 0x18]
+-lea esi, [ebp + 0x18]
++mov ecx, dword ptr [esi + 0x18]
++add esi, 0x18
+ cmp ecx, edi
+-mov dword ptr [esp + 0x8c], ebx
++mov dword ptr [esp + 0xc4], ebp
+ je .L
+ test ecx, ecx
+ je .L
+ call <int MEReferencable::ReleaseCount>
+@@ -64,92 +64,92 @@
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push esi
+ call <void MEContainerControl::AddChild>
+ push 'MEDIA\\AWARDSCREEN\\FRONT.BMP'
+-lea ecx, [esp + 0x18]
++lea ecx, [esp + 0x38]
+ call <// ??0CString@@QAE@PBD@Z>
+ push ecx
+-lea eax, [esp + 0x18]
++lea eax, [esp + 0x38]
+ mov edi, 2
+ mov ecx, esp
+-mov dword ptr [esp + 0x24], esp
+-push eax
+-mov dword ptr [esp + 0x94], edi
++mov dword ptr [esp + 0x14], esp
++push eax
++mov dword ptr [esp + 0xcc], edi
+ call <// ??0CString@@QAE@ABV0@@Z>
+-lea ecx, [esp + 0x24]
++lea ecx, [esp + 0x14]
+ push ecx
+ call <CString MENormalizeName>
+ add esp, 8
+ push eax
+-lea ecx, [esp + 0x18]
+-mov byte ptr [esp + 0x90], 3
++lea ecx, [esp + 0x38]
++mov byte ptr [esp + 0xc8], 3
+ call <// ??4CString@@QAEABV0@ABV0@@Z>
+-lea ecx, [esp + 0x20]
+-mov byte ptr [esp + 0x8c], 2
++lea ecx, [esp + 0x10]
++mov byte ptr [esp + 0xc4], 2
+ call <// ??1CString@@QAE@XZ>
+ push ecx
+-lea edx, [esp + 0x18]
++lea edx, [esp + 0x38]
+ mov ecx, esp
+-mov dword ptr [esp + 0x24], esp
++mov dword ptr [esp + 0x14], esp
+ push edx
+ call <// ??0CString@@QAE@ABV0@@Z>
+-lea eax, [esp + 0x24]
++lea eax, [esp + 0x14]
+ push eax
+ call <CString MEGetFolder>
+ add esp, 8
+ mov eax, dword ptr [eax]
+ mov ecx, <CString MEMaterial::s_textureFolder>
+ push eax
+-mov byte ptr [esp + 0x90], 4
++mov byte ptr [esp + 0xc8], 4
+ call <// ??4CString@@QAEABV0@PBD@Z>
+-lea ecx, [esp + 0x20]
+-mov byte ptr [esp + 0x8c], 2
++lea ecx, [esp + 0x10]
++mov byte ptr [esp + 0xc4], 2
+ call <// ??1CString@@QAE@XZ>
+ push 0x1c4
+ call <// ??2@YAPAXI@Z>
+ mov esi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], esi
++mov dword ptr [esp + 0x4c], esi
+ test esi, esi
+-mov byte ptr [esp + 0x8c], 5
++mov byte ptr [esp + 0xc4], 5
+ je .L
+ push 0
+ push ecx
+-lea edx, [esp + 0x1c]
++lea edx, [esp + 0x3c]
+ mov ecx, esp
+-mov dword ptr [esp + 0x24], esp
++mov dword ptr [esp + 0x2c], esp
+ push edx
+ call <// ??0CString@@QAE@ABV0@@Z>
+-lea eax, [esp + 0x28]
++lea eax, [esp + 0x18]
+ push eax
+ call <CString MEGetFileName>
++mov ebx, 1
+ add esp, 8
+-mov dword ptr [esp + 0x20], 1
++mov dword ptr [esp + 0x28], ebx
+ mov ecx, eax
+-mov byte ptr [esp + 0x90], 6
++mov byte ptr [esp + 0xc8], 6
+ call <void* CMenuControlHolder::Get>
+ push eax
+ mov ecx, esi
+ call <MESkyBoxControl::MESkyBoxControl>
+ jmp .L
+ xor eax, eax
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push eax
+-mov dword ptr [esp + 0x90], 7
+-call <void MEContainerControl::AddChild>
+-mov al, byte ptr [esp + 0x1c]
+-mov dword ptr [esp + 0x8c], edi
+-test al, 1
+-je .L
+-lea ecx, [esp + 0x20]
++mov dword ptr [esp + 0xc8], 7
++call <void MEContainerControl::AddChild>
++test bl, 1
++mov dword ptr [esp + 0xc4], edi
++je .L
++lea ecx, [esp + 0x10]
+ call <// ??1CString@@QAE@XZ>
+ push 0xa8
+ call <// ??2@YAPAXI@Z>
+ mov esi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], esi
++mov dword ptr [esp + 0x10], esi
+ test esi, esi
+-mov byte ptr [esp + 0x8c], 8
++mov byte ptr [esp + 0xc4], 8
+ je .L
+ mov edi, dword ptr [<MEColor g_colorWhite>]
+ push 0
+ push 0x3f4ccccd
+@@ -157,15 +157,15 @@
+ mov ecx, esi
+ call <MELightControl::MELightControl>
+ mov bl, 9
+ push 0x14
+-mov byte ptr [esp + 0x90], bl
++mov byte ptr [esp + 0xc8], bl
+ mov dword ptr [esi], <class MEAmbientLightControl : public MELightControl {>
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x20], eax
++mov dword ptr [esp + 0x24], eax
+ test eax, eax
+-mov byte ptr [esp + 0x8c], 0xa
++mov byte ptr [esp + 0xc4], 0xa
+ je .L
+ push esi
+ push 0x3f4ccccd
+ push edi
+@@ -174,29 +174,29 @@
+ jmp .L
+ xor eax, eax
+ push eax
+ mov ecx, esi
+-mov byte ptr [esp + 0x90], bl
++mov byte ptr [esp + 0xc8], bl
+ mov dword ptr [esi + 0xa0], eax
+ call <void MEControl::AddOwnLight>
+ jmp .L
+ xor esi, esi
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push esi
+-mov byte ptr [esp + 0x90], 2
++mov byte ptr [esp + 0xc8], 2
+ call <void MEContainerControl::AddChild>
+ push 0xa8
+ call <// ??2@YAPAXI@Z>
+ mov esi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], esi
++mov dword ptr [esp + 0x10], esi
+ test esi, esi
+-mov byte ptr [esp + 0x8c], 0xb
++mov byte ptr [esp + 0xc4], 0xb
+ je .L
+ push 0
+ sub esp, 0xc
+ mov ecx, esp
+-mov dword ptr [esp + 0x30], esp
++mov dword ptr [esp + 0x34], esp
+ push 0xbf2f98d9
+ push 0x3f04cc57
+ push 0x3f02a359
+ call <CThreeDwords::CThreeDwords>
+@@ -208,153 +208,367 @@
+ jmp .L
+ xor eax, eax
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push eax
+-mov byte ptr [esp + 0x90], 2
++mov byte ptr [esp + 0xc8], 2
+ call <void MEContainerControl::AddChild>
+ push 0xb8
+ call <// ??2@YAPAXI@Z>
+ mov ebx, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], ebx
++mov dword ptr [esp + 0x10], ebx
+ test ebx, ebx
+-mov byte ptr [esp + 0x8c], 0xc
+-je .L
+-lea edx, [esp + 0x20]
++mov byte ptr [esp + 0xc4], 0xc
++je .L
++lea edx, [esp + 0x28]
+ push 'Media/AwardScreen/victorystand.meo'
+ push edx
+-lea ecx, [esp + 0x5c]
+-mov dword ptr [esp + 0x28], 0
+-mov dword ptr [esp + 0x2c], 0
++lea ecx, [esp + 0x70]
+ mov dword ptr [esp + 0x30], 0
++mov dword ptr [esp + 0x34], 0
++mov dword ptr [esp + 0x38], 0
+ call <METransform::METransform>
+ sub esp, 0x30
+ mov ecx, 0xc
+ mov esi, eax
+ mov edi, esp
+ rep movsd dword ptr es:[edi], dword ptr [esi]
+ mov ecx, ebx
+ call <MEModelControl::MEModelControl>
+-jmp .L
+-xor eax, eax
+-mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+-push eax
+-mov byte ptr [esp + 0x90], 2
+-call <void MEContainerControl::AddChild>
++mov ebx, eax
++jmp .L
++xor ebx, ebx
++mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
++push ebx
++mov byte ptr [esp + 0xc8], 2
++call <void MEContainerControl::AddChild>
++mov eax, dword ptr [<// _afxPchNil>]
++mov dword ptr [esp + 0x20], eax
++mov eax, dword ptr [<ADDR>]
++mov byte ptr [esp + 0xc4], 0xd
++cmp eax, 5
++ja .L
++jmp dword ptr [eax*4 + .L]
++push 'VICTORYSTAND2_german.bmp'
++lea ecx, [esp + 0x24]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'VICTORYSTAND2_french.bmp'
++lea ecx, [esp + 0x24]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'VICTORYSTAND2_italian.bmp'
++lea ecx, [esp + 0x24]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'VICTORYSTAND2_spanish.bmp'
++lea ecx, [esp + 0x24]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'VICTORYSTAND2_english.bmp'
++lea ecx, [esp + 0x24]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'Unknown language setting in registry\n'
++call <void MEDebugPrint>
++add esp, 4
++mov ecx, dword ptr [esp + 0x20]
++mov eax, dword ptr [ecx - 8]
++test eax, eax
++je .L
++push ecx
++mov esi, esp
++mov dword ptr [esp + 0x14], esp
++push ecx
++mov ecx, esp
++mov dword ptr [esp + 0x18], esp
++push 'MEDIA\\AWARDSCREEN\\FRONT.BMP'
++call <// ??0CString@@QAE@PBD@Z>
++push esi
++call <CString MENormalizeName>
++add esp, 8
++lea edx, [esp + 0x14]
++push edx
++call <CString MEGetFolder>
++add esp, 8
++mov eax, dword ptr [eax]
++mov ecx, <CString MEMaterial::s_textureFolder>
++push eax
++mov byte ptr [esp + 0xc8], 0xe
++call <// ??4CString@@QAEABV0@PBD@Z>
++lea ecx, [esp + 0x10]
++mov byte ptr [esp + 0xc4], 0xd
++call <// ??1CString@@QAE@XZ>
++xor edi, edi
++xor ebp, ebp
++lea eax, [esp + 0x60]
++mov ecx, ebx
++push eax
++call <MERefPtr<MEModel> GetModel>
++mov eax, dword ptr [eax]
++mov ecx, dword ptr [eax + 0x18]
++cmp ecx, edi
++jne .L
++xor eax, eax
++jmp .L
++mov eax, dword ptr [eax + 0x1c]
++sub eax, ecx
++sar eax, 2
++mov ecx, dword ptr [esp + 0x60]
++cmp ebp, eax
++setl byte ptr [esp + 0x1f]
++cmp ecx, edi
++je .L
++call <int MEReferencable::ReleaseCount>
++mov dword ptr [esp + 0x60], edi
++mov al, byte ptr [esp + 0x1f]
++test al, al
++je .L
++lea ecx, [esp + 0x64]
++push ecx
++mov ecx, ebx
++call <MERefPtr<MEModel> GetModel>
++mov eax, dword ptr [eax]
++mov ecx, dword ptr [esp + 0x64]
++cmp ecx, edi
++mov eax, dword ptr [eax + 0x18]
++mov eax, dword ptr [eax + ebp*4]
++mov esi, dword ptr [eax + 0x10]
++je .L
++call <int MEReferencable::ReleaseCount>
++mov dword ptr [esp + 0x64], edi
++push ecx
++lea edx, [esi + 0x20]
++mov ecx, esp
++mov dword ptr [esp + 0x2c], esp
++push edx
++call <// ??0CString@@QAE@ABV0@@Z>
++lea eax, [esp + 0x14]
++push eax
++call <CString MEGetFileName>
++mov ecx, dword ptr [esp + 0x18]
++push 'VICTORYSTAND2.bmp'
++push ecx
++mov byte ptr [esp + 0xd4], 0xf
++call <// __mbsicmp>
++add esp, 0x10
++test eax, eax
++jne .L
++lea ecx, [esp + 0x68]
++call <MEMaterial::MEMaterial>
++mov ecx, dword ptr [esi + 0x10]
++mov edx, dword ptr [esi + 8]
++mov eax, dword ptr [esi + 0xc]
++mov dword ptr [esp + 0x78], ecx
++mov cl, byte ptr [esi + 0x1c]
++mov dword ptr [esp + 0x70], edx
++mov edx, dword ptr [esi + 0x14]
++mov dword ptr [esp + 0x74], eax
++mov eax, dword ptr [esi + 0x18]
++mov byte ptr [esp + 0x84], cl
++lea ecx, [esp + 0x20]
++mov dword ptr [esp + 0x7c], edx
++mov dl, byte ptr [esi + 0x1d]
++mov dword ptr [esp + 0x80], eax
++mov al, byte ptr [esi + 0x1e]
++push ecx
++lea ecx, [esp + 0x8c]
++mov byte ptr [esp + 0xc8], 0x10
++mov byte ptr [esp + 0x89], dl
++mov byte ptr [esp + 0x8a], al
++call <// ??4CString@@QAEABV0@ABV0@@Z>
++lea edx, [esi + 0x24]
++lea ecx, [esp + 0x8c]
++push edx
++call <// ??4CString@@QAEABV0@ABV0@@Z>
++mov eax, dword ptr [esi + 0x28]
++mov ecx, dword ptr [esi + 0x2c]
++mov dl, byte ptr [esi + 0x30]
++mov dword ptr [esp + 0x90], eax
++mov eax, dword ptr [esi + 0x34]
++mov dword ptr [esp + 0x94], ecx
++mov cl, byte ptr [esi + 0x38]
++mov dword ptr [esp + 0x9c], eax
++mov al, byte ptr [esi + 0x3a]
++mov byte ptr [esp + 0xa0], cl
++mov cl, byte ptr [esi + 0x3b]
++mov byte ptr [esp + 0x98], dl
++mov dl, byte ptr [esi + 0x39]
++mov byte ptr [esp + 0xa2], al
++mov al, byte ptr [esi + 0x40]
++mov byte ptr [esp + 0xa3], cl
++mov ecx, dword ptr [esi + 0x44]
++mov byte ptr [esp + 0xa1], dl
++mov edx, dword ptr [esi + 0x3c]
++mov byte ptr [esp + 0xa8], al
++mov dword ptr [esp + 0xac], ecx
++lea eax, [esp + 0x68]
++mov dword ptr [esp + 0xa4], edx
++mov edx, dword ptr [esi + 0x48]
++lea ecx, [esp + 0x24]
++push eax
++push ecx
++mov dword ptr [esp + 0xb8], edx
++call <MERefPtr<MEReferencable> MELoadMaterial>
++add esp, 8
++mov edi, eax
++lea edx, [esp + 0x4c]
++mov ecx, ebx
++push edx
++mov byte ptr [esp + 0xc8], 0x11
++call <MERefPtr<MEModel> GetModel>
++mov eax, dword ptr [eax]
++mov byte ptr [esp + 0xc4], 0x12
++mov eax, dword ptr [eax + 0x18]
++mov eax, dword ptr [eax + ebp*4]
++mov ecx, dword ptr [eax + 0x10]
++lea esi, [eax + 0x10]
++cmp ecx, dword ptr [edi]
++je .L
++test ecx, ecx
++je .L
++call <int MEReferencable::ReleaseCount>
++mov dword ptr [esi], 0
++mov eax, dword ptr [edi]
++mov ecx, esi
++mov dword ptr [esi], eax
++call <void CRefHolder::AddRefHolder>
++mov ecx, dword ptr [esp + 0x4c]
++xor esi, esi
++cmp ecx, esi
++mov byte ptr [esp + 0xc4], 0x11
++je .L
++call <int MEReferencable::ReleaseCount>
++mov dword ptr [esp + 0x4c], esi
++mov ecx, dword ptr [esp + 0x24]
++mov byte ptr [esp + 0xc4], 0x10
++cmp ecx, esi
++je .L
++call <int MEReferencable::ReleaseCount>
++mov dword ptr [esp + 0x24], esi
++lea ecx, [esp + 0x68]
++mov byte ptr [esp + 0xc4], 0xf
++call <MEMaterial::~MEMaterial>
++lea ecx, [esp + 0x10]
++mov byte ptr [esp + 0xc4], 0xd
++call <// ??1CString@@QAE@XZ>
++inc ebp
++xor edi, edi
++jmp .L
+ push 0xac
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x30], eax
++mov dword ptr [esp + 0x28], eax
+ test eax, eax
+-mov byte ptr [esp + 0x8c], 0xd
++mov byte ptr [esp + 0xc4], 0x13
+ je .L
+ push 0
+ mov ecx, eax
+ call <MECameraControl::MECameraControl>
+-mov edi, eax
+-jmp .L
+-xor edi, edi
+-mov ecx, dword ptr [ebp + 0x1c]
+-lea esi, [ebp + 0x1c]
+-cmp ecx, edi
+-mov byte ptr [esp + 0x8c], 2
++mov ebx, eax
++jmp .L
++xor ebx, ebx
++mov edi, dword ptr [esp + 0x5c]
++mov byte ptr [esp + 0xc4], 0xd
++mov ecx, dword ptr [edi + 0x1c]
++lea esi, [edi + 0x1c]
++cmp ecx, ebx
+ je .L
+ test ecx, ecx
+ je .L
+ call <int MEReferencable::ReleaseCount>
+ mov dword ptr [esi], 0
+ mov ecx, esi
+-mov dword ptr [esi], edi
++mov dword ptr [esi], ebx
+ call <void CRefHolder::AddRefHolder>
+ push 'Media/AwardScreen/Camvictorymotion.mes'
+-lea ecx, [esp + 0x1c]
++lea ecx, [esp + 0x3c]
+ call <// ??0CString@@QAE@PBD@Z>
+ push ecx
+-lea eax, [esp + 0x1c]
++lea edx, [esp + 0x3c]
+ mov ecx, esp
+-mov dword ptr [esp + 0x34], esp
+-push eax
+-mov byte ptr [esp + 0x94], 0xe
++mov dword ptr [esp + 0x2c], esp
++push edx
++mov byte ptr [esp + 0xcc], 0x14
+ call <// ??0CString@@QAE@ABV0@@Z>
+-lea ecx, [esp + 0x24]
+-push ecx
++lea eax, [esp + 0x14]
++push eax
+ call <CString MENormalizeName>
+ add esp, 8
+ push eax
+-lea ecx, [esp + 0x1c]
+-mov byte ptr [esp + 0x90], 0xf
++lea ecx, [esp + 0x3c]
++mov byte ptr [esp + 0xc8], 0x15
+ call <// ??4CString@@QAEABV0@ABV0@@Z>
+-lea ecx, [esp + 0x20]
+-mov byte ptr [esp + 0x8c], 0xe
++lea ecx, [esp + 0x10]
++mov byte ptr [esp + 0xc4], 0x14
+ call <// ??1CString@@QAE@XZ>
+ push 0x3c
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x30], eax
+-xor ebx, ebx
+-mov byte ptr [esp + 0x8c], 0x10
+-cmp eax, ebx
+-je .L
+-mov edx, dword ptr [esp + 0x18]
++mov dword ptr [esp + 0x28], eax
++test eax, eax
++mov byte ptr [esp + 0xc4], 0x16
++je .L
++mov edx, dword ptr [esp + 0x38]
+ mov ecx, dword ptr [esi]
+ push edx
+ push ecx
+ mov ecx, eax
+ call <MESplineNavigator::MESplineNavigator>
+ jmp .L
+ xor eax, eax
+-mov dword ptr [ebp + 0x68], eax
++mov dword ptr [edi + 0x68], eax
+ mov byte ptr [eax + 0x38], 0
+-mov eax, dword ptr [ebp + 0x68]
+-mov byte ptr [esp + 0x8c], 0xe
++mov eax, dword ptr [edi + 0x68]
++mov byte ptr [esp + 0xc4], 0x14
+ mov byte ptr [eax + 0x39], 1
+ mov esi, dword ptr [esi]
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push esi
+ call <void MEContainerControl::AddChild>
+ mov eax, dword ptr [<CObjectList g_objectList;>]
+ push 0x58
+-mov dword ptr [ebp + 0x64], eax
+-call <// ??2@YAPAXI@Z>
+-add esp, 4
+-mov dword ptr [esp + 0x30], eax
+-cmp eax, ebx
+-mov byte ptr [esp + 0x8c], 0x11
++mov dword ptr [edi + 0x64], eax
++call <// ??2@YAPAXI@Z>
++add esp, 4
++mov dword ptr [esp + 0x28], eax
++test eax, eax
++mov byte ptr [esp + 0xc4], 0x17
+ je .L
+ mov ecx, eax
+ call <CScenery::CScenery>
+ jmp .L
+ xor eax, eax
+ push 0x164
+-mov byte ptr [esp + 0x90], 0xe
++mov byte ptr [esp + 0xc8], 0x14
+ mov dword ptr [<CObjectList g_objectList;>], eax
+ call <// ??2@YAPAXI@Z>
+ add esp, 4
+-mov dword ptr [esp + 0x30], eax
+-cmp eax, ebx
+-mov byte ptr [esp + 0x8c], 0x12
++mov dword ptr [esp + 0x28], eax
++test eax, eax
++mov byte ptr [esp + 0xc4], 0x18
+ je .L
+ mov ecx, eax
+ call <CWaterControl::CWaterControl>
+-mov edi, eax
+-jmp .L
+-xor edi, edi
++mov ebx, eax
++jmp .L
++xor ebx, ebx
+ mov ecx, dword ptr [<CObjectList g_objectList;>]
+-mov byte ptr [esp + 0x8c], 0xe
++mov byte ptr [esp + 0xc4], 0x14
+ lea esi, [ecx + 0x20]
+ mov ecx, dword ptr [ecx + 0x20]
+-cmp ecx, edi
+-je .L
+ cmp ecx, ebx
+ je .L
++test ecx, ecx
++je .L
+ call <int MEReferencable::ReleaseCount>
++mov dword ptr [esi], 0
++mov ecx, esi
+ mov dword ptr [esi], ebx
+-mov ecx, esi
+-mov dword ptr [esi], edi
+ call <void CRefHolder::AddRefHolder>
+ mov edx, dword ptr [<CObjectList g_objectList;>]
+ mov ecx, dword ptr [edx + 0x20]
+-cmp ecx, ebx
++test ecx, ecx
+ je .L
+ push 1
+ call <void CWaterControl::SetQuality>
+ mov eax, dword ptr [<CObjectList g_objectList;>]
+@@ -369,22 +583,22 @@
+ mov dword ptr [eax + 0xa4], ecx
+ mov eax, dword ptr [<CObjectList g_objectList;>]
+ mov ecx, dword ptr [eax + 0x20]
+ call <void CWaterControl::FillDampingTable>
+-fld dword ptr [ebp + 0x20]
+-mov ecx, dword ptr [ebp + 0x20]
++fld dword ptr [edi + 0x20]
++mov ecx, dword ptr [edi + 0x20]
+ mov eax, dword ptr [<CObjectList g_objectList;>]
+-fstp dword ptr [esp + 0x34]
+-fld dword ptr [ebp + 0x20]
++fstp dword ptr [esp + 0x2c]
++fld dword ptr [edi + 0x20]
+ fchs
+-fst dword ptr [esp + 0x20]
+-mov edx, dword ptr [esp + 0x20]
+-mov dword ptr [esp + 0x30], ecx
+-fstp dword ptr [esp + 0x24]
+-mov dword ptr [esp + 0x20], edx
++fst dword ptr [esp + 0x10]
++mov edx, dword ptr [esp + 0x10]
++mov dword ptr [esp + 0x28], ecx
++fstp dword ptr [esp + 0x14]
++mov dword ptr [esp + 0x10], edx
+ mov ecx, dword ptr [eax + 0x20]
+-lea edx, [esp + 0x30]
+-lea eax, [esp + 0x20]
++lea edx, [esp + 0x28]
++lea eax, [esp + 0x10]
+ push edx
+ push eax
+ call <void CWaterControl::Create>
+ mov ecx, dword ptr [<CObjectList g_objectList;>]
+@@ -392,9 +606,9 @@
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push eax
+ call <void MEContainerControl::AddChild>
+ mov esi, dword ptr [<A51fc84>]
+-cmp esi, ebx
++test esi, esi
+ je .L
+ mov ecx, dword ptr [<A51fc88>]
+ mov eax, 0x4ec4ec4f
+ mov edx, ecx
+@@ -404,16 +618,17 @@
+ mov eax, edx
+ shr eax, 0x1f
+ add edx, eax
+ je .L
+-mov dl, byte ptr [esp + 0x13]
++mov dl, byte ptr [esp + 0x1f]
++xor edi, edi
++xor ebx, ebx
++mov byte ptr [esp + 0x3c], dl
++mov dword ptr [esp + 0x40], edi
++mov dword ptr [esp + 0x44], ebx
++mov dword ptr [esp + 0x48], edi
++mov byte ptr [esp + 0xc4], 0x19
+ xor ebp, ebp
+-mov byte ptr [esp + 0x44], dl
+-mov dword ptr [esp + 0x48], ebx
+-mov dword ptr [esp + 0x4c], ebx
+-mov dword ptr [esp + 0x50], ebp
+-mov byte ptr [esp + 0x8c], 0x13
+-xor edi, edi
+ test esi, esi
+ je .L
+ sub ecx, esi
+ mov eax, 0x4ec4ec4f
+@@ -423,31 +638,31 @@
+ shr eax, 0x1f
+ add edx, eax
+ cmp edi, edx
+ jae .L
+-lea edx, [esp + 0x20]
++lea edx, [esp + 0x10]
+ lea ecx, [esi + ebp]
+ push edx
+-mov dword ptr [esp + 0x24], ecx
++mov dword ptr [esp + 0x14], ecx
+ push 1
+ push ebx
+-lea ecx, [esp + 0x50]
++lea ecx, [esp + 0x48]
+ call <// std::vector<char const *,std::allocator<char const *> >::insert>
+ mov ecx, dword ptr [<A51fc88>]
+ mov esi, dword ptr [<A51fc84>]
+-mov ebx, dword ptr [esp + 0x4c]
++mov ebx, dword ptr [esp + 0x44]
+ inc edi
+ add ebp, 0x34
+ jmp .L
+-mov ebp, dword ptr [esp + 0x48]
++mov ebp, dword ptr [esp + 0x40]
+ mov eax, ebx
+ sub eax, ebp
+ and al, 0xfc
+ cmp eax, 4
+ jle .L
+ lea esi, [ebx - 4]
+ cmp ebp, esi
+-mov dword ptr [esp + 0x20], esi
++mov dword ptr [esp + 0x10], esi
+ jae .L
+ xor edi, edi
+ cmp ebp, esi
+ mov eax, ebp
+@@ -463,9 +678,9 @@
+ add eax, 4
+ cmp eax, esi
+ jb .L
+ mov esi, edi
+-mov edi, dword ptr [esp + 0x20]
++mov edi, dword ptr [esp + 0x10]
+ cmp esi, ebp
+ mov eax, esi
+ jbe .L
+ mov edx, dword ptr [eax]
+@@ -485,24 +700,24 @@
+ push 0xb8
+ call <// ??2@YAPAXI@Z>
+ mov ebx, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], ebx
++mov dword ptr [esp + 0x28], ebx
+ xor ebp, ebp
+-mov byte ptr [esp + 0x8c], 0x14
++mov byte ptr [esp + 0xc4], 0x1a
+ cmp ebx, ebp
+ je .L
+-mov ecx, dword ptr [esp + 0x48]
++mov ecx, dword ptr [esp + 0x40]
+ mov edx, dword ptr [ecx]
+-lea ecx, [esp + 0x20]
++lea ecx, [esp + 0x10]
+ mov eax, dword ptr [edx + 4]
+ mov eax, dword ptr [eax + 0x4c]
+-mov dword ptr [esp + 0x20], ebp
+-push eax
+-push ecx
+-lea ecx, [esp + 0x5c]
+-mov dword ptr [esp + 0x2c], 0x402b851f
+-mov dword ptr [esp + 0x30], 0x40333333
++mov dword ptr [esp + 0x10], ebp
++push eax
++push ecx
++lea ecx, [esp + 0x70]
++mov dword ptr [esp + 0x1c], 0x402b851f
++mov dword ptr [esp + 0x20], 0x40333333
+ call <METransform::METransform>
+ sub esp, 0x30
+ mov ecx, 0xc
+ mov esi, eax
+@@ -513,29 +728,29 @@
+ jmp .L
+ xor eax, eax
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push eax
+-mov byte ptr [esp + 0x90], 0x13
++mov byte ptr [esp + 0xc8], 0x19
+ call <void MEContainerControl::AddChild>
+ push 0xb8
+ call <// ??2@YAPAXI@Z>
+ mov ebx, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], ebx
++mov dword ptr [esp + 0x28], ebx
+ cmp ebx, ebp
+-mov byte ptr [esp + 0x8c], 0x15
+-je .L
+-mov edx, dword ptr [esp + 0x48]
++mov byte ptr [esp + 0xc4], 0x1b
++je .L
++mov edx, dword ptr [esp + 0x40]
+ mov eax, dword ptr [edx]
+-lea edx, [esp + 0x20]
++lea edx, [esp + 0x10]
+ mov ecx, dword ptr [eax + 4]
+ mov eax, dword ptr [ecx]
+-lea ecx, [esp + 0x54]
+-push eax
+-push edx
+-mov dword ptr [esp + 0x28], 0
+-mov dword ptr [esp + 0x2c], 0
+-mov dword ptr [esp + 0x30], 0xc0000000
++lea ecx, [esp + 0x68]
++push eax
++push edx
++mov dword ptr [esp + 0x18], 0
++mov dword ptr [esp + 0x1c], 0
++mov dword ptr [esp + 0x20], 0xc0000000
+ call <METransform::METransform>
+ sub esp, 0x30
+ mov ecx, 0xc
+ mov esi, eax
+@@ -546,29 +761,29 @@
+ jmp .L
+ xor eax, eax
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push eax
+-mov byte ptr [esp + 0x90], 0x13
++mov byte ptr [esp + 0xc8], 0x19
+ call <void MEContainerControl::AddChild>
+ push 0xb8
+ call <// ??2@YAPAXI@Z>
+ mov ebx, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], ebx
++mov dword ptr [esp + 0x28], ebx
+ cmp ebx, ebp
+-mov byte ptr [esp + 0x8c], 0x16
+-je .L
+-mov eax, dword ptr [esp + 0x48]
++mov byte ptr [esp + 0xc4], 0x1c
++je .L
++mov eax, dword ptr [esp + 0x40]
+ mov ecx, dword ptr [eax + 4]
+ mov edx, dword ptr [ecx + 4]
+-lea ecx, [esp + 0x54]
++lea ecx, [esp + 0x68]
+ mov eax, dword ptr [edx + 0x4c]
+-mov dword ptr [esp + 0x20], 0xbf88f5c3
+-push eax
+-lea eax, [esp + 0x24]
+-push eax
+-mov dword ptr [esp + 0x2c], 0x400bf7cf
+-mov dword ptr [esp + 0x30], 0x40333333
++mov dword ptr [esp + 0x10], 0xbf88f5c3
++push eax
++lea eax, [esp + 0x14]
++push eax
++mov dword ptr [esp + 0x1c], 0x400bf7cf
++mov dword ptr [esp + 0x20], 0x40333333
+ call <METransform::METransform>
+ sub esp, 0x30
+ mov ecx, 0xc
+ mov esi, eax
+@@ -579,34 +794,34 @@
+ jmp .L
+ xor eax, eax
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push eax
+-mov byte ptr [esp + 0x90], 0x13
++mov byte ptr [esp + 0xc8], 0x19
+ call <void MEContainerControl::AddChild>
+ push 0xb8
+ call <// ??2@YAPAXI@Z>
+ mov ebx, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], ebx
++mov dword ptr [esp + 0x28], ebx
+ cmp ebx, ebp
+-mov byte ptr [esp + 0x8c], 0x17
+-je .L
+-mov ecx, dword ptr [esp + 0x48]
++mov byte ptr [esp + 0xc4], 0x1d
++je .L
++mov ecx, dword ptr [esp + 0x40]
+ mov edx, dword ptr [ecx + 4]
+-lea ecx, [esp + 0x20]
++lea ecx, [esp + 0x10]
+ mov eax, dword ptr [edx + 4]
+-lea edx, [esp + 0x38]
++lea edx, [esp + 0x50]
+ mov eax, dword ptr [eax]
+-mov dword ptr [esp + 0x20], 0xc0400000
+-push eax
+-push ecx
+-push edx
+-lea ecx, [esp + 0x60]
+-mov dword ptr [esp + 0x30], 0
+-mov dword ptr [esp + 0x34], 0xc0000000
+-mov dword ptr [esp + 0x44], 0x3edf66f3
+-mov dword ptr [esp + 0x48], 0
+-mov dword ptr [esp + 0x4c], 0
++mov dword ptr [esp + 0x10], 0xc0400000
++push eax
++push ecx
++push edx
++lea ecx, [esp + 0x74]
++mov dword ptr [esp + 0x20], 0
++mov dword ptr [esp + 0x24], 0xc0000000
++mov dword ptr [esp + 0x5c], 0x3edf66f3
++mov dword ptr [esp + 0x60], 0
++mov dword ptr [esp + 0x64], 0
+ call <METransform::METransform>
+ sub esp, 0x30
+ mov ecx, 0xc
+ mov esi, eax
+@@ -617,29 +832,29 @@
+ jmp .L
+ xor eax, eax
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push eax
+-mov byte ptr [esp + 0x90], 0x13
++mov byte ptr [esp + 0xc8], 0x19
+ call <void MEContainerControl::AddChild>
+ push 0xb8
+ call <// ??2@YAPAXI@Z>
+ mov ebx, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], ebx
++mov dword ptr [esp + 0x28], ebx
+ cmp ebx, ebp
+-mov byte ptr [esp + 0x8c], 0x18
+-je .L
+-mov eax, dword ptr [esp + 0x48]
++mov byte ptr [esp + 0xc4], 0x1e
++je .L
++mov eax, dword ptr [esp + 0x40]
+ mov ecx, dword ptr [eax + 8]
+ mov edx, dword ptr [ecx + 4]
+-lea ecx, [esp + 0x54]
++lea ecx, [esp + 0x68]
+ mov eax, dword ptr [edx + 0x4c]
+-mov dword ptr [esp + 0x38], 0x3f7d70a4
+-push eax
+-lea eax, [esp + 0x3c]
+-push eax
+-mov dword ptr [esp + 0x44], 0x400c28f6
+-mov dword ptr [esp + 0x48], 0x4033d70a
++mov dword ptr [esp + 0x50], 0x3f7d70a4
++push eax
++lea eax, [esp + 0x54]
++push eax
++mov dword ptr [esp + 0x5c], 0x400c28f6
++mov dword ptr [esp + 0x60], 0x4033d70a
+ call <METransform::METransform>
+ sub esp, 0x30
+ mov ecx, 0xc
+ mov esi, eax
+@@ -650,34 +865,34 @@
+ jmp .L
+ xor eax, eax
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push eax
+-mov byte ptr [esp + 0x90], 0x13
++mov byte ptr [esp + 0xc8], 0x19
+ call <void MEContainerControl::AddChild>
+ push 0xb8
+ call <// ??2@YAPAXI@Z>
+ mov ebx, eax
+ add esp, 4
+-mov dword ptr [esp + 0x30], ebx
++mov dword ptr [esp + 0x28], ebx
+ cmp ebx, ebp
+-mov byte ptr [esp + 0x8c], 0x19
+-je .L
+-mov ecx, dword ptr [esp + 0x48]
++mov byte ptr [esp + 0xc4], 0x1f
++je .L
++mov ecx, dword ptr [esp + 0x40]
+ mov edx, dword ptr [ecx + 8]
+-lea ecx, [esp + 0x38]
++lea ecx, [esp + 0x50]
+ mov eax, dword ptr [edx + 4]
+-lea edx, [esp + 0x20]
++lea edx, [esp + 0x10]
+ mov eax, dword ptr [eax]
+-mov dword ptr [esp + 0x38], 0x40400000
+-push eax
+-push ecx
+-push edx
+-lea ecx, [esp + 0x60]
+-mov dword ptr [esp + 0x48], 0
+-mov dword ptr [esp + 0x4c], 0xc0000000
+-mov dword ptr [esp + 0x2c], 0xbedf66f3
+-mov dword ptr [esp + 0x30], 0
+-mov dword ptr [esp + 0x34], 0
++mov dword ptr [esp + 0x50], 0x40400000
++push eax
++push ecx
++push edx
++lea ecx, [esp + 0x74]
++mov dword ptr [esp + 0x60], 0
++mov dword ptr [esp + 0x64], 0xc0000000
++mov dword ptr [esp + 0x1c], 0xbedf66f3
++mov dword ptr [esp + 0x20], 0
++mov dword ptr [esp + 0x24], 0
+ call <METransform::METransform>
+ sub esp, 0x30
+ mov ecx, 0xc
+ mov esi, eax
+@@ -688,31 +903,41 @@
+ jmp .L
+ xor eax, eax
+ mov ecx, dword ptr [<MEWorld* g_world; // name guessed>]
+ push eax
+-mov byte ptr [esp + 0x90], 0x13
+-call <void MEContainerControl::AddChild>
+-mov eax, dword ptr [esp + 0x48]
+-mov byte ptr [esp + 0x8c], 0xe
++mov byte ptr [esp + 0xc8], 0x19
++call <void MEContainerControl::AddChild>
++mov eax, dword ptr [esp + 0x40]
++mov byte ptr [esp + 0xc4], 0x14
+ push eax
+ call <// ??3@YAXPAX@Z>
+-mov dword ptr [esp + 0x4c], ebp
+-mov dword ptr [esp + 0x50], ebp
+-mov dword ptr [esp + 0x54], ebp
+-mov ebp, dword ptr [esp + 0x30]
+-add esp, 4
+-mov ecx, ebp
++mov edi, dword ptr [esp + 0x60]
++add esp, 4
++mov dword ptr [esp + 0x40], ebp
++mov dword ptr [esp + 0x44], ebp
++mov dword ptr [esp + 0x48], ebp
++mov ecx, edi
+ call <void CAwardModule::ShowResults>
+-lea ecx, [esp + 0x18]
+-mov byte ptr [esp + 0x8c], 2
++lea ecx, [esp + 0x38]
++mov byte ptr [esp + 0xc4], 0xd
+ call <// ??1CString@@QAE@XZ>
+-lea ecx, [esp + 0x14]
+-mov dword ptr [esp + 0x8c], 0xffffffff
++lea ecx, [esp + 0x20]
++mov byte ptr [esp + 0xc4], 2
+ call <// ??1CString@@QAE@XZ>
+-mov ecx, dword ptr [esp + 0x84]
++lea ecx, [esp + 0x34]
++mov dword ptr [esp + 0xc4], 0xffffffff
++call <// ??1CString@@QAE@XZ>
++mov ecx, dword ptr [esp + 0xbc]
+ pop edi
+ pop esi
+ pop ebp
+ mov dword ptr fs:[0], ecx
+ pop ebx
+-add esp, 0x80
++add esp, 0xb8
+ ret
++lea ecx, [ecx]
++int3
++ljmp 0x42:0xea6f0042
++scasd eax, dword ptr es:[edi]
++ljmp 0x42:0xea7f0042
++lahf
++ljmp 0x42:0xea8f0042
+
+A 0x43f640 178 bytes  B 0x440220 201 bytes
+src/game/directorcamera.cpp
+void CDirectorCamera::Update()
+@@ -7,13 +7,20 @@
+ mov eax, dword ptr [edi + 0xc0]
+ sub ecx, edx
+ cmp ecx, eax
+ ja .L
+-cmp dword ptr [edi + 0xb8], 1
++mov eax, dword ptr [edi + 0xb8]
++cmp eax, 1
+ jne .L
+ mov edx, dword ptr [edi + 0xb0]
+-mov al, byte ptr [edx + 0xad]
+-test al, al
++mov cl, byte ptr [edx + 0xad]
++test cl, cl
++je .L
++cmp eax, 2
++jne .L
++mov eax, dword ptr [edi + 0xb4]
++mov cl, byte ptr [eax + 0xb9]
++test cl, cl
+ jne .L
+ mov ecx, edi
+ call <void CDirectorCamera::ChangeCamera>
+ mov eax, dword ptr [edi + 0xb8]
+@@ -23,10 +30,10 @@
+ je .L
+ dec eax
+ jne .L
+ mov ecx, dword ptr [edi + 0xb4]
+-mov eax, dword ptr [ecx]
+-call dword ptr [eax + 8]
++mov edx, dword ptr [ecx]
++call dword ptr [edx + 8]
+ mov esi, dword ptr [edi + 0xb4]
+ mov ecx, 0xc
+ add esi, 0x64
+ add edi, 0x64
+@@ -34,10 +41,10 @@
+ pop edi
+ pop esi
+ ret
+ mov ecx, dword ptr [edi + 0xb0]
+-mov edx, dword ptr [ecx]
+-call dword ptr [edx + 8]
++mov eax, dword ptr [ecx]
++call dword ptr [eax + 8]
+ mov esi, dword ptr [edi + 0xb0]
+ mov ecx, 0xc
+ add esi, 0x64
+ add edi, 0x64
+@@ -45,10 +52,10 @@
+ pop edi
+ pop esi
+ ret
+ mov ecx, dword ptr [edi + 0xac]
+-mov eax, dword ptr [ecx]
+-call dword ptr [eax + 8]
++mov edx, dword ptr [ecx]
++call dword ptr [edx + 8]
+ mov esi, dword ptr [edi + 0xac]
+ mov ecx, 0xc
+ add esi, 0x64
+ add edi, 0x64
+
+A 0x442410 57 bytes  B 0x442e30 64 bytes
+src/game/helicamera.cpp
+CHeliCamera::CHeliCamera() : MECameraControl(NULL), m_velocity(0.0f, 0.0f, 0.0f), m_justPlaced(true)
+@@ -1,12 +1,14 @@
+ push esi
+ mov esi, ecx
+ push 0
+ call <MECameraControl::MECameraControl>
++mov al, 1
+ mov dword ptr [esi + 0xac], 0
+ mov dword ptr [esi + 0xb0], 0
+ mov dword ptr [esi + 0xb4], 0
+-mov byte ptr [esi + 0xb8], 1
+-mov dword ptr [esi], <// SIZE 0xbc>
++mov byte ptr [esi + 0xb8], al
++mov byte ptr [esi + 0xb9], al
++mov dword ptr [esi], <ADDR>
+ mov eax, esi
+ pop esi
+ ret
+
+A 0x4424a0 11 bytes  B 0x442ec0 11 bytes
+src/game/helicamera.cpp
+CHeliCamera::~CHeliCamera()
+@@ -1,2 +1,2 @@
+-mov dword ptr [ecx], <// SIZE 0xbc>
++mov dword ptr [ecx], <ADDR>
+ jmp <MECameraControl::~MECameraControl>
+
+A 0x4425b0 1813 bytes  B 0x442fd0 1848 bytes
+src/game/helicamera.cpp
+void CHeliCamera::Update()
+@@ -1,32 +1,32 @@
+ sub esp, 0x114
+ push ebx
+ mov ebx, ecx
++mov eax, dword ptr [ebx + 0xa0]
++test eax, eax
++je .L
++mov ecx, dword ptr [<CGame* g_game;>]
+ push ebp
+ push esi
+-mov eax, dword ptr [ebx + 0xa0]
++lea edx, [esp + 0x58]
++fild dword ptr [ecx + 8]
+ push edi
+-test eax, eax
+-je .L
+-mov ecx, dword ptr [<CGame* g_game;>]
+-lea edx, [esp + 0x68]
+ push edx
+-fild dword ptr [ecx + 8]
+ lea ecx, [eax + 0x64]
+ fmul dword ptr [<A4ecb90>]
+ fstp dword ptr [esp + 0x14]
+ call <MEVector3 METransform::GetTranslation>
+ lea ebp, [ebx + 0x64]
+-lea eax, [esp + 0x40]
++lea eax, [esp + 0x30]
+ push eax
+ mov ecx, ebp
+ call <MEVector3 METransform::GetTranslation>
+-fld dword ptr [<static const float g_longestFrame>]
++fld dword ptr [<ADDR>]
+ fcomp dword ptr [esp + 0x10]
+ fnstsw ax
+ test ah, 1
+ je .L
+-mov ecx, dword ptr [<static const float g_longestFrame>]
++mov ecx, dword ptr [<ADDR>]
+ mov dword ptr [esp + 0x10], ecx
+ jmp .L
+ mov edx, dword ptr [esp + 0x10]
+ mov dword ptr [esp + 0x10], edx
+@@ -36,27 +36,27 @@
+ test ah, 0x41
+ jne .L
+ lea esi, [ebx + 0xac]
+ fld dword ptr [esp + 0x10]
+-fcomp dword ptr [<static const float g_step>]
++fcomp dword ptr ['ÍÌÌ=']
+ fnstsw ax
+ test ah, 0x41
+ jne .L
+-mov eax, dword ptr [<static const float g_step>]
++mov eax, dword ptr ['ÍÌÌ=']
+ mov dword ptr [esp + 0x20], eax
+ jmp .L
+ mov ecx, dword ptr [esp + 0x10]
+ mov dword ptr [esp + 0x20], ecx
+-fld dword ptr [esp + 0x70]
+-fsub dword ptr [esp + 0x48]
+-push ecx
+-fstp dword ptr [esp]
+-fld dword ptr [esp + 0x70]
+-fsub dword ptr [esp + 0x48]
+-push ecx
+-fstp dword ptr [esp]
+-fld dword ptr [esp + 0x70]
+-fsub dword ptr [esp + 0x48]
++fld dword ptr [esp + 0x64]
++fsub dword ptr [esp + 0x38]
++push ecx
++fstp dword ptr [esp]
++fld dword ptr [esp + 0x64]
++fsub dword ptr [esp + 0x38]
++push ecx
++fstp dword ptr [esp]
++fld dword ptr [esp + 0x64]
++fsub dword ptr [esp + 0x38]
+ push ecx
+ lea ecx, [esp + 0x5c]
+ fstp dword ptr [esp]
+ call <CThreeDwords::CThreeDwords>
+@@ -64,23 +64,23 @@
+ mov dword ptr [esp + 0x54], 0
+ call <float LengthSquared>
+ fsqrt
+ lea ecx, [esp + 0x50]
+-fstp dword ptr [esp + 0x30]
++fstp dword ptr [esp + 0x3c]
+ call <float LengthSquared>
+ fstp dword ptr [esp + 0x4c]
+ mov edx, dword ptr [esp + 0x4c]
+ shr edx, 0x17
+ and edx, 0xff
+ sub edx, 0x7f
+ cmp edx, -0xf
+ jg .L
+-mov dword ptr [esp + 0x34], 0
+-mov eax, dword ptr [esp + 0x34]
+-mov dword ptr [esp + 0x38], 0
+-mov ecx, dword ptr [esp + 0x38]
+-mov dword ptr [esp + 0x3c], 0x3f800000
+-mov edx, dword ptr [esp + 0x3c]
++mov dword ptr [esp + 0x40], 0
++mov eax, dword ptr [esp + 0x40]
++mov dword ptr [esp + 0x44], 0
++mov ecx, dword ptr [esp + 0x44]
++mov dword ptr [esp + 0x48], 0x3f800000
++mov edx, dword ptr [esp + 0x48]
+ mov dword ptr [esp + 0x50], eax
+ mov dword ptr [esp + 0x54], ecx
+ mov dword ptr [esp + 0x58], edx
+ jmp .L
+@@ -93,13 +93,13 @@
+ fdiv st(1)
+ fstp dword ptr [esp]
+ fstp st(0)
+ call <void CCameraVector::Scale>
+-fld dword ptr [esp + 0x40]
++fld dword ptr [esp + 0x30]
+ mov eax, dword ptr [<CObjectList g_objectList;>]
+ lea edx, [esp + 0x74]
+ fstp dword ptr [esp + 0x74]
+-fld dword ptr [esp + 0x48]
++fld dword ptr [esp + 0x38]
+ mov dword ptr [esp + 0x24], 0
+ mov dword ptr [esp + 0x28], 0
+ mov dword ptr [esp + 0x2c], 0
+ mov ecx, dword ptr [eax + 0x10]
+@@ -107,27 +107,27 @@
+ push edx
+ call <CCanalBoundsNode* CCanalBounds::FindNode>
+ test eax, eax
+ jne .L
+-fld dword ptr [<static const float g_pull>]
+-push ecx
+-lea eax, [esp + 0xb0]
++fld dword ptr [<ADDR>]
++push ecx
++lea eax, [esp + 0xec]
+ fstp dword ptr [esp]
+ push eax
+ lea ecx, [esp + 0x58]
+ call <MEVector3 operator*>
+-mov ecx, dword ptr [esp + 0xac]
+-mov edx, dword ptr [esp + 0xb0]
+-mov eax, dword ptr [esp + 0xb4]
++mov ecx, dword ptr [esp + 0xe8]
++mov edx, dword ptr [esp + 0xec]
++mov eax, dword ptr [esp + 0xf0]
+ mov dword ptr [esp + 0x24], ecx
+ mov dword ptr [esp + 0x28], edx
+ mov dword ptr [esp + 0x2c], eax
+ jmp .L
+-fld dword ptr [esp + 0x30]
++fld dword ptr [esp + 0x3c]
+ fsub dword ptr [<static const float g_flyDistance>]
+ push ecx
+ lea ecx, [esp + 0x8c]
+-fmul dword ptr [<static const float g_pull>]
++fmul dword ptr [<ADDR>]
+ fdiv dword ptr [<static const float g_flyDistance>]
+ fstp dword ptr [esp]
+ push ecx
+ lea ecx, [esp + 0x58]
+@@ -157,35 +157,35 @@
+ fstp dword ptr [esp]
+ fld dword ptr [esp + 0x28]
+ fmul dword ptr [esi]
+ push ecx
+-lea ecx, [esp + 0xf4]
++lea ecx, [esp + 0x88]
+ fstp dword ptr [esp]
+ call <CThreeDwords::CThreeDwords>
+ fld dword ptr [esp + 0x9c]
+-fadd dword ptr [esp + 0xf0]
++fadd dword ptr [esp + 0x84]
+ push ecx
+ fstp dword ptr [esp]
+ fld dword ptr [esp + 0x9c]
+-fadd dword ptr [esp + 0xf0]
++fadd dword ptr [esp + 0x84]
+ push ecx
+ fstp dword ptr [esp]
+ fld dword ptr [esp + 0x9c]
+-fadd dword ptr [esp + 0xf0]
+-push ecx
+-lea ecx, [esp + 0x88]
++fadd dword ptr [esp + 0x84]
++push ecx
++lea ecx, [esp + 0xb8]
+ fstp dword ptr [esp]
+ call <CThreeDwords::CThreeDwords>
+-fld dword ptr [esp + 0x7c]
+-fadd dword ptr [esp + 0x40]
+-push ecx
+-fstp dword ptr [esp + 0x44]
+-fld dword ptr [esp + 0x84]
+-fadd dword ptr [esp + 0x48]
+-fstp dword ptr [esp + 0x48]
+-fld dword ptr [esp + 0x88]
+-fadd dword ptr [esp + 0x4c]
+-fstp dword ptr [esp + 0x4c]
++fld dword ptr [esp + 0xac]
++fadd dword ptr [esp + 0x30]
++push ecx
++fstp dword ptr [esp + 0x34]
++fld dword ptr [esp + 0xb4]
++fadd dword ptr [esp + 0x38]
++fstp dword ptr [esp + 0x38]
++fld dword ptr [esp + 0xb8]
++fadd dword ptr [esp + 0x3c]
++fstp dword ptr [esp + 0x3c]
+ fld dword ptr [esp + 0x30]
+ fmul dword ptr [esp + 0x24]
+ fstp dword ptr [esp]
+ fld dword ptr [esp + 0x2c]
+@@ -194,19 +194,19 @@
+ fstp dword ptr [esp]
+ fld dword ptr [esp + 0x2c]
+ fmul dword ptr [esp + 0x28]
+ push ecx
+-lea ecx, [esp + 0x68]
++lea ecx, [esp + 0x74]
+ fstp dword ptr [esp]
+ call <CThreeDwords::CThreeDwords>
+-fld dword ptr [esp + 0x5c]
++fld dword ptr [esp + 0x68]
+ fadd dword ptr [esi]
+ mov ecx, esi
+ fstp dword ptr [esi]
+-fld dword ptr [esp + 0x60]
++fld dword ptr [esp + 0x6c]
+ fadd dword ptr [esi + 4]
+ fstp dword ptr [esi + 4]
+-fld dword ptr [esp + 0x64]
++fld dword ptr [esp + 0x70]
+ fadd dword ptr [esi + 8]
+ fstp dword ptr [esi + 8]
+ call <float LengthSquared>
+ fsqrt
+@@ -232,38 +232,38 @@
+ fstp dword ptr [esi + 8]
+ jmp .L
+ fstp st(0)
+ fld dword ptr [esp + 0x10]
+-fsub dword ptr [<static const float g_step>]
++fsub dword ptr ['ÍÌÌ=']
+ fst dword ptr [esp + 0x10]
+ fcomp dword ptr [<A4eca34>]
+ fnstsw ax
+ test ah, 0x41
+ je .L
+-fld dword ptr [esp + 0x68]
+-fsub dword ptr [esp + 0x40]
++fld dword ptr [esp + 0x5c]
++fsub dword ptr [esp + 0x30]
+ lea ecx, [esp + 0x14]
+ fstp dword ptr [esp + 0x14]
+-fld dword ptr [esp + 0x6c]
+-fsub dword ptr [esp + 0x44]
++fld dword ptr [esp + 0x60]
++fsub dword ptr [esp + 0x34]
+ fstp dword ptr [esp + 0x18]
+-fld dword ptr [esp + 0x70]
+-fsub dword ptr [esp + 0x48]
++fld dword ptr [esp + 0x64]
++fsub dword ptr [esp + 0x38]
+ fstp dword ptr [esp + 0x1c]
+ call <float LengthSquared>
+-fstp dword ptr [esp + 0x30]
+-mov eax, dword ptr [esp + 0x30]
++fstp dword ptr [esp + 0x3c]
++mov eax, dword ptr [esp + 0x3c]
+ shr eax, 0x17
+ and eax, 0xff
+ sub eax, 0x7f
+ cmp eax, -0xf
+ jg .L
+-mov dword ptr [esp + 0x34], 0
+-mov ecx, dword ptr [esp + 0x34]
+-mov dword ptr [esp + 0x38], 0
+-mov edx, dword ptr [esp + 0x38]
+-mov dword ptr [esp + 0x3c], 0x3f800000
+-mov eax, dword ptr [esp + 0x3c]
++mov dword ptr [esp + 0x40], 0
++mov ecx, dword ptr [esp + 0x40]
++mov dword ptr [esp + 0x44], 0
++mov edx, dword ptr [esp + 0x44]
++mov dword ptr [esp + 0x48], 0x3f800000
++mov eax, dword ptr [esp + 0x48]
+ mov dword ptr [esp + 0x14], ecx
+ mov dword ptr [esp + 0x18], edx
+ mov dword ptr [esp + 0x1c], eax
+ jmp .L
+@@ -280,16 +280,16 @@
+ fld dword ptr [esp + 0x1c]
+ fmul st(1)
+ fstp dword ptr [esp + 0x1c]
+ fstp st(0)
+-lea ecx, [esp + 0x5c]
+-mov dword ptr [esp + 0x5c], 0
++lea ecx, [esp + 0x68]
++mov dword ptr [esp + 0x68], 0
+ push ecx
+ lea ecx, [esp + 0x18]
+-mov dword ptr [esp + 0x64], 0xbf800000
+-mov dword ptr [esp + 0x68], 0
++mov dword ptr [esp + 0x70], 0xbf800000
++mov dword ptr [esp + 0x74], 0
+ call <float Dot>
+-fld dword ptr [<static float g_maxDownAngle>]
++fld dword ptr [<ADDR>]
+ fcos
+ fcompp
+ fnstsw ax
+ test ah, 1
+@@ -299,21 +299,21 @@
+ fld dword ptr [esp + 0x14]
+ fmul dword ptr [esp + 0x14]
+ mov dword ptr [esp + 0x18], 0
+ faddp st(1)
+-fstp dword ptr [esp + 0x30]
+-mov edx, dword ptr [esp + 0x30]
++fstp dword ptr [esp + 0x3c]
++mov edx, dword ptr [esp + 0x3c]
+ shr edx, 0x17
+ and edx, 0xff
+ sub edx, 0x7f
+ cmp edx, -0xf
+ jg .L
+-mov dword ptr [esp + 0x34], 0
+-mov eax, dword ptr [esp + 0x34]
+-mov dword ptr [esp + 0x38], 0
+-mov ecx, dword ptr [esp + 0x38]
+-mov dword ptr [esp + 0x3c], 0x3f800000
+-mov edx, dword ptr [esp + 0x3c]
++mov dword ptr [esp + 0x40], 0
++mov eax, dword ptr [esp + 0x40]
++mov dword ptr [esp + 0x44], 0
++mov ecx, dword ptr [esp + 0x44]
++mov dword ptr [esp + 0x48], 0x3f800000
++mov edx, dword ptr [esp + 0x48]
+ mov dword ptr [esp + 0x14], eax
+ mov dword ptr [esp + 0x18], ecx
+ mov dword ptr [esp + 0x1c], edx
+ jmp .L
+@@ -327,9 +327,9 @@
+ fld dword ptr [esp + 0x1c]
+ fmul st(1)
+ fstp dword ptr [esp + 0x1c]
+ fstp st(0)
+-fld dword ptr [<static float g_maxDownAngle>]
++fld dword ptr [<ADDR>]
+ fptan
+ lea ecx, [esp + 0x14]
+ fstp st(0)
+ fchs
+@@ -399,27 +399,22 @@
+ mov dword ptr [esp + 0xd0], ecx
+ test al, al
+ mov dword ptr [esp + 0xe0], edx
+ je .L
+-lea eax, [esp + 0x40]
++lea eax, [esp + 0x30]
+ lea ecx, [esp + 0xb8]
+ push eax
+ call <void METransform::SetPosition>
+ mov ecx, 0xc
+ lea esi, [esp + 0xb8]
+ mov edi, ebp
+ mov byte ptr [ebx + 0xb8], 0
+ rep movsd dword ptr es:[edi], dword ptr [esi]
+-pop edi
+-pop esi
+-pop ebp
+-pop ebx
+-add esp, 0x114
+-ret
++jmp .L
+ mov ecx, dword ptr [<CGame* g_game;>]
+ fild dword ptr [ecx + 8]
+ fmul dword ptr [<A4ecb90>]
+-fmul dword ptr [<static const float g_turnRate>]
++fmul dword ptr [<ADDR>]
+ fst dword ptr [esp + 0x10]
+ fcomp dword ptr [<A4eca34>]
+ fnstsw ax
+ test ah, 1
+@@ -442,19 +437,32 @@
+ call <METransform METransform::Interpolate>
+ mov ecx, 0xc
+ mov esi, eax
+ lea edi, [esp + 0xb8]
+-lea edx, [esp + 0x40]
++lea edx, [esp + 0x30]
+ rep movsd dword ptr es:[edi], dword ptr [esi]
+ push edx
+ lea ecx, [esp + 0xbc]
+ call <void METransform::SetPosition>
+ mov ecx, 0xc
+ lea esi, [esp + 0xb8]
+ mov edi, ebp
+ rep movsd dword ptr es:[edi], dword ptr [esi]
++mov eax, dword ptr [<CObjectList g_objectList;>]
++push 0
++push 0
++mov ecx, dword ptr [eax + 0x18]
++lea eax, [esp + 0x38]
++push eax
++lea eax, [esp + 0x68]
++mov edx, dword ptr [ecx]
++push eax
++call dword ptr [edx + 0x2c]
++test al, al
++sete cl
+ pop edi
+ pop esi
++mov byte ptr [ebx + 0xb9], cl
+ pop ebp
+ pop ebx
+ add esp, 0x114
+ ret
+
+A 0x44ea60 1673 bytes  B 0x44f4c0 1824 bytes
+src/game/shuttercontrol.cpp
+CShutterControl::CShutterControl() :
+@@ -1,6 +1,6 @@
+ push -1
+-push <A4e641d>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+ sub esp, 0xd8
+@@ -12,79 +12,108 @@
+ mov dword ptr [esp + 0x3c], esi
+ call <MEControl::MEControl>
+ mov al, byte ptr [esp + 0x2b]
+ xor ebx, ebx
++lea ebp, [esi + 0xb0]
+ mov dword ptr [esi + 0xa0], 3
+ mov dword ptr [esi + 0xa4], 0x3f333333
+ mov byte ptr [esi + 0xa8], bl
+ mov dword ptr [esi + 0xac], ebx
+ mov dword ptr [esp + 0xf0], ebx
+-mov byte ptr [esi + 0xb0], al
+-mov dword ptr [esi + 0xb4], ebx
+-mov dword ptr [esi + 0xb8], ebx
+-mov dword ptr [esi + 0xbc], ebx
++mov byte ptr [ebp], al
++mov dword ptr [ebp + 4], ebx
++mov dword ptr [ebp + 8], ebx
++mov dword ptr [ebp + 0xc], ebx
+ mov dword ptr [esi + 0xc0], ebx
+-lea edi, [esi + 0xc4]
+-mov dword ptr [edi], ebx
++mov dword ptr [esi + 0xc4], ebx
+ mov dword ptr [esi + 0xc8], ebx
+-lea ecx, [esp + 0x94]
++lea ecx, [esp + 0x40]
+ mov byte ptr [esp + 0xf0], 4
+ mov dword ptr [esi + 0xcc], ebx
+ mov dword ptr [esi + 0xd0], ebx
+ mov dword ptr [esi], <class CShutterControl : public MEControl {>
+ call <MEMaterial::MEMaterial>
++mov eax, dword ptr [<ADDR>]
++mov byte ptr [esp + 0xf0], 5
++cmp eax, 5
++ja .L
++jmp dword ptr [eax*4 + .L]
++push 'Media\\Texture\\Main_Logo_Panel_german.bmp'
++lea ecx, [esp + 0x64]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'Media\\Texture\\Main_Logo_Panel_english.bmp'
++lea ecx, [esp + 0x64]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'Media\\Texture\\Main_Logo_Panel_french.bmp'
++lea ecx, [esp + 0x64]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'Media\\Texture\\Main_Logo_Panel_spanish.bmp'
++lea ecx, [esp + 0x64]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'Media\\Texture\\Main_Logo_Panel_italian.bmp'
++lea ecx, [esp + 0x64]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
+ push 'Media\\Texture\\Main_Logo_Panel.bmp'
++lea ecx, [esp + 0x64]
++call <// ??4CString@@QAEABV0@PBD@Z>
++jmp .L
++push 'Unknown language setting in registry\n'
++call <void MEDebugPrint>
++add esp, 4
++lea ecx, [esp + 0x40]
++lea edx, [esp + 0x14]
++push ecx
++push edx
++mov dword ptr [esp + 0x70], 1
++mov byte ptr [esp + 0x81], bl
++mov byte ptr [esp + 0x82], bl
++mov dword ptr [esp + 0x7c], ebx
++mov byte ptr [esp + 0x88], 1
++call <MERefPtr<MEReferencable> MELoadMaterial>
++add esp, 8
++mov edi, eax
++mov ecx, dword ptr [esi + 0xc4]
++mov eax, dword ptr [edi]
++cmp ecx, eax
++mov byte ptr [esp + 0xf0], 6
++je .L
++cmp ecx, ebx
++je .L
++call <int MEReferencable::ReleaseCount>
++mov dword ptr [esi + 0xc4], ebx
++mov eax, dword ptr [edi]
++cmp eax, ebx
++mov dword ptr [esi + 0xc4], eax
++je .L
++inc dword ptr [eax + 4]
++mov ecx, dword ptr [esp + 0x14]
++mov byte ptr [esp + 0xf0], 5
++cmp ecx, ebx
++je .L
++call <int MEReferencable::ReleaseCount>
++lea ecx, [esp + 0x94]
++call <MEMaterial::MEMaterial>
++push 'Media\\Texture\\loadboat.bmp'
+ lea ecx, [esp + 0xb8]
+-mov byte ptr [esp + 0xf4], 5
+-mov dword ptr [esp + 0xc0], 1
+-call <// ??4CString@@QAEABV0@PBD@Z>
+-lea ecx, [esp + 0x94]
+-lea edx, [esp + 0x14]
+-push ecx
+-push edx
++mov byte ptr [esp + 0xf4], 7
++mov dword ptr [esp + 0xc0], 7
++call <// ??4CString@@QAEABV0@PBD@Z>
++push 'Media\\Texture\\loadboat_alpha.bmp'
++lea ecx, [esp + 0xbc]
++call <// ??4CString@@QAEABV0@PBD@Z>
++lea eax, [esp + 0x94]
++lea ecx, [esp + 0x14]
++push eax
++push ecx
+ mov byte ptr [esp + 0xd5], bl
+ mov byte ptr [esp + 0xd6], bl
+ mov dword ptr [esp + 0xd0], ebx
+ mov byte ptr [esp + 0xdc], 1
+-call <MERefPtr<MEReferencable> MELoadMaterial>
+-add esp, 8
+-mov ebp, eax
+-mov ecx, dword ptr [edi]
+-mov eax, dword ptr [ebp]
+-cmp ecx, eax
+-mov byte ptr [esp + 0xf0], 6
+-je .L
+-cmp ecx, ebx
+-je .L
+-call <int MEReferencable::ReleaseCount>
+-mov dword ptr [edi], ebx
+-mov eax, dword ptr [ebp]
+-mov ecx, edi
+-mov dword ptr [edi], eax
+-call <void CRefHolder::AddRefHolder>
+-mov ecx, dword ptr [esp + 0x14]
+-mov byte ptr [esp + 0xf0], 5
+-cmp ecx, ebx
+-je .L
+-call <int MEReferencable::ReleaseCount>
+-lea ecx, [esp + 0x40]
+-call <MEMaterial::MEMaterial>
+-push 'Media\\Texture\\loadboat.bmp'
+-lea ecx, [esp + 0x64]
+-mov byte ptr [esp + 0xf4], 7
+-mov dword ptr [esp + 0x6c], 7
+-call <// ??4CString@@QAEABV0@PBD@Z>
+-push 'Media\\Texture\\loadboat_alpha.bmp'
+-lea ecx, [esp + 0x68]
+-call <// ??4CString@@QAEABV0@PBD@Z>
+-lea ecx, [esp + 0x40]
+-lea edx, [esp + 0x14]
+-push ecx
+-push edx
+-mov byte ptr [esp + 0x81], bl
+-mov byte ptr [esp + 0x82], bl
+-mov dword ptr [esp + 0x7c], ebx
+-mov byte ptr [esp + 0x88], 1
+ call <MERefPtr<MEReferencable> MELoadMaterial>
+ add esp, 8
+ mov edi, eax
+ mov ecx, dword ptr [esi + 0xc8]
+@@ -125,160 +154,51 @@
+ mov dword ptr [esp + 0x38], edi
+ cmp edi, ebx
+ mov byte ptr [esp + 0xf0], 9
+ je .L
+-mov eax, dword ptr [<static const char* g_fontFile>]
+-mov ecx, dword ptr [<static MEColor g_titleColor>]
++mov edx, dword ptr ['T÷P']
++mov eax, dword ptr [<static MEColor g_titleColor>]
+ push ebx
+ push 1
+ push 1
+-push eax
+-push ecx
++push edx
++push eax
+ push 0x271c
+ mov ecx, <CStringTable g_stringTable; // name guessed>
+ call <const char* CStringTable::GetString>
+ push ecx
+ mov ecx, esp
+ mov dword ptr [esp + 0x44], esp
+ push eax
+ call <// ??0CString@@QAE@PBD@Z>
+-mov edx, dword ptr [<static const float g_charSpacing>]
+-mov eax, dword ptr [<static const float g_titleCharHeight>]
+-mov ecx, dword ptr [<static const float g_titleCharWidth>]
+-push edx
+-mov edx, dword ptr [<static const float g_titleY>]
+-push eax
+-mov eax, dword ptr [<static const float g_titleX>]
+-push ecx
+-push edx
+-push eax
++mov ecx, dword ptr [<ADDR>]
++mov edx, dword ptr [<ADDR>]
++mov eax, dword ptr [<ADDR>]
++push ecx
++mov ecx, dword ptr [<ADDR>]
++push edx
++mov edx, dword ptr [<ADDR>]
++push eax
++push ecx
++push edx
+ mov ecx, edi
+ call <METextControl::METextControl>
+ jmp .L
+ xor eax, eax
+ cmp eax, ebx
+ mov dword ptr [esp + 0x18], eax
+ je .L
+ inc dword ptr [eax + 4]
+-mov eax, dword ptr [esi + 0xb8]
+-lea ebp, [esi + 0xb0]
++mov eax, dword ptr [ebp + 8]
+ lea ecx, [esp + 0x18]
+-mov byte ptr [esp + 0xf0], 0xa
+ push ecx
+ push 1
+ push eax
+ mov ecx, ebp
++mov byte ptr [esp + 0xfc], 0xa
+ call <// std::vector<MERefPtr<MEControl>,std::allocator<MERefPtr<MEControl> > >::insert>
+-mov ecx, dword ptr [esp + 0x18]
++mov eax, dword ptr [esp + 0x18]
+ mov byte ptr [esp + 0xf0], 7
+-cmp ecx, ebx
+-je .L
+-call <int MEReferencable::ReleaseCount>
+-mov eax, dword ptr [esi + 0xb8]
+-mov dword ptr [esp + 0x1c], ebx
+-mov eax, dword ptr [eax - 4]
+-mov byte ptr [eax + 0x19], bl
+-mov edx, dword ptr [esp + 0x1c]
+-mov ecx, <CStringTable g_stringTable; // name guessed>
+-add edx, 0x271d
+-push edx
+-call <const char* CStringTable::GetString>
+-push eax
+-lea ecx, [esp + 0x14]
+-call <// ??0CString@@QAE@PBD@Z>
+-mov eax, dword ptr [<// _afxPchNil>]
+-mov dword ptr [esp + 0x18], eax
+-push 0x23
+-lea ecx, [esp + 0x14]
+-mov byte ptr [esp + 0xf4], 0xc
+-call <// ?Find@CString@@QBEHD@Z>
+-mov edi, eax
+-cmp edi, -1
+-je .L
+-mov ecx, dword ptr [esp + 0x10]
+-lea edx, [esp + 0x2c]
+-mov eax, dword ptr [ecx - 8]
+-lea ecx, [esp + 0x10]
+-sub eax, edi
+-dec eax
+-push eax
+-push edx
+-call <// ?Right@CString@@QBE?AV1@H@Z>
+-push eax
+-lea ecx, [esp + 0x1c]
+-mov byte ptr [esp + 0xf4], 0xd
+-call <// ??4CString@@QAEABV0@ABV0@@Z>
+-lea ecx, [esp + 0x2c]
+-mov byte ptr [esp + 0xf0], 0xc
+-call <// ??1CString@@QAE@XZ>
+-lea eax, [esp + 0x38]
+-push edi
+-push eax
+-lea ecx, [esp + 0x18]
+-call <// ?Left@CString@@QBE?AV1@H@Z>
+-push eax
+-lea ecx, [esp + 0x14]
+-mov byte ptr [esp + 0xf4], 0xe
+-call <// ??4CString@@QAEABV0@ABV0@@Z>
+-lea ecx, [esp + 0x38]
+-mov byte ptr [esp + 0xf0], 0xc
+-call <// ??1CString@@QAE@XZ>
+-fld dword ptr [<static const float g_charHeight>]
+-fmul dword ptr [<A4ed1e8>]
+-push 0x10c
+-fstp dword ptr [esp + 0x18]
+-call <// ??2@YAPAXI@Z>
+-mov edi, eax
+-add esp, 4
+-mov dword ptr [esp + 0x30], edi
+-cmp edi, ebx
+-mov byte ptr [esp + 0xf0], 0xf
+-je .L
+-mov ecx, dword ptr [<static const char* g_fontFile>]
+-mov edx, dword ptr [<static MEColor g_textColor>]
+-push ebx
+-push 1
+-push 1
+-push ecx
+-push edx
+-push ecx
+-lea eax, [esp + 0x28]
+-mov ecx, esp
+-mov dword ptr [esp + 0x4c], esp
+-push eax
+-call <// ??0CString@@QAE@ABV0@@Z>
+-fild dword ptr [esp + 0x34]
+-mov ecx, dword ptr [<static const float g_charSpacing>]
+-mov edx, dword ptr [<static const float g_charHeight>]
+-mov eax, dword ptr [<static const float g_charWidth>]
+-push ecx
+-fmul dword ptr [esp + 0x30]
+-push edx
+-push eax
+-push ecx
+-mov ecx, dword ptr [<static const float g_nameX>]
+-fadd dword ptr [<static const float g_titleY>]
+-fadd dword ptr [<static const float g_titleCharHeight>]
+-fstp dword ptr [esp]
+-push ecx
+-mov ecx, edi
+-call <METextControl::METextControl>
+-jmp .L
+-xor eax, eax
+-cmp eax, ebx
+-mov dword ptr [esp + 0x24], eax
+-je .L
+-inc dword ptr [eax + 4]
+-mov eax, dword ptr [ebp + 8]
+-lea edx, [esp + 0x24]
+-push edx
+-push 1
+-push eax
+-mov ecx, ebp
+-mov byte ptr [esp + 0xfc], 0x10
+-call <// std::vector<MERefPtr<MEControl>,std::allocator<MERefPtr<MEControl> > >::insert>
+-mov eax, dword ptr [esp + 0x24]
+-mov byte ptr [esp + 0xf0], 0xc
+ cmp eax, ebx
+ je .L
+ mov edi, dword ptr [eax + 4]
+ mov ecx, eax
+@@ -289,67 +209,115 @@
+ mov dword ptr [eax], edi
+ jne .L
+ cmp ecx, ebx
+ je .L
+-mov eax, dword ptr [ecx]
+-push 1
+-call dword ptr [eax]
+-mov dword ptr [esp + 0x24], ebx
++mov edx, dword ptr [ecx]
++push 1
++call dword ptr [edx]
+ mov eax, dword ptr [esi + 0xb8]
+-push 0x10c
++mov dword ptr [esp + 0x1c], ebx
+ mov eax, dword ptr [eax - 4]
+ mov byte ptr [eax + 0x19], bl
++mov eax, dword ptr [esp + 0x1c]
++mov ecx, <CStringTable g_stringTable; // name guessed>
++add eax, 0x271d
++push eax
++call <const char* CStringTable::GetString>
++push eax
++lea ecx, [esp + 0x14]
++call <// ??0CString@@QAE@PBD@Z>
++mov ecx, dword ptr [<// _afxPchNil>]
++mov dword ptr [esp + 0x18], ecx
++push 0x23
++lea ecx, [esp + 0x14]
++mov byte ptr [esp + 0xf4], 0xc
++call <// ?Find@CString@@QBEHD@Z>
++mov edi, eax
++cmp edi, -1
++je .L
++mov edx, dword ptr [esp + 0x10]
++lea ecx, [esp + 0x10]
++mov eax, dword ptr [edx - 8]
++sub eax, edi
++dec eax
++push eax
++lea eax, [esp + 0x30]
++push eax
++call <// ?Right@CString@@QBE?AV1@H@Z>
++push eax
++lea ecx, [esp + 0x1c]
++mov byte ptr [esp + 0xf4], 0xd
++call <// ??4CString@@QAEABV0@ABV0@@Z>
++lea ecx, [esp + 0x2c]
++mov byte ptr [esp + 0xf0], 0xc
++call <// ??1CString@@QAE@XZ>
++lea ecx, [esp + 0x38]
++push edi
++push ecx
++lea ecx, [esp + 0x18]
++call <// ?Left@CString@@QBE?AV1@H@Z>
++push eax
++lea ecx, [esp + 0x14]
++mov byte ptr [esp + 0xf4], 0xe
++call <// ??4CString@@QAEABV0@ABV0@@Z>
++lea ecx, [esp + 0x38]
++mov byte ptr [esp + 0xf0], 0xc
++call <// ??1CString@@QAE@XZ>
++fld dword ptr ['ÍÌL=']
++fmul dword ptr [<A4ed1e8>]
++push 0x10c
++fstp dword ptr [esp + 0x18]
+ call <// ??2@YAPAXI@Z>
+ mov edi, eax
+ add esp, 4
+-mov dword ptr [esp + 0x34], edi
++mov dword ptr [esp + 0x30], edi
+ cmp edi, ebx
+-mov byte ptr [esp + 0xf0], 0x11
+-je .L
+-mov ecx, dword ptr [<static const char* g_fontFile>]
+-mov edx, dword ptr [<static MEColor g_textColor>]
++mov byte ptr [esp + 0xf0], 0xf
++je .L
++mov edx, dword ptr ['T÷P']
++mov eax, dword ptr [<static MEColor g_textColor>]
+ push ebx
+ push 1
+ push 1
+-push ecx
+-push edx
+-push ecx
+-lea eax, [esp + 0x30]
++push edx
++push eax
++push ecx
++lea edx, [esp + 0x28]
+ mov ecx, esp
+-mov dword ptr [esp + 0x48], esp
+-push eax
++mov dword ptr [esp + 0x4c], esp
++push edx
+ call <// ??0CString@@QAE@ABV0@@Z>
+ fild dword ptr [esp + 0x34]
+-mov ecx, dword ptr [<static const float g_charSpacing>]
+-mov edx, dword ptr [<static const float g_charHeight>]
+-mov eax, dword ptr [<static const float g_charWidth>]
+-push ecx
++mov eax, dword ptr [<ADDR>]
++mov ecx, dword ptr ['ÍÌL=']
++mov edx, dword ptr ['ÍÌÌ<ÍÌL=']
++push eax
+ fmul dword ptr [esp + 0x30]
+-push edx
+-push eax
+-push ecx
+-mov ecx, dword ptr [<static const float g_valueX>]
+-fadd dword ptr [<static const float g_titleY>]
+-fadd dword ptr [<static const float g_titleCharHeight>]
++mov eax, dword ptr [<ADDR>]
++push ecx
++push edx
++push ecx
++fadd dword ptr [<ADDR>]
++mov ecx, edi
++fadd dword ptr [<ADDR>]
+ fstp dword ptr [esp]
+-push ecx
+-mov ecx, edi
++push eax
+ call <METextControl::METextControl>
+ jmp .L
+ xor eax, eax
+ cmp eax, ebx
+-mov dword ptr [esp + 0x20], eax
++mov dword ptr [esp + 0x24], eax
+ je .L
+ inc dword ptr [eax + 4]
+ mov eax, dword ptr [ebp + 8]
+-lea edx, [esp + 0x20]
+-push edx
++lea ecx, [esp + 0x24]
++push ecx
+ push 1
+ push eax
+ mov ecx, ebp
+-mov byte ptr [esp + 0xfc], 0x12
++mov byte ptr [esp + 0xfc], 0x10
+ call <// std::vector<MERefPtr<MEControl>,std::allocator<MERefPtr<MEControl> > >::insert>
+-mov eax, dword ptr [esp + 0x20]
++mov eax, dword ptr [esp + 0x24]
+ mov byte ptr [esp + 0xf0], 0xc
+ cmp eax, ebx
+ je .L
+ mov edi, dword ptr [eax + 4]
+@@ -361,11 +329,83 @@
+ mov dword ptr [eax], edi
+ jne .L
+ cmp ecx, ebx
+ je .L
+-mov eax, dword ptr [ecx]
+-push 1
+-call dword ptr [eax]
++mov edx, dword ptr [ecx]
++push 1
++call dword ptr [edx]
++mov dword ptr [esp + 0x24], ebx
++mov eax, dword ptr [esi + 0xb8]
++push 0x10c
++mov eax, dword ptr [eax - 4]
++mov byte ptr [eax + 0x19], bl
++call <// ??2@YAPAXI@Z>
++mov edi, eax
++add esp, 4
++mov dword ptr [esp + 0x34], edi
++cmp edi, ebx
++mov byte ptr [esp + 0xf0], 0x11
++je .L
++mov eax, dword ptr ['T÷P']
++mov ecx, dword ptr [<static MEColor g_textColor>]
++push ebx
++push 1
++push 1
++push eax
++push ecx
++push ecx
++lea edx, [esp + 0x30]
++mov ecx, esp
++mov dword ptr [esp + 0x48], esp
++push edx
++call <// ??0CString@@QAE@ABV0@@Z>
++fild dword ptr [esp + 0x34]
++mov eax, dword ptr [<ADDR>]
++mov ecx, dword ptr ['ÍÌL=']
++mov edx, dword ptr ['ÍÌÌ<ÍÌL=']
++push eax
++fmul dword ptr [esp + 0x30]
++mov eax, dword ptr [<ADDR>]
++push ecx
++push edx
++push ecx
++fadd dword ptr [<ADDR>]
++mov ecx, edi
++fadd dword ptr [<ADDR>]
++fstp dword ptr [esp]
++push eax
++call <METextControl::METextControl>
++jmp .L
++xor eax, eax
++cmp eax, ebx
++mov dword ptr [esp + 0x20], eax
++je .L
++inc dword ptr [eax + 4]
++mov eax, dword ptr [ebp + 8]
++lea ecx, [esp + 0x20]
++push ecx
++push 1
++push eax
++mov ecx, ebp
++mov byte ptr [esp + 0xfc], 0x12
++call <// std::vector<MERefPtr<MEControl>,std::allocator<MERefPtr<MEControl> > >::insert>
++mov eax, dword ptr [esp + 0x20]
++mov byte ptr [esp + 0xf0], 0xc
++cmp eax, ebx
++je .L
++mov edi, dword ptr [eax + 4]
++mov ecx, eax
++add eax, 4
++dec edi
++mov edx, edi
++cmp edx, ebx
++mov dword ptr [eax], edi
++jne .L
++cmp ecx, ebx
++je .L
++mov edx, dword ptr [ecx]
++push 1
++call dword ptr [edx]
+ mov dword ptr [esp + 0x20], ebx
+ mov eax, dword ptr [esi + 0xb8]
+ lea ecx, [esp + 0x18]
+ mov byte ptr [esp + 0xf0], 0xb
+@@ -387,30 +427,30 @@
+ mov dword ptr [esp + 0x34], edi
+ cmp edi, ebx
+ mov byte ptr [esp + 0xf0], 0x13
+ je .L
+-mov ecx, dword ptr [<static const char* g_fontFile>]
+-mov edx, dword ptr [<static MEColor g_textColor>]
++mov eax, dword ptr ['T÷P']
++mov ecx, dword ptr [<static MEColor g_textColor>]
+ push ebx
+ push 1
+ push 1
+-push ecx
+-push edx
++push eax
++push ecx
+ push ecx
+ mov ecx, esp
+ mov dword ptr [esp + 0x48], esp
+ push <A520028>
+ call <// ??0CString@@QAE@PBD@Z>
+-mov eax, dword ptr [<static const float g_charSpacing>]
+-mov ecx, dword ptr [<static const float g_charHeight>]
+-mov edx, dword ptr [<static const float g_charWidth>]
+-push eax
+-mov eax, dword ptr [<static const float g_captionY>]
+-push ecx
+-mov ecx, dword ptr [<static const float g_captionX>]
+-push edx
+-push eax
+-push ecx
++mov edx, dword ptr [<ADDR>]
++mov eax, dword ptr ['ÍÌL=']
++mov ecx, dword ptr ['ÍÌÌ<ÍÌL=']
++push edx
++mov edx, dword ptr [<ADDR>]
++push eax
++mov eax, dword ptr [<ADDR>]
++push ecx
++push edx
++push eax
+ mov ecx, edi
+ call <METextControl::METextControl>
+ mov edi, eax
+ jmp .L
+@@ -434,12 +474,12 @@
+ cmp edi, ebx
+ mov dword ptr [esi + 0xc0], edi
+ je .L
+ inc dword ptr [edi + 4]
+-lea ecx, [esp + 0x40]
++lea ecx, [esp + 0x94]
+ mov byte ptr [esp + 0xf0], 5
+ call <MEMaterial::~MEMaterial>
+-lea ecx, [esp + 0x94]
++lea ecx, [esp + 0x40]
+ mov byte ptr [esp + 0xf0], 4
+ call <MEMaterial::~MEMaterial>
+ mov ecx, dword ptr [esp + 0xe8]
+ mov eax, esi
+@@ -449,4 +489,17 @@
+ mov dword ptr fs:[0], ecx
+ pop ebx
+ add esp, 0xe4
+ ret
++nop
++.byte 0xc7
++cmc
++inc esp
++add byte ptr [edi - 0xb], dh
++inc esp
++add byte ptr [edi - 0x68ffbb0b], al
++cmc
++inc esp
++add byte ptr [edi - 0x48ffbb0b], ah
++cmc
++inc esp
++.byte 0x00
+
+A 0x44fe90 7 bytes  B 0x4e2267 1 bytes
+src/engine/metextcontrol.cpp
+float METextControl::GetDrawDepth()
+@@ -1,2 +1 @@
+-fld dword ptr [<static const float g_textDrawDepth>]
+ ret
+
+A 0x455520 7 bytes  B 0x4e1c87 1 bytes
+src/game/watercontrol.cpp
+float CWaterControl::GetDrawDepth()
+@@ -1,2 +1 @@
+-fld dword ptr [<A4eda48>]
+ ret
+
+A 0x4608e0 6 bytes  B 0x4e1652 1 bytes
+src/game/advanceddlg.h
+// CAdvancedDlg::GetMessageMap
+@@ -1,2 +1 @@
+-mov eax, <// CAdvancedDlg::messageMap>
+ ret
+
+A 0x461190 6 bytes  B 0x4e156b 1 bytes
+src/game/detaildlg.h
+// CDetailDlg::GetMessageMap
+@@ -1,2 +1 @@
+-mov eax, <// CDetailDlg::messageMap>
+ ret
+
+A 0x4622d0 288 bytes  B 0x462a70 368 bytes
+src/game/gameconfig.cpp
+void CGameConfig::SetDefaults()
+@@ -1,29 +1,42 @@
++push ecx
+ push ebx
+ push ebp
+ push esi
+ push edi
+ mov esi, ecx
+ xor bl, bl
++mov dword ptr [esp + 0x10], 0x5f5e100
+ call <HRESULT EnumerateDevices>
+-call <DdDriverData* GetFirstDriver>
++call <ADDR>
+ test eax, eax
+ je .L
+-call <DdDriverData* GetFirstDriver>
+-mov eax, dword ptr [eax + 0x364]
++call <ADDR>
++mov eax, dword ptr [eax + 0x368]
+ test eax, eax
+ je .L
+ mov ecx, dword ptr [eax + 0x114]
+ test ecx, ecx
+ jne .L
+ mov eax, dword ptr [eax + 0x128]
+ test eax, eax
+ jne .L
++jmp .L
++mov bl, 1
++call <ADDR>
++mov eax, dword ptr [eax + 0x360]
++mov dword ptr [esp + 0x10], eax
++mov ecx, dword ptr [esp + 0x10]
++push ecx
++push 'CSettings::AutoDetect: Video memory %d\n'
++call <void MEDebugPrint>
++add esp, 8
++test bl, bl
++jne .L
+ mov dword ptr [esi], 3
+ mov dword ptr [esi + 4], 0x140
+ mov dword ptr [esi + 8], 0xf0
+ jmp .L
+-mov bl, 1
+ mov dword ptr [esi], 0
+ mov dword ptr [esi + 4], 0x280
+ mov dword ptr [esi + 8], 0x1e0
+ mov ebp, 1
+@@ -42,54 +55,69 @@
+ add eax, -4
+ add esp, 4
+ cmp eax, 0xb
+ ja .L
+-xor ecx, ecx
+-mov cl, byte ptr [eax + .L]
+-jmp dword ptr [ecx*4 + .L]
++xor edx, edx
++mov dl, byte ptr [eax + .L]
++jmp dword ptr [edx*4 + .L]
+ call <unsigned int MEGetCPUSpeed>
+ cmp eax, 0x12c
+ sbb edi, edi
+ inc edi
+-jmp .L
+-call <unsigned int MEGetCPUSpeed>
+-cmp eax, 0x190
+-sbb edi, edi
+-add edi, 2
++mov ecx, 2
+ xor eax, eax
+ sub edi, eax
+ je .L
+ dec edi
+ je .L
+ dec edi
+ jne .L
+-mov eax, 2
++mov dword ptr [esi + 0x44], ecx
++mov dword ptr [esi + 0x48], ecx
++mov dword ptr [esi + 0x4c], ecx
++mov dword ptr [esi + 0x50], ecx
++jmp .L
++call <unsigned int MEGetCPUSpeed>
++cmp eax, 0x190
++mov ecx, 2
++sbb edi, edi
++add edi, ecx
++jmp .L
++mov dword ptr [esi + 0x44], ebp
++mov dword ptr [esi + 0x48], ebp
++mov dword ptr [esi + 0x4c], ebp
++mov dword ptr [esi + 0x50], ebp
++jmp .L
+ mov dword ptr [esi + 0x44], eax
+ mov dword ptr [esi + 0x48], eax
+ mov dword ptr [esi + 0x4c], eax
+ mov dword ptr [esi + 0x50], eax
++cmp dword ptr [esp + 0x10], 0x1312d00
++jbe .L
++mov dword ptr [esi + 0x54], ecx
++pop edi
++pop esi
++pop ebp
++pop ebx
++pop ecx
++ret
+ mov dword ptr [esi + 0x54], ebp
+ pop edi
+ pop esi
+ pop ebp
+ pop ebx
+-ret
+-mov dword ptr [esi + 0x44], ebp
+-mov dword ptr [esi + 0x48], ebp
+-mov dword ptr [esi + 0x4c], ebp
+-mov dword ptr [esi + 0x50], ebp
+-mov dword ptr [esi + 0x54], ebp
+-pop edi
+-pop esi
+-pop ebp
+-pop ebx
++pop ecx
+ ret
+ nop
+-and byte ptr [ebx], 0x46
+-add byte ptr [edi - 0x61ffb9dd], cl
+-and eax, dword ptr [esi]
+-add byte ptr [ecx], al
+-add dword ptr [ecx], eax
+-add al, byte ptr [edx]
+-add al, byte ptr [edx]
++push eax
++sub eax, dword ptr [esi]
++jl <ADDR>
++inc esi
++add byte ptr [ebp + 0x2b], bl
++inc esi
+ add byte ptr [eax], al
+ add dword ptr [ecx], eax
++add dword ptr [edx], eax
++add al, byte ptr [edx]
++add al, byte ptr [eax]
++add byte ptr [ecx], al
++.byte 0x01
+
+A 0x462510 6 bytes  B 0x4e136f 1 bytes
+src/game/troubledlg.h
+// CTroubleDlg::GetMessageMap
+@@ -1,2 +1 @@
+-mov eax, <// CTroubleDlg::messageMap>
+ ret
+
+A 0x473880 653 bytes  B 0x4741f0 656 bytes
+src/engine/audio/meaudio.cpp
+MEAudioManager::MEAudioManager(const char* p_configFile)
+@@ -1,6 +1,6 @@
+ push -1
+-push <A4e7c00>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+ sub esp, 0x94
+@@ -28,8 +28,9 @@
+ mov byte ptr [esp + 0xac], 1
+ cmp eax, ebx
+ mov dword ptr [esi + 0x28], ebx
+ mov byte ptr [esi + 0x2c], bl
++mov dword ptr [esi + 0x34], ebx
+ mov dword ptr [esi], <// SIZE 0x38>
+ je .L
+ push <A50a0ec>
+ lea ecx, [esp + 0x1c]
+
+A 0x4834f0 7 bytes  B 0x4e0efb 1 bytes
+src/engine/melightcontrol.cpp
+float MEDirectionalLightControl::GetDrawDepth()
+@@ -1,2 +1 @@
+-fld dword ptr [<A4ee79c>]
+ ret
+
+A 0x485000 7 bytes  B 0x4d9ba1 1 bytes
+src/engine/melensflarecontrol.cpp
+float MELensFlareControl::GetDrawDepth()
+@@ -1,2 +1 @@
+-fld dword ptr [<A4ee818>]
+ ret
+
+A 0x486a00 7 bytes  B 0x4d6de0 1 bytes
+src/engine/meskyboxcontrol.cpp
+float MESkyBoxControl::GetDrawDepth()
+@@ -1,2 +1 @@
+-fld dword ptr [<A4ee868>]
+ ret
+
+A 0x487330 258 bytes  B 0x487d60 258 bytes
+src/engine/medirectinputkeyboard.cpp
+MEDirectInputKeyboard::MEDirectInputKeyboard(HWND p_hwnd, HINSTANCE p_instance, bool p_exclusive)
+@@ -1,6 +1,6 @@
+ push -1
+-push <A4e8938>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+ push ecx
+@@ -33,9 +33,9 @@
+ je .L
+ mov ecx, dword ptr [esp + 0x24]
+ push ebx
+ push edi
+-push 0x700
++push 0x500
+ push ecx
+ call eax
+ cmp eax, ebx
+ mov dword ptr [esi + 0x240], eax
+
+A 0x4877b0 297 bytes  B 0x4881e0 297 bytes
+src/engine/medirectinputjoystick.cpp
+MEDirectInputJoystick::MEDirectInputJoystick(HWND p_hwnd, HINSTANCE p_instance, bool p_forceFeedback, bool p_e
+@@ -1,6 +1,6 @@
+ push -1
+-push <A4e8980>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+ push ecx
+@@ -34,9 +34,9 @@
+ je .L
+ mov edx, dword ptr [esp + 0x24]
+ push ebx
+ push edi
+-push 0x700
++push 0x500
+ push edx
+ call eax
+ cmp eax, ebx
+ mov dword ptr [esi + 0x48], eax
+
+A 0x487930 572 bytes  B 0x488360 572 bytes
+src/engine/medirectinputjoystick.cpp
+bool MEDirectInputJoystick::Init(bool p_exclusive)
+@@ -1,5 +1,5 @@
+-sub esp, 0x78
++sub esp, 0x74
+ push ebx
+ push esi
+ mov esi, ecx
+ xor ebx, ebx
+@@ -23,20 +23,20 @@
+ test al, al
+ jne .L
+ pop esi
+ pop ebx
+-add esp, 0x78
++add esp, 0x74
+ ret 4
+ mov eax, dword ptr [esi + 0x3c]
+ cmp eax, ebx
+ jne .L
+ pop esi
+ xor al, al
+ pop ebx
+-add esp, 0x78
++add esp, 0x74
+ ret 4
+ mov ecx, dword ptr [eax]
+-push <extern "C" const DIDATAFORMAT c_dfDIJoystick>
++push <ADDR>
+ push eax
+ call dword ptr [ecx + 0x2c]
+ push 'SetDataFormat'
+ push eax
+@@ -46,11 +46,11 @@
+ test al, al
+ jne .L
+ pop esi
+ pop ebx
+-add esp, 0x78
++add esp, 0x74
+ ret 4
+-mov al, byte ptr [esp + 0x84]
++mov al, byte ptr [esp + 0x80]
+ cmp al, bl
+ mov eax, dword ptr [esi + 0x3c]
+ mov edx, dword ptr [eax]
+ je .L
+@@ -70,9 +70,9 @@
+ test al, al
+ jne .L
+ pop esi
+ pop ebx
+-add esp, 0x78
++add esp, 0x74
+ ret 4
+ mov eax, dword ptr [esi + 0x3c]
+ lea edx, [esp + 0x30]
+ mov dword ptr [esp + 0x30], 0x18
+@@ -134,9 +134,9 @@
+ jge .L
+ pop esi
+ xor al, al
+ pop ebx
+-add esp, 0x78
++add esp, 0x74
+ ret 4
+ mov eax, 4
+ lea edx, [esp + 0x14]
+ mov dword ptr [esp + 0x10], eax
+@@ -156,9 +156,9 @@
+ mov dword ptr [esp + 0x14], ebx
+ mov dword ptr [esp + 0x1c], ebx
+ mov dword ptr [esp + 0x20], ebx
+ mov dword ptr [esp + 0x10], ebx
+-mov dword ptr [esp + 0x50], 0x38
++mov dword ptr [esp + 0x50], 0x34
+ mov dword ptr [esp + 0x54], 0x12
+ mov dword ptr [esp + 0x5c], ebx
+ mov dword ptr [esp + 0x60], 0x2710
+ mov dword ptr [esp + 0x68], ebx
+@@ -166,9 +166,9 @@
+ mov dword ptr [esp + 0x70], ecx
+ mov dword ptr [esp + 0x78], ebx
+ mov ecx, dword ptr [eax]
+ push edx
+-push <extern "C" const GUID GUID_ConstantForce>
++push <ADDR>
+ push eax
+ call dword ptr [ecx + 0x48]
+ push 'CreateEffect'
+ push eax
+@@ -178,11 +178,11 @@
+ test al, al
+ jne .L
+ pop esi
+ pop ebx
+-add esp, 0x78
++add esp, 0x74
+ ret 4
+ pop esi
+ mov al, 1
+ pop ebx
+-add esp, 0x78
++add esp, 0x74
+ ret 4
+
+A 0x487d90 295 bytes  B 0x4887c0 295 bytes
+src/engine/medirectinputjoystick.cpp
+bool MEDirectInputJoystick::SetForce(float p_x, float p_y)
+@@ -1,65 +1,65 @@
+-sub esp, 0x40
++sub esp, 0x3c
+ push esi
+ mov esi, ecx
+ mov al, byte ptr [esi + 4]
+ test al, al
+ je .L
+ mov al, byte ptr [esi + 0x40]
+ test al, al
+ je .L
++fld dword ptr [esp + 0x44]
++fmul dword ptr [<ADDR>]
++fstp dword ptr [esp + 0x44]
+ fld dword ptr [esp + 0x48]
+-fmul dword ptr [<A4eda48>]
+-fstp dword ptr [esp + 0x48]
+-fld dword ptr [esp + 0x4c]
+-fmul dword ptr [<A4eda48>]
+-fld dword ptr [esp + 0x48]
+-fcomp dword ptr [<static const float g_minForce>]
++fmul dword ptr [<ADDR>]
++fld dword ptr [esp + 0x44]
++fcomp dword ptr [<ADDR>]
+ fnstsw ax
+ test ah, 1
+ je .L
+-mov dword ptr [esp + 0x48], 0xc61c4000
++mov dword ptr [esp + 0x44], 0xc61c4000
+ jmp .L
+-fld dword ptr [esp + 0x48]
+-fcomp dword ptr [<A4eda48>]
++fld dword ptr [esp + 0x44]
++fcomp dword ptr [<ADDR>]
+ fnstsw ax
+ test ah, 0x41
+ jne .L
+-mov dword ptr [esp + 0x48], 0x461c4000
+-fcom dword ptr [<static const float g_minForce>]
++mov dword ptr [esp + 0x44], 0x461c4000
++fcom dword ptr [<ADDR>]
+ fnstsw ax
+ test ah, 1
+ je .L
+ fstp st(0)
+-fld dword ptr [<static const float g_minForce>]
++fld dword ptr [<ADDR>]
+ jmp .L
+-fcom dword ptr [<A4eda48>]
++fcom dword ptr [<ADDR>]
+ fnstsw ax
+ test ah, 0x41
+ jne .L
+ fstp st(0)
+-fld dword ptr [<A4eda48>]
+-fld dword ptr [esp + 0x48]
++fld dword ptr [<ADDR>]
++fld dword ptr [esp + 0x44]
+ call <// __ftol>
+ fld st(0)
+ mov dword ptr [esp + 4], eax
+ call <// __ftol>
+-fld dword ptr [esp + 0x48]
+-fmul dword ptr [esp + 0x48]
++fld dword ptr [esp + 0x44]
++fmul dword ptr [esp + 0x44]
+ fld st(1)
+ fmul st(2)
+ mov dword ptr [esp + 8], eax
+ faddp st(1)
+ fsqrt
+ call <// __ftol>
+-mov dword ptr [esp + 0x48], eax
++mov dword ptr [esp + 0x44], eax
+ lea eax, [esp + 4]
+-lea ecx, [esp + 0x48]
++lea ecx, [esp + 0x44]
+ mov dword ptr [esp + 0x30], eax
+ mov eax, dword ptr [esi + 0x34]
+ mov dword ptr [esp + 0x3c], ecx
+ lea ecx, [esp + 0xc]
+-mov dword ptr [esp + 0xc], 0x38
++mov dword ptr [esp + 0xc], 0x34
+ mov dword ptr [esp + 0x10], 0x12
+ mov dword ptr [esp + 0x28], 2
+ mov dword ptr [esp + 0x34], 0
+ mov dword ptr [esp + 0x38], 4
+@@ -71,10 +71,10 @@
+ call dword ptr [edx + 0x18]
+ mov dword ptr [esi + 0x48], eax
+ mov al, 1
+ pop esi
+-add esp, 0x40
++add esp, 0x3c
+ ret 8
+ xor al, al
+ pop esi
+-add esp, 0x40
++add esp, 0x3c
+ ret 8
+
+A 0x487f60 216 bytes  B 0x488990 216 bytes
+src/engine/medirectinputmouse.cpp
+MEDirectInputMouse::MEDirectInputMouse(HWND p_hwnd, HINSTANCE p_instance, bool p_exclusive)
+@@ -1,6 +1,6 @@
+ push -1
+-push <A4e89e0>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+ push ecx
+@@ -31,9 +31,9 @@
+ je .L
+ mov ecx, dword ptr [esp + 0x24]
+ push ebx
+ push edi
+-push 0x700
++push 0x500
+ push ecx
+ call eax
+ cmp eax, ebx
+ mov dword ptr [esi + 0x34], eax
+
+A 0x489150 7 bytes  B 0x4d6ccc 1 bytes
+src/engine/meparticlesystem.cpp
+float MEParticleSystem::GetDrawDepth()
+@@ -1,2 +1 @@
+-fld dword ptr [<static const float g_particleDrawDepth>]
+ ret
+
+A 0x48afe0 7 bytes  B 0x4ca392 1 bytes
+src/engine/mebackground.cpp
+float MEBackground::GetDrawDepth()
+@@ -1,2 +1 @@
+-fld dword ptr [<A4ee9ac>]
+ ret
+
+A 0x48fc90 498 bytes  B 0x490780 499 bytes
+src/engine/med3d.cpp
+MED3D::MED3D(HWND p_hwnd, int p_width, int p_height, bool p_windowed, int p_depth, GUID* p_driver, GUID* p_dev
+@@ -1,6 +1,6 @@
+ push -1
+-push <A4e8e08>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+ push ecx
+@@ -106,16 +106,17 @@
+ mov ecx, esi
+ call <bool MED3D::CreateSurfaces>
+ test al, al
+ je .L
+-mov ecx, dword ptr [esp + 0x3c]
+-push ecx
++mov edi, dword ptr [esp + 0x3c]
++mov ecx, esi
++push edi
++call <bool MED3D::CreateZBuffer>
++test al, al
++je .L
++push edi
+ mov ecx, esi
+ call <bool MED3D::CreateDevice>
+-test al, al
+-je .L
+-mov ecx, esi
+-call <bool MED3D::CreateZBuffer>
+ test al, al
+ je .L
+ mov ecx, esi
+ call <bool MED3D::FindTextureFormats>
+
+A 0x4900e0 474 bytes  B 0x490bd0 516 bytes
+src/engine/med3d.cpp
+bool MED3D::CreateDirectDraw(GUID* p_driver)
+@@ -107,8 +107,32 @@
+ call <const char* MEGetDirectXErrorText>
+ add esp, 4
+ push eax
+ push 'SetCooperativeLevel'
++jmp .L
++mov al, byte ptr [esi + 0x18]
++test al, al
++jne .L
++mov edx, dword ptr [esi + 0x14]
++mov eax, dword ptr [edi]
++push 0
++push 0
++mov ecx, dword ptr [eax]
++push edx
++mov edx, dword ptr [esi + 0x10]
++push edx
++mov edx, dword ptr [esi + 0xc]
++push edx
++push eax
++call dword ptr [ecx + 0x54]
++mov ebx, eax
++test ebx, ebx
++je .L
++push ebx
++call <const char* MEGetDirectXErrorText>
++add esp, 4
++push eax
++push 'SetDisplayMode'
+ push ebx
+ push 'DIRECTX: Error %x in %s: %s\n'
+ call <void MEDebugPrint>
+ add esp, 0x10
+@@ -117,31 +141,23 @@
+ pop esi
+ pop ebx
+ add esp, 0x430
+ ret 4
+-mov al, byte ptr [esi + 0x18]
+-test al, al
+-jne .L
+-mov ecx, dword ptr [esi + 0x14]
+ mov edi, dword ptr [edi]
+-mov edx, dword ptr [esi + 0x10]
+-push 0
++add esi, 0x454
++push esi
++push <ADDR>
+ mov eax, dword ptr [edi]
+-push 0
+-push ecx
+-mov ecx, dword ptr [esi + 0xc]
+-push edx
+-push ecx
+ push edi
+-call dword ptr [eax + 0x54]
++call dword ptr [eax]
+ mov esi, eax
+ test esi, esi
+ je .L
+ push esi
+ call <const char* MEGetDirectXErrorText>
+ add esp, 4
+ push eax
+-push 'SetDisplayMode'
++push 'QueryInterface IID_IDirect3D7'
+ push esi
+ push 'DIRECTX: Error %x in %s: %s\n'
+ call <void MEDebugPrint>
+ add esp, 0x10
+
+A 0x490580 4062 bytes  B 0x4910a0 4009 bytes
+src/engine/med3d.cpp
+bool MED3D::CreateDevice(GUID* p_device)
+@@ -1,76 +1,50 @@
+ push ebx
+ push ebp
+-mov ebp, ecx
+ push esi
+ push edi
+-mov eax, dword ptr [ebp + 0x444]
+-lea edi, [ebp + 0x454]
++mov edi, dword ptr [esp + 0x14]
++mov ebp, ecx
++test edi, edi
++je .L
++mov eax, dword ptr [ebp + 0x454]
++mov edx, dword ptr [ebp + 0x44c]
++lea esi, [ebp + 0x458]
++mov ecx, dword ptr [eax]
++push esi
++push edx
+ push edi
+-push <extern "C" const GUID IID_IDirect3D7>
+-mov ecx, dword ptr [eax]
+ push eax
+-call dword ptr [ecx]
+-mov esi, eax
+-test esi, esi
+-je .L
+-push esi
+-call <const char* MEGetDirectXErrorText>
+-add esp, 4
+-push eax
+-push 'QueryInterface IID_IDirect3D7'
+-push esi
+-push 'DIRECTX: Error %x in %s: %s\n'
+-call <void MEDebugPrint>
+-add esp, 0x10
+-xor al, al
+-pop edi
+-pop esi
+-pop ebp
+-pop ebx
+-ret 4
+-mov ecx, dword ptr [esp + 0x14]
+-test ecx, ecx
+-je .L
+-mov eax, dword ptr [edi]
+-mov ebx, dword ptr [ebp + 0x44c]
+-lea esi, [ebp + 0x458]
+-mov edx, dword ptr [eax]
+-push esi
+-push ebx
+-push ecx
+-push eax
+-call dword ptr [edx + 0x10]
++call dword ptr [ecx + 0x10]
+ test eax, eax
+ jl .L
+-mov eax, dword ptr [esp + 0x14]
++mov ecx, dword ptr [edi]
+ lea ebx, [ebp + 0x430]
+-mov ecx, ebx
+-mov edx, dword ptr [eax]
+-mov dword ptr [ecx], edx
+-mov edx, dword ptr [eax + 4]
+-mov dword ptr [ecx + 4], edx
+-mov edx, dword ptr [eax + 8]
+-mov dword ptr [ecx + 8], edx
+-mov eax, dword ptr [eax + 0xc]
+-mov dword ptr [ecx + 0xc], eax
++mov eax, ebx
++mov dword ptr [eax], ecx
++mov edx, dword ptr [edi + 4]
++mov dword ptr [eax + 4], edx
++mov ecx, dword ptr [edi + 8]
++mov dword ptr [eax + 8], ecx
++mov edx, dword ptr [edi + 0xc]
++mov dword ptr [eax + 0xc], edx
+ mov esi, dword ptr [esi]
+ lea eax, [ebp + 0x45c]
+ push eax
+ push esi
+-mov edx, dword ptr [esi]
+-call dword ptr [edx + 0xc]
++mov ecx, dword ptr [esi]
++call dword ptr [ecx + 0xc]
+ mov ecx, 4
+-mov edi, <extern "C" const GUID IID_IDirect3DRGBDevice>
++mov edi, <ADDR>
+ mov esi, ebx
+-xor eax, eax
++xor edx, edx
+ repe cmpsd dword ptr [esi], dword ptr es:[edi]
+-setne cl
+-mov byte ptr [ebp + 0x440], cl
++setne al
+ mov ecx, 4
+ mov edi, <extern "C" const GUID IID_IDirect3DTnLHalDevice>
+ mov esi, ebx
+ xor edx, edx
++mov byte ptr [ebp + 0x440], al
+ push 'DIRECTX: Device caps:'
+ repe cmpsd dword ptr [esi], dword ptr es:[edi]
+ sete al
+ mov byte ptr [ebp + 0x441], al
+@@ -916,65 +890,65 @@
+ pop esi
+ pop ebp
+ pop ebx
+ ret 4
+-mov edx, dword ptr [<extern "C" const GUID IID_IDirect3DTnLHalDevice>]
++mov ecx, dword ptr [<extern "C" const GUID IID_IDirect3DTnLHalDevice>]
+ lea ebx, [ebp + 0x430]
+-mov ecx, ebx
++mov eax, ebx
+ lea esi, [ebp + 0x458]
+ push esi
+-mov dword ptr [ecx], edx
+-mov eax, dword ptr [<A4ef604>]
+-mov dword ptr [ecx + 4], eax
+-mov edx, dword ptr [<A4ef608>]
+-mov dword ptr [ecx + 8], edx
+-mov eax, dword ptr [<A4ef60c>]
++mov dword ptr [eax], ecx
++mov edx, dword ptr [<ADDR>]
++mov dword ptr [eax + 4], edx
++mov ecx, dword ptr [<ADDR>]
++mov dword ptr [eax + 8], ecx
++mov edx, dword ptr [<ADDR>]
++mov dword ptr [eax + 0xc], edx
++mov eax, dword ptr [ebp + 0x454]
+ mov edx, dword ptr [ebp + 0x44c]
+-mov dword ptr [ecx + 0xc], eax
+-mov eax, dword ptr [edi]
++mov ecx, dword ptr [eax]
+ push edx
+ push ebx
+-mov ecx, dword ptr [eax]
+ push eax
+ call dword ptr [ecx + 0x10]
+ test eax, eax
+ jge .L
+ mov ecx, dword ptr [<extern "C" const GUID IID_IDirect3DHALDevice>]
+ mov eax, ebx
+ push esi
+ mov dword ptr [eax], ecx
+-mov edx, dword ptr [<A4ef5c4>]
++mov edx, dword ptr [<ADDR>]
+ mov dword ptr [eax + 4], edx
+-mov ecx, dword ptr [<A4ef5c8>]
++mov ecx, dword ptr [<ADDR>]
+ mov dword ptr [eax + 8], ecx
+-mov edx, dword ptr [<A4ef5cc>]
++mov edx, dword ptr [<ADDR>]
+ mov dword ptr [eax + 0xc], edx
+-mov eax, dword ptr [edi]
++mov eax, dword ptr [ebp + 0x454]
+ mov edx, dword ptr [ebp + 0x44c]
+ mov ecx, dword ptr [eax]
+ push edx
+ push ebx
+ push eax
+ call dword ptr [ecx + 0x10]
+ test eax, eax
+ jge .L
+-mov ecx, dword ptr [<extern "C" const GUID IID_IDirect3DRGBDevice>]
++mov ecx, dword ptr [<ADDR>]
+ mov eax, ebx
+-mov edi, dword ptr [edi]
+ push esi
+ mov dword ptr [eax], ecx
+-mov edx, dword ptr [<A4ef5b4>]
++mov edx, dword ptr [<ADDR>]
+ mov dword ptr [eax + 4], edx
+-mov ecx, dword ptr [<A4ef5b8>]
++mov ecx, dword ptr [<ADDR>]
+ mov dword ptr [eax + 8], ecx
+-mov edx, dword ptr [<A4ef5bc>]
+-mov ecx, dword ptr [ebp + 0x44c]
++mov edx, dword ptr [<ADDR>]
+ mov dword ptr [eax + 0xc], edx
+-mov eax, dword ptr [edi]
+-push ecx
++mov eax, dword ptr [ebp + 0x454]
++mov edx, dword ptr [ebp + 0x44c]
++mov ecx, dword ptr [eax]
++push edx
+ push ebx
+-push edi
+-call dword ptr [eax + 0x10]
++push eax
++call dword ptr [ecx + 0x10]
+ mov edi, eax
+ test edi, edi
+ je .L
+ push edi
+
+A 0x491560 419 bytes  B 0x492050 527 bytes
+src/engine/med3d.cpp
+bool MED3D::CreateZBuffer()
+@@ -1,49 +1,121 @@
+-sub esp, 0x7c
++sub esp, 0x208
+ push ebx
++push ebp
+ push esi
+-mov esi, ecx
++mov ebx, ecx
+ push edi
++mov ecx, 0x5f
++xor eax, eax
++lea edi, [esp + 0x9c]
++rep stosd dword ptr es:[edi], eax
++mov eax, dword ptr [ebx + 0x444]
++lea edx, [esp + 0x9c]
++mov dword ptr [esp + 0x9c], 0x17c
++push 0
++mov ecx, dword ptr [eax]
++push edx
++push eax
++call dword ptr [ecx + 0x2c]
++mov dl, byte ptr [esp + 0xa0]
++mov ebp, dword ptr [esp + 0x21c]
++and dl, 1
++test ebp, ebp
++je .L
++mov ecx, 4
++mov edi, <ADDR>
++mov esi, ebp
++xor eax, eax
++repe cmpsd dword ptr [esi], dword ptr es:[edi]
++setne cl
++mov byte ptr [ebx + 0x440], cl
+ mov ecx, 0x1f
+ xor eax, eax
+-lea edi, [esp + 0xc]
+-mov edx, dword ptr [esi + 0x10]
++lea edi, [esp + 0x20]
+ rep stosd dword ptr es:[edi], eax
+-mov al, byte ptr [esi + 0x440]
+-mov ecx, dword ptr [esi + 0xc]
++mov al, dl
++mov ecx, dword ptr [ebx + 0xc]
+ neg al
+ sbb eax, eax
++mov dword ptr [esp + 0x20], 0x7c
++and eax, 0x3800
++mov dword ptr [esp + 0x24], 0x1007
++add eax, 0x800
++mov dword ptr [esp + 0x2c], ecx
++or eax, 0x20000
++mov dword ptr [esp + 0x88], eax
++mov eax, dword ptr [ebx + 0x10]
++test ebp, ebp
++mov dword ptr [esp + 0x28], eax
++je .L
++mov eax, ebp
++jmp .L
++test dl, dl
++mov eax, <extern "C" const GUID IID_IDirect3DHALDevice>
++jne .L
++mov eax, <ADDR>
++mov edx, dword ptr [eax + 4]
++mov ecx, dword ptr [eax]
+ mov dword ptr [esp + 0x14], edx
+-and eax, 0x3800
+-lea edx, [esp + 0x54]
+-add eax, 0x800
+-lea edi, [esi + 0x430]
+-or eax, 0x20000
++mov edx, dword ptr [eax + 0xc]
++mov dword ptr [esp + 0x10], ecx
++mov ecx, dword ptr [eax + 8]
++mov eax, dword ptr [ebx + 0x14]
++mov dword ptr [esp + 0x1c], edx
++lea edx, [esp + 0x68]
++mov dword ptr [esp + 0x74], eax
++mov eax, dword ptr [ebx + 0x454]
+ push edx
+-mov dword ptr [esp + 0x78], eax
+-mov eax, dword ptr [esi + 0x14]
+-mov dword ptr [esp + 0x64], eax
+-mov eax, dword ptr [esi + 0x454]
+-mov dword ptr [esp + 0x10], 0x7c
+-mov dword ptr [esp + 0x14], 0x1007
++lea edx, [esp + 0x14]
+ mov dword ptr [esp + 0x1c], ecx
+ mov ecx, dword ptr [eax]
+ push <HRESULT CALLBACK MEFindZBufferFormat>
+-push edi
++push edx
+ push eax
+ call dword ptr [ecx + 0x18]
+ test eax, eax
+-mov ebx, 0x20
++mov edi, 0x20
+ jl .L
+-cmp dword ptr [esp + 0x54], ebx
++cmp dword ptr [esp + 0x68], edi
+ je .L
+-mov eax, dword ptr [esi + 0x454]
+-lea edx, [esp + 0x54]
++mov eax, dword ptr [ebx + 0x454]
++lea edx, [esp + 0x68]
+ push edx
+-mov dword ptr [esp + 0x64], 0x10
++lea edx, [esp + 0x14]
++mov dword ptr [esp + 0x78], 0x10
+ mov ecx, dword ptr [eax]
+ push <HRESULT CALLBACK MEFindZBufferFormat>
+-push edi
++push edx
++push eax
++call dword ptr [ecx + 0x18]
++mov esi, eax
++test esi, esi
++je .L
++push esi
++call <const char* MEGetDirectXErrorText>
++add esp, 4
++push eax
++push 'EnumZBufferFormats'
++jmp .L
++cmp dword ptr [esp + 0x68], edi
++je .L
++push 'DIRECTX: Z-Buffer enumeration failed.\n'
++call <void MEDebugPrint>
++add esp, 4
++xor al, al
++pop edi
++pop esi
++pop ebp
++pop ebx
++add esp, 0x208
++ret 4
++mov eax, dword ptr [ebx + 0x444]
++lea esi, [ebx + 0x450]
++push 0
++lea edx, [esp + 0x24]
++mov ecx, dword ptr [eax]
++push esi
++push edx
+ push eax
+ call dword ptr [ecx + 0x18]
+ mov edi, eax
+ test edi, edi
+@@ -51,99 +123,48 @@
+ push edi
+ call <const char* MEGetDirectXErrorText>
+ add esp, 4
+ push eax
+-push 'EnumZBufferFormats'
+-jmp .L
+-cmp dword ptr [esp + 0x54], ebx
+-je .L
+-push 'DIRECTX: Z-Buffer enumeration failed.\n'
+-call <void MEDebugPrint>
+-add esp, 4
+-xor al, al
+-pop edi
+-pop esi
+-pop ebx
+-add esp, 0x7c
+-ret
+-mov eax, dword ptr [esi + 0x444]
+-lea edi, [esi + 0x450]
+-push 0
+-lea edx, [esp + 0x10]
+-mov ecx, dword ptr [eax]
+-push edi
+-push edx
+-push eax
+-call dword ptr [ecx + 0x18]
+-mov ebx, eax
+-test ebx, ebx
+-je .L
+-push ebx
+-call <const char* MEGetDirectXErrorText>
+-add esp, 4
+-push eax
+ push 'Creating Z-Buffer Surface'
+-push ebx
+-push 'DIRECTX: Error %x in %s: %s\n'
+-call <void MEDebugPrint>
+-add esp, 0x10
+-xor al, al
+-pop edi
+-pop esi
+-pop ebx
+-add esp, 0x7c
+-ret
+-mov eax, dword ptr [esi + 0x44c]
+-mov edx, dword ptr [edi]
+-push edx
+-push eax
+-mov ecx, dword ptr [eax]
+-call dword ptr [ecx + 0xc]
+-mov edi, eax
+-test edi, edi
+-je .L
+-push edi
+-call <const char* MEGetDirectXErrorText>
+-add esp, 4
+-push eax
+-push 'Attaching Z-Buffer'
+ push edi
+ push 'DIRECTX: Error %x in %s: %s\n'
+ call <void MEDebugPrint>
+ add esp, 0x10
+ xor al, al
+ pop edi
+ pop esi
++pop ebp
+ pop ebx
+-add esp, 0x7c
+-ret
+-mov eax, dword ptr [esi + 0x458]
+-mov edx, dword ptr [esi + 0x44c]
+-push 0
+-push edx
+-mov ecx, dword ptr [eax]
+-push eax
+-call dword ptr [ecx + 0x20]
++add esp, 0x208
++ret 4
++mov ebx, dword ptr [ebx + 0x44c]
++mov ecx, dword ptr [esi]
++push ecx
++push ebx
++mov eax, dword ptr [ebx]
++call dword ptr [eax + 0xc]
+ mov esi, eax
+ test esi, esi
+ je .L
+ push esi
+ call <const char* MEGetDirectXErrorText>
+ add esp, 4
+ push eax
+-push 'SetRenderTarget'
++push 'Attaching Z-Buffer'
+ push esi
+ push 'DIRECTX: Error %x in %s: %s\n'
+ call <void MEDebugPrint>
+ add esp, 0x10
+ xor al, al
+ pop edi
+ pop esi
++pop ebp
+ pop ebx
+-add esp, 0x7c
+-ret
++add esp, 0x208
++ret 4
+ pop edi
+ pop esi
++pop ebp
+ mov al, 1
+ pop ebx
+-add esp, 0x7c
+-ret
++add esp, 0x208
++ret 4
+
+A 0x49afc0 1421 bytes  B 0x49bde0 1421 bytes
+src/engine/mevideodialog.cpp
+void MEVideoDialog::AddDirect3DEntry()
+@@ -1,6 +1,6 @@
+ push -1
+-push <A4e924a>
++push <ADDR>
+ mov eax, dword ptr fs:[0]
+ push eax
+ mov dword ptr fs:[0], esp
+ sub esp, 0xc4
+@@ -18,9 +18,9 @@
+ mov dword ptr [esp + 0x74], 0
+ call <CKeyDef::CKeyDef>
+ mov dword ptr [esp + 0xcc], 1
+ call <HRESULT EnumerateDevices>
+-call <DdDriverData* GetFirstDriver>
++call <ADDR>
+ test eax, eax
+ mov dword ptr [esp + 0x24], eax
+ je .L
+ push ebx
+@@ -61,9 +61,9 @@
+ push edx
+ lea ecx, [esp + 0xa0]
+ mov byte ptr [esp + 0xe8], 4
+ call <// ??0?$_Tree@HU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@HV>
+-mov eax, dword ptr [edi + 0x364]
++mov eax, dword ptr [edi + 0x368]
+ mov byte ptr [esp + 0xdc], 5
+ test eax, eax
+ mov dword ptr [esp + 0x10], eax
+ je .L
+@@ -361,9 +361,9 @@
+ lea ecx, [esp + 0x50]
+ mov byte ptr [esp + 0xdc], 1
+ call <>
+ mov ecx, dword ptr [esp + 0x34]
+-mov eax, dword ptr [ecx + 0x368]
++mov eax, dword ptr [ecx + 0x36c]
+ test eax, eax
+ mov dword ptr [esp + 0x34], eax
+ jne .L
+ pop edi
+
+A 0x4a1ec0 127 bytes  B 0x4a2ac0 127 bytes
+src/engine/med3denum.cpp
+void FreeDriverList()
+@@ -1,16 +1,16 @@
+ push edi
+-mov edi, dword ptr [<DdDriverData* g_firstDriver;>]
++mov edi, dword ptr [<ADDR>]
+ test edi, edi
+ je .L
+ push esi
+-mov eax, dword ptr [edi + 0x368]
+-mov dword ptr [<DdDriverData* g_firstDriver;>], eax
+-mov esi, dword ptr [edi + 0x364]
++mov eax, dword ptr [edi + 0x36c]
++mov dword ptr [<ADDR>], eax
++mov esi, dword ptr [edi + 0x368]
+ test esi, esi
+ je .L
+ mov ecx, dword ptr [esi + 0x128]
+-mov dword ptr [edi + 0x364], ecx
++mov dword ptr [edi + 0x368], ecx
+ mov eax, dword ptr [esi + 0x124]
+ test eax, eax
+ je .L
+ mov edx, dword ptr [eax + 0xa4]
+@@ -22,15 +22,15 @@
+ test eax, eax
+ jne .L
+ push esi
+ call <// ??3@YAXPAX@Z>
+-mov esi, dword ptr [edi + 0x364]
++mov esi, dword ptr [edi + 0x368]
+ add esp, 4
+ test esi, esi
+ jne .L
+ push edi
+ call <// ??3@YAXPAX@Z>
+-mov edi, dword ptr [<DdDriverData* g_firstDriver;>]
++mov edi, dword ptr [<ADDR>]
+ add esp, 4
+ test edi, edi
+ jne .L
+ pop esi
+
+A 0x4a1f40 144 bytes  B 0x4a2b40 144 bytes
+src/engine/med3denum.cpp
+HRESULT SelectDefaultDevice()
+@@ -1,9 +1,9 @@
+ push ebx
+ push ebp
+ push esi
+ push edi
+-mov edi, dword ptr [<DdDriverData* g_firstDriver;>]
++mov edi, dword ptr [<ADDR>]
+ xor ebx, ebx
+ mov ebp, 0x80000
+ mov eax, ebx
+ mov edx, edi
+@@ -18,9 +18,9 @@
+ test eax, eax
+ je .L
+ test dword ptr [edx + 0x6c], ebp
+ je .L
+-mov ecx, dword ptr [edx + 0x364]
++mov ecx, dword ptr [edx + 0x368]
+ test ecx, ecx
+ je .L
+ cmp esi, dword ptr [ecx + 0x114]
+ jne .L
+@@ -30,9 +30,9 @@
+ jne .L
+ mov ecx, dword ptr [ecx + 0x128]
+ test ecx, ecx
+ jne .L
+-mov edx, dword ptr [edx + 0x368]
++mov edx, dword ptr [edx + 0x36c]
+ test edx, edx
+ jne .L
+ inc ebx
+ cmp bx, 4
+@@ -45,10 +45,10 @@
+ ret
+ pop edi
+ mov dword ptr [ecx + 0x11c], eax
+ pop esi
+-mov dword ptr [<DdDriverData* g_selectedDriver;>], edx
++mov dword ptr [<ADDR>], edx
+ pop ebp
+-mov dword ptr [edx + 0x360], ecx
++mov dword ptr [edx + 0x364], ecx
+ xor eax, eax
+ pop ebx
+ ret
+
+A 0x4a2040 364 bytes  B 0x4a2c40 433 bytes
+src/engine/med3denum.cpp
+BOOL WINAPI DriverEnumCallback(GUID* p_guid, LPSTR p_description, LPSTR p_name, LPVOID p_context, void* p_moni
+@@ -1,15 +1,16 @@
++sub esp, 0x10
+ push ebx
+-mov ebx, dword ptr [esp + 0xc]
++mov ebx, dword ptr [esp + 0x1c]
+ push ebp
+-mov ebp, dword ptr [esp + 0x14]
++mov ebp, dword ptr [esp + 0x24]
+ push esi
+ push edi
+ push ebx
+ push ebp
+ push 'DIRECTX: Driver %s (%s)\n'
+ call <void MEDebugPrint>
+-push 0x36c
++push 0x370
+ call <// ??2@YAPAXI@Z>
+ mov esi, eax
+ add esp, 0x10
+ test esi, esi
+@@ -17,14 +18,15 @@
+ pop edi
+ pop esi
+ pop ebp
+ pop ebx
++add esp, 0x10
+ ret 0x14
+-mov ecx, 0xdb
++mov ecx, 0xdc
+ xor eax, eax
+ mov edi, esi
+ rep stosd dword ptr es:[edi], eax
+-mov edi, dword ptr [esp + 0x14]
++mov edi, dword ptr [esp + 0x24]
+ test edi, edi
+ je .L
+ mov eax, edi
+ mov ecx, esi
+@@ -46,79 +48,97 @@
+ lea edx, [esi + 0x3c]
+ push ebp
+ push edx
+ call <// _strncpy>
+-mov eax, dword ptr [esp + 0x3c]
++mov eax, dword ptr [esp + 0x4c]
+ add esp, 0x18
+ mov dword ptr [esi + 0x35c], eax
+ push 0
+ push <extern "C" const GUID IID_IDirectDraw7>
+-push <IMEDirectDraw7* g_pDD;>
++push <ADDR>
+ push edi
+ call dword ptr [<DirectDrawCreateExFunc g_directDrawCreateEx;>]
+ test eax, eax
+ jl .L
++xor ecx, ecx
++mov eax, dword ptr [<ADDR>]
++mov dword ptr [esp + 0x10], ecx
++mov dword ptr [esp + 0x10], 0x5000
++mov dword ptr [esp + 0x14], ecx
++mov dword ptr [esp + 0x18], ecx
++mov dword ptr [esp + 0x1c], ecx
++mov edx, dword ptr [eax]
++lea ecx, [esp + 0x2c]
++push ecx
++lea ecx, [esi + 0x360]
++push ecx
++lea ecx, [esp + 0x18]
++push ecx
++push eax
++call dword ptr [edx + 0x5c]
+ lea eax, [esi + 0x64]
+ lea ecx, [esi + 0x1e0]
+ push ecx
+ push eax
+ mov dword ptr [eax], 0x17c
+ mov dword ptr [ecx], 0x17c
+-mov edx, dword ptr [<IMEDirectDraw7* g_pDD;>]
++mov edx, dword ptr [<ADDR>]
+ push edx
+ mov edi, dword ptr [edx]
+ call dword ptr [edi + 0x2c]
+-mov eax, dword ptr [<IMEDirectDraw7* g_pDD;>]
+-lea edx, [esp + 0x18]
+-mov dword ptr [esp + 0x18], 0
+-push edx
+-mov ecx, dword ptr [eax]
+-push <extern "C" const GUID IID_IDirect3D7>
++mov eax, dword ptr [<ADDR>]
++lea ecx, [esp + 0x28]
++mov dword ptr [esp + 0x28], 0
++push ecx
++mov edx, dword ptr [eax]
++push <ADDR>
+ push eax
+-call dword ptr [ecx]
++call dword ptr [edx]
+ test eax, eax
+ jge .L
+-mov eax, dword ptr [<IMEDirectDraw7* g_pDD;>]
++mov eax, dword ptr [<ADDR>]
+ push eax
+-mov ecx, dword ptr [eax]
+-call dword ptr [ecx + 8]
++mov edx, dword ptr [eax]
++call dword ptr [edx + 8]
+ pop edi
+ pop esi
+ pop ebp
+ mov eax, 1
+ pop ebx
++add esp, 0x10
+ ret 0x14
+-mov eax, dword ptr [esp + 0x18]
++mov eax, dword ptr [esp + 0x28]
+ push esi
+ push <HRESULT WINAPI DeviceEnumCallback>
+ push eax
++mov ecx, dword ptr [eax]
++call dword ptr [ecx + 0xc]
++mov eax, dword ptr [esp + 0x28]
++push eax
+ mov edx, dword ptr [eax]
+-call dword ptr [edx + 0xc]
+-mov eax, dword ptr [esp + 0x18]
++call dword ptr [edx + 8]
++mov eax, dword ptr [<ADDR>]
+ push eax
+ mov ecx, dword ptr [eax]
+ call dword ptr [ecx + 8]
+-mov eax, dword ptr [<IMEDirectDraw7* g_pDD;>]
+-push eax
+-mov edx, dword ptr [eax]
+-call dword ptr [edx + 8]
+-mov eax, dword ptr [esi + 0x364]
++mov eax, dword ptr [esi + 0x368]
+ test eax, eax
+ je .L
+-mov eax, dword ptr [<DdDriverData* g_firstDriver;>]
+-mov ecx, <DdDriverData* g_firstDriver;>
++mov eax, dword ptr [<ADDR>]
++mov ecx, <ADDR>
+ test eax, eax
+ je .L
+-lea ecx, [eax + 0x368]
+-mov eax, dword ptr [eax + 0x368]
++lea ecx, [eax + 0x36c]
++mov eax, dword ptr [eax + 0x36c]
+ test eax, eax
+ jne .L
+ mov dword ptr [ecx], esi
+ pop edi
+ pop esi
+ pop ebp
+ mov eax, 1
+ pop ebx
++add esp, 0x10
+ ret 0x14
+ push esi
+ call <// ??3@YAXPAX@Z>
+ add esp, 4
+@@ -126,5 +146,6 @@
+ pop esi
+ pop ebp
+ mov eax, 1
+ pop ebx
++add esp, 0x10
+ ret 0x14
+
+A 0x4a21b0 432 bytes  B 0x4a2e00 432 bytes
+src/engine/med3denum.cpp
+HRESULT WINAPI DeviceEnumCallback(LPSTR p_description, LPSTR p_name, MED3DDeviceDesc7* p_desc, void* p_context
+@@ -11,9 +11,9 @@
+ call <void MEDebugPrint>
+ mov edx, dword ptr [esp + 0xa4]
+ add esp, 0xc
+ mov ecx, 4
+-mov edi, <extern "C" const GUID IID_IDirect3DNullDevice>
++mov edi, <ADDR>
+ lea eax, [edx + 0xc4]
+ xor ebx, ebx
+ mov esi, eax
+ repe cmpsd dword ptr [esi], dword ptr es:[edi]
+@@ -26,9 +26,9 @@
+ add esp, 0x7c
+ ret 0x10
+ mov esi, eax
+ mov ecx, 4
+-mov edi, <extern "C" const GUID IID_IDirect3DRefDevice>
++mov edi, <ADDR>
+ xor eax, eax
+ repe cmpsd dword ptr [esi], dword ptr es:[edi]
+ jne .L
+ pop edi
+@@ -82,16 +82,16 @@
+ mov esi, dword ptr [esp + 0x9c]
+ mov dword ptr [ebx + 0x114], ebp
+ push <HRESULT WINAPI ModeEnumCallback>
+ push ebx
+-mov dword ptr [esi + 0x360], ebx
+-mov eax, dword ptr [<IMEDirectDraw7* g_pDD;>]
++mov dword ptr [esi + 0x364], ebx
++mov eax, dword ptr [<ADDR>]
+ push 0
+ push 0
+ mov ecx, dword ptr [eax]
+ push eax
+ call dword ptr [ecx + 0x20]
+-mov eax, dword ptr [<IMEDirectDraw7* g_pDD;>]
++mov eax, dword ptr [<ADDR>]
+ lea ecx, [esp + 0x10]
+ mov dword ptr [esp + 0x10], 0x7c
+ push ecx
+ mov edx, dword ptr [eax]
+@@ -118,10 +118,10 @@
+ mov dword ptr [ebx + 0x11c], edi
+ mov eax, dword ptr [ebx + 0x124]
+ test eax, eax
+ je .L
+-mov eax, dword ptr [esi + 0x364]
+-lea ecx, [esi + 0x364]
++mov eax, dword ptr [esi + 0x368]
++lea ecx, [esi + 0x368]
+ test eax, eax
+ je .L
+ lea ecx, [eax + 0x128]
+ mov eax, dword ptr [eax + 0x128]
+
+A 0x4a24b0 6 bytes  B 0x4a4100 1 bytes
+src/engine/med3denum.cpp
+DdDriverData* GetFirstDriver()
+@@ -1,2 +1 @@
+-mov eax, dword ptr [<DdDriverData* g_firstDriver;>]
+ ret
+
+A 0x4b1cf0 3 bytes  B 0x4d6cb0 3 bytes
+src/engine/me3dswapi.cpp
+void ME3DSWAPI::DrawLines(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount,
+@@ -1 +1 @@
+-ret 0x18
++ret 0xc
+

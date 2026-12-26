@@ -92,6 +92,13 @@ A port can show these in a viewer. They have no place in the game, so none shoul
 
 `AudioTest.wav` looks unused but is played by the settings dialog (game/advancedcommands.cpp:35).
 
+**Thames Racer** adds, found the same way:
+
+- Models: `Boats/Bella/It_bella_boot` and its settings, `InGameInfo/afzetboeien-links` and `-rechts`, 14 leftovers of Amsterdam in `London-Links/Items` (boats, trees, lamps).
+- 28 pictures of London, among them `BATTLESHIP`, `BILLINGSGATEMARKT`, `FISHMONGERS_HALL`, `TOWERLONDON`, `COUNTY_HALL`, `STATUES`, `TUNNELENTRANCE`. The same picture often exists in the folder of the other half of London, where it is used.
+- Missing, but named: `Venice/afdekkade.meo`.
+- Films, menus, tracks, characters or texts that cannot be reached: none found. The secret keys work as in the Dutch game.
+
 ## 9. Unused texts and code
 
 - **Texts 10000-10004**, the names of the pick-ups: Mijn, Springveer, Torpedo, Raket, Turbo. The game fetches them and drops the result (game/minepickup.cpp:16, jumppickup.cpp:10, torpedopickup.cpp:16, missilepickup.cpp:10, pickup.cpp:15). They never appear on screen.

@@ -273,12 +273,13 @@ export class Audio {
     this.musicStop();
     const url = this.musicUrl(track);
     if (!url) return false;
-    const element = document.createElement('audio');
+    // One element for all tracks: Safari lets it go on with the next one, a new one waits for a touch.
+    const element = this.element ||= document.createElement('audio');
     element.preload = 'auto';
-    element.src = url;
     this.music = { element, wanted: false, track, failed: false };
     const mine = this.music;
     element.onerror = () => { mine.failed = true; };
+    element.src = url;
     this.updateMusicVolume();
     return true;
   }
@@ -299,10 +300,12 @@ export class Audio {
 
   musicStop() {
     if (!this.music) return;
-    this.music.element.pause();
-    this.music.element.removeAttribute('src');
-    this.music.element.load();
+    const { element } = this.music;
     this.music = null;
+    element.onerror = null;
+    element.pause();
+    element.removeAttribute('src');
+    element.load();
   }
 
   musicPlaying() {

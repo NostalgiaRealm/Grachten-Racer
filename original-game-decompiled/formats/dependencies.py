@@ -52,7 +52,9 @@ def visit(p):
     seen.add(n); r = rec(p); f = folder(p); l = n.lower()
     if l.endswith('.wav'): r['kind'] = 'sound'; return
     if l.endswith('.meo'):
-        r['kind'] = 'model'; mats(p, g.load(opn(p)), f)
+        r['kind'] = 'model'; text = open(opn(p), 'rb').read()
+        if text[:4] == b'ME00': [texture(p, m.decode('latin1'), f) for m in re.findall(rb'(?:Texture|Alpha)Filename\s*"([^"]*)"', text)]  # London has these
+        else: mats(p, g.load(opn(p)), f)
         st = n[:-4] + '_ST.IFF'
         if st in real: r['needs'].append(key(st)); files.setdefault(key(st), dict(kind='sphere tree', needs=[], textures=[])); seen.add(st)
         return
