@@ -10,7 +10,14 @@ t files python3 -I tools/site/public.py "$GAME_URL" dist/web
 for f in index.html $(cd dist/web && ls -S src/main-*.js engine/grachtenracer-*.wasm data/grachtenracer-*.json assets/preview/preview.jpg data/packs/* | awk -F. '!seen[$NF]++'); do
   t "errors next to $f" python3 -I "$C" --asset "$GAME_URL$f" --missing "$GAME_URL${f%.*}0.${f##*.}" --file "dist/web/$f"
 done
-for b in chromium firefox webkit; do t "play $b" "$Q" node tools/check-page.mjs "$b"; t "music $b" "$Q" node tools/check-music.mjs "$b"; done
+# The browsers side by side, each with its own report.
+logs=$(mktemp -d)
+for b in chromium firefox webkit; do
+  (t "play $b" "$Q" node tools/check-page.mjs "$b"; t "music $b" "$Q" node tools/check-music.mjs "$b"; exit $bad) >"$logs/$b" 2>&1 &
+  lanes="$lanes $!"
+done
+for lane in $lanes; do wait "$lane" || bad=1; done
+cat "$logs"/*; rm -r "$logs"
 if [ -z "$NO_CARD" ]; then
   t card python3 -I - <<'PY'
 import re, sys, urllib.request
