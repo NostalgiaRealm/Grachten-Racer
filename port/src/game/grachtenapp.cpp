@@ -1,10 +1,7 @@
 #include "grachtenapp.h"
 
-#include <SDL3/SDL.h>
-
 #include "awardmodule.h"
 #include "demomodule.h"
-#include "enhancedmenu.h"
 #include "engine/audio/meaudio.h"
 #include "engine/me3dapi.h"
 #include "engine/meinput.h"
@@ -13,6 +10,8 @@
 #include "engine/memixer.h"
 #include "engine/meutil.h"
 #include "files.h"
+#include "host.h"
+#include "input.h"
 #include "gameinfo.h"
 #include "appfile.h"
 #include "menu.h"
@@ -27,10 +26,11 @@
 #include <mbstring.h>
 
 // The port's version of src/game/grachtenapp.cpp: the application object, without
-// MFC. main.cpp does what the original does with Windows; which screen follows which
+// MFC. host/exports.cpp does what the original does with Windows; which screen follows which
 // is the same as there.
 
 extern undefined4 g_skipTextureLevels; // engine/mematerial.cpp
+void ShowLoadProgress(float p_progress);
 void ClearMenuHistory();               // menumodule.cpp
 void ReadHighScores(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk, CHighScores* p_list);
 void WriteHighScores(MEIFFOStream* p_writer, CHighScores* p_list);
@@ -118,13 +118,10 @@ BOOL CGrachtenApp::InitInstance()
     return TRUE;
 }
 
-// The original does this only at the end. gameshow.cpp also does it at the main menu, so
-// that a crash costs one race at most.
+// The original does this only at the end. The port also does it when a screen opens and
+// when a race is over, because a page can be closed at any time.
 void SaveGame()
 {
-    if (!PortHasSaveFolder()) {
-        return;
-    }
     // First under another name: a crash must not leave half a file.
     const char* temporary = "\\saving.tmp";
     bool ok = theApp.m_config.Save(temporary) && PortReplaceFile(temporary, "\\GrachtenRacer.cfg");
@@ -145,6 +142,7 @@ void SaveGame()
     if (!ok) {
         MEDebugPrint("ERROR: the settings, profiles or high scores could not be saved.\n");
     }
+    HostSaved();
 }
 
 // The original takes the name that the installer asked for.
@@ -372,8 +370,6 @@ static CModule* MakeModule(int p_screen)
         return new CSoundVolumeMenu(true);
     case SCREEN_EFFECTS_VOLUME_MENU:
         return new CSoundVolumeMenu(false);
-    case SCREEN_ENHANCED_MENU:
-        return new CEnhancedMenu;
     }
     return NULL;
 }
@@ -386,11 +382,53 @@ static void StopMenuMusic()
     }
 }
 
-static void LoadTrack(bool p_showTexts, bool p_secretLevel)
+// What the next screen needs may not be there yet. OpenScreen closes the old screen, and
+// ContinueOpenScreen opens the new one when the page has its files: at once if it can. While
+// a track loads there is the original's picture for that.
+enum PendingTrack { TRACK_NONE, TRACK_NAMED, TRACK_HIDDEN, TRACK_SECRET };
+static bool g_opens;
+static PendingTrack g_pendingTrack;
+static bool g_pendingMusic;
+
+static void ShowPending(float p_progress)
 {
-    theApp.MakeLoadShutter(p_showTexts, p_secretLevel);
-    g_objectList.SetSources(theApp.m_track);
-    theApp.m_loadShutter = NULL;
+    if (theApp.m_loadShutter.m_ptr) {
+        // The files are the first half of the way, and reading them the other.
+        theApp.m_loadTotal = 0.0f;
+        theApp.m_loadStep = 0.5f;
+        ShowLoadProgress(p_progress);
+    }
+}
+
+bool ContinueOpenScreen()
+{
+    if (!g_opens) {
+        return true;
+    }
+    int screen = theApp.m_screen;
+    const char* scenery = g_pendingTrack != TRACK_NONE && theApp.m_track ? (const char*) theApp.m_track->m_sceneryFile : "";
+    const char* stage = g_pendingTrack != TRACK_NONE && theApp.m_track ? (const char*) theApp.m_track->m_stageFile : "";
+    float progress = HostPrepareScreen(screen, scenery, stage);
+    if (progress < 1.0f) {
+        ShowPending(progress);
+        return false;
+    }
+    g_opens = false;
+    if (g_pendingTrack != TRACK_NONE) {
+        theApp.m_loadTotal = 0.5f;
+        theApp.m_loadStep = 0.5f;
+        g_objectList.SetSources(theApp.m_track);
+        theApp.m_loadShutter = NULL;
+    }
+    theApp.m_module = MakeModule(screen);
+    if (g_pendingMusic && theApp.m_module && theApp.m_menuMusic) {
+        theApp.m_menuMusic->Play(true);
+    }
+    MEClearInput();
+    if (theApp.m_module) {
+        theApp.m_module->Open();
+    }
+    return true;
 }
 
 void CGrachtenApp::OpenScreen(int p_screen)
@@ -405,33 +443,28 @@ void CGrachtenApp::OpenScreen(int p_screen)
     m_screen = p_screen;
 
     // The menus have music; what has a track of its own stops it and loads the track.
-    bool menu = true;
+    g_pendingMusic = true;
+    g_pendingTrack = TRACK_NONE;
     switch (p_screen) {
     case SCREEN_NONE:
     case SCREEN_WINNER_MOVIE:
         StopMenuMusic();
         // fall through
     case SCREEN_INTRO_MOVIE:
-        menu = false;
+        g_pendingMusic = false;
         break;
     case SCREEN_CHAMPIONSHIP_RACE:
     case SCREEN_QUICK_RACE:
     case SCREEN_SIGHTSEEING:
-        StopMenuMusic();
-        LoadTrack(true, false);
-        menu = false;
+        g_pendingTrack = TRACK_NAMED;
         break;
     case SCREEN_EASTER_EGG_RACE:
-        StopMenuMusic();
-        LoadTrack(false, true);
-        menu = false;
+        g_pendingTrack = TRACK_SECRET;
         break;
     case SCREEN_CREDITS:
     case SCREEN_HIGH_SCORES:
     case SCREEN_DEMO:
-        StopMenuMusic();
-        LoadTrack(false, false);
-        menu = false;
+        g_pendingTrack = TRACK_HIDDEN;
         break;
     case SCREEN_SIGHTSEEING_TRACK_MENU:
         m_championship = &GetGameInfo()->m_sightseeing;
@@ -440,14 +473,18 @@ void CGrachtenApp::OpenScreen(int p_screen)
         m_championship = &GetGameInfo()->m_easterEggs;
         break;
     }
-    m_module = MakeModule(p_screen);
-    if (menu && m_module && m_menuMusic) {
-        m_menuMusic->Play(true);
+    if (g_pendingTrack != TRACK_NONE) {
+        StopMenuMusic();
+        g_pendingMusic = false;
+        MakeLoadShutter(g_pendingTrack == TRACK_NAMED, g_pendingTrack == TRACK_SECRET);
     }
-    MEClearInput();
-    if (m_module) {
-        m_module->Open();
+    if (p_screen == SCREEN_NONE) {
+        g_opens = false;
+        return;
     }
+    SaveGame();
+    g_opens = true;
+    ContinueOpenScreen();
 }
 
 // What a screen returned decides the next one.
@@ -607,9 +644,6 @@ void CGrachtenApp::HandleChoice(int p_choice)
     case SCREEN_EFFECTS_VOLUME_MENU:
         HandleEffectsVolumeChoice(p_choice);
         break;
-    case SCREEN_ENHANCED_MENU:
-        OpenScreen(SCREEN_OPTIONS_MENU);
-        break;
     }
 }
 
@@ -647,10 +681,8 @@ void CGrachtenApp::HandleMainMenuChoice(int p_choice)
         OpenScreen(SCREEN_DEMO);
         break;
     case CHOICE_EXIT:
-        {
-            SDL_Event event = {SDL_EVENT_QUIT};
-            SDL_PushEvent(&event);
-        }
+        OpenScreen(SCREEN_MAIN_MENU); // for a page that stays
+        HostQuit();
         break;
     }
 }
@@ -808,7 +840,7 @@ void CGrachtenApp::HandleQuickRaceChoice(int p_choice)
 }
 
 // The original saves the settings and the profiles here first, which the port does in the
-// main menu, and opens the MFC dialogs for CHOICE_ADVANCED.
+// main menu, and opens the MFC dialogs for CHOICE_ADVANCED; here that is the page's settings.
 void CGrachtenApp::HandleOptionsChoice(int p_choice)
 {
     switch (p_choice) {
@@ -839,7 +871,8 @@ void CGrachtenApp::HandleOptionsChoice(int p_choice)
         OpenScreen(SCREEN_EFFECTS_VOLUME_MENU);
         break;
     case CHOICE_ADVANCED:
-        OpenScreen(SCREEN_ENHANCED_MENU);
+        OpenScreen(SCREEN_OPTIONS_MENU); // the page's settings are over it
+        HostOpenSettings();
         break;
     }
 }
@@ -955,11 +988,9 @@ bool CGrachtenApp::HasJoystick()
     return g_joystick && g_joystick->m_available;
 }
 
+// The original asks the profile, where the player has to choose the joystick first. Here a
+// controller steers when it is what the player used last.
 bool CGrachtenApp::UsesJoystick()
 {
-    return m_config.m_profile >= 0 && m_config.m_profile < m_entries.size()
-            && &m_entries[m_config.m_profile] != NULL
-            && (m_config.m_profile < m_entries.size()
-                ? &m_entries[m_config.m_profile] : NULL)->m_useJoystick
-            && HasJoystick();
+    return HasJoystick() && static_cast<MEHostJoystick*>(g_joystick)->m_used;
 }

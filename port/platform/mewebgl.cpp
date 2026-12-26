@@ -1,6 +1,7 @@
 #include "mewebgl.h"
 
 #include <GLES2/gl2ext.h>
+#include <emscripten/html5.h>
 
 #include <stddef.h>
 
@@ -8,9 +9,8 @@
 #include "engine/mevertexbuffer.h"
 #include "engine/meutil.h"
 
-// shaders/face.vert and face.frag for WebGL 2. The differences: WebGL measures the depth
-// from -1 and not from 0, and gives the rows of the picture from the bottom. Flip turns
-// the picture, so that everything before it is the same as in the other renderer.
+// WebGL measures the depth from -1 and Direct3D from 0, and WebGL gives the rows of the
+// picture from the bottom. So the picture is made upside down, and Present turns it.
 static const char g_vertexCode[] = R"(#version 300 es
 uniform mat4 u_matrix;
 uniform vec4 u_depthRow;
@@ -64,15 +64,46 @@ void main()
 }
 )";
 
+// The picture on the page: the mean of the pixels that fall in one of the page.
+static const char g_showVertexCode[] = R"(#version 300 es
+out vec2 v_at;
+void main()
+{
+    vec2 corner = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+    v_at = vec2(corner.x * 0.5 + 0.5, 0.5 - corner.y * 0.5);
+    gl_Position = vec4(corner, 0.0, 1.0);
+}
+)";
+static const char g_showFragmentCode[] = R"(#version 300 es
+precision highp float;
+uniform sampler2D u_picture;
+uniform vec2 u_step; // between two of the samples
+uniform int u_count; // in each direction
+in vec2 v_at;
+out vec4 o_colour;
+void main()
+{
+    vec3 sum = vec3(0.0);
+    float middle = float(u_count - 1) * 0.5;
+    for (int y = 0; y < u_count; y++) {
+        for (int x = 0; x < u_count; x++) {
+            sum += texture(u_picture, v_at + (vec2(x, y) - middle) * u_step).rgb;
+        }
+    }
+    o_colour = vec4(sum / float(u_count * u_count), 1.0);
+}
+)";
+
 static GLuint ToGL(MEDeviceTexture* p_texture)
 {
     return (GLuint) (uintptr_t) p_texture;
 }
 
-MEWebGL::MEWebGL(SDL_Window* p_window, HWND p_hwnd)
-    : MEFrameAPI(p_window, p_hwnd), m_context(NULL), m_program(0), m_sampler(0), m_sharpSampler(0), m_white(NULL),
+MEWebGL::MEWebGL()
+    : m_context(0), m_program(0), m_sampler(0), m_sharpSampler(0), m_white(NULL),
       m_target(0), m_colour(0), m_drawTarget(0), m_sampleColour(0), m_depth(0), m_madeWidth(0), m_madeHeight(0),
-      m_madeEdges(PORT_EDGES_ORIGINAL), m_scale(1), m_vertexArray(0), m_vertexBuffer(0), m_indexBuffer(0)
+      m_madeSamples(0),
+      m_mostSamples(0), m_largestTarget(0), m_showProgram(0), m_showStep(-1), m_showCount(-1), m_vertexArray(0), m_vertexBuffer(0), m_indexBuffer(0)
 {
     if (!CreateObjects()) {
         Fail("starting");
@@ -87,7 +118,7 @@ MEWebGL::~MEWebGL()
     Shutdown();
     EndFrame();
     // The rest goes with it.
-    SDL_GL_DestroyContext(m_context);
+    emscripten_webgl_destroy_context(m_context);
 }
 
 CString MEWebGL::GetName()
@@ -105,40 +136,69 @@ static GLuint CompileShader(GLenum p_type, const char* p_code)
     if (!compiled) {
         char text[512] = "";
         glGetShaderInfoLog(shader, sizeof(text), NULL, text);
-        SDL_SetError("%s", text);
+        MEDebugPrint("ERROR: WebGL: %s\n", text);
         return 0;
     }
     return shader;
 }
 
+static GLuint LinkProgram(const char* p_vertexCode, const char* p_fragmentCode)
+{
+    GLuint vertexShader = CompileShader(GL_VERTEX_SHADER, p_vertexCode);
+    GLuint fragmentShader = CompileShader(GL_FRAGMENT_SHADER, p_fragmentCode);
+    if (!vertexShader || !fragmentShader) {
+        return 0;
+    }
+    GLuint program = glCreateProgram();
+    glAttachShader(program, vertexShader);
+    glAttachShader(program, fragmentShader);
+    glLinkProgram(program);
+    GLint linked = 0;
+    glGetProgramiv(program, GL_LINK_STATUS, &linked);
+    if (!linked) {
+        MEDebugPrint("ERROR: WebGL: the shaders don't fit together\n");
+        return 0;
+    }
+    return program;
+}
+
 bool MEWebGL::CreateObjects()
 {
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
+    EmscriptenWebGLContextAttributes attributes;
+    emscripten_webgl_init_context_attributes(&attributes);
+    attributes.majorVersion = 2;
+    attributes.alpha = false;
     // The picture is made in m_target, so the page's own needs nothing.
-    SDL_GL_SetAttribute(SDL_GL_ALPHA_SIZE, 0);
-    SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 0);
-    m_context = SDL_GL_CreateContext(m_window);
-    if (!m_context) {
+    attributes.depth = false;
+    attributes.stencil = false;
+    attributes.antialias = false;
+    attributes.powerPreference = EM_WEBGL_POWER_PREFERENCE_HIGH_PERFORMANCE;
+    m_context = emscripten_webgl_create_context("#canvas", &attributes);
+    if (m_context <= 0) {
+        MEDebugPrint("ERROR: WebGL: there is no WebGL 2 here\n");
         return false;
     }
+    emscripten_webgl_make_context_current(m_context);
+    GLint colour[1] = {0};
+    GLint depth[1] = {0};
+    glGetInternalformativ(GL_RENDERBUFFER, GL_RGBA8, GL_SAMPLES, 1, colour);
+    glGetInternalformativ(GL_RENDERBUFFER, GL_DEPTH_COMPONENT32F, GL_SAMPLES, 1, depth);
+    m_mostSamples = HostMin(colour[0], depth[0]);
+    GLint size = 0;
+    GLint view[2] = {0, 0};
+    glGetIntegerv(GL_MAX_TEXTURE_SIZE, &size);
+    glGetIntegerv(GL_MAX_VIEWPORT_DIMS, view);
+    GLint buffer = 0;
+    glGetIntegerv(GL_MAX_RENDERBUFFER_SIZE, &buffer);
+    m_largestTarget = HostMin(HostMin(size, buffer), HostMin(view[0], view[1]));
 
-    GLuint vertexShader = CompileShader(GL_VERTEX_SHADER, g_vertexCode);
-    GLuint fragmentShader = CompileShader(GL_FRAGMENT_SHADER, g_fragmentCode);
-    if (!vertexShader || !fragmentShader) {
+    m_program = LinkProgram(g_vertexCode, g_fragmentCode);
+    m_showProgram = LinkProgram(g_showVertexCode, g_showFragmentCode);
+    if (!m_program || !m_showProgram) {
         return false;
     }
-    m_program = glCreateProgram();
-    glAttachShader(m_program, vertexShader);
-    glAttachShader(m_program, fragmentShader);
-    glLinkProgram(m_program);
-    GLint linked = 0;
-    glGetProgramiv(m_program, GL_LINK_STATUS, &linked);
-    if (!linked) {
-        SDL_SetError("the shaders don't fit together");
-        return false;
-    }
+    m_showStep = glGetUniformLocation(m_showProgram, "u_step");
+    m_showCount = glGetUniformLocation(m_showProgram, "u_count");
     m_matrix = glGetUniformLocation(m_program, "u_matrix");
     m_depthRow = glGetUniformLocation(m_program, "u_depthRow");
     m_fog = glGetUniformLocation(m_program, "u_fog");
@@ -155,18 +215,18 @@ bool MEWebGL::CreateObjects()
         glSamplerParameteri(*sampler, GL_TEXTURE_WRAP_T, GL_REPEAT);
     }
     // Without the extension the textures stay as they are.
-    if (SDL_GL_ExtensionSupported("GL_EXT_texture_filter_anisotropic")) {
+    if (emscripten_webgl_enable_extension(m_context, "EXT_texture_filter_anisotropic")) {
         GLfloat most = 1.0f;
         glGetFloatv(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &most);
-        glSamplerParameterf(m_sharpSampler, GL_TEXTURE_MAX_ANISOTROPY_EXT, SDL_min(most, 16.0f));
+        glSamplerParameterf(m_sharpSampler, GL_TEXTURE_MAX_ANISOTROPY_EXT, HostMin(most, 16.0f));
     }
 
     MEColor* white = new MEColor[1]; // the image deletes it
     white[0] = MEColor(0xff, 0xff, 0xff);
     MEImage image(1, 1, white, false);
     std::vector<MEImage*> images(1, &image);
-    unsigned int size;
-    m_white = UploadTexture(images, 1, &size);
+    unsigned int whiteSize;
+    m_white = UploadTexture(images, 1, &whiteSize);
 
     glGenVertexArrays(1, &m_vertexArray);
     glGenBuffers(1, &m_vertexBuffer);
@@ -185,8 +245,8 @@ bool MEWebGL::CreateObjects()
 
 bool MEWebGL::CreateTargets()
 {
-    PortEdgesChoice edges = PortGetEdges();
-    if (m_target && m_madeWidth == m_targetWidth * m_scale && m_madeHeight == m_targetHeight * m_scale && m_madeEdges == edges) {
+    GLsizei samples = HostMin(g_hostPicture.m_samples, m_mostSamples);
+    if (m_target && m_madeWidth == m_targetWidth && m_madeHeight == m_targetHeight && m_madeSamples == samples) {
         return true;
     }
     if (m_drawTarget != m_target) {
@@ -198,11 +258,9 @@ bool MEWebGL::CreateTargets()
     glDeleteTextures(1, &m_colour);
     glDeleteRenderbuffers(1, &m_depth);
 
-    ChooseSamples(edges, &m_scale);
-    m_madeEdges = edges;
-    m_madeWidth = m_targetWidth * m_scale;
-    m_madeHeight = m_targetHeight * m_scale;
-    GLsizei samples = edges != PORT_EDGES_ORIGINAL ? 4 : 0; // WebGL 2 always has four
+    m_madeSamples = samples;
+    m_madeWidth = m_targetWidth;
+    m_madeHeight = m_targetHeight;
     glGenTextures(1, &m_colour);
     glBindTexture(GL_TEXTURE_2D, m_colour);
     glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, m_madeWidth, m_madeHeight);
@@ -223,7 +281,8 @@ bool MEWebGL::CreateTargets()
     glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_DEPTH_COMPONENT32F, m_madeWidth, m_madeHeight);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, m_depth);
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-        return SDL_SetError("no picture of %d by %d", m_madeWidth, m_madeHeight);
+        MEDebugPrint("ERROR: WebGL: no picture of %d by %d with %d samples\n", m_madeWidth, m_madeHeight, samples);
+        return false;
     }
     return true;
 }
@@ -259,7 +318,6 @@ MEDeviceTexture* MEWebGL::UploadTexture(std::vector<MEImage*>& p_images, int p_l
     return (MEDeviceTexture*) (uintptr_t) texture;
 }
 
-// The same choices as MESDLGPU::GetPipeline.
 void MEWebGL::SetState(const State& p_state)
 {
     if (p_state.m_blendMode == 0) {
@@ -289,18 +347,23 @@ void MEWebGL::SetState(const State& p_state)
     else {
         glEnable(GL_CULL_FACE);
         glCullFace(GL_BACK);
-        // The other way around than in SDL_GPU, because the picture is made upside down.
+        // The other way around, because the picture is made upside down.
         glFrontFace(p_state.m_cullMode == 2 ? GL_CW : GL_CCW);
     }
 }
 
-void MEWebGL::Flip()
+void MEWebGL::Present()
 {
     if (!m_ok) {
         return;
     }
     if (!CreateTargets()) { // the player can have changed the settings
         Fail("changing the picture");
+        return;
+    }
+    if (m_commands.empty()) { // the same picture as before
+        ShowPicture();
+        EndFrame();
         return;
     }
     glBindFramebuffer(GL_FRAMEBUFFER, m_drawTarget);
@@ -310,7 +373,7 @@ void MEWebGL::Flip()
     if (command != m_commands.end() && command->m_clear) {
         glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
         glDepthMask(GL_TRUE);
-        glClearColor(command->m_clearColour.r, command->m_clearColour.g, command->m_clearColour.b, 1.0f);
+        glClearColor(command->m_clearColour[0], command->m_clearColour[1], command->m_clearColour[2], 1.0f);
         glClearDepthf(1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         command++;
@@ -327,7 +390,7 @@ void MEWebGL::Flip()
         glBindVertexArray(m_vertexArray);
         glBindBuffer(GL_ARRAY_BUFFER, m_vertexBuffer);
         glBufferData(GL_ARRAY_BUFFER, m_vertices.size() * sizeof(MEVertex), m_vertices.begin(), GL_STREAM_DRAW);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_indices.size() * sizeof(Uint32), m_indices.begin(), GL_STREAM_DRAW);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_indices.size() * sizeof(uint32_t), m_indices.begin(), GL_STREAM_DRAW);
         glUseProgram(m_program);
         glActiveTexture(GL_TEXTURE0);
         glBindSampler(0, PortGetTextures() == PORT_TEXTURES_SHARP ? m_sharpSampler : m_sampler);
@@ -342,11 +405,10 @@ void MEWebGL::Flip()
         if (!last || command->m_texture != last->m_texture) {
             glBindTexture(GL_TEXTURE_2D, ToGL(command->m_texture ? command->m_texture : m_white));
         }
-        if (!last || memcmp(&command->m_viewport, &last->m_viewport, sizeof(SDL_FRect)) != 0) {
+        if (!last || memcmp(command->m_viewport, last->m_viewport, sizeof(last->m_viewport)) != 0) {
             // From the top in both, as the picture is upside down.
-            const SDL_FRect& viewport = command->m_viewport;
-            glViewport((GLint) (viewport.x * m_scale), (GLint) (viewport.y * m_scale), (GLsizei) (viewport.w * m_scale),
-                       (GLsizei) (viewport.h * m_scale));
+            const float* viewport = command->m_viewport;
+            glViewport((GLint) viewport[0], (GLint) viewport[1], (GLsizei) viewport[2], (GLsizei) viewport[3]);
         }
         const VertexUniforms& vertex = command->m_vertexUniforms;
         if (!last || memcmp(&vertex, &last->m_vertexUniforms, sizeof(vertex)) != 0) {
@@ -366,11 +428,11 @@ void MEWebGL::Flip()
             command++;
         } while (command != m_commands.end() && command->m_state.GetKey() == last->m_state.GetKey()
                  && command->m_texture == last->m_texture
-                 && memcmp(&command->m_viewport, &last->m_viewport, sizeof(SDL_FRect)) == 0
+                 && memcmp(command->m_viewport, last->m_viewport, sizeof(last->m_viewport)) == 0
                  && memcmp(&command->m_vertexUniforms, &vertex, sizeof(vertex)) == 0
                  && memcmp(&command->m_fragmentUniforms, &fragment, sizeof(fragment)) == 0);
         glDrawElements(last->m_state.m_lines ? GL_LINES : GL_TRIANGLES, count, GL_UNSIGNED_INT,
-                       (void*) (last->m_firstIndex * sizeof(Uint32)));
+                       (void*) (last->m_firstIndex * sizeof(uint32_t)));
     }
 
     if (m_drawTarget != m_target) {
@@ -378,33 +440,43 @@ void MEWebGL::Flip()
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, m_target);
         glBlitFramebuffer(0, 0, m_madeWidth, m_madeHeight, 0, 0, m_madeWidth, m_madeHeight, GL_COLOR_BUFFER_BIT, GL_NEAREST);
     }
-    int width = 0;
-    int height = 0;
-    SDL_GetWindowSizeInPixels(m_window, &width, &height);
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, m_target);
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-    glBlitFramebuffer(0, 0, m_madeWidth, m_madeHeight, 0, height, width, 0, GL_COLOR_BUFFER_BIT, GL_LINEAR);
-    SDL_GL_SwapWindow(m_window);
+    ShowPicture();
     EndFrame();
 }
 
-bool MEWebGL::SaveScreenshot(const char* p_path)
+void MEWebGL::ShowPicture()
 {
-    if (!m_ok) {
-        return false;
+    int width = HostMax(g_hostPicture.m_outWidth, 1);
+    int height = HostMax(g_hostPicture.m_outHeight, 1);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, m_target);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+    if (m_madeWidth <= width && m_madeHeight <= height) {
+        glBlitFramebuffer(0, 0, m_madeWidth, m_madeHeight, 0, height, width, 0, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        return;
     }
-    SDL_Surface* surface = SDL_CreateSurface(m_madeWidth, m_madeHeight, SDL_PIXELFORMAT_RGBA32);
-    if (!surface) {
-        return false;
-    }
-    glBindFramebuffer(GL_FRAMEBUFFER, m_target);
-    glReadPixels(0, 0, m_madeWidth, m_madeHeight, GL_RGBA, GL_UNSIGNED_BYTE, surface->pixels);
-    bool saved = SDL_SaveBMP(surface, p_path);
-    SDL_DestroySurface(surface);
-    return saved;
+    int count = HostClamp((int) ceil(HostMax((float) m_madeWidth / width, (float) m_madeHeight / height)), 2, 8);
+    glDisable(GL_BLEND);
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_DEPTH_TEST);
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    glViewport(0, 0, width, height);
+    glUseProgram(m_showProgram);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, m_colour);
+    glBindSampler(0, 0);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glUniform2f(m_showStep, 1.0f / (count * width), 1.0f / (count * height));
+    glUniform1i(m_showCount, count);
+    glBindVertexArray(m_vertexArray);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
 }
 
-MEFrameAPI* MakeRenderer(SDL_Window* p_window, HWND p_hwnd)
+bool MEWebGL::ReadPixels(unsigned char* p_pixels)
 {
-    return new MEWebGL(p_window, p_hwnd);
+    glBindFramebuffer(GL_FRAMEBUFFER, m_target);
+    glReadPixels(0, 0, m_madeWidth, m_madeHeight, GL_RGBA, GL_UNSIGNED_BYTE, p_pixels);
+    return glGetError() == GL_NO_ERROR;
 }

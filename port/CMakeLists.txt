@@ -137,7 +137,7 @@ patch_source(game/gameinfoparams.cpp
     "return GetReader()->m_depth > m_outerDepth;"
     "return GetReader()->m_depth > m_outerDepth && CanRead(*GetReader());")
 
-# Typed text comes from SDL, already in letters: gameshow.cpp adds it.
+# Typed text comes from the page, already in letters: gr_text adds it.
 patch_source(game/editcontrol.cpp
     "ToAscii(p_key, 0, keys, (LPWORD) ch, 0) > 0" "false")
 
@@ -147,6 +147,41 @@ patch_source(game/menumodule.cpp
     "void** vtable = *(void***) this; // name guessed
                     return ((int (__fastcall *)(CMenuModule*)) vtable[9])(this);"
     "return GetBackChoice();")
+
+# The page has each texture as a file of its own.
+patch_source(engine/metextureinfo.cpp
+    "    FILE* file = fopen(m_dataPath, \"rb\"); // name guessed
+    if (!file) {
+        MEDebugPrint(\"TexDB: Unable to open database.\\n\");
+        return false;
+    }
+    if (fseek(file, p_info->m_offset, SEEK_SET) != 0) {
+        fclose(file);
+        MEDebugPrint(\"TexDB: Unable to seek to %s.\\n\", (const char*) p_info->m_name);
+        return false;
+    }"
+    "    FILE* file = PortOpenTexture(p_info->m_offset);
+    if (!file) {
+        MEDebugPrint(\"ERROR: TexDB: there is no %s.\\n\", (const char*) p_info->m_name);
+        return false;
+    }")
+
+# A slow picture is more than one step of a race, and only the last one is drawn.
+patch_source(game/gamemodule.cpp
+    "    if (!g_3dAPI->BeginScene()) {
+        return CHOICE_QUIT;
+    }
+"
+    "    if (static_cast<MEFrameAPI*>(g_3dAPI)->IsSkipping()) {
+        g_game->SetPaused(m_paused);
+        return m_choice;
+    }
+    if (!g_3dAPI->BeginScene()) {
+        return CHOICE_QUIT;
+    }
+")
+patch_source(game/gamemodule.cpp "#include \"racemodule.h\"" "#include \"racemodule.h\"
+#include \"meframe.h\"")
 
 # Files of src/ that build as they are, or that port/src/ has its own version of.
 game_sources(GAME_SOURCES
@@ -268,7 +303,6 @@ game_sources(GAME_SOURCES
     game/difficultymenu.cpp
     game/directorcamera.cpp
     game/editcontrol.cpp
-    game/enhancedmenu.cpp
     game/finewater.cpp
     game/fixedcamera.cpp
     game/floatingcontrol.cpp
@@ -360,97 +394,47 @@ game_sources(GAME_SOURCES
     stubs/winmain.cpp
 )
 
-# Finds the game's files. It has no game code in it, so it is built without
-# compat/vc6.h, which the standard <filesystem> can't be read after.
-add_library(files STATIC platform/files.cpp)
-# The same goes for the mixer.
-add_library(mixer STATIC platform/mixer.cpp)
-target_include_directories(mixer PUBLIC platform)
-# And for the videos, with the decoder.
+# These have no game code in them, so they are built without compat/vc6.h, which the standard
+# headers can't be read after.
+add_library(files STATIC platform/files.cpp platform/host.cpp)
+target_include_directories(files PUBLIC platform)
+# And the videos, with the decoder.
 add_library(movie STATIC platform/movie.cpp third_party/pl_mpeg/pl_mpeg.c)
 target_include_directories(movie PUBLIC platform PRIVATE third_party/pl_mpeg)
 
 add_library(game STATIC ${GAME_SOURCES}
+    compare/racelog.cpp
     compat/cfile.cpp
     compat/cstring.cpp
-    compare/racelog.cpp
+    compat/linux/windows.cpp
+    host/input.cpp
     platform/clock.cpp
-    platform/mesdlaudio.cpp
     platform/meframe.cpp
-    platform/mesdlinput.cpp
-    platform/mesdljoystick.cpp
+    platform/mewebgl.cpp
     platform/settings.cpp
+    platform/webaudio.cpp
     platform/widescreen.cpp
 )
-target_sources(game PRIVATE platform/mewebgl.cpp)
 set(SPECIALIZE "-include;${CMAKE_CURRENT_SOURCE_DIR}/compat/specialize.h")
 set_source_files_properties(
     ${GAME_TREE}/game/textboxcontrol.cpp
     ${GAME_TREE}/game/loadbridgebounds.cpp
     ${GAME_TREE}/game/iffids/ids_0043adc0.cpp
     PROPERTIES COMPILE_OPTIONS "${SPECIALIZE}")
-target_include_directories(game PUBLIC ${GAME_TREE} compat platform)
-if(NOT WIN32)
-    target_include_directories(game PUBLIC compat/linux)
-    target_sources(game PRIVATE compat/linux/windows.cpp)
-endif()
-if(MSVC)
-    # x87 maths, like the original.
-    target_compile_options(game PUBLIC /arch:IA32 /fp:precise /FI${CMAKE_CURRENT_SOURCE_DIR}/compat/vc6.h)
-    target_compile_definitions(game PUBLIC _CRT_SECURE_NO_WARNINGS)
-else()
-    # The original reads one type as another in many places, and now and then
-    # asks whether "this" is NULL.
-    if(NOT EMSCRIPTEN)
-        target_compile_options(game PUBLIC -mfpmath=387)
-    endif()
-    target_compile_options(game PUBLIC -fno-strict-aliasing -fno-delete-null-pointer-checks
-        "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include \"${CMAKE_CURRENT_SOURCE_DIR}/compat/vc6.h\">"
-        -Wno-unknown-pragmas -Wno-unused-result)
-endif()
+target_include_directories(game PUBLIC ${GAME_TREE} ${CMAKE_CURRENT_SOURCE_DIR} compat compat/linux platform host)
+# The original reads one type as another in many places, and now and then
+# asks whether "this" is NULL.
+target_compile_options(game PUBLIC -fno-strict-aliasing -fno-delete-null-pointer-checks
+    "$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include \"${CMAKE_CURRENT_SOURCE_DIR}/compat/vc6.h\">"
+    -Wno-unknown-pragmas -Wno-unused-result)
+target_link_libraries(game PUBLIC files movie)
 
-# SDL3: the installed one if there is one for 32-bit programs, else its source.
-option(PORT_SYSTEM_SDL "Use the SDL3 of the system" OFF)
-if(PORT_SYSTEM_SDL)
-    find_package(SDL3 REQUIRED CONFIG)
-else()
-    include(FetchContent)
-    set(SDL_SHARED OFF CACHE BOOL "" FORCE)
-    set(SDL_STATIC ON CACHE BOOL "" FORCE)
-    set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
-    # Only for programs that send fake key presses.
-    set(SDL_X11_XTEST OFF CACHE BOOL "" FORCE)
-    set(SDL_INSTALL OFF CACHE BOOL "" FORCE)
-    FetchContent_Declare(SDL3
-        URL https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz
-        URL_HASH SHA256=60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
-        SYSTEM
-    )
-    FetchContent_MakeAvailable(SDL3)
-endif()
-
-target_link_libraries(mixer PUBLIC SDL3::SDL3)
-target_link_libraries(movie PUBLIC mixer)
-target_link_libraries(game PUBLIC files mixer movie SDL3::SDL3)
-
-add_executable(grachtenracer main.cpp boatshow.cpp gameshow.cpp trackshow.cpp)
+# The page starts it, once the files are there: source/engine/engine.js.
+add_executable(grachtenracer host/exports.cpp)
 target_link_libraries(grachtenracer PRIVATE game)
-if(EMSCRIPTEN)
-    # The page starts it, once the player's files are there.
-    target_link_options(grachtenracer PRIVATE -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 -sALLOW_MEMORY_GROWTH
-        -sINITIAL_MEMORY=128MB -sSTACK_SIZE=1MB -sINVOKE_RUN=0 -sEXIT_RUNTIME -sFORCE_FILESYSTEM -lidbfs.js
-        "-sEXPORTED_RUNTIME_METHODS=callMain,FS,IDBFS")
-    set_target_properties(grachtenracer PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/site)
-endif()
-
-enable_testing()
-add_executable(port_tests tests/tests.cpp)
-target_link_libraries(port_tests PRIVATE game)
-add_test(NAME port_tests COMMAND port_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests/game)
-if(EMSCRIPTEN)
-    # In Node, with the files of the computer.
-    target_link_options(port_tests PRIVATE -sNODERAWFS -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=1MB -sEXIT_RUNTIME)
-else()
-    # The program itself starts and reads a game folder.
-    add_test(NAME list COMMAND grachtenracer --list --game ${CMAKE_CURRENT_SOURCE_DIR}/tests/game)
-endif()
+target_link_options(grachtenracer PRIVATE -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 -sALLOW_MEMORY_GROWTH
+    -sINITIAL_MEMORY=64MB -sSTACK_SIZE=1MB -sEXIT_RUNTIME=0 -sFORCE_FILESYSTEM -sMODULARIZE -sEXPORT_ES6
+    -sEXPORT_NAME=createEngine -sENVIRONMENT=web
+    "-sEXPORTED_FUNCTIONS=_main,_malloc,_free"
+    "-sEXPORTED_RUNTIME_METHODS=FS,UTF8ToString,HEAPU8,HEAPF32")
+set_target_properties(grachtenracer PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/site)

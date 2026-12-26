@@ -1,26 +1,25 @@
 #ifndef PORT_MOVIE_H
 #define PORT_MOVIE_H
 
-#include <memory>
 #include <string>
 
-#include "mixer.h"
-
 // A video of the game: an MPEG-1 file, decoded by third_party/pl_mpeg. It knows nothing of
-// the game; src/game/moviemodule.cpp shows the pictures and plays the sound. Like the mixer
-// it has no containers in here (compat/vc6.h).
+// the game; src/game/moviemodule.cpp shows the pictures and plays the sound. It has
+// no containers in here (compat/vc6.h).
 class Movie {
 public:
     Movie();
     ~Movie();
 
-    bool Open(const std::string& p_path); // false when it isn't such a file
+    bool Open(const unsigned char* p_data, int p_size); // false when it isn't such a file
     void Close();
 
     int GetWidth() const { return m_width; }
     int GetHeight() const { return m_height; }
-    // All of its sound at once; empty when it has none.
-    std::shared_ptr<Sound> GetSound() const { return m_sound; }
+    // All of its sound at once, left and right in turns; NULL when it has none.
+    const float* GetSound() const { return m_sound; }
+    int GetSoundLength() const { return m_soundLength; }
+    int GetSoundRate() const { return m_soundRate; }
     // How much sound there is before the first picture, in seconds. Below 0 it starts later.
     double GetSoundLead() const { return m_soundLead; }
 
@@ -40,7 +39,9 @@ private:
     Decoder* m_decoder;
     int m_width;
     int m_height;
-    std::shared_ptr<Sound> m_sound;
+    float* m_sound;
+    int m_soundLength;
+    int m_soundRate;
     double m_soundLead;
     bool m_over;
 };

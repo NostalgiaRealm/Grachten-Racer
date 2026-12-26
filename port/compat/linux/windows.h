@@ -138,7 +138,7 @@ BOOL FindClose(HANDLE p_find);
 #define MB_OK 0
 int MessageBox(HWND p_window, const char* p_text, const char* p_title, UINT p_type); // prints it
 
-BOOL GetClientRect(HWND p_window, RECT* p_rect); // the window is an SDL_Window here
+BOOL GetClientRect(HWND p_window, RECT* p_rect); // of the picture, whatever the window
 
 // The numbers Windows gives the keys.
 #define VK_BACK 0x08
@@ -221,7 +221,7 @@ inline BOOL TextOut(HDC, int, int, const char*, int) { return TRUE; }
 inline HRESULT CoInitialize(void*) { return 0; }
 inline void CoUninitialize() {}
 
-// What the keyboard writes. The port gets its text from SDL, so these give none.
+// What the keyboard writes. The port gets its text from the page, so these give none.
 typedef unsigned short* LPWORD;
 inline BOOL GetKeyboardState(unsigned char* p_keys) { memset(p_keys, 0, 256); return TRUE; }
 

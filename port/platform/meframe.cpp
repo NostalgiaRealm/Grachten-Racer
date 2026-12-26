@@ -4,9 +4,8 @@
 #include "engine/mevertexbuffer.h"
 #include "engine/meutil.h"
 
-MEFrameAPI::MEFrameAPI(SDL_Window* p_window, HWND p_hwnd)
-    : ME3DAPI(p_hwnd, 0, 0, true, 32), m_window(p_window), m_started(false), m_targetWidth(1), m_targetHeight(1),
-      m_wide(true), m_texture(NULL), m_alphaTest(0.0f), m_faceFog(0)
+MEFrameAPI::MEFrameAPI()
+    : ME3DAPI(NULL, 0, 0, true, 32), m_started(false), m_targetWidth(1), m_targetHeight(1), m_wide(true), m_skips(false), m_texture(NULL), m_alphaTest(0.0f), m_faceFog(0)
 {
     m_state.m_lines = false;
     m_state.m_depthTest = true;
@@ -59,8 +58,8 @@ bool MEFrameTexture::Create(std::vector<MEImage*>& p_images, const METextureOpti
     // Every level has half the size of the one before.
     int levels = 1;
     while (p_options.m_mipmaps && levels < (int) p_images.size()
-           && p_images[levels]->m_width == SDL_max(m_width >> levels, 1)
-           && p_images[levels]->m_height == SDL_max(m_height >> levels, 1)) {
+           && p_images[levels]->m_width == HostMax(m_width >> levels, 1)
+           && p_images[levels]->m_height == HostMax(m_height >> levels, 1)) {
         levels++;
     }
     m_texture = m_api->UploadTexture(p_images, levels, &m_memorySize);
@@ -69,24 +68,24 @@ bool MEFrameTexture::Create(std::vector<MEImage*>& p_images, const METextureOpti
 
 void MEFrameAPI::Fail(const char* p_where)
 {
-    MEDebugPrint("%s: Error in %s: %s\n", (LPCTSTR) GetName(), p_where, SDL_GetError());
+    MEDebugPrint("ERROR: %s: in %s\n", (LPCTSTR) GetName(), p_where);
     m_ok = false;
 }
 
 void MEFrameAPI::UpdateSize()
 {
     ME3DAPI::UpdateSize();
-    m_targetWidth = SDL_max(m_width, 1);
-    m_targetHeight = SDL_max(m_height, 1);
+    m_targetWidth = HostMax(m_width, 1);
+    m_targetHeight = HostMax(m_height, 1);
     if (m_started && !CreateTargets()) {
         Fail("resizing");
     }
     // The biggest screen of 4 by 3 in the window.
     if (m_width * 3 > m_height * 4) {
-        m_width = SDL_max(m_height * 4 / 3, 1);
+        m_width = HostMax(m_height * 4 / 3, 1);
     }
     else {
-        m_height = SDL_max(m_width * 3 / 4, 1);
+        m_height = HostMax(m_width * 3 / 4, 1);
     }
     UpdateSideSpace();
     SetViewport(NULL); // a race only sets it when it starts
@@ -102,7 +101,17 @@ void MEFrameAPI::SetWide(bool p_wide)
 
 void MEFrameAPI::UpdateSideSpace()
 {
-    PortSetSideSpace(m_wide && m_width > 0 ? (float) (m_targetWidth - m_width) / (2 * m_width) : 0.0f);
+    float side = 0.0f;
+    float top = 0.0f;
+    float bottom = 0.0f;
+    if (m_wide && m_width > 0 && m_height > 0) {
+        side = (float) (m_targetWidth - m_width) / (2 * m_width);
+        // A tall picture has the 4 by 3 one where the boat is a little below its middle.
+        float space = (float) (m_targetHeight - m_height) / m_height;
+        top = space * 0.5f;
+        bottom = space - top;
+    }
+    PortSetSpace(side, top, bottom);
     if (m_started) {
         Clear(g_colorBlack); // beside the menus nothing else is drawn
     }
@@ -155,19 +164,27 @@ void MEFrameAPI::SetOrthographic(float p_near, float p_far, float p_halfWidth)
 void MEFrameAPI::WidenClipPlanes()
 {
     float space = PortSideSpace();
-    if (space <= 0.0f) {
+    float tall = HostMax(PortTopSpace(), PortBottomSpace());
+    if (space <= 0.0f && tall <= 0.0f) {
         return;
     }
     RECT viewport = m_viewport;
     float fov = m_fovX;
+    float fovY = m_fovY;
     float halfWidth = m_halfWidth;
+    float halfHeight = m_halfHeight;
     m_viewport.right += (LONG) ceil((viewport.right - viewport.left) * space * 2.0f);
     m_fovX = PortWideAngle(fov);
     m_halfWidth *= 1.0f + 2.0f * space;
+    m_viewport.bottom += (LONG) ceil((viewport.bottom - viewport.top) * tall * 2.0f);
+    m_fovY = 2.0f * atan(tan(fovY * 0.5f) * (1.0f + 2.0f * tall));
+    m_halfHeight *= 1.0f + 2.0f * tall;
     UpdateClipPlanes();
     m_viewport = viewport;
     m_fovX = fov;
     m_halfWidth = halfWidth;
+    m_fovY = fovY;
+    m_halfHeight = halfHeight;
 }
 
 void MEFrameAPI::SetDepthMode(bool p_test, bool p_write)
@@ -183,7 +200,7 @@ void MEFrameAPI::SetBlendMode(int p_mode)
 
 void MEFrameAPI::SetAlphaTest(bool p_on, float p_ref)
 {
-    m_alphaTest = p_on ? SDL_clamp(p_ref, 0.0f, 1.0f) : 0.0f;
+    m_alphaTest = p_on ? HostClamp(p_ref, 0.0f, 1.0f) : 0.0f;
 }
 
 void MEFrameAPI::SetCullMode(int p_mode)
@@ -214,7 +231,9 @@ void MEFrameAPI::Clear(const MEColor& p_color)
     m_frameIndices.clear();
     Command command = {};
     command.m_clear = true;
-    command.m_clearColour = SDL_FColor{p_color.m_red / 255.0f, p_color.m_green / 255.0f, p_color.m_blue / 255.0f, 1.0f};
+    command.m_clearColour[0] = p_color.m_red / 255.0f;
+    command.m_clearColour[1] = p_color.m_green / 255.0f;
+    command.m_clearColour[2] = p_color.m_blue / 255.0f;
     m_commands.push_back(command);
 }
 
@@ -300,18 +319,21 @@ void MEFrameAPI::Draw(const State& p_state, const MEVertex* p_vertices, int p_ve
 {
     float width = m_viewport.right - m_viewport.left;
     float height = m_viewport.bottom - m_viewport.top;
-    if (!m_ok || p_vertexCount <= 0 || p_indexCount <= 0 || width <= 0.0f || height <= 0.0f) {
+    if (!m_ok || m_skips || p_vertexCount <= 0 || p_indexCount <= 0 || width <= 0.0f || height <= 0.0f) {
         return;
     }
     Command command = {};
     command.m_state = p_state;
     command.m_texture = m_texture;
-    // A wide picture has the 4 by 3 one in its middle.
+    // The picture goes on around the 4 by 3 one.
     float side = width * PortSideSpace();
-    command.m_viewport.x = (m_targetWidth - m_width) / 2 + m_viewport.left - side;
-    command.m_viewport.y = (m_targetHeight - m_height) / 2 + m_viewport.top;
-    command.m_viewport.w = width + 2.0f * side;
-    command.m_viewport.h = height;
+    float top = height * PortTopSpace();
+    float bottom = height * PortBottomSpace();
+    float tall = height + top + bottom;
+    command.m_viewport[0] = (m_targetWidth - m_width) / 2 + m_viewport.left - side;
+    command.m_viewport[1] = PortTopSpace() + PortBottomSpace() > 0.0f ? m_viewport.top : (m_targetHeight - m_height) / 2 + m_viewport.top;
+    command.m_viewport[2] = width + 2.0f * side;
+    command.m_viewport[3] = tall;
 
     // The projection of MED3D::SetPerspective and SetOrthographic: x, y and z
     // are scaled, z also moves, and in a perspective one w is the distance.
@@ -327,7 +349,9 @@ void MEFrameAPI::Draw(const State& p_state, const MEVertex* p_vertices, int p_ve
         scaleY = 1.0f / m_halfHeight;
         scaleZ = 1.0f / (m_far - m_near);
     }
-    scaleX *= width / command.m_viewport.w;
+    scaleX *= width / command.m_viewport[2];
+    scaleY *= height / tall;
+    float moveY = (bottom - top) / tall; // the middle of the 4 by 3 one, from that of the picture
     moveZ = -scaleZ * m_near;
     METransform modelView = m_viewTransform * m_modelTransform;
     VertexUniforms& uniforms = command.m_vertexUniforms;
@@ -335,7 +359,7 @@ void MEFrameAPI::Draw(const State& p_state, const MEVertex* p_vertices, int p_ve
         float z = modelView.Get(2, column);
         float one = column == 3 ? 1.0f : 0.0f;
         uniforms.m_matrix[column * 4 + 0] = modelView.Get(0, column) * scaleX;
-        uniforms.m_matrix[column * 4 + 1] = modelView.Get(1, column) * scaleY;
+        uniforms.m_matrix[column * 4 + 1] = modelView.Get(1, column) * scaleY + (perspective ? z : one) * moveY;
         uniforms.m_matrix[column * 4 + 2] = z * scaleZ + one * moveZ;
         uniforms.m_matrix[column * 4 + 3] = perspective ? z : one;
         uniforms.m_depthRow[column] = z;
@@ -355,14 +379,6 @@ void MEFrameAPI::Draw(const State& p_state, const MEVertex* p_vertices, int p_ve
     m_vertices.insert(m_vertices.end(), p_vertices, p_vertices + p_vertexCount);
     m_frameIndices.insert(m_frameIndices.end(), p_indices, p_indices + p_indexCount);
     m_commands.push_back(command);
-}
-
-// Twice as large and then made smaller again, all of the picture gets smoother; each edge of
-// a shape is also drawn with four samples a pixel. A very large window has small pixels, and
-// not every device can go beyond it.
-void MEFrameAPI::ChooseSamples(PortEdgesChoice p_edges, int* p_scale)
-{
-    *p_scale = p_edges == PORT_EDGES_SMOOTHER && SDL_max(m_targetWidth, m_targetHeight) <= 4096 ? 2 : 1;
 }
 
 void MEFrameAPI::EndFrame()

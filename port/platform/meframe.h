@@ -1,9 +1,8 @@
 #ifndef PORT_MEFRAME_H
 #define PORT_MEFRAME_H
 
-#include <SDL3/SDL.h>
-
 #include "engine/me3dapi.h"
+#include "host.h"
 
 class MEFrameAPI;
 
@@ -20,19 +19,26 @@ public:
     MEDeviceTexture* m_texture;
 };
 
-// What the port's renderers share: MESDLGPU (Windows and Linux) and MEWebGL (browsers).
+// What a renderer of the port needs whatever it draws with; MEWebGL is the one there is.
 //
 // The engine draws a face at a time and reuses its vertex buffers. That is slow for
 // today's devices, or not possible while they draw. So the draw calls copy what they need
 // into lists, and the renderer's Flip uploads and draws the whole frame.
 class MEFrameAPI : public ME3DAPI {
 public:
-    MEFrameAPI(SDL_Window* p_window, HWND p_hwnd);
+    MEFrameAPI();
     void SetViewport(const RECT* p_viewport);
     void SetPerspective(float p_near, float p_far, float p_fovX);
     void SetOrthographic(float p_near, float p_far, float p_halfWidth);
-    // Whether the picture fills a wide window, or only its 4 by 3 middle. Between two frames.
+    // Whether the picture fills the window, or only its 4 by 3 middle. Between two frames.
     void SetWide(bool p_wide);
+    // While it is on nothing is drawn: a slow frame is more than one step of the game.
+    void SetSkipping(bool p_skips) { m_skips = p_skips; }
+    bool IsSkipping() const { return m_skips; }
+    // The game flips at the start of the next frame, or while it loads. The page shows the
+    // picture when Present is called, at the end of the frame.
+    void Flip() {}
+    virtual void Present() = 0;
     void Clear(const MEColor& p_color);
     void ClearViewport(const MEColor& p_color);
     void ClearDepth();
@@ -51,9 +57,6 @@ public:
 
     // Fills the 4 by 3 screen with a texture, for the videos.
     void DrawPicture(METexture* p_texture);
-
-    // Writes the last picture to a .bmp file.
-    virtual bool SaveScreenshot(const char* p_path) = 0;
 
     virtual MEDeviceTexture* UploadTexture(std::vector<MEImage*>& p_images, int p_levels, unsigned int* p_size) = 0;
     // A texture can be in a frame that isn't drawn yet, so it goes after that.
@@ -88,11 +91,11 @@ protected:
 
     struct Command {
         bool m_clear; // the whole screen, to m_clearColour; else a draw
-        SDL_FColor m_clearColour;
+        float m_clearColour[3];
 
         State m_state;
         MEDeviceTexture* m_texture; // NULL for a face without one
-        SDL_FRect m_viewport;       // from the top left of the window
+        float m_viewport[4]; // x, y, width and height, from the top left of the picture
         VertexUniforms m_vertexUniforms;
         FragmentUniforms m_fragmentUniforms;
         int m_firstVertex;
@@ -101,18 +104,15 @@ protected:
     };
 
     void Start(); // once the device is there
-    // Makes what the picture is drawn on, when the window or PortGetEdges has changed.
+    // Makes what the picture is drawn on, when its size or the number of samples has changed.
     virtual bool CreateTargets() = 0;
     virtual void DestroyTexture(MEDeviceTexture* p_texture) = 0;
     static int CopyPixels(const std::vector<MEImage*>& p_images, int p_levels, MEColor* p_pixels);
-    // How much larger than the window the picture is made, for this way to smooth the edges.
-    void ChooseSamples(PortEdgesChoice p_edges, int* p_scale);
     void EndFrame();
     void Fail(const char* p_where);
 
-    SDL_Window* m_window;
     bool m_started;
-    int m_targetWidth; // the size of the window; m_width and m_height are the 4 by 3 screen in it
+    int m_targetWidth; // the size of the picture; m_width and m_height are the 4 by 3 screen in it
     int m_targetHeight;
 
     // The frame so far.
@@ -128,6 +128,7 @@ private:
     void DrawFlat(const State& p_state, const MEVertex* p_corners, MEDeviceTexture* p_texture);
 
     bool m_wide;
+    bool m_skips;
 
     // The state the next face is drawn with.
     State m_state;
@@ -137,8 +138,5 @@ private:
 
     std::vector<MEDeviceTexture*> m_released;
 };
-
-// The renderer of this system; becomes g_3dAPI.
-MEFrameAPI* MakeRenderer(SDL_Window* p_window, HWND p_hwnd);
 
 #endif // PORT_MEFRAME_H

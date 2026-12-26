@@ -1,8 +1,6 @@
 #ifndef MOVIEMODULE_H
 #define MOVIEMODULE_H
 
-#include <SDL3/SDL.h>
-
 #include "module.h"
 #include "movie.h"
 #include "screens.h"
@@ -20,8 +18,7 @@ public:
     void Close();
     int Update();
 
-    // Space, Escape, Enter or a click ends it.
-    void HandleEvent(const SDL_Event& p_event);
+    void Skip() { m_skipped = true; }
     bool IsSkipped() const { return m_skipped; }
 
 private:
@@ -30,11 +27,10 @@ private:
 
     CString m_file;
     Movie m_movie;
-    Voice* m_voice; // its sound; NULL when there is none
+    int m_voice; // its sound, of platform/host.h; 0 when there is none
     METexture* m_picture;
     double m_time;   // in seconds, from the first picture
-    Uint64 m_last;   // when KeepTime last ran, in milliseconds
-    bool m_pressed;  // a mouse button went down
+    unsigned long m_last; // when KeepTime last ran, in milliseconds
     bool m_skipped;
 };
 

@@ -330,7 +330,7 @@ template <class E, class Tr = char_traits<E> >
 class vc6_basic_ifstream : public basic_ifstream<E, Tr> {
 public:
     vc6_basic_ifstream(const char* p_path, int p_mode = ios_base::in)
-        : basic_ifstream<E, Tr>(PortFindFile(p_path), (ios_base::openmode) p_mode)
+        : basic_ifstream<E, Tr>(PortCopyFile(p_path), (ios_base::openmode) p_mode)
     {
     }
 };
@@ -356,6 +356,7 @@ typedef vc6_basic_ifstream<char> vc6_ifstream;
 
 // The game opens its files by the names it knows them under.
 #define fopen PortOpenFile
+#define fclose PortCloseFile
 
 // The clock and the random numbers are the port's own, so that a race can be repeated.
 #define GetTickCount PortGetTickCount

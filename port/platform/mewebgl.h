@@ -5,15 +5,17 @@
 
 #include "meframe.h"
 
-// The renderer for browsers: the engine's 3D API on WebGL 2, because SDL_GPU has nothing
-// for them. It draws the same as MESDLGPU, with the same shaders in another dialect.
+// The renderer: the engine's 3D API on WebGL 2.
 class MEWebGL : public MEFrameAPI {
 public:
-    MEWebGL(SDL_Window* p_window, HWND p_hwnd);
+    MEWebGL();
     virtual ~MEWebGL();
     CString GetName();
-    void Flip();
-    bool SaveScreenshot(const char* p_path);
+    void Present();
+    int GetMostSamples() const { return m_mostSamples; } // of a multisample buffer
+    int GetLargestTarget() const { return m_largestTarget; }
+    int GetSamples() const { return m_madeSamples; }     // what the picture has now
+    bool ReadPixels(unsigned char* p_pixels); // the last picture, from its top left, for tests
     MEDeviceTexture* UploadTexture(std::vector<MEImage*>& p_images, int p_levels, unsigned int* p_size);
 
 private:
@@ -22,7 +24,9 @@ private:
     void DestroyTexture(MEDeviceTexture* p_texture);
     void SetState(const State& p_state);
 
-    SDL_GLContext m_context;
+    void ShowPicture();
+
+    int m_context;
     GLuint m_program;
     GLint m_matrix; // where the shaders have their uniforms
     GLint m_depthRow;
@@ -32,7 +36,7 @@ private:
     GLuint m_sampler;
     GLuint m_sharpSampler; // for the enhanced game
     MEDeviceTexture* m_white; // for faces without a texture
-    // The picture. Flip copies it to the page, which can't keep one for a screenshot, or
+    // The picture. Present copies it to the page, which can't keep one for a screenshot, or
     // for a frame that adds to the last one.
     GLuint m_target;
     GLuint m_colour;
@@ -43,12 +47,16 @@ private:
     GLuint m_depth;
     int m_madeWidth; // the size of m_target, and what it was made for
     int m_madeHeight;
-    PortEdgesChoice m_madeEdges;
-    int m_scale; // how many times as large as the window
+    int m_madeSamples;
+    int m_mostSamples;
+    int m_largestTarget;
+    GLuint m_showProgram; // makes a picture that is larger than the page smaller
+    GLint m_showStep;
+    GLint m_showCount;
     GLuint m_vertexArray;
     GLuint m_vertexBuffer;
     GLuint m_indexBuffer;
-    std::vector<Uint32> m_indices; // of the frame, from its first vertex: WebGL has no other way
+    std::vector<uint32_t> m_indices; // of the frame, from its first vertex: WebGL has no other way
 };
 
 #endif // PORT_MEWEBGL_H

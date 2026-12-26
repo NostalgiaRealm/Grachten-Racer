@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>dev</title><link rel="icon" href="data:,"><style>body{margin:0;background:#222}canvas{display:block}</style>
+<canvas id="canvas" width="960" height="720"></canvas>
+<script type="module">
+import createEngine from '/build/engine/grachtenracer/site/grachtenracer.js';
+import { Engine } from '/source/engine/engine.js';
+import { GameFiles } from '/source/engine/files.js';
+const q = new URLSearchParams(location.search);
+const edition = q.get('edition') || 'grachtenracer';
+const files = await GameFiles.open('/build/data/', edition + '.json');
+await files.ready(Object.keys(files.manifest.groups));
+const canvas = document.getElementById('canvas');
+const engine = new Engine({ createEngine, wasmUrl: '/build/engine/grachtenracer/site/grachtenracer.wasm', canvas, files, musicUrl: () => null,
+  handlers: { print: (t, e) => (e ? console.error : console.log)(t), screen: (n) => console.log('screen', n) } });
+await engine.load({});
+const w = +(q.get('w') || 960), h = +(q.get('h') || 720);
+canvas.width = w; canvas.height = h;
+engine.gr_resize(w, h, w, h, +(q.get('msaa') || 0));
+if (!engine.gr_start(+(q.get('screen') || 0))) throw new Error('no start');
+window.engine = engine; window.files = files;
+</script>

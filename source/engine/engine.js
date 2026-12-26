@@ -1,0 +1,89 @@
+// The game program (port/), compiled to WebAssembly, and what it asks of the page.
+import { Audio } from './audio.js';
+import { GameFiles } from './files.js';
+
+/** What the player can do now; gr_mode in port/host/exports.cpp. */
+export const MODE = {
+  LOADING: 0, MOVIE: 1, MENU: 2, NAME: 3, TEXT: 4, QUESTION: 5, PAUSED: 6, DRIVE: 7, RESULTS: 8, WATCH: 9, WAIT: 10,
+};
+
+export const SCREEN = {
+  NONE: 0, MAIN_MENU: 1, CHAMPIONSHIP_MENU: 2, CHAMPIONSHIP_CHARACTERS: 3, CHAMPIONSHIP_RACE: 4, AWARD: 5,
+  QUICK_RACE_CHAMPIONSHIPS: 6, QUICK_RACE_TRACKS: 7, QUICK_RACE_CHARACTERS: 8, QUICK_RACE: 9,
+  SIGHTSEEING_TRACKS: 10, SIGHTSEEING_CHARACTERS: 11, SIGHTSEEING: 12, SECRET_TRACKS: 13, SECRET_CHARACTERS: 14,
+  SECRET_RACE: 15, STATIC_CREDITS: 17, CREDITS: 18, HIGH_SCORES: 19, DEMO: 20, INTRO: 21, WINNER: 22, OPTIONS: 23,
+  PROFILES: 24, NEW_PROFILE: 25, DIFFICULTY: 26, CONTROLS: 27, MUSIC_VOLUME: 28, EFFECTS_VOLUME: 29,
+};
+
+const TRACK_SCREENS = new Set([SCREEN.CHAMPIONSHIP_RACE, SCREEN.QUICK_RACE, SCREEN.SIGHTSEEING, SCREEN.SECRET_RACE, SCREEN.CREDITS, SCREEN.HIGH_SCORES, SCREEN.DEMO]);
+
+/** The groups of tools/build-assets.mjs that a screen needs. */
+export function groupsFor(screen, scenery, stage) {
+  if (screen === SCREEN.INTRO) return ['core', 'intro'];
+  if (screen === SCREEN.WINNER) return ['core', 'winner'];
+  if (TRACK_SCREENS.has(screen)) return ['core', 'race', `scenery ${name(scenery)}`, `stage ${name(stage)}`];
+  if (screen === SCREEN.AWARD) return ['core', 'award'];
+  return ['core', 'menu'];
+}
+const name = (path) => path.replace(/\\/g, '/').toUpperCase();
+
+export class Engine {
+  /**
+   * handlers: saved(), screen(n), settings(), quit(), movie(on), print(text, isError).
+   * musicUrl(track): the address of a track of the CD, or null.
+   */
+  constructor({ createEngine, wasmUrl, canvas, files, musicUrl, handlers }) {
+    Object.assign(this, { createEngine, wasmUrl, canvas, files, handlers });
+    this.audio = new Audio(files, musicUrl);
+    this.waiting = null; // the groups of the screen that is about to open
+    this.log = [];
+  }
+
+  async load(saves) {
+    const { handlers, files } = this;
+    const host = {
+      readFile: (path) => files.readFile(path),
+      hasFile: (path) => files.hasFile(path),
+      readTexture: (offset) => files.readTexture(offset),
+      prepareScreen: (screen, scenery, stage) => {
+        this.waiting = groupsFor(screen, scenery, stage);
+        const progress = files.progress(this.waiting);
+        if (progress === 1) {
+          this.groups = this.waiting;
+          this.waiting = null;
+        }
+        return progress;
+      },
+      saved: () => handlers.saved?.(),
+      screenOpened: (screen) => handlers.screen?.(screen),
+      openSettings: () => handlers.settings?.(),
+      quit: () => handlers.quit?.(),
+      movie: (on) => handlers.movie?.(on),
+      audio: this.audio,
+    };
+    const print = (text) => {
+      const isError = text.startsWith('ERROR');
+      this.log.push(text);
+      if (this.log.length > 2000) this.log.splice(0, 1000);
+      handlers.print?.(text, isError);
+    };
+    this.module = await this.createEngine({
+      canvas: this.canvas, host, print, printErr: print,
+      locateFile: () => this.wasmUrl,
+    });
+    const m = this.module;
+    m.FS.mkdir('/save');
+    for (const [path, data] of Object.entries(saves || {})) m.FS.writeFile(`/save/${path}`, data);
+    for (const key of Object.keys(m)) if (key.startsWith('_gr_')) this[key.slice(1)] = m[key];
+  }
+
+  /** The files the game wrote, by name. */
+  saves() {
+    const { FS } = this.module;
+    return Object.fromEntries(FS.readdir('/save').filter((n) => !n.startsWith('.') && n !== 'SAVING.TMP').map((n) => [n, FS.readFile(`/save/${n}`)]));
+  }
+
+  state() {
+    return JSON.parse(this.module.UTF8ToString(this.gr_state()));
+  }
+}

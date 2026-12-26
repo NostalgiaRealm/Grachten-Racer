@@ -1,8 +1,7 @@
 #ifndef PORT_SETTINGS_H
 #define PORT_SETTINGS_H
 
-// What the port remembers besides the original's own settings, in port.cfg next to the saved
-// games. The game is played as it was, or enhanced: then the picture can differ in the ways
+// What the port can draw differently; the page remembers it. The game is played as it was, or enhanced: then the picture can differ in the ways
 // below. How it plays is the same either way, so both share the high scores.
 
 enum PortViewChoice {
@@ -40,7 +39,6 @@ enum PortWaterChoice {
 };
 
 struct PortSettings {
-    bool m_fullScreen;
     bool m_enhanced;
     int m_view; // these count only when it is enhanced
     int m_fog;
@@ -50,9 +48,6 @@ struct PortSettings {
 };
 
 extern PortSettings g_portSettings;
-
-void PortLoadSettings();
-void PortSaveSettings(); // does nothing without a folder for the saved games
 
 // What to draw: the original's choice when the game isn't enhanced.
 PortEdgesChoice PortGetEdges();

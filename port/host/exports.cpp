@@ -1,0 +1,491 @@
+#include <emscripten.h>
+#include <math.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+
+#include <string>
+
+#include "compare/racelog.h"
+#include "engine/audio/meaudio.h"
+#include "engine/mematerial.h"
+#include "engine/metextureinfo.h"
+#include "game/awardmodule.h"
+#include "game/boatcontrol.h"
+#include "game/demomodule.h"
+#include "game/editcontrol.h"
+#include "game/gameinfo.h"
+#include "game/grachtenapp.h"
+#include "game/menu.h"
+#include "game/moviemodule.h"
+#include "game/objectlist.h"
+#include "game/racemodule.h"
+#include "game/screens.h"
+#include "game/shuttercontrol.h"
+#include "game/sound.h"
+#include "game/textboxcontrol.h"
+#include "host.h"
+#include "input.h"
+#include "mewebgl.h"
+#include "settings.h"
+#include "webaudio.h"
+
+// What the page calls: source/engine/engine.js. The page calls gr_frame for every picture,
+// with the time since the last one.
+
+void SetGameStrings();          // src/game/gamestrings.cpp
+extern undefined4 g_nextScreen; // game/grachtenapp.cpp
+void SaveGame();
+bool ContinueOpenScreen();      // the same, false while the page still loads what it needs
+
+static MEWebGL* g_renderer;
+static MEHostKeyboard* g_keys;
+static MEHostJoystick* g_stick;
+static double g_left;         // time that is not in a whole step yet
+static int g_longestStep = 17; // of a race, in milliseconds: 60 pictures a second
+static int g_shortestStep = 4;
+static int g_shownScreen = -1;
+static bool g_autopilot;
+static int g_raceState = -1;
+static std::string g_text; // the last answer of gr_state
+
+static CGameModule* Race() { return dynamic_cast<CGameModule*>(theApp.m_module); }
+static CMenuModule* Menu() { return dynamic_cast<CMenuModule*>(theApp.m_module); }
+
+static void AddJson(std::string& p_to, const char* p_text)
+{
+    p_to += '"';
+    for (; p_text && *p_text; p_text++) {
+        unsigned char c = *p_text;
+        char code[8];
+        if (c < 0x20 || c == '"' || c == '\\' || c >= 0x7f) {
+            snprintf(code, sizeof(code), "\\u%04x", c); // of 1252 what is the same in Unicode
+            p_to += code;
+        }
+        else {
+            p_to += c;
+        }
+    }
+    p_to += '"';
+}
+
+static void Report(const char* p_event)
+{
+    printf("%s\n", p_event);
+}
+
+// One step of the game.
+static void Step()
+{
+    int choice = theApp.m_module->Update();
+    CRaceModule* race = dynamic_cast<CRaceModule*>(theApp.m_module);
+    CObjectEntry* player = race ? g_objectList.FindPlayer() : NULL;
+    if (player && race->m_state != g_raceState) {
+        g_raceState = race->m_state;
+        if (g_autopilot && g_raceState == 2) {
+            race->HandToComputer(player->m_boat);
+        }
+        if (g_raceState == 7) { // the results, with maybe a new record
+            SaveGame();
+        }
+    }
+    if (choice) {
+        g_raceState = -1;
+        theApp.HandleChoice(choice);
+    }
+}
+
+extern "C" {
+
+// The size of the picture, in pixels, and of the canvas.
+EMSCRIPTEN_KEEPALIVE void gr_resize(int p_width, int p_height, int p_outWidth, int p_outHeight, int p_samples)
+{
+    g_hostPicture.m_width = p_width;
+    g_hostPicture.m_height = p_height;
+    g_hostPicture.m_outWidth = p_outWidth;
+    g_hostPicture.m_outHeight = p_outHeight;
+    g_hostPicture.m_samples = p_samples;
+    if (g_renderer) {
+        g_renderer->UpdateSize();
+    }
+}
+
+EMSCRIPTEN_KEEPALIVE void gr_touch(int p_touch, float p_top)
+{
+    g_hostPicture.m_touch = p_touch != 0;
+    g_hostPicture.m_touchTop = p_top;
+}
+
+EMSCRIPTEN_KEEPALIVE int gr_most_samples() { return g_renderer ? g_renderer->GetMostSamples() : 0; }
+EMSCRIPTEN_KEEPALIVE int gr_largest_target() { return g_renderer ? g_renderer->GetLargestTarget() : 0; }
+EMSCRIPTEN_KEEPALIVE int gr_samples() { return g_renderer ? g_renderer->GetSamples() : 0; }
+
+// After gr_resize, with the core files there. p_screen is the first one; 0 for none.
+EMSCRIPTEN_KEEPALIVE int gr_start(int p_screen)
+{
+    mkdir("/save", 0777);
+    CGameInfo* info = GetGameInfo();
+    if (!info->m_ok || info->GetChampionships().empty()) {
+        Report("ERROR: Media/GameInfo.iff can't be read");
+        return 0;
+    }
+    g_renderer = new MEWebGL;
+    if (!g_renderer->m_ok) {
+        return 0;
+    }
+    g_textureCache.m_rootFolder = GetModulePath() + "\\";
+    g_textureCache.LoadIndex("Media\\TextureDB.idx", "Media\\TextureDB.dat");
+    MEInitialize();
+    new MEWebAudioManager("Media\\audioinfo.iff");
+    g_keys = new MEHostKeyboard; // these become g_keyboard, g_mouse and g_joystick
+    new MEHostMouse;
+    g_stick = new MEHostJoystick;
+    g_activeInput = g_mouse;
+    SetGameStrings();
+    g_stringTable.Load("\\media\\language.iff");
+    theApp.InitInstance();
+    srand(p_screen ? (unsigned int) (emscripten_get_now() * 1000.0) : 1);
+    g_nextScreen = p_screen;
+    theApp.Start();
+    return 1;
+}
+
+// Moves the game on by p_ms and draws it. 0 when nothing was drawn.
+EMSCRIPTEN_KEEPALIVE int gr_frame(double p_ms)
+{
+    if (!g_renderer) {
+        return 0;
+    }
+    if (!ContinueOpenScreen()) {
+        g_hostTick += (unsigned long) HostClamp(p_ms, 1.0, 50.0);
+        g_left = 0.0;
+        g_renderer->Present();
+        return 1;
+    }
+    if (!theApp.m_module) {
+        return 0;
+    }
+    if (theApp.m_screen != g_shownScreen) {
+        g_shownScreen = theApp.m_screen;
+        g_left = g_shortestStep; // the time it took to load doesn't count
+        p_ms = 0.0;
+        HostScreenOpened(g_shownScreen);
+    }
+    // After a long stop the game goes on where it was.
+    g_left += p_ms;
+    bool race = Race() != NULL;
+    double most = race ? 100.0 : 50.0;
+    if (g_left > most) {
+        g_left = most;
+    }
+    int time = (int) g_left;
+    if (time < g_shortestStep) {
+        return 0;
+    }
+    g_left -= time;
+    int steps = race ? (time + g_longestStep - 1) / g_longestStep : 1;
+    CModule* module = theApp.m_module;
+    for (int i = 0; i < steps; i++) {
+        int now = time / (steps - i);
+        time -= now;
+        g_hostTick += now;
+        g_renderer->SetSkipping(i < steps - 1);
+        Step();
+        if (theApp.m_module != module) { // another screen
+            break;
+        }
+    }
+    g_renderer->SetSkipping(false);
+    g_renderer->Present();
+    if (!g_renderer->m_ok) {
+        Report("ERROR: the renderer stopped");
+        return 0;
+    }
+    return 1;
+}
+
+EMSCRIPTEN_KEEPALIVE void gr_steps(int p_shortest, int p_longest)
+{
+    g_shortestStep = p_shortest;
+    g_longestStep = p_longest;
+}
+
+EMSCRIPTEN_KEEPALIVE void gr_key(int p_key, int p_down)
+{
+    if (!g_keys) {
+        return;
+    }
+    g_keys->SetKey(p_key, p_down != 0);
+    if (p_down && g_activeEdit) {
+        g_activeEdit->OnKeyDown(p_key, 1, 0);
+    }
+}
+
+// A letter of the code page 1252, for the name of a player.
+EMSCRIPTEN_KEEPALIVE void gr_text(int p_letter)
+{
+    CEditControl* edit = g_activeEdit;
+    if (edit && !edit->IsClosed() && p_letter >= 0x20 && p_letter <= 0xff
+        && edit->m_editText.GetLength() < (int) edit->m_maxLength) {
+        edit->m_editText += (char) p_letter;
+    }
+}
+
+EMSCRIPTEN_KEEPALIVE void gr_stick(int p_there, int p_used, float p_x, float p_y)
+{
+    if (g_stick) {
+        g_stick->Set(p_there != 0, p_used != 0, p_x, p_y);
+    }
+}
+
+// Whether the player is there. The game and its sound stop while he isn't.
+EMSCRIPTEN_KEEPALIVE void gr_active(int p_active)
+{
+    theApp.SetActive(p_active != 0);
+    HostPauseSound(!p_active);
+    if (!p_active && g_keys) {
+        for (int i = 1; i < 0x100; i++) {
+            g_keys->SetKey(i, false);
+        }
+        g_keys->Clear();
+    }
+}
+
+// Ends a video. True when there was one.
+EMSCRIPTEN_KEEPALIVE int gr_skip()
+{
+    CMovieModule* movie = dynamic_cast<CMovieModule*>(theApp.m_module);
+    if (movie) {
+        movie->Skip();
+    }
+    return movie != NULL;
+}
+
+// What the player can do now. source/engine/engine.js has the names.
+EMSCRIPTEN_KEEPALIVE int gr_mode()
+{
+    if (!theApp.m_module) {
+        return 0; // loading
+    }
+    if (dynamic_cast<CMovieModule*>(theApp.m_module)) {
+        return 1;
+    }
+    if (g_activeEdit) {
+        return 3;
+    }
+    if (CMenuModule* menu = Menu()) {
+        return menu->m_state == 2 ? 4 : 2; // a text to read, or a menu
+    }
+    if (dynamic_cast<CDemoModule*>(theApp.m_module)) {
+        return 9;
+    }
+    if (CGameModule* race = Race()) {
+        return race->m_showsHelp ? 4 : race->m_showsQuestion ? 5 : race->m_paused ? 6 : race->m_state == 2 || race->m_state == 6 ? 7 : race->m_state >= 7 ? 8 : 10;
+    }
+    return 9; // something to look at
+}
+
+// A click on the picture, in parts of it. Chooses from a menu; elsewhere it is Enter.
+EMSCRIPTEN_KEEPALIVE int gr_tap(float p_x, float p_y)
+{
+    if (!g_renderer) {
+        return 0;
+    }
+    // To the 4 by 3 screen of the game.
+    float x = p_x * (1.0f + 2.0f * PortSideSpace()) - PortSideSpace();
+    float y = p_y * (1.0f + PortTopSpace() + PortBottomSpace()) - PortTopSpace();
+    CMenuModule* menu = Menu();
+    CGameModule* race = Race();
+    CTextBoxControl* box = NULL;
+    if (menu && menu->m_state == 3) {
+        box = menu->m_textBox;
+    }
+    else if (race && race->m_showsQuestion) {
+        box = race->m_questionBox;
+    }
+    if (!box) {
+        return -1;
+    }
+    float half = box->m_lineSpace * 0.5f;
+    MEVector2 size = box->GetSize();
+    if (x < box->m_position.m_x || x > box->m_position.m_x + size.m_x) {
+        return 0;
+    }
+    for (int row = 0; row < (int) box->m_rows.size(); row++) {
+        float top = box->m_position.m_y + box->GetCellPosition(0, row).m_y;
+        if (y < top - half || y >= top + box->m_charHeight + half || !box->m_rows[row].m_canHighlight) {
+            continue;
+        }
+        if (race) {
+            box->SetHighlight(row);
+            return 2;
+        }
+        bool pointed = menu->m_menu->m_index == row;
+        for (int i = 0; i < (int) box->m_rows.size() && menu->m_menu->m_index != row; i++) {
+            menu->m_menu->Next();
+        }
+        // These show what is pointed at, so there it takes a second click.
+        bool shows = dynamic_cast<CChampionshipMenu*>(menu) || dynamic_cast<CTrackMenu*>(menu) || dynamic_cast<CCharacterMenu*>(menu);
+        return pointed || !shows ? 2 : 1;
+    }
+    return 0;
+}
+
+EMSCRIPTEN_KEEPALIVE void gr_save() { SaveGame(); }
+EMSCRIPTEN_KEEPALIVE int gr_can_close() { return !theApp.m_module || theApp.m_module->CanClose(); }
+
+// The choices of platform/settings.h.
+EMSCRIPTEN_KEEPALIVE void gr_enhance(int p_enhanced, int p_view, int p_fog, int p_edges, int p_textures, int p_water)
+{
+    PortSettings settings = {p_enhanced != 0, p_view, p_fog, p_edges, p_textures, p_water};
+    g_portSettings = settings;
+}
+
+// The original's own settings that the page shows as well.
+EMSCRIPTEN_KEEPALIVE void gr_config(int p_viewDistance, int p_extraBoatDetail)
+{
+    (void) p_viewDistance;
+    (void) p_extraBoatDetail;
+}
+
+// The game as JSON, for the page and the tests.
+EMSCRIPTEN_KEEPALIVE const char* gr_state()
+{
+    std::string& text = g_text;
+    char part[256];
+    CGameModule* race = Race();
+    snprintf(part, sizeof(part), "{\"screen\":%d,\"mode\":%d,\"tick\":%lu,\"enhanced\":%d", theApp.m_screen, gr_mode(), g_hostTick,
+             g_portSettings.m_enhanced ? 1 : 0);
+    text = part;
+    if (theApp.GetProfile()) {
+        text += ",\"profile\":";
+        AddJson(text, theApp.GetProfile()->m_name);
+        text += ",\"won\":";
+        AddJson(text, theApp.GetProfile()->m_championship);
+        snprintf(part, sizeof(part), ",\"difficulty\":%lu,\"profiles\":%d", theApp.GetProfile()->m_difficulty, (int) theApp.m_entries.size());
+        text += part;
+    }
+    if (theApp.m_track) {
+        text += ",\"track\":";
+        AddJson(text, theApp.m_track->m_name);
+    }
+    if (theApp.m_championship) {
+        text += ",\"championship\":";
+        AddJson(text, theApp.m_championship->m_info.m_name);
+    }
+    if (theApp.m_character) {
+        text += ",\"character\":";
+        AddJson(text, theApp.m_character->m_name);
+    }
+    if (CMenuModule* menu = Menu()) {
+        snprintf(part, sizeof(part), ",\"menu\":{\"state\":%d,\"index\":%d,\"items\":[", menu->m_state, menu->m_menu ? menu->m_menu->m_index : -1);
+        text += part;
+        C3DMenuControl::Page* page = menu->m_menu ? menu->m_menu->GetPage() : NULL;
+        for (int i = 0; page && i < page->Count(); i++) {
+            text += i ? "," : "";
+            AddJson(text, page->Get(i)->m_label);
+        }
+        text += "],\"active\":[";
+        for (int i = 0; page && i < page->Count(); i++) {
+            text += i ? "," : "";
+            text += page->Get(i)->m_active ? "1" : "0";
+        }
+        text += "]}";
+    }
+    if (g_activeEdit) {
+        text += ",\"edit\":";
+        AddJson(text, g_activeEdit->m_editText);
+    }
+    if (race) {
+        snprintf(part, sizeof(part), ",\"race\":{\"state\":%d,\"paused\":%d,\"help\":%d,\"question\":%d,\"boats\":[", race->m_state,
+                 race->m_paused, race->m_showsHelp, race->m_showsQuestion);
+        text += part;
+        CObjectEntry* player = g_objectList.FindPlayer();
+        for (unsigned int i = 0; i < g_objectList.GetEntryCount(); i++) {
+            CObjectEntry& entry = g_objectList.GetEntry(i);
+            if (!entry.m_boat) {
+                continue;
+            }
+            MEVector3 at = ((MEControl*) entry.m_boat)->m_matrix.GetPosition();
+            text += text[text.size() - 1] == '[' ? "" : ",";
+            text += "{\"name\":";
+            AddJson(text, entry.m_character->m_name);
+            snprintf(part, sizeof(part), ",\"player\":%d,\"laps\":%ld,\"waypoint\":%ld,\"time\":%.3f,\"at\":[%.2f,%.2f,%.2f]}", &entry == player,
+                     (long) entry.m_race.m_laps, (long) entry.m_race.m_waypoint, entry.m_race.m_raceTime, at.m_x, at.m_y, at.m_z);
+            text += part;
+        }
+        text += "]}";
+    }
+    text += "}";
+    return text.c_str();
+}
+
+// For tests: a quick race without the menus. p_autopilot 1 lets the computer steer.
+EMSCRIPTEN_KEEPALIVE int gr_race(int p_track, int p_character, int p_screen, int p_autopilot)
+{
+    CGameInfo* info = GetGameInfo();
+    g_autopilot = p_autopilot != 0;
+    int left = p_track;
+    std::vector<CChampionshipInfo*> championships = info->GetChampionships();
+    championships.push_back(&info->m_sightseeing);
+    championships.push_back(&info->m_easterEggs);
+    for (int i = 0; i < (int) championships.size(); i++) {
+        int count = (int) championships[i]->GetTracks().size();
+        if (left < count) {
+            theApp.m_championship = championships[i];
+            theApp.m_track = championships[i]->GetTracks()[left];
+            theApp.m_character = info->GetCharacters()[p_character];
+            theApp.ChooseRacers(p_screen != SCREEN_SIGHTSEEING);
+            theApp.OpenScreen(p_screen);
+            return 1;
+        }
+        left -= count;
+    }
+    return 0;
+}
+
+EMSCRIPTEN_KEEPALIVE void gr_open(int p_screen) { theApp.OpenScreen(p_screen); }
+EMSCRIPTEN_KEEPALIVE void gr_autopilot(int p_on)
+{
+    g_autopilot = p_on != 0;
+    CRaceModule* race = dynamic_cast<CRaceModule*>(theApp.m_module);
+    if (g_autopilot && race && race->m_state == 2 && g_objectList.FindPlayer()) {
+        race->HandToComputer(g_objectList.FindPlayer()->m_boat);
+    }
+}
+EMSCRIPTEN_KEEPALIVE void gr_seed(int p_seed) { srand(p_seed); }
+
+// For tests: runs a whole race in steps of p_step and writes it down in /tmp/race.log.
+EMSCRIPTEN_KEEPALIVE int gr_race_log(int p_track, int p_character, int p_step, int p_frames, int p_keys, int p_draws)
+{
+    RaceLogOptions options = {"/tmp/race.log", p_track, p_character, p_step, p_frames, p_keys != 0, 0.0f};
+    g_hostTick = RaceLogTick();
+    if (!RaceLogBegin(options) || !theApp.m_module) {
+        return 0;
+    }
+    do {
+        RaceLogBeforeFrame();
+        g_hostTick = RaceLogTick();
+        g_renderer->SetSkipping(!p_draws);
+        theApp.m_module->Update();
+        if (p_draws) {
+            g_renderer->Present();
+        }
+    } while (RaceLogAfterFrame());
+    g_renderer->SetSkipping(false);
+    return 1;
+}
+
+// The last picture, 4 bytes a pixel from the top left, in memory the page has to free.
+EMSCRIPTEN_KEEPALIVE unsigned char* gr_pixels()
+{
+    unsigned char* pixels = (unsigned char*) malloc(g_hostPicture.m_width * g_hostPicture.m_height * 4);
+    g_renderer->ReadPixels(pixels);
+    return pixels;
+}
+
+} // extern "C"
+
+int main()
+{
+    return 0;
+}

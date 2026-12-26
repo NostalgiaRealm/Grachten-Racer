@@ -2,6 +2,7 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include <vector>
 
 #include "pl_mpeg.h" // needs the two above
@@ -14,7 +15,8 @@ struct Movie::Decoder {
     double m_rate = 0.0;         // pictures in a second
 };
 
-Movie::Movie() : m_decoder(NULL), m_width(0), m_height(0), m_soundLead(0.0), m_over(true)
+Movie::Movie()
+    : m_decoder(NULL), m_width(0), m_height(0), m_sound(NULL), m_soundLength(0), m_soundRate(0), m_soundLead(0.0), m_over(true)
 {
 }
 
@@ -30,24 +32,21 @@ void Movie::Close()
         delete m_decoder;
         m_decoder = NULL;
     }
-    m_sound.reset();
+    delete[] m_sound;
+    m_sound = NULL;
+    m_soundLength = 0;
     m_soundLead = 0.0;
     m_width = 0;
     m_height = 0;
     m_over = true;
 }
 
-bool Movie::Open(const std::string& p_path)
+bool Movie::Open(const unsigned char* p_data, int p_size)
 {
     Close();
-    size_t size = 0;
-    void* data = SDL_LoadFile(p_path.c_str(), &size);
-    if (!data) {
-        return false;
-    }
+    size_t size = p_size;
     m_decoder = new Decoder;
-    m_decoder->m_file.assign((unsigned char*) data, (unsigned char*) data + size);
-    SDL_free(data);
+    m_decoder->m_file.assign(p_data, p_data + size);
 
     m_decoder->m_video = plm_create_with_memory(m_decoder->m_file.data(), size, 0);
     plm_t* video = m_decoder->m_video;
@@ -84,7 +83,10 @@ void Movie::ReadSound()
         samples.insert(samples.end(), part->interleaved, part->interleaved + part->count * 2);
     }
     if (!samples.empty()) {
-        m_sound = std::make_shared<Sound>(plm_get_samplerate(audio), 2, samples.data(), (int) samples.size() / 2);
+        m_sound = new float[samples.size()];
+        memcpy(m_sound, samples.data(), samples.size() * sizeof(float));
+        m_soundLength = (int) samples.size() / 2;
+        m_soundRate = plm_get_samplerate(audio);
     }
     plm_destroy(audio);
 

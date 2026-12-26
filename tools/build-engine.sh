@@ -11,4 +11,4 @@ fi
 out="$root/build/engine/$edition"
 emcmake cmake -S "$root/port" -B "$out" -G Ninja -DCMAKE_BUILD_TYPE="${BUILD_TYPE:-Release}" -DEDITION="$edition" >"$root/build/cmake-$edition.log" 2>&1 \
     || { tail -30 "$root/build/cmake-$edition.log"; exit 1; }
-cmake --build "$out" -j "${JOBS:-8}"
+cmake --build "$out" -j "${JOBS:-8}" -- -k 0 --quiet

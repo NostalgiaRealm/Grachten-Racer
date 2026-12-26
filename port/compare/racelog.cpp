@@ -31,12 +31,13 @@ public:
     {
         Clear();
         if (g_options.m_keys && g_raceFrame > 0) {
-            int part = g_raceFrame / 25 % 12;
+            int frame = (int) (g_raceFrame * g_options.m_step / 20); // the same moments whatever the step
+            int part = frame / 25 % 12;
             Hold(VK_UP, part != 7);
             Hold(VK_LEFT, part == 2 || part == 6);
             Hold(VK_RIGHT, part == 4 || part == 9);
             Hold(VK_DOWN, part == 7);
-            Hold(VK_SPACE, g_raceFrame % 200 < 5);
+            Hold(VK_SPACE, frame % 200 < 5);
         }
         return MEKeyboard::Read();
     }

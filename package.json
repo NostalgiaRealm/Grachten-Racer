@@ -1,0 +1,22 @@
+{
+  "name": "grachtenracer-port",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser and desktop port of Grachten Racer, built from its decompiled source",
+  "main": "electron/main.mjs",
+  "desktopName": "grachtenracer.desktop",
+  "author": "NostalgiaRealm",
+  "homepage": "https://github.com/NostalgiaRealm/Grachten-Racer",
+  "license": "UNLICENSED",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "engine": "bash tools/build-engine.sh"
+  },
+  "devDependencies": {
+    "electron": "44.9.2",
+    "electron-builder": "26.15.3",
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2"
+  }
+}

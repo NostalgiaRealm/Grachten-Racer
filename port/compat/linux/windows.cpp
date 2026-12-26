@@ -1,9 +1,10 @@
 #include <windows.h>
 
-#include <SDL3/SDL.h>
 #include <ctype.h>
 #include <stdio.h>
 #include <strings.h>
+
+#include "host.h"
 
 LONG CompareFileTime(const FILETIME* p_a, const FILETIME* p_b)
 {
@@ -33,16 +34,13 @@ int MessageBox(HWND, const char* p_text, const char*, UINT)
     return 1;
 }
 
-BOOL GetClientRect(HWND p_window, RECT* p_rect)
+BOOL GetClientRect(HWND, RECT* p_rect)
 {
-    int width = 0;
-    int height = 0;
-    bool ok = SDL_GetWindowSizeInPixels((SDL_Window*) p_window, &width, &height);
     p_rect->left = 0;
     p_rect->top = 0;
-    p_rect->right = width;
-    p_rect->bottom = height;
-    return ok;
+    p_rect->right = g_hostPicture.m_width;
+    p_rect->bottom = g_hostPicture.m_height;
+    return TRUE;
 }
 
 char* _strupr(char* p_text)

@@ -1,18 +1,12 @@
 #include "clock.h"
 
-#include <SDL3/SDL.h>
+#include "host.h"
 
-static unsigned long (*g_clock)();
-static Uint32 g_random = 1;
+static uint32_t g_random = 1;
 
 unsigned long PortGetTickCount()
 {
-    return g_clock ? g_clock() : (unsigned long) SDL_GetTicks();
-}
-
-void PortSetClock(unsigned long (*p_clock)())
-{
-    g_clock = p_clock;
+    return g_hostTick;
 }
 
 int PortRandom()

@@ -1,0 +1,7 @@
+{
+  "grachtenracer": {
+    "engine": "grachtenracer",
+    "language": "nl",
+    "folders": ["work/installed", "work/disc"]
+  }
+}
