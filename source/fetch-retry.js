@@ -112,11 +112,14 @@ export const fetchJson = (url, options, how) => fetchWith(url, options, async (r
   }
 }, how);
 
-/** A compiled WebAssembly program. One that ends early does not compile. */
+/**
+ * A compiled WebAssembly program. One that ends early does not compile. Not with compileStreaming:
+ * Firefox never answers when the code ends early, so nothing would be asked again.
+ */
 export const fetchWasm = (url, options, how) => fetchWith(url, options, async (r) => {
+  const bytes = await r.arrayBuffer();
   try {
-    if (WebAssembly.compileStreaming && r.headers.get('Content-Type') === 'application/wasm') return await WebAssembly.compileStreaming(r);
-    return await WebAssembly.compile(await r.arrayBuffer());
+    return await WebAssembly.compile(bytes);
   } catch (e) {
     if (e instanceof WebAssembly.CompileError) return SHORT;
     throw e;

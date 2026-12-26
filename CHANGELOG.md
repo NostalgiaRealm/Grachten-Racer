@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- A download that ends early, or a connection that breaks, is asked for again by itself, past the browser's cache. The game waits 1, 2, 4, 8, 16 and 30 seconds (or as long as the server asks) before it asks the player. Before, it could stop with an error on a server that limits requests.
+- `tools/check-short-answers.mjs` and the last round of `tools/check-rate-limit.mjs` check this.
+
 ## 1.0.1
 
 - The license texts of the decompilation (MIT) and of the film decoder pl_mpeg (MIT) are in the website and in every download: `LICENSE.grachtenracer.txt` next to the program, `LICENSE.txt` in the web zip, and `assets/licenses.txt` in the game itself.

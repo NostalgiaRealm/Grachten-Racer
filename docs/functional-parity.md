@@ -88,5 +88,7 @@ These are the original's design, or harmless. None blocks the game.
 - Symptom: A download that ended early (a 200 or 206 with too few bytes, or a broken connection) was not asked for again by itself. The port stopped with an error, asked the player or used the short data. Servers that limit requests cause this: Chromium joins a cached piece with a refused one and reports no error.
 - Correction: Too few bytes now count as a refusal: all downloads wait 1, 2, 4, 8, 16 and 30 seconds (or as long as Retry-After asks) and the file is asked for again, past the browser's cache. The player is asked only after the last attempt.
 - Check: `node tools/check-short-answers.mjs [chromium|firefox|webkit]` runs the port's own download functions against a local server that cuts the first one or three answers. Passed in Playwright Chromium, Firefox and WebKit.
-- In the game: `tools/check-rate-limit.mjs` with every fifth data answer also cut in half (86 answers, local server, Chromium): the race ran, was saved, and all packs in memory matched the release.
-- Not released yet.
+- In the game: the last round of `tools/check-rate-limit.mjs` ends the first answer for the program, the file list and every pack halfway (41 files). In Chromium, Firefox and WebKit the race runs, is saved, and all packs in memory match the release. 1.0.1 never starts there.
+- Firefox never answers `WebAssembly.compileStreaming` when the code of the program ends early, so the first version of this correction still hung there. The program is now read whole and then compiled.
+- Not covered: the music, which the browser fetches by itself.
+- Released in 1.0.2.

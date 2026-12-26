@@ -38,7 +38,8 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 | `$Q node tools/check-flicker.mjs [track\|menus\|pause\|still\|all] [steps] [browser]` | nothing is in one picture only; `FAULTY=1` must fail | 1 min and up |
 | `$Q node tools/check-steps.mjs` | the same race at other step sizes | 1 min |
 | `$Q node tools/capture-screens.mjs [part]`, `npm run screens` | the port's side of all 312 original screens, and the comparison | 5 min |
-| `$Q node tools/check-rate-limit.mjs [browser]` | a host that refuses requests | 1.5 min |
+| `$Q node tools/check-rate-limit.mjs [browser]` | a host that refuses requests, and answers that end halfway | 2 min |
+| `node tools/check-short-answers.mjs [browser]` | the download functions alone, with answers cut short or broken off | 0.2 min |
 | `$Q node tools/check-upgrade.mjs OLD NEW` | a website update with real browser profiles | 1.5 min |
 | `ANDROID_SERIAL=... $Q node tools/check-android.mjs` | Chrome on Android with real taps | 1.5 min |
 | `$Q xvfb-run -a -s "-screen 0 1400x900x24" node tools/check-desktop.mjs [program]` | Linux package | 0.5 min |
