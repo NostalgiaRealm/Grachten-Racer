@@ -73,4 +73,6 @@ These are the original's design, or harmless. None blocks the game.
 | Windows package | installer and zip in fresh Wine 11.23 prefixes; 27 quick restarts kept the settings | pass. That is Wine, not Windows |
 | Own build | a fresh clone built the same page, byte for byte, and ran from another address | pass |
 
+**Seen once, cause not proven:** WebKit's page process crashed (SIGSEGV in its own JavaScript interpreter) in 1 of 3 complete runs, with seven parts of the check and other tests at work together. Two complete runs after it passed, as did the same part six times alone. Playwright's build 2248 also crashed on this computer with other pages. Saved games are written at once, so a reload goes on from there.
+
 **Not tested:** Windows itself, a Mac, a real phone, a physical controller, and whole championships, difficulties and endings played through.
