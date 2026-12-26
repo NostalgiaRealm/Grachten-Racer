@@ -82,3 +82,11 @@ These are the original's design, or harmless. None blocks the game.
 **Seen once, cause not proven:** WebKit's page process crashed (SIGSEGV in its own JavaScript interpreter) in 1 of 3 complete runs, with seven parts of the check and other tests at work together. Two complete runs after it passed, as did the same part six times alone. Playwright's build 2248 also crashed on this computer with other pages. Saved games are written at once, so a reload goes on from there.
 
 **Not tested:** Windows itself, a Mac, a real phone, a physical controller, and whole championships, difficulties and endings played through.
+
+## Downloads that end early (26 December 2026)
+
+- Symptom: A download that ended early (a 200 or 206 with too few bytes, or a broken connection) was not asked for again by itself. The port stopped with an error, asked the player or used the short data. Servers that limit requests cause this: Chromium joins a cached piece with a refused one and reports no error.
+- Correction: Too few bytes now count as a refusal: all downloads wait 1, 2, 4, 8, 16 and 30 seconds (or as long as Retry-After asks) and the file is asked for again, past the browser's cache. The player is asked only after the last attempt.
+- Check: `node tools/check-short-answers.mjs [chromium|firefox|webkit]` runs the port's own download functions against a local server that cuts the first one or three answers. Passed in Playwright Chromium, Firefox and WebKit.
+- In the game: `tools/check-rate-limit.mjs` with every fifth data answer also cut in half (86 answers, local server, Chromium): the race ran, was saved, and all packs in memory matched the release.
+- Not released yet.

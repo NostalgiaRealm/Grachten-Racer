@@ -1,7 +1,7 @@
 // The files of the game. tools/build-assets.mjs put them in packs: every file and every texture
 // is in one pack, and each screen says which packs it needs. All of that is loaded before the
 // screen opens, because the engine reads its files at once.
-import { fetchOk } from '../fetch-retry.js';
+import { fetchJson, fetchOk, fetchWith, SHORT } from '../fetch-retry.js';
 import { decode } from './codec.js';
 
 async function unpack(response, onBytes) {
@@ -31,7 +31,7 @@ export class GameFiles {
   }
 
   static async open(base, name) {
-    return new GameFiles(base, await (await fetchOk(base + name)).json());
+    return new GameFiles(base, await fetchJson(base + name));
   }
 
   async load(index) {
@@ -41,18 +41,14 @@ export class GameFiles {
     if (!pack.loading) {
       pack.error = null;
       pack.loading = (async () => {
-        for (let attempt = 0; ; attempt++) {
+        // Unpacking a pack that ends early fails with a TypeError, which asks again.
+        pack.data = await fetchWith(this.base + file, undefined, async (r) => {
           pack.received = 0;
-          try {
-            const data = await unpack(await fetchOk(this.base + file), (n) => { pack.received += n; });
-            if (data.length !== bytes) throw new Error(`${file}: ${data.length} bytes instead of ${bytes}`);
-            pack.data = data;
-            return data;
-          } catch (error) {
-            if (attempt >= 2) throw error;
-            await new Promise((resolve) => { setTimeout(resolve, 1000 * 2 ** attempt); });
-          }
-        }
+          const data = await unpack(r, (n) => { pack.received += n; });
+          if (data.length > bytes) throw new Error(`${file}: ${data.length} bytes instead of ${bytes}`);
+          return data.length < bytes ? SHORT : data;
+        });
+        return pack.data;
       })();
       pack.loading.catch((error) => {
         pack.error = error;

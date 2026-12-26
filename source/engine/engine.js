@@ -1,5 +1,5 @@
 // The game program (port/), compiled to WebAssembly, and what it asks of the page.
-import { fetchOk } from '../fetch-retry.js';
+import { fetchWasm } from '../fetch-retry.js';
 import { Audio } from './audio.js';
 import { GameFiles } from './files.js';
 
@@ -87,13 +87,11 @@ export class Engine {
     this.module = await Promise.race([failure, this.createEngine({
       canvas: this.canvas, host, print, printErr: print,
       locateFile: () => this.wasmUrl,
-      // Through fetchOk, so that a host that is busy is asked again.
+      // Through fetchWasm, so that a host that is busy is asked again.
       instantiateWasm: (imports, ready) => {
         (async () => {
-          const response = await fetchOk(this.wasmUrl);
-          const streams = WebAssembly.instantiateStreaming && response.headers.get('Content-Type') === 'application/wasm';
-          const made = streams ? await WebAssembly.instantiateStreaming(response, imports) : await WebAssembly.instantiate(await response.arrayBuffer(), imports);
-          ready(made.instance, made.module);
+          const module = await fetchWasm(this.wasmUrl);
+          ready(await WebAssembly.instantiate(module, imports), module);
         })().catch(failed);
         return {};
       },
