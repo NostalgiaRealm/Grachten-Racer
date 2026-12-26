@@ -14,13 +14,14 @@
   },
   "scripts": {
     "engine": "bash tools/build-engine.sh grachtenracer && bash tools/build-engine.sh kameleon",
-    "build": "node tools/build-web.mjs",
+    "build": "node tools/update-game-data.mjs --check && node tools/build-web.mjs",
     "start": "node tools/serve.mjs",
     "screens": "node tools/screens.mjs check docs/screens.json",
     "desktop": "electron .",
     "desktop:linux": "npm run build && electron-builder --linux --x64 --publish never",
     "desktop:win": "npm run build && electron-builder --win --x64 --publish never",
-    "desktop:mac": "npm run build && electron-builder --mac --publish never"
+    "desktop:mac": "npm run build && electron-builder --mac --publish never",
+    "data": "node tools/build-assets.mjs && node tools/update-game-data.mjs"
   },
   "devDependencies": {
     "electron": "44.9.2",

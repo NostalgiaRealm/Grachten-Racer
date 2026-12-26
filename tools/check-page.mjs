@@ -9,7 +9,8 @@ import { serve } from './serve.mjs';
 
 const engine = process.argv[2] || 'chromium';
 const wanted = process.argv.slice(3);
-const server = await serve(join(root, process.env.DIST || 'dist/web'));
+// GAME_URL: a copy that is on the web, such as the published game.
+const server = process.env.GAME_URL ? { url: process.env.GAME_URL, close() {} } : await serve(join(root, process.env.DIST || 'dist/web'));
 const browser = await launch(engine);
 const pictures = join(root, process.env.PICTURES || 'work/page', engine);
 mkdirSync(pictures, { recursive: true });

@@ -34,14 +34,14 @@ const link = (from, to) => { if (!existsSync(to)) try { linkSync(from, to); } ca
 const editions = [];
 for (const id of wanted) {
   const { engine, title, languages, music, card } = all[id];
-  const site = join(root, 'build/engine', engine, 'site');
+  const site = join(root, 'game-data/engine', engine);
   const data = (name) => {
-    const manifest = readFileSync(join(root, 'build/data', `${name}.json`));
-    for (const { file } of JSON.parse(manifest).packs) link(join(root, 'build/data', file), join(out, 'data', file));
+    const manifest = readFileSync(join(root, 'game-data/data', `${name}.json`));
+    for (const { file } of JSON.parse(manifest).packs) link(join(root, 'game-data/data', file), join(out, 'data', file));
     return basename(put('data', `${name}.json`, manifest));
   };
   const tracks = {};
-  for (const [track, file] of Object.entries(music || {})) tracks[track] = put('music', basename(file), readFileSync(join(root, file)));
+  for (const [track, file] of Object.entries(music || {})) tracks[track] = put('music', basename(file), readFileSync(join(root, 'game-data', file)));
   editions.push({
     id, title, card,
     engine: put('engine', `${engine}.js`, readFileSync(join(site, 'grachtenracer.js'))),

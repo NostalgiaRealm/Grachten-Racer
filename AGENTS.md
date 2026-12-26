@@ -1,16 +1,60 @@
 # Grachten Racer (2000, PC) port
 
-Guide for any AI or developer working in this folder. It was seeded on 26 December 2026 when the specification was written. No implementation exists yet. Keep it current as the project grows.
+Guide for any AI or developer working in this folder. [README.md](README.md) is for players.
 
-- [docs/request.txt](docs/request.txt) is the full specification. Read it first.
-- [docs/evidence/](docs/evidence/) holds the disc and installer inventories with hashes, pictures of the original running in Wine and the script that made them.
-- The Dutch disc images are in `/mnt/Storage/Cloud/YouTube/Games/Grachten Racer (2000, PC)/`. They are read-only and lack the CD’s audio tracks. Reusable tools go in its `Tools/` subfolder.
-- The game code comes from the MIT-licensed decompilation https://github.com/NL-Retro-Decomps/grachtenracer, revision `189d6251205b7284ccfc72b53b789a7d03488e24`. Keep its license and credit. Do not open issues or pull requests there unless Rick asks.
-- Page, settings, touch, packaging and checks: start from `/home/rick/Documents/Rebuilds/A2 Racer 4/`. Copy from it and leave that checkout unchanged.
-- Planned targets: https://games.nostalgiarealm.com/grachtenracer/, GitHub `NostalgiaRealm/Grachten-Racer` and GitLab `Nostalgia_Realm/Grachten-Racer`.
-- Editions: Dutch (local) and Thames Racer in English, French, Spanish, Italian and Dutch (still to be obtained). No German disc is known.
+## What is where
 
-Replace this list with the architecture, entry points, directories, files to edit or regenerate, build, run, check and release commands, controller mapping, what was tested, reused code with revisions, and any suspended download providers.
+| folder | what |
+|---|---|
+| `original-game-decompiled/` | the decompiled programs, **reference, never edit**. `grachtenracer/` is an unmodified copy of https://github.com/NL-Retro-Decomps/grachtenracer, revision `189d6251205b7284ccfc72b53b789a7d03488e24`, MIT. Do not open issues or pull requests there unless Rick asks |
+| `port/` | the C++ side. `CMakeLists.txt` copies the decompiled source, puts `port/src/` over it and patches single places, each with its reason. `platform/` draws, plays and saves; `host/` talks with JavaScript; `editions/kameleon/` is the second game (its files come from `update.py`: run it after changing the same file in `port/src/`) |
+| `source/` | the page: `main.js` starts, `app.js` runs, `engine/` loads files and calls the program, `input/`, `ui/`, `settings.js`, `strings.js` (five languages) |
+| `game-data/` | made, never edit: packed files and compiled programs, with `SHA256SUMS` |
+| `electron/`, `desktop/`, `electron-builder.json` | the packages |
+| `tools/` | builds and checks; `tools/site/` the website's route and card |
+| `docs/` | [the specification](docs/request.txt), [parity](docs/functional-parity.md), [differences](docs/intentional-differences.md), [screens](docs/original-screens.md), [hidden content](docs/hidden-content.md), [tables](docs/table-limits.md), [Kameleon](docs/kameleon.md), [hosting](docs/hosting.md), [releasing](docs/releasing.md) |
+| `work/`, `build/`, `dist/`, `release/`, `toolchain/` | not in git |
+
+The original discs are in `/mnt/Storage/Cloud/YouTube/Games/Grachten Racer (2000, PC)/`, read-only. That copy lacks the CD's three music tracks.
+
+## Build
+
+- `npm run engine`, then `npm run data`: C++ and packs into `game-data/`. Commit that folder.
+- `npm run build`: `dist/web/`, only from what git has. `npm start` serves it.
+- `npm run desktop:linux`, `desktop:win`, `desktop:mac`: packages in `release/`.
+
+## Checks
+
+Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio/quiet-audio` (`$Q` below), so that Rick hears nothing. Electron and Wine must not see `WAYLAND_DISPLAY`: the window would open on Rick's desktop.
+
+| command | what | time |
+|---|---|---|
+| `$Q node tools/check-page.mjs [chromium\|firefox\|webkit] [part]` | the page: settings, touch, controller, pause, editions, developer tools, saves | 3 min a browser |
+| `$Q node tools/check-play.mjs` | the first race played for real: lost, retried, top three, closed, opened again | 20 min |
+| `$Q node tools/check-tracks.mjs [edition]` | every track loads and drives | 2 min |
+| `$Q node tools/check-flicker.mjs [track\|menus\|pause\|still\|all] [steps] [browser]` | nothing is in one picture only; `FAULTY=1` must fail | 1 min and up |
+| `$Q node tools/check-steps.mjs` | the same race at other step sizes | 1 min |
+| `$Q node tools/capture-screens.mjs [part]`, `npm run screens` | the port's side of all 259 original screens, and the comparison | 5 min |
+| `$Q node tools/check-rate-limit.mjs [browser]` | a host that refuses requests | 1.5 min |
+| `$Q node tools/check-upgrade.mjs OLD NEW` | a website update with real browser profiles | 1.5 min |
+| `ANDROID_SERIAL=... $Q node tools/check-android.mjs` | Chrome on Android with real taps | 1.5 min |
+| `$Q xvfb-run -a -s "-screen 0 1400x900x24" node tools/check-desktop.mjs [program]` | Linux package | 0.5 min |
+| `$Q bash tools/check-wine.sh PACKAGE NEW_FOLDER` | a Windows package in a fresh prefix. **Look at its pictures** | 2 min |
+| `$Q bash tools/check-wine-restarts.sh FOLDER` | quick restarts keep the saved games | 1 min |
+| `$Q node tools/benchmark.mjs` | pictures a second, also as a slow phone | 1 min |
+
+## Things to know
+
+- **Time:** no limit on pictures. A step is as long as the last picture; boats move in steps of 20 ms and `port/platform/smooth.cpp` draws them in between.
+- **Files:** the game reads files at once, so each screen's packs are loaded first (`groupsFor` in `source/engine/engine.js`). A file outside them is a `MISS`, which fails the checks.
+- **Half a pixel:** DirectX 7 drew half a pixel to the lower right. `gr_test(5, 1)` does so too, for comparing pictures only.
+- **Wine:** Chromium can hang there while closing and keep the storage. `electron/main.mjs` therefore ends itself, and `storageIsFree` waits at the start.
+- **Editions:** a German one exists, *Speedboat Raser Europa* (2001), next to *Thames Racer*. An older note said that no German disc is known; that is wrong.
+- **My Abandonware** refused connections since 15 December 2026 and is suspended in `~/.local/state/game-ports/acquisition/`. redump.org is suspended too.
+
+Controller, in a race: left stick or D-pad steers, RT throttle, LT brake, A use, B throw away, RB look back, Y camera, Start pause, Back Esc. In menus: D-pad or stick, A or Start chooses, B or Back goes back, Y help. X skips a film. Names: letters on the screen, X deletes, Start is done. L3 opens the settings, R3 hides the port's buttons.
+
+Taken from other ports: the wheel, the request-limit downloader, the settings panel's layout, the Electron wrapper and `verify-desktop-package.mjs` from A2 Racer 4; the website kit from Dora: Journey to the Purple Planet.
 
 ## Working rules
 
