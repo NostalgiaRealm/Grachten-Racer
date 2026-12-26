@@ -102,6 +102,16 @@ PortSmoothMove::~PortSmoothMove()
         move.m_shown = move.m_now;
     }
     else {
+#ifdef PORT_FAULTY_MATCH
+        // Only for proving tools/check-flicker.mjs: now and then the place of another boat, as when
+        // boats are matched by the order they are drawn in.
+        static int count;
+        if (++count % 90 == 0) {
+            move.m_shown = Between(g_moves.begin()->second.m_before, move.m_now, 0.5f);
+            m_matrix = move.m_shown;
+            return;
+        }
+#endif
         move.m_shown = Between(move.m_before, move.m_now, fminf(m_left / m_step, 1.0f));
     }
     m_matrix = move.m_shown;

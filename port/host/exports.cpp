@@ -3,7 +3,9 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 
+#include <algorithm>
 #include <string>
+#include <vector>
 
 #include "compare/racelog.h"
 #include "engine/audio/meaudio.h"
@@ -25,6 +27,7 @@
 #include "game/sound.h"
 #include "game/textboxcontrol.h"
 #include "game/torpedocontrol.h"
+#include "game/waterarea.h"
 #include "host.h"
 #include "input.h"
 #include "mewebgl.h"
@@ -432,6 +435,100 @@ EMSCRIPTEN_KEEPALIVE const char* gr_state()
     return text.c_str();
 }
 
+// For the driver of the checks: metres along the route from every node to the line of the way point.
+static std::vector<CPathNode*> g_nodes;
+static std::vector<float> g_metres;
+
+static float Length(CPathNode* p_from, CPathNode* p_to)
+{
+    return hypotf(p_to->m_position.m_x - p_from->m_position.m_x, p_to->m_position.m_y - p_from->m_position.m_y);
+}
+
+static float WayTo(CPathNode* p_node)
+{
+    size_t index = std::find(g_nodes.begin(), g_nodes.end(), p_node) - g_nodes.begin();
+    return index < g_nodes.size() ? g_metres[index] : 1e9f;
+}
+
+static void Measure(CPathNode* p_start, CWaterArea* p_way)
+{
+    static CPathNode* start;
+    static CWaterArea* way;
+    if (start == p_start && way == p_way && !g_nodes.empty() && g_nodes[0] == p_start) {
+        return;
+    }
+    start = p_start;
+    way = p_way;
+    g_nodes.assign(1, p_start);
+    for (size_t i = 0; i < g_nodes.size(); i++) {
+        for (size_t j = 0; j < g_nodes[i]->m_edges.size(); j++) {
+            CPathNode* to = g_nodes[i]->m_edges[j].m_target;
+            if (std::find(g_nodes.begin(), g_nodes.end(), to) == g_nodes.end()) {
+                g_nodes.push_back(to);
+            }
+        }
+    }
+    g_metres.assign(g_nodes.size(), 1e9f);
+    for (bool shorter = true; shorter;) {
+        shorter = false;
+        for (size_t i = 0; i < g_nodes.size(); i++) {
+            for (size_t j = 0; j < g_nodes[i]->m_edges.size(); j++) {
+                CPathNode* to = g_nodes[i]->m_edges[j].m_target;
+                float metres = Length(g_nodes[i], to) + (p_way->Crosses(g_nodes[i]->m_position, to->m_position) ? 0.0f : WayTo(to));
+                if (metres < g_metres[i] - 0.01f) {
+                    g_metres[i] = metres;
+                    shorter = true;
+                }
+            }
+        }
+    }
+}
+
+static CPathNode* Next(CPathNode* p_node)
+{
+    CPathNode* best = NULL;
+    float metres = 0.0f;
+    for (size_t i = 0; i < p_node->m_edges.size(); i++) {
+        CPathNode* to = p_node->m_edges[i].m_target;
+        float here = Length(p_node, to) + WayTo(to);
+        if (!best || here < metres) {
+            best = to;
+            metres = here;
+        }
+    }
+    return best;
+}
+
+// The leg to follow from here: of those about as near as the nearest, the one that leads on.
+static void Leg(CPathNode* p_start, const MEVector2& p_at, CWaterArea* p_way, CPathHit& p_hit)
+{
+    Measure(p_start, p_way);
+    p_start->FindNearest(p_at, p_hit);
+    float nearest = p_hit.m_distance;
+    float best = 1e9f;
+    for (size_t i = 0; i < g_nodes.size(); i++) {
+        for (size_t j = 0; j < g_nodes[i]->m_edges.size(); j++) {
+            CPathNode* from = g_nodes[i];
+            CPathNode* to = from->m_edges[j].m_target;
+            float dx = to->m_position.m_x - from->m_position.m_x;
+            float dy = to->m_position.m_y - from->m_position.m_y;
+            float length = sqrtf(dx * dx + dy * dy);
+            float t = ((p_at.m_x - from->m_position.m_x) * dx + (p_at.m_y - from->m_position.m_y) * dy) / (length * length);
+            t = fmaxf(0.0f, fminf(1.0f, t));
+            MEVector2 on(from->m_position.m_x + dx * t, from->m_position.m_y + dy * t);
+            float distance = hypotf(p_at.m_x - on.m_x, p_at.m_y - on.m_y);
+            float way = distance + length * (1.0f - t) + (p_way->Crosses(on, to->m_position) ? 0.0f : WayTo(to));
+            if (distance < nearest + 12.0f && way < best) {
+                best = way;
+                p_hit.m_from = from;
+                p_hit.m_to = to;
+                p_hit.m_point = on;
+                p_hit.m_distance = distance;
+            }
+        }
+    }
+}
+
 // For the driver of the checks: how the player's boat lies to the point p_metres further on the
 // route, in radians (to the right is positive), and what it holds.
 EMSCRIPTEN_KEEPALIVE const char* gr_route(float p_metres)
@@ -443,7 +540,8 @@ EMSCRIPTEN_KEEPALIVE const char* gr_route(float p_metres)
     CBoatControl* boat = dynamic_cast<CBoatControl*>((MEControl*) player->m_boat);
     MEVector3 at = boat->m_matrix.GetPosition();
     CPathHit hit;
-    g_objectList.m_stage->m_graph->FindNearest(MEVector2(at.m_x, at.m_z), hit);
+    CWaterArea* way = g_objectList.m_stage->m_waypoints[player->m_race.m_waypoint];
+    Leg(g_objectList.m_stage->m_graph, MEVector2(at.m_x, at.m_z), way, hit);
     MEVector2 from = hit.m_point;
     CPathNode* node = hit.m_to;
     MEVector2 aim = from;
@@ -458,9 +556,17 @@ EMSCRIPTEN_KEEPALIVE const char* gr_route(float p_metres)
         }
         left -= length;
         aim = from = node->m_position;
-        node = node->m_edges.empty() ? NULL : node->m_edges[0].m_target;
+        node = Next(node);
     }
     MEVector3 back = boat->m_matrix.GetAxisZ();
+    // Between the buoys of the way point, once they are near and in front.
+    CWaterArea* point = g_objectList.m_stage->m_waypoints[player->m_race.m_waypoint];
+    float pointX = point->m_position.m_x - at.m_x;
+    float pointY = point->m_position.m_y - at.m_z;
+    float pointFar = sqrtf(pointX * pointX + pointY * pointY);
+    if (pointFar > 4.0f && pointFar < 22.0f && -(pointX * back.m_x + pointY * back.m_z) > pointFar * 0.7f) {
+        aim = point->m_position;
+    }
     float toX = aim.m_x - at.m_x;
     float toY = aim.m_y - at.m_z;
     float forward = -(toX * back.m_x + toY * back.m_z);

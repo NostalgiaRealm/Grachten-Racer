@@ -544,6 +544,11 @@ target_link_options(grachtenracer PRIVATE -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERS
     -sEXPORT_NAME=createEngine -sENVIRONMENT=web
     "-sEXPORTED_FUNCTIONS=_main,_malloc,_free"
     "-sEXPORTED_RUNTIME_METHODS=FS,UTF8ToString,HEAPU8,HEAPF32")
+option(FAULTY "Match boats wrongly, to prove tools/check-flicker.mjs" OFF)
+if(FAULTY)
+    add_compile_definitions(PORT_FAULTY_MATCH)
+    set_source_files_properties(platform/smooth.cpp PROPERTIES COMPILE_DEFINITIONS PORT_FAULTY_MATCH)
+endif()
 option(NAMES "Keep the names of the functions, for errors" OFF)
 if(NAMES)
     target_link_options(grachtenracer PRIVATE --profiling-funcs)

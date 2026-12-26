@@ -267,8 +267,9 @@ const parts = {
       await page.waitForTimeout(wait);
     };
     if (await page.locator('#chooser button').first().isVisible().catch(() => false)) {
-      await page.waitForTimeout(200);
-      await button(0);
+      await page.waitForTimeout(600);
+      await button(0, 1500);
+      check(!(await page.locator('#chooser').isVisible()), 'the chooser is gone');
     }
     await page.waitForFunction(() => window.grachten?.panel, null, { timeout: 60000 });
     check(true, 'A chooses the version');
