@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { launch, openDev, root } from './lib/browser.mjs';
 import { serve } from './serve.mjs';
 
-const wanted = process.argv.slice(2).length ? process.argv.slice(2) : ['grachtenracer:0', 'kameleon:0'];
+const wanted = process.argv.slice(2).length ? process.argv.slice(2) : ['grachtenracer:0', 'thamesracer:3', 'kameleon:0'];
 mkdirSync(`${root}source/assets/chooser`, { recursive: true });
 const server = await serve(root);
 const browser = await launch();

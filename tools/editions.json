@@ -29,32 +29,80 @@
       {
         "code": "en",
         "label": "English",
-        "title": "London Thames Racer"
+        "title": "London Thames Racer",
+        "championships": [
+          "Amsterdam",
+          "Amsterdam Final",
+          "East London",
+          "West London",
+          "Venice",
+          "Venetian Final"
+        ]
       },
       {
         "code": "de",
         "label": "Deutsch",
-        "title": "Speedboat Raser Europa"
+        "title": "Speedboat Raser Europa",
+        "championships": [
+          "Amsterdam",
+          "Amsterdam Finale",
+          "London-Ost",
+          "London-West",
+          "Venedig",
+          "Venedig Finale"
+        ]
       },
       {
         "code": "fr",
         "label": "Français",
-        "title": "Venise-Londres-Amsterdam Racing"
+        "title": "Venise-Londres-Amsterdam Racing",
+        "championships": [
+          "Amsterdam",
+          "Finale Amsterdam",
+          "Londres Est",
+          "Londres Ouest",
+          "Venise",
+          "Finale Venise"
+        ]
       },
       {
         "code": "es",
         "label": "Español",
-        "title": "Venecia-Londres-Amsterdam Racing"
+        "title": "Venecia-Londres-Amsterdam Racing",
+        "championships": [
+          "Amsterdam",
+          "Amsterdam Final",
+          "Londres Este",
+          "Londres Oeste",
+          "Venecia",
+          "Venecia Final"
+        ]
       },
       {
         "code": "it",
         "label": "Italiano",
-        "title": "Venezia Racing"
+        "title": "Venezia Racing",
+        "championships": [
+          "Amsterdam",
+          "Amsterdam - Finale",
+          "Londra est",
+          "Londra ovest",
+          "Venezia",
+          "Venezia - Finale"
+        ]
       },
       {
         "code": "nl",
         "label": "Nederlands",
-        "title": "Grachten Racer"
+        "title": "Grachten Racer",
+        "championships": [
+          "Amsterdam",
+          "Mokum",
+          "Oost Londen",
+          "West London",
+          "Venetië",
+          "Venetië Finale"
+        ]
       }
     ],
     "music": {

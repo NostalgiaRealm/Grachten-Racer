@@ -1,12 +1,24 @@
 // The files the game writes, kept in the browser (or in the desktop app's own profile).
 const key = (edition) => `grachtenracer:save:${edition}`;
 
-const toText = (bytes) => {
+const toLatin = (bytes) => {
   let text = '';
   for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(text);
+  return text;
 };
+const toText = (bytes) => btoa(toLatin(bytes));
 const toBytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+
+/** The last championship that was won is saved by its name, and that is another one in each language. */
+export function inLanguage(files, languages, language) {
+  const profile = files['PROFILE.IFF'];
+  if (!profile || !language.championships) return files;
+  const text = toLatin(profile).replace(/(CHAM\s*\{\s*")([^"]*)"/g, (all, before, name) => {
+    const index = languages.map((l) => l.championships.indexOf(name)).find((i) => i >= 0);
+    return index === undefined ? all : `${before}${language.championships[index]}"`;
+  });
+  return { ...files, 'PROFILE.IFF': Uint8Array.from(text, (c) => c.charCodeAt(0)) };
+}
 
 export function loadSaves(edition) {
   try {

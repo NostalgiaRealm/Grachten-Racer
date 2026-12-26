@@ -110,4 +110,5 @@ button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-v
   #chooser .boats { padding-bottom: 5vh; }
   #chooser .hull { flex: 1 1 0; }
 }
+@media (max-height: 500px), (orientation: portrait) { #chooser .waits { display: none; } #chooser .boat:has(.languages) { flex-basis: 640px; max-width: 100%; } }
 @media (prefers-reduced-motion: reduce) { #chooser .hull, #chooser .waves { animation: none; } #chooser .boat { transition: none; } }

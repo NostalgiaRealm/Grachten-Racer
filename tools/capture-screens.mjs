@@ -208,7 +208,7 @@ const helpers = () => {
     // In the menus the model turns: look for the moment at which the original was photographed.
     // The ceremony and the films go on, so there the search stops soon after the best moment.
     const film = /film/.test(id), goesOn = film || /^award-(won|lost)[-a-z]*\d/.test(id);
-    if ((goesOn || /menu|^exit|^loading|^credits-still/.test(id)) && references[id]) {
+    if ((goesOn || /menu|^exit|^(thames-)?loading|^credits-still/.test(id)) && references[id]) {
       const image = await createImageBitmap(await (await fetch(`/docs/${references[id]}`)).blob());
       context.drawImage(image, 0, 0);
       const wanted = context.getImageData(0, 0, 640, 480).data;
@@ -591,6 +591,35 @@ parts['behave-unused'] = ['complete', async (g) => {
   await g.record('unused-files', [], { models: unused(original.models), sounds: unused(original.sounds) });
 }];
 
+// Thames Racer in Dutch, against the same data in the original Dutch program (docs/thamesracer.md).
+const thames = '&edition=thamesracer&lang=nl';
+parts['thames-menus'] = ['complete', async (g) => {
+  await g.start(1); await g.shot('thames-main-menu');
+  await g.choose(/Kampioenschap/);
+  for (let i = 0; i < 6; i++) { await g.to(i); await g.shot(`thames-championship-menu-${i}`); }
+  g.press(27); await g.menu();
+  await g.choose(/Sightseeing/);
+  for (let i = 0; i < 4; i++) { await g.to(i); await g.shot(`thames-sightseeing-menu-${i}`); }
+}, thames];
+for (const half of [0, 3]) parts[`thames-tracks-${half}`] = ['complete', `async (g) => {
+  await g.start(1); await g.choose(/Quick/);
+  for (let c = ${half}; c < ${half} + 3; c++) {
+    await g.to(c); g.press(13); await g.menu();
+    for (let t = 0; t < (c === 2 || c === 3 ? 3 : 4); t++) { await g.to(t); await g.shot('thames-track-menu-' + c + '-' + t); }
+    g.press(27); await g.menu();
+  }
+}`, thames];
+for (const [c, first] of [[2, 8], [3, 11]]) parts[`thames-races-${c}`] = ['complete', `async (g) => {
+  await g.start(1);
+  for (let t = 0; t < 3; t++) {
+    if (t === 0) await g.loading('thames-loading-${c}-0', () => engine.gr_race(${first}, 0, 9, 0)); else engine.gr_race(${first} + t, 0, 9, 0);
+    await g.until((s) => s.race?.state === 6, 40000); await g.run(1060); await g.shot('thames-race-countdown-${c}-' + t);
+    await g.until((s) => s.race.state === 2, 9000); await g.run(700); await g.shot('thames-race-start-${c}-' + t);
+    g.press(80); await g.run(700); await g.shot('thames-race-pause-${c}-' + t); g.press(80); await g.run(300);
+    engine.gr_open(1); await g.menu();
+  }
+}`, thames];
+
 const list = JSON.parse(readFileSync(`${root}docs/screens.json`));
 const wanted = process.argv.slice(2);
 if (wanted[0] === 'fill') {
@@ -643,9 +672,9 @@ await Promise.all(Array.from({ length: Number(process.env.JOBS || 4) }, async ()
   while (queue.length) {
     const name = queue.shift();
     const start = Date.now();
-    const [saves, run] = parts[name];
+    const [saves, run, query = ''] = parts[name];
     try {
-      const page = await openDev(browser, server.url, `?w=640&h=480&screen=1&saves=/work/saves/${saves}`);
+      const page = await openDev(browser, server.url, `?w=640&h=480&screen=1&saves=/work/saves/${saves}${query}`);
       await page.exposeFunction('save', (id, bytes) => {
         if (!list.screens.some((s) => s.id === id)) throw new Error(`no ${id} in docs/screens.json`);
         writeFileSync(`${out}${id}.png`, Buffer.from(bytes)); count++;

@@ -19,6 +19,9 @@ export function choose(root, editions, settings) {
     root.querySelector('.front').style.backgroundImage = wave('#1d2f63', 400);
     const list = root.querySelector('.boats');
     const title = root.querySelector('h1');
+    // What was chosen before, or else the browser's own (ownLanguage in main.js).
+    const mine = settings.get('language') || document.documentElement.lang || 'nl';
+    setLanguage(mine);
     let done = false;
     let open = null; // the version whose languages are shown
     let buttons = [];
@@ -80,8 +83,8 @@ export function choose(root, editions, settings) {
         list.append(boat);
       });
       const last = open
-        ? open.languages.findIndex((l) => l.code === settings.get('language'))
-        : editions.findIndex((e) => e.id === settings.get('edition'));
+        ? open.languages.findIndex((l) => l.code === mine)
+        : editions.findIndex((e) => (settings.get('edition') ? e.id === settings.get('edition') : e.languages.some((l) => l.code === mine)));
       setFocus(Math.max(0, last));
     };
     const back = () => { if (open && !done) { open = null; show(); } };
@@ -109,7 +112,6 @@ export function choose(root, editions, settings) {
       }
       requestAnimationFrame(poll);
     };
-    setLanguage(settings.get('language') || document.documentElement.lang || 'nl');
     show();
     requestAnimationFrame(poll);
   });

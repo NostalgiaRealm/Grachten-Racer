@@ -2,7 +2,7 @@
 import { App, problem, showBusy, showProgress } from './app.js';
 import { fetchOk, onServerBusy } from './fetch-retry.js';
 import { GameFiles } from './engine/files.js';
-import { loadSaves } from './saves.js';
+import { inLanguage, loadSaves } from './saves.js';
 import { Settings } from './settings.js';
 import { SCREEN, groupsFor, withLanguage } from './engine/engine.js';
 import { LANGUAGES, setLanguage, t } from './strings.js';
@@ -45,7 +45,7 @@ async function run({ edition, language }) {
     clearInterval(timer);
   }
   const app = new App({
-    engineModule: module, wasmUrl: url(edition.wasm), files, edition, language: language.code, settings, saves: loadSaves(edition.id),
+    engineModule: module, wasmUrl: url(edition.wasm), files, edition, language: language.code, settings, saves: inLanguage(loadSaves(edition.id), edition.languages, language),
     musicUrl: (track) => (edition.music?.[track] ? url(edition.music[track]) : null),
     otherVersion: RELEASE.editions.length > 1 ? () => location.assign(location.pathname) : null,
     quit: () => (isDesktop ? window.close() : location.assign(location.pathname)),
