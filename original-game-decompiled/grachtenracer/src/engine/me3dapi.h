@@ -1,0 +1,1124 @@
+#ifndef ME3DAPI_H
+#define ME3DAPI_H
+
+#include <afx.h>
+#include <ddraw.h> // after afx.h, which MFC wants first
+#include <vector>
+
+#include "decomp.h"
+#include "engine/metransform.h"
+#include "engine/mereferencable.h"
+#include "engine/mevertexindexbuffer.h"
+#include "engine/meutil.h"
+
+// The 3D APIs the engine can draw with. The class chain comes from the RTTI:
+// ME3DSWAPI sits between ME3DAPI and the ones that draw through a surface
+// (GDI, Genesis, DirectX 5). Only the matched slots are declared.
+
+class MED3D;
+class MEGenesis;
+class MEDX5;
+
+// The depth MEDX5 and ME3DSWAPI scale the vertices into. name guessed
+extern const float g_maxDepth;
+
+// Direct3D's device GUIDs, which MED3D, its device list and
+// MEDisplayConfig::CreateAPI compare with (engine/med3denum.cpp and dxguid).
+// The reference and null devices only the device list uses, so they are
+// declared there.
+extern "C" const GUID IID_IDirect3DRGBDevice;
+extern "C" const GUID IID_IDirect3DHALDevice;
+extern "C" const GUID IID_IDirect3DTnLHalDevice;
+
+// The text of a DirectX error code.
+const char* MEGetDirectXErrorText(HRESULT p_result);
+
+// Prints a failed DirectX call. Name guessed; the shape comes from the copies
+// inlined in the scene slots of MED3D and MEDX5.
+inline bool MEDXFailed(HRESULT p_result, const char* p_where)
+{
+    if (p_result == DD_OK) {
+        return false;
+    }
+    MEDebugPrint("DIRECTX: Error %x in %s: %s\n", p_result, p_where, MEGetDirectXErrorText(p_result));
+    return true;
+}
+
+class MEImage;
+struct IDirectDrawSurface;
+
+// What a texture is made with: the material itself (MEMaterial), of which
+// these are the members the textures use.
+struct METextureOptions {
+    undefined m_unk0x00[0x28]; // 0x00
+    int m_textureEffect;       // 0x28, MEGenesisTexture puts the blue channel in alpha when it is 2
+    undefined m_unk0x2c[0x04]; // 0x2c
+    bool m_mipmaps;            // 0x30, every image becomes a level
+    undefined m_unk0x31[0x0a]; // 0x31
+    bool m_colorKey;           // 0x3b, m_alphaTest of the material
+};
+
+// The texture the 3D APIs pass to SetTexture. The class chain comes from the
+// RTTI. Each renderer binds the texture type returned by its CreateTexture.
+// The split at 0x14 is inferred from the OpenGL and Direct3D constructors.
+// VTABLE: GRACHTEN 0x004ef8d8
+class METexture : public MEReferencable { // SIZE 0x14
+public:
+    // FUNCTION: GRACHTEN 0x004b62d0
+    // METexture::`scalar deleting destructor'
+    virtual ~METexture();
+    // Makes the texture from p_images: the first one, or all of them as mipmap levels.
+    virtual bool Create(std::vector<MEImage*>& p_images, const METextureOptions& p_options) = 0; // vtable+0x04
+
+    METexture();
+
+    int m_width;             // 0x08
+    int m_height;            // 0x0c
+    undefined4 m_memorySize; // 0x10, in bytes
+};
+
+// VTABLE: GRACHTEN 0x004ef7b8
+class MED3DTexture : public METexture { // SIZE 0x1c
+public:
+    MED3DTexture(MED3D* p_api);
+    bool Create(std::vector<MEImage*>& p_images, const METextureOptions& p_options); // vtable+0x04, 0x004af920
+    // FUNCTION: GRACHTEN 0x004af8a0
+    // MED3DTexture::`scalar deleting destructor'
+    virtual ~MED3DTexture();
+
+    undefined4 m_handle; // 0x14, name guessed
+
+    // Copies one image into one level of the surface. p_level is not used. name guessed
+    bool CopyLevel(MEImage* p_image, int p_level, IDirectDrawSurface* p_surface);
+
+    MED3D* m_api; // 0x18, name guessed
+};
+
+// VTABLE: GRACHTEN 0x004ef89c
+class MEGenesisTexture : public METexture { // SIZE 0x20
+public:
+    MEGenesisTexture(MEGenesis* p_api);
+    bool Create(std::vector<MEImage*>& p_images, const METextureOptions& p_options); // vtable+0x04, 0x004b2280
+    // FUNCTION: GRACHTEN 0x004b21f0
+    // MEGenesisTexture::`scalar deleting destructor'
+    virtual ~MEGenesisTexture();
+
+    undefined4 m_handle; // 0x14, name guessed
+
+    undefined4 m_palette; // 0x18
+    MEGenesis* m_api;     // 0x1c, name guessed
+};
+
+// VTABLE: GRACHTEN 0x004ef8a8
+class MEOpenGLTexture : public METexture { // SIZE 0x18
+public:
+    MEOpenGLTexture(); // 0x004b5910
+    bool Create(std::vector<MEImage*>& p_images, const METextureOptions& p_options); // vtable+0x04, 0x004b59b0
+    // FUNCTION: GRACHTEN 0x004b5930
+    // MEOpenGLTexture::`scalar deleting destructor'
+    virtual ~MEOpenGLTexture();
+
+    undefined4 m_handle; // 0x14, name guessed
+};
+
+// VTABLE: GRACHTEN 0x004ef8cc
+class MEDX5Texture : public METexture { // SIZE 0x20
+public:
+    MEDX5Texture(MEDX5* p_api);
+    bool Create(std::vector<MEImage*>& p_images, const METextureOptions& p_options); // vtable+0x04, 0x004b5d30
+    // FUNCTION: GRACHTEN 0x004b5cb0
+    // MEDX5Texture::`scalar deleting destructor'
+    virtual ~MEDX5Texture();
+
+    undefined4 m_handle; // 0x14, name guessed
+
+    IDirectDrawSurface* m_surface; // 0x18, released by the destructor
+    MEDX5* m_api;         // 0x1c, name guessed
+};
+
+class MEVertexBuffer;
+struct MEVertex;
+struct MEPolygon;
+struct IMED3DVertexBuffer;
+
+// The index list DrawLines and DrawTriangles draw from. name guessed
+class MEIndexList {
+public:
+    undefined m_unk0x00[0x0c]; // 0x00
+    WORD* m_indices;           // 0x0c, name guessed
+};
+
+// The Direct3D 7 viewport, D3DVIEWPORT7.
+struct MED3DViewport {
+    DWORD m_x;      // 0x00
+    DWORD m_y;      // 0x04
+    DWORD m_width;  // 0x08
+    DWORD m_height; // 0x0c
+    float m_minZ;   // 0x10
+    float m_maxZ;   // 0x14
+};
+
+// The callback of EnumTextureFormats; DirectX 6 and later have it as
+// LPD3DENUMPIXELFORMATSCALLBACK.
+typedef HRESULT(CALLBACK* MEEnumPixelFormatsCallback)(DDPIXELFORMAT* p_format, void* p_context);
+
+// The DirectDraw 7 object behind MED3D. DDRAW.H of Visual C++ 6.0 is DirectX
+// 5's; DirectDraw 7 keeps IDirectDraw2's slots and adds these after them.
+struct IMEDirectDraw7 : public IDirectDraw2 { // name guessed
+    virtual HRESULT __stdcall GetSurfaceFromDC(HDC p_dc, void** p_surface) = 0; // vtable+0x60
+    virtual HRESULT __stdcall RestoreAllSurfaces() = 0;                         // vtable+0x64
+    virtual HRESULT __stdcall TestCooperativeLevel() = 0;                       // vtable+0x68
+    virtual HRESULT __stdcall GetDeviceIdentifier(void* p_identifier, DWORD p_flags) = 0; // vtable+0x6c
+};
+
+// DDSURFACEDESC2 and DDSCAPS2 of DirectX 7, which the DDRAW.H of Visual C++ 6.0
+// does not have. names guessed
+struct MEDDSCaps2 {
+    DWORD dwCaps;  // 0x00
+    DWORD dwCaps2; // 0x04
+    DWORD dwCaps3; // 0x08
+    DWORD dwCaps4; // 0x0c
+};
+
+struct MEDDSurfaceDesc2 { // SIZE 0x7c
+    DWORD dwSize;                 // 0x00
+    DWORD dwFlags;                // 0x04
+    DWORD dwHeight;               // 0x08
+    DWORD dwWidth;                // 0x0c
+    LONG lPitch;                  // 0x10
+    DWORD dwBackBufferCount;      // 0x14
+    DWORD dwMipMapCount;          // 0x18
+    DWORD dwAlphaBitDepth;        // 0x1c
+    DWORD dwReserved;             // 0x20
+    LPVOID lpSurface;             // 0x24
+    DDCOLORKEY ddckCKDestOverlay; // 0x28
+    DDCOLORKEY ddckCKDestBlt;     // 0x30
+    DDCOLORKEY ddckCKSrcOverlay;  // 0x38
+    DDCOLORKEY ddckCKSrcBlt;      // 0x40
+    DDPIXELFORMAT ddpfPixelFormat; // 0x48
+    MEDDSCaps2 ddsCaps;           // 0x68
+    DWORD dwTextureStage;         // 0x78
+};
+
+// D3DVERTEXBUFFERDESC of DirectX 7. name guessed
+struct MED3DVertexBufferDesc {
+    DWORD m_size;     // 0x00
+    DWORD m_caps;     // 0x04
+    DWORD m_fvf;      // 0x08
+    DWORD m_count;    // 0x0c
+};
+
+// D3DPRIMCAPS, the same in DirectX 5 and 7.
+struct MED3DPrimCaps { // SIZE 0x38
+    DWORD dwSize;               // 0x00
+    DWORD dwMiscCaps;           // 0x04
+    DWORD dwRasterCaps;         // 0x08
+    DWORD dwZCmpCaps;           // 0x0c
+    DWORD dwSrcBlendCaps;       // 0x10
+    DWORD dwDestBlendCaps;      // 0x14
+    DWORD dwAlphaCmpCaps;       // 0x18
+    DWORD dwShadeCaps;          // 0x1c
+    DWORD dwTextureCaps;        // 0x20
+    DWORD dwTextureFilterCaps;  // 0x24
+    DWORD dwTextureBlendCaps;   // 0x28
+    DWORD dwTextureAddressCaps; // 0x2c
+    DWORD dwStippleWidth;       // 0x30
+    DWORD dwStippleHeight;      // 0x34
+};
+
+// D3DDEVICEDESC7 of DirectX 7, which the headers of Visual C++ 6.0 do not have.
+struct MED3DDeviceDesc7 { // SIZE 0xec
+    DWORD dwDevCaps;                 // 0x00
+    MED3DPrimCaps dpcLineCaps;       // 0x04
+    MED3DPrimCaps dpcTriCaps;        // 0x3c
+    DWORD dwDeviceRenderBitDepth;    // 0x74, the DDBD_* depths it can draw to
+    DWORD dwDeviceZBufferBitDepth;   // 0x78
+    DWORD dwMinTextureWidth;         // 0x7c
+    DWORD dwMinTextureHeight;        // 0x80
+    DWORD dwMaxTextureWidth;         // 0x84
+    DWORD dwMaxTextureHeight;        // 0x88
+    DWORD dwMaxTextureRepeat;        // 0x8c
+    DWORD dwMaxTextureAspectRatio;   // 0x90
+    DWORD dwMaxAnisotropy;           // 0x94
+    float dvGuardBandLeft;           // 0x98
+    float dvGuardBandTop;            // 0x9c
+    float dvGuardBandRight;          // 0xa0
+    float dvGuardBandBottom;         // 0xa4
+    float dvExtentsAdjust;           // 0xa8
+    DWORD dwStencilCaps;             // 0xac
+    DWORD dwFVFCaps;                 // 0xb0
+    DWORD dwTextureOpCaps;           // 0xb4
+    WORD wMaxTextureBlendStages;     // 0xb8
+    WORD wMaxSimultaneousTextures;   // 0xba
+    DWORD dwMaxActiveLights;         // 0xbc
+    float dvMaxVertexW;              // 0xc0
+    GUID deviceGUID;                 // 0xc4
+    WORD wMaxUserClipPlanes;         // 0xd4
+    WORD wMaxVertexBlendMatrices;    // 0xd6
+    DWORD dwVertexProcessingCaps;    // 0xd8
+    DWORD dwReserved1;               // 0xdc
+    DWORD dwReserved2;               // 0xe0
+    DWORD dwReserved3;               // 0xe4
+    DWORD dwReserved4;               // 0xe8
+};
+
+struct IMED3DDevice;
+
+// The Direct3D 7 object behind MED3D (IDirect3D7). Only the called slots have
+// their arguments filled in. name guessed
+struct IMED3D7 : public IUnknown {
+    virtual HRESULT __stdcall EnumDevices() = 0; // vtable+0x0c
+    virtual HRESULT __stdcall CreateDevice(REFCLSID p_device, LPDIRECTDRAWSURFACE p_surface, IMED3DDevice** p_out) = 0; // vtable+0x10
+    virtual HRESULT __stdcall CreateVertexBuffer(MED3DVertexBufferDesc* p_desc, IMED3DVertexBuffer** p_buffer, DWORD p_flags) = 0; // vtable+0x14
+    virtual HRESULT __stdcall EnumZBufferFormats(REFCLSID p_device, MEEnumPixelFormatsCallback p_callback, void* p_context) = 0; // vtable+0x18
+};
+
+// IDirect3DDevice7, the Direct3D device behind MED3D, with the names of the
+// DirectX 7 SDK. Only the called slots have their arguments filled in.
+struct IMED3DDevice : public IUnknown {
+    virtual HRESULT __stdcall GetCaps(MED3DDeviceDesc7* p_desc) = 0; // vtable+0x0c
+    virtual HRESULT __stdcall EnumTextureFormats(MEEnumPixelFormatsCallback p_callback, void* p_context) = 0; // vtable+0x10
+    virtual HRESULT __stdcall BeginScene() = 0;                      // vtable+0x14
+    virtual HRESULT __stdcall EndScene() = 0;                        // vtable+0x18
+    virtual HRESULT __stdcall GetDirect3D() = 0;                     // vtable+0x1c
+    virtual HRESULT __stdcall SetRenderTarget(LPDIRECTDRAWSURFACE p_surface, DWORD p_flags) = 0; // vtable+0x20
+    virtual HRESULT __stdcall GetRenderTarget() = 0;                 // vtable+0x24
+    virtual HRESULT __stdcall Clear( // vtable+0x28
+        DWORD p_count,
+        RECT* p_rects,
+        DWORD p_flags,
+        DWORD p_color,
+        float p_z,
+        DWORD p_stencil
+    ) = 0;
+    virtual HRESULT __stdcall SetTransform(DWORD p_state, float* p_matrix) = 0; // vtable+0x2c
+    virtual HRESULT __stdcall GetTransform() = 0;                               // vtable+0x30
+    virtual HRESULT __stdcall SetViewport(MED3DViewport* p_viewport) = 0;       // vtable+0x34
+    virtual HRESULT __stdcall MultiplyTransform() = 0;                          // vtable+0x38
+    virtual HRESULT __stdcall GetViewport() = 0;                                // vtable+0x3c
+    virtual HRESULT __stdcall SetMaterial() = 0;                                // vtable+0x40
+    virtual HRESULT __stdcall GetMaterial() = 0;                                // vtable+0x44
+    virtual HRESULT __stdcall SetLight() = 0;                                   // vtable+0x48
+    virtual HRESULT __stdcall GetLight() = 0;                                   // vtable+0x4c
+    virtual HRESULT __stdcall SetRenderState(undefined4 p_state, undefined4 p_value) = 0; // vtable+0x50
+    virtual HRESULT __stdcall GetRenderState() = 0;                             // vtable+0x54
+    virtual HRESULT __stdcall BeginStateBlock() = 0;                            // vtable+0x58
+    virtual HRESULT __stdcall EndStateBlock() = 0;                              // vtable+0x5c
+    virtual HRESULT __stdcall PreLoad() = 0;                                    // vtable+0x60
+    virtual HRESULT __stdcall DrawPrimitive() = 0;                              // vtable+0x64
+    virtual HRESULT __stdcall DrawIndexedPrimitive() = 0;                       // vtable+0x68
+    virtual HRESULT __stdcall SetClipStatus() = 0;                              // vtable+0x6c
+    virtual HRESULT __stdcall GetClipStatus() = 0;                              // vtable+0x70
+    virtual HRESULT __stdcall DrawPrimitiveStrided() = 0;                       // vtable+0x74
+    virtual HRESULT __stdcall DrawIndexedPrimitiveStrided() = 0;                // vtable+0x78
+    virtual HRESULT __stdcall DrawPrimitiveVB() = 0;                            // vtable+0x7c
+    virtual HRESULT __stdcall DrawIndexedPrimitiveVB( // vtable+0x80
+        undefined4 p_type,
+        IMED3DVertexBuffer* p_buffer,
+        undefined4 p_firstVertex,
+        undefined4 p_vertexCount,
+        WORD* p_indices,
+        undefined4 p_indexCount,
+        undefined4 p_flags
+    ) = 0;
+    virtual HRESULT __stdcall ComputeSphereVisibility() = 0; // vtable+0x84
+    virtual HRESULT __stdcall GetTexture() = 0;              // vtable+0x88
+    virtual HRESULT __stdcall SetTexture(undefined4 p_stage, undefined4 p_texture) = 0; // vtable+0x8c
+    virtual HRESULT __stdcall GetTextureStageState() = 0;    // vtable+0x90
+    virtual HRESULT __stdcall SetTextureStageState(undefined4 p_stage, undefined4 p_state, undefined4 p_value) = 0; // vtable+0x94
+};
+
+struct MESize2;
+
+// A screen position of the 2D drawing slots. name guessed
+struct MEVector2 { // SIZE 0x08
+    MEVector2() {}
+    MEVector2(float p_x, float p_y) : m_x(p_x), m_y(p_y) {}
+    explicit inline MEVector2(const MESize2& p_size); // see game/hudstyle.h, name guessed
+
+    // Out of line in the exe (engine/mevector2.cpp), called from all over.
+    MEVector2 operator+(const MEVector2& p_other) const;
+    MEVector2 operator*(float p_scale) const;
+    MEVector2 operator/(float p_divisor) const; // 0x0042c750
+
+    MEVector2 Difference(const MEVector2& p_other) const; // 0x004231f0, name guessed
+    MEVector2 operator-(const MEVector2& p_other) const
+    {
+        MEVector2 result;
+        result.m_x = m_x - p_other.m_x;
+        result.m_y = m_y - p_other.m_y;
+        return result;
+    }
+    // Inline; the bridge span's sphere test builds its push-out normal with it.
+    // name guessed
+    MEVector2 operator-() const
+    {
+        MEVector2 result;
+        result.m_x = -m_x;
+        result.m_y = -m_y;
+        return result;
+    }
+    float LengthSquared() const; // 0x0042c770, out of line too, name guessed
+    float Dot(const MEVector2& p_other) const { return m_x * p_other.m_x + m_y * p_other.m_y; } // name guessed
+    float Length() const { return sqrt(m_x * m_x + m_y * m_y); } // name guessed
+    // Out of line in the exe, far from the other operators; the unit vector
+    // of this one, by value. name guessed
+    MEVector2 Normalized() const; // 0x0045d480, name guessed
+
+    float m_x; // 0x00
+    float m_y; // 0x04
+};
+
+// Scale first, unlike the out-of-line member operator*; inline. The bridge
+// span's sphere test scales the edge normal with it. name guessed
+inline MEVector2 operator*(float p_scale, const MEVector2& p_vector)
+{
+    MEVector2 result;
+    result.m_x = p_scale * p_vector.m_x;
+    result.m_y = p_scale * p_vector.m_y;
+    return result;
+}
+
+// A colour as the 2D drawing slots pass it: blue, green, red, alpha, the byte
+// order of a Windows RGBQUAD. name guessed
+class MEColor { // SIZE 0x04
+public:
+    // Opaque black; MEImage::ToRGBA's new[] shows the four stores. The exe
+    // keeps this constructor out of line (0x0043ad70).
+    // FUNCTION: GRACHTEN 0x0043ad70
+    MEColor()
+    {
+        m_red = 0;
+        m_green = 0;
+        m_blue = 0;
+        m_alpha = 0xff;
+    }
+    // The exe keeps one out-of-line copy of this constructor (the level editor
+    // builds colours with it); the stores land blue, green, red, alpha.
+    // FUNCTION: GRACHTEN 0x0042c840
+    MEColor(BYTE p_red, BYTE p_green, BYTE p_blue, BYTE p_alpha = 0xff)
+    {
+        m_red = p_red;
+        m_green = p_green;
+        m_blue = p_blue;
+        m_alpha = p_alpha;
+    }
+
+    // Compares all four bytes at once, as MEImage::SetColorKey does.
+    bool operator==(const MEColor& p_other) const { return *(const DWORD*) this == *(const DWORD*) &p_other; }
+
+    void Add(const MEColor& p_other);                // name guessed: adds each channel, at most 255
+    void Lerp(const MEColor& p_to, float p_amount);  // name guessed: moves red, green and blue towards p_to
+    MEColor Scaled(float p_scale) const;             // name guessed: red, green and blue times p_scale, opaque; in game/iffids/ids_00458120.cpp
+
+    BYTE m_blue;  // 0x00
+    BYTE m_green; // 0x01
+    BYTE m_red;   // 0x02
+    BYTE m_alpha; // 0x03
+};
+
+// The fog settings the world keeps at 0xb0. SetFog of the 3D APIs takes
+// them; MEOpenGL's ApplyFog hands them to OpenGL.
+struct MEFog {
+    // MEWorld's constructor shows these defaults: exponential fog in a light
+    // blue. The colour is built on the stack and copied in as one dword,
+    // which a by-value default argument gives and an initializer does not.
+    // ME3DAPI's member at 0x3a4 starts with them too.
+    // The out-of-line copy of the default constructor, called by the level
+    // editor with its own five arguments.
+    // FUNCTION: GRACHTEN 0x0042c870
+    MEFog(
+        int p_mode = 2,
+        MEColor p_color = MEColor(0x90, 0x9f, 0xdf),
+        float p_start = 0.0f,
+        float p_end = 1.0f,
+        float p_density = 0.0001f
+    ) :
+        m_mode(p_mode), m_color(p_color), m_start(p_start), m_end(p_end), m_density(p_density)
+    {
+    }
+
+    int m_mode;           // 0x00, 0 off, 1 linear, 2 and 3 exponential
+    MEColor m_color;      // 0x04
+    float m_start;        // 0x08, ME3DAPI::SetFog keeps it from 0.01 to 0.99, and below m_end
+    float m_end;          // 0x0c
+    float m_density;      // 0x10
+};
+
+// The colour constants of engine/mecolor.cpp that other files use (blue,
+// yellow and magenta are only used there). All names guessed.
+extern MEColor g_colorBlack;
+extern MEColor g_colorWhite;
+extern MEColor g_colorRed;
+extern MEColor g_colorGreen;
+extern MEColor g_colorCyan;
+// The colour the texture loaders read (engine/meutil.cpp). Name not known.
+extern MEColor g_colorKey;
+
+// Up to 20 planes; ME3DAPI keeps two of them, probably the view frustum before
+// and after the camera transform. Name guessed.
+// The functions are in engine/meplanelist.cpp.
+// What ME3DAPI::DrawFace draws; the sky box keeps one per side. name guessed
+struct MEFaceMaterial;
+class MEBoundingBox;
+struct MEFace { // SIZE 0x30
+    MEFace();
+    ~MEFace();
+    // The original's is the compiler's: member by member (0x0047a320).
+    MEFace& operator=(const MEFace& p_other);
+
+    // The number of indices it draws: the count when one is set, else the
+    // rest of the index buffer from the start. Only GetWireLines
+    // (engine/meface.cpp) keeps a call to it.
+    // FUNCTION: GRACHTEN 0x00496730
+    int GetIndexCount() const { return m_count > 0 ? m_count : m_indices->m_count - m_start; }
+
+    MEBoundingBox GetBox() const; // around the vertices it draws; in engine/meface.cpp
+    int GetVertexCount() const;   // as GetIndexCount; inline, defined after MEVertexBuffer
+    void FlipWinding();           // swaps the first and last index of each triangle
+    const MEVector3& GetCenter(); // the average of the vertices it draws, worked out once
+    // Gives every vertex of the face a texture coordinate worked out from
+    // p_position, the eye, so that the texture looks like a reflection.
+    void MapReflection(const MEVector3& p_position); // 0x00495f00
+    void Light(undefined4 p_part);                    // sets the vertex colours from the world's lights
+    MEPolygon GetTriangle(int p_index) const;        // the three corners of one triangle
+    MEFace GetNormalLines() const;                   // lines from each vertex along its normal
+    MEFace GetWireLines() const;                     // 0x00496430, the edges of its triangles as lines
+
+    bool m_isLines;                          // 0x00, lines in place of triangles
+    MERefPtr<MEFaceMaterial> m_material;     // 0x04
+    MERefPtr<MEVertexBuffer> m_vertices;     // 0x08
+    int m_vertexStart;                       // 0x0c
+    int m_vertexCount;                       // 0x10, as m_count, 0 or less means the rest of the buffer
+    MERefPtr<MEVertexIndexBuffer> m_indices; // 0x14
+    int m_start;                             // 0x18
+    int m_count;                             // 0x1c
+    bool m_hasCenter;                        // 0x20
+    MEVector3 m_center;                      // 0x24, filled by GetCenter
+};
+
+// GetAllFaces's static set (engine/meface.cpp), its guard, and the members of
+// the set the exe has out of line. names guessed
+
+// GLOBAL: GRACHTEN 0x00527840
+// ?s_faces@?1??GetAllFaces@@YAAAV?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@XZ@4V23@A
+
+// GLOBAL: GRACHTEN 0x00527839
+// ??_B?1??GetAllFaces@@YAAAV?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@XZ@51
+
+// The compiler's copy constructor, member by member: MEFace::GetNormalLines
+// (engine/meface.cpp) inlines it, so the original declared none.
+// SYNTHETIC: GRACHTEN 0x00496750
+// ??0MEFace@@QAE@ABU0@@Z
+
+// GetAllFaces registers this cleanup with atexit to destroy s_faces.
+// SYNTHETIC: GRACHTEN 0x00495850
+// ?s_faces@?1??GetAllFaces@@YAAAV?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@XZ@$AV12@A
+
+// The set's destructor sits right behind that cleanup.
+// TEMPLATE: GRACHTEN 0x00495860
+// ??1?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@QAE@XZ
+
+// The set constructor the out-of-line GetAllFaces calls; the exe shares it
+// with the constructor of the set the path graph builds at 0x00522260.
+// TEMPLATE: GRACHTEN 0x00496a50
+// ??0?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@QAE@ABU?$less@PAUMEFace@@@1@ABV?$allocator@PAUMEFace@@@1@@Z
+
+// The set's insert, which the code around 0x00496070 and 0x00496430 calls;
+// MEFace's constructor inlines it. The name is cut in the PDB, so the hash
+// ends it.
+// TEMPLATE: GRACHTEN 0x00496ac0
+// ?insert@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@P854453a2
+
+// _Init, shared with set<int>
+// TEMPLATE: GRACHTEN 0x0044b590
+// ?_Init@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@PAUMEFace@@@4@@std@@IAEXXZ
+
+// erase(first, last)
+// TEMPLATE: GRACHTEN 0x00496bb0
+// ?erase@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@PAUMEFace@@@4@@std@@QAE?AViterator@12@V312@0@Z
+
+// erase(key) when a temporary face leaves the set in GetNormalLines
+// and GetWireLines.
+// TEMPLATE: GRACHTEN 0x00496c60
+// ?erase@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@PAUMEFace@@@4@@std@@QAEIABQAUMEFace@@@Z
+
+// The erase the set's destructor and erase call out of line.
+// TEMPLATE: GRACHTEN 0x00496db0
+// ?_Erase@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@PAUMEFace@@@4@@std@@IAEXPAU_Node@12@@Z
+
+// the pair insert returns
+// TEMPLATE: GRACHTEN 0x00496d90
+// ??0?$pair@Viterator@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@PAUMEFace@@@4@@std@@_N@std@@QAE@ABViterator@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFafa43d610
+
+// _Insert, shared with other sets of pointers
+// TEMPLATE: GRACHTEN 0x00496df0
+// ?_Insert@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@PAUMEFace@@@4@@std@@IAE?AViterator@12@PAU_Node@12@0ABQAUMEFace@@@Z
+
+// lower_bound
+// TEMPLATE: GRACHTEN 0x00497040
+// ?lower_bound@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@PAUMEFace@@@4@@std@@QAE?AViterator@12@ABQAUMEFace@@@Z
+
+// upper_bound
+// TEMPLATE: GRACHTEN 0x00497080
+// ?upper_bound@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@PAUMEFace@@@4@@std@@QAE?AViterator@12@ABQAUMEFace@@@Z
+
+// _Distance
+// TEMPLATE: GRACHTEN 0x004970f0
+// ?_Distance@std@@YAXViterator@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFace@@@std@@V?$allocator@PAUMEFace@@@3@@std@@U?$less@PAUMEFace@@@4@V?$allocator@PAUMEFace@@@4@@1@0AAIUbidirectional_iterator_tag@1@@Z
+
+// The readers of a MESH chunk and the chunks in it. names guessed
+class MEIFFReader;
+class MEIFFReadChunk;
+class MEVertexIndexBuffer;
+void ReadMaterial(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk, MERefPtr<MEFaceMaterial>* p_material); // in engine/iffids/ids_004751f0.cpp
+void ReadVertexBuffer(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk, MERefPtr<MEVertexBuffer>* p_buffer); // in engine/iffids/ids_00497170.cpp
+void ReadIndexBuffer(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk, MERefPtr<MEVertexIndexBuffer>* p_buffer); // in engine/iffids/ids_00497170.cpp
+void ReadFace(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk, MEFace* p_face); // in engine/iffids/ids_00495200.cpp
+struct MEModelPart;
+void ReadModelPart(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk, MEModelPart* p_part); // in engine/memodelpart.cpp
+
+struct MEPlaneList { // SIZE 0x144
+    MEPlaneList() { m_count = 0; }
+    // The side planes of a polygon seen from the eye (0, 0, 0) or, without
+    // p_fromEye, from 100 behind each corner. names guessed
+    MEPlaneList(const MEPolygon& p_polygon, bool p_fromEye);
+    void Add(const MEPlane& p_plane);            // name guessed
+    void Transform(const METransform& p_matrix); // name guessed: turns every plane
+
+    int m_count;           // 0x00
+    MEPlane m_planes[20];  // 0x04
+};
+
+// The projection kept by SetScreenSpace. m_fov holds m_fovX in mode 1
+// and m_unk0x40 in mode 0. Names guessed.
+struct ME3DProjection { // SIZE 0x10
+    int m_mode;   // 0x00
+    float m_near; // 0x04
+    float m_far;  // 0x08
+    float m_fov;  // 0x0c
+};
+
+// The transform arrays a 3D API draws through; see ME3DAPI::m_modelStack.
+// names guessed
+struct ME3DMatrixSet { // SIZE 0x14
+    ME3DMatrixSet();
+    ~ME3DMatrixSet();
+
+    // Frees every transform array and the pointer array itself, and resets
+    // the count.
+    void FreeArrays(); // 0x0047b4f0
+
+    // Both forms of push_back in the game's newer std::deque.
+    void AddTransform(METransform& p_transform);            // 0x0047aee0
+    void AddProjection(const ME3DProjection& p_projection); // 0x0047b100
+
+    // The three sets copy an empty allocator byte. The element type of
+    // the third set differs from the first two (see METransformQuery).
+    std::allocator<void> m_allocator; // 0x00, name and type guessed
+    METransform** m_arrays;           // 0x04, 85 transforms or 256 projections per block
+    unsigned int m_count;             // 0x08
+    unsigned int m_first;             // 0x0c
+    unsigned int m_size;              // 0x10
+};
+
+// One of the entries ME3DAPI keeps at 0x3fc: a face to draw with its
+// transform, sorted by the position. names guessed
+struct MEDrawEntry { // SIZE 0x6c
+    MEDrawEntry() : m_position(0.0f, 0.0f, 0.0f) {}
+    ~MEDrawEntry();                                     // 0x0047a310
+    MEDrawEntry& operator=(const MEDrawEntry& p_other); // 0x0047bf00, member by member
+
+    // FUNCTION: GRACHTEN 0x0047c010
+    // MEDrawEntry::`scalar deleting destructor'
+
+    MEFace m_face;           // 0x00
+    METransform m_transform; // 0x30
+    MEVector3 m_position;    // 0x60
+};
+
+// The viewport and end-of-frame paths both call the list's element destroy.
+// TEMPLATE: GRACHTEN 0x0047b300
+// ?_Destroy@?$vector@UMEDrawEntry@@V?$allocator@UMEDrawEntry@@@std@@@std@@IAEXPAUMEDrawEntry@@0@Z
+
+// The insert into ME3DAPI's draw list and the entry's copy it calls.
+// DrawFace inserts a temporary entry. names guessed
+// TEMPLATE: GRACHTEN 0x0047b5c0
+// ?insert@?$vector@UMEDrawEntry@@V?$allocator@UMEDrawEntry@@@std@@@std@@QAEXPAUMEDrawEntry@@IABU3@@Z
+
+// Copies the face inline, including the references to its buffers.
+// TEMPLATE: GRACHTEN 0x0047be40
+// ?_Construct@std@@YAXPAUMEDrawEntry@@ABU2@@Z
+
+// The exception cleanup in ~ME3DAPI uses this out-of-line destructor.
+// TEMPLATE: GRACHTEN 0x0047ae60
+// ??1?$vector@UMEDrawEntry@@V?$allocator@UMEDrawEntry@@@std@@@std@@QAE@XZ
+
+// One of the shared vertex buffers in ME3DAPI's list at 0x40c, and how many of
+// its vertices are in use (0x0047a9d0). The class and all names are guesses.
+struct MERefEntry { // SIZE 0x08
+    MERefEntry(MEVertexBuffer* p_buffer, int p_used);
+
+    // Destroys the entry and frees it when p_flags says so; every caller in
+    // the exe passes 0. The shape is the one MEAudioSetting::Delete
+    // (0x0041c420) has.
+    void* Delete(int p_flags); // 0x0047c030
+
+    MERefPtr<MEReferencable> m_buffer; // 0x00
+    int m_used;                        // 0x04, the vertices in use
+};
+
+// The shared index buffers in ME3DAPI's list at 0x41c: the same layout as MERefEntry, but
+// a type of its own, as the draw sort (0x0047a9d0) swaps them with a second
+// std::swap (0x0047c2a0). That one differs from MERefEntry's only by its
+// exception data; the linker folded the rest of the two types' code. The
+// class and both names are guesses.
+struct MERefEntry2 { // SIZE 0x08
+    MERefEntry2(MEVertexIndexBuffer* p_buffer, int p_used);
+
+    MERefPtr<MEReferencable> m_buffer; // 0x00
+    int m_used;                        // 0x04, the indices in use
+};
+
+// std::swap of two entries of the list at 0x41c, which the draw sort
+// (0x0047a9d0) calls.
+// TEMPLATE: GRACHTEN 0x0047c2a0
+// ?swap@std@@YAXAAUMERefEntry2@@0@Z
+
+// std::swap of two entries, which the draw sort (0x0047a9d0) calls.
+// TEMPLATE: GRACHTEN 0x0047c380
+// ?swap@std@@YAXAAUMERefEntry@@0@Z
+
+// The exception cleanup in ~ME3DAPI uses this out-of-line destructor.
+// TEMPLATE: GRACHTEN 0x0047aea0
+// ??1?$vector@UMERefEntry@@V?$allocator@UMERefEntry@@@std@@@std@@QAE@XZ
+
+// The element's construct, which the vector's insert, erase, _Ucopy and
+// _Ufill call per element; kept out of line by FUN_ref_entry_list_holder in
+// me3dapi.cpp.
+// TEMPLATE: GRACHTEN 0x0047bed0
+// ?_Construct@std@@YAXPAUMERefEntry@@ABU2@@Z
+
+// The list's _Ucopy, which the insert and the erase call per range.
+// TEMPLATE: GRACHTEN 0x0047bc00
+// ?_Ucopy@?$vector@UMERefEntry@@V?$allocator@UMERefEntry@@@std@@@std@@IAEPAUMERefEntry@@PBU3@0PAU3@@Z
+
+// The list's insert, which AllocateFace calls per entry; kept out of line by
+// FUN_ref_entry_list_holder in me3dapi.cpp.
+// TEMPLATE: GRACHTEN 0x0047b950
+// ?insert@?$vector@UMERefEntry@@V?$allocator@UMERefEntry@@@std@@@std@@QAEXPAUMERefEntry@@IABU3@@Z
+
+// TEMPLATE: GRACHTEN 0x0047bc40
+// ?_Ufill@?$vector@UMERefEntry@@V?$allocator@UMERefEntry@@@std@@@std@@IAEXPAUMERefEntry@@IABU3@@Z
+
+// The list's _Destroy, which the inserts call on the old entries.
+// TEMPLATE: GRACHTEN 0x0047b4c0
+// ?_Destroy@?$vector@UMERefEntry@@V?$allocator@UMERefEntry@@@std@@@std@@IAEXPAUMERefEntry@@0@Z
+
+// The same holder keeps the single-entry insert out of line.
+// TEMPLATE: GRACHTEN 0x0047b330
+// ?insert@?$vector@UMERefEntry@@V?$allocator@UMERefEntry@@@std@@@std@@QAEPAUMERefEntry@@PAU3@ABU3@@Z
+
+// VTABLE: GRACHTEN 0x004ee4d0
+class ME3DAPI {
+public:
+    ME3DAPI(HWND p_hwnd, int p_width, int p_height, bool p_windowed, int p_depth); // 0x004784a0
+    // FUNCTION: GRACHTEN 0x00478960
+    // ME3DAPI::`scalar deleting destructor'
+    virtual ~ME3DAPI();
+    virtual CString GetName() = 0;                                              // vtable+0x04
+    virtual void SetViewport(const RECT* p_viewport);                           // vtable+0x08, draws the queued entries; NULL is the whole screen
+    virtual void SetPerspective(float p_near, float p_far, float p_fovX);       // vtable+0x0c, p_fovX is the horizontal angle
+    virtual void SetOrthographic(float p_near, float p_far, float p_halfWidth); // vtable+0x10, p_halfWidth from the middle of the view to its side
+    virtual void SetViewTransform(const METransform& p_view);                   // vtable+0x14, from world to camera space
+    // The subclasses' overrides inline this one.
+    // FUNCTION: GRACHTEN 0x00478910
+    virtual void SetModelTransform(const METransform& p_transform) // vtable+0x18
+    {
+        m_modelTransform = p_transform;
+        m_inverseModelTransform = p_transform;
+        m_inverseModelTransform.Invert();
+    }
+    virtual void ClearBuffers();                            // vtable+0x1c, two black frames, one for each buffer
+    virtual void Clear(const MEColor& p_color) = 0;         // vtable+0x20, the whole screen
+    virtual void ClearViewport(const MEColor& p_color) = 0; // vtable+0x24
+    virtual void ClearDepth() = 0;                          // vtable+0x28
+    virtual void SetTargetDC(HDC p_dc);                     // vtable+0x2c, shows the picture there instead of in the window's
+    virtual void SetFog(const MEFog& p_fog);                // vtable+0x30, keeps it for the faces that DrawFaceNow draws
+    virtual METexture* CreateTexture();                     // vtable+0x34
+    virtual bool BeginScene();                              // vtable+0x38
+    virtual bool EndScene();                                // vtable+0x3c, draws the queued entries
+    virtual void Flip() = 0;                                // vtable+0x40, shows the picture
+
+    // Out-of-line accessors of the members below; CLevelEditor calls them.
+    MEVector2* GetViewportCenter(MEVector2* p_out);                        // 0x0042c8a0, writes it to p_out and returns that
+    METransform* GetCameraTransform();                                     // 0x0042c8e0
+    MEFog* GetFog();                                                       // 0x0042c8f0
+    MEVector3 GetCameraPosition();                                         // 0x004580f0
+    virtual bool SetDialogMode(bool p_on);                                 // vtable+0x44, on: Windows dialogs can show over a full screen picture
+    virtual void SetPixel(const MEVector2& p_pos, const MEColor& p_color); // vtable+0x48
+    virtual void DrawLine(const MEVector2& p_from, const MEVector2& p_to, const MEColor& p_color); // vtable+0x4c
+    virtual void FillRectangle(const MEVector2& p_min, const MEVector2& p_max, const MEColor& p_color); // vtable+0x50
+    virtual void DrawString(const MEVector2& p_pos, const char* p_text, const MEColor& p_color); // vtable+0x54
+    virtual MEColor GetPixel(int p_x, int p_y);                            // vtable+0x58
+    virtual void UpdateSize();                                             // vtable+0x5c, reads the window size
+    virtual bool HasAlphaTest();                                           // vtable+0x60
+    virtual MEVertexBuffer* CreateVertexBuffer(int p_count) = 0;           // vtable+0x64
+    virtual void Disable8BitTextures();                                    // vtable+0x68, the 16-bit format instead
+    virtual HDC GetDC() = 0;                                               // vtable+0x6c
+    virtual void ReleaseDC(HDC p_dc);                                      // vtable+0x70
+    virtual void SetDepthMode(bool p_test, bool p_write) = 0;              // vtable+0x74, tests and writes the depth buffer
+    virtual void SetBlendMode(int p_mode) = 0;                             // vtable+0x78, 0 none, 1 add, 2 darken, 3 alpha
+    virtual void SetAlphaTest(bool p_on, float p_ref) = 0;                 // vtable+0x7c, on: draws only pixels with at least this alpha
+    virtual void SetCullMode(int p_mode) = 0;                              // vtable+0x80, 0 none, 1 and 2 one of the two sides
+    virtual void SetTexture(METexture* p_texture) = 0;                     // vtable+0x84
+    virtual void ApplyFog(const MEFog& p_fog) = 0;                         // vtable+0x88, sets it on the device
+    virtual void DrawLines(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount, int p_firstIndex, int p_indexCount) = 0; // vtable+0x8c
+    virtual void DrawTriangles(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount, int p_firstIndex, int p_indexCount) = 0; // vtable+0x90
+
+    // Switches drawing to the screen's own space, flat and from 0 to 1, and
+    // back: p_on keeps the projection and both matrices and sets the flat
+    // ones; off puts them back. p_aspect keeps the window's aspect.
+    // RestoreProjection puts the projection kept in m_projectionStack back.
+    void SetScreenSpace(bool p_on, bool p_aspect);
+    void RestoreProjection(); // 0x00479090
+    void DrawQueue();         // 0x0047a7d0, draws and empties m_drawList
+
+    // The overrides of SetViewTransform start with it.
+    void SetView(const METransform& p_view)
+    {
+        DrawQueue();
+        m_viewTransform = p_view;
+        m_cameraTransform = p_view;
+        m_cameraTransform.Invert();
+        m_worldClipPlanes = m_clipPlanes;
+        m_worldClipPlanes.Transform(m_cameraTransform);
+    }
+    void Initialize();                           // 0x00478f30, the subclasses call it when they are set up
+    void DrawFaceNow(MEFace* p_face);            // 0x0047a410, sets the material state and draws the face
+    void UpdateClipPlanes();                     // 0x004798f0
+    void Shutdown();                             // 0x00478f60, the subclasses call it when they are destroyed
+    void PushModelTransform();                   // 0x00479850
+    MEVector2 Project(const MEVector3& p_point); // a point in camera space to the screen
+    MELine Unproject(int p_x, int p_y);          // a point on the screen to a line in camera space
+    void PopModelTransform();                    // 0x00479870
+    void DrawFace(MEFace* p_face);               // now, or later when it blends
+    void DrawFaceOnce(MEFace* p_face);           // draws it, then drops its buffers
+    // Gives the face a vertex buffer room for p_vertexCount vertices and an
+    // index buffer room for p_indexCount indices, and points the face at the
+    // space it took.
+    void AllocateFace(MEFace* p_face, int p_vertexCount, int p_indexCount, bool p_read); // 0x0047a9d0
+
+    bool m_ok;                           // 0x04, false when starting the API or showing the picture failed
+    undefined m_unk0x05[0x03];           // 0x05
+    HWND m_hwnd;                         // 0x08
+    int m_width;                         // 0x0c
+    int m_height;                        // 0x10
+    undefined4 m_bitDepth;               // 0x14
+    bool m_windowed;                     // 0x18
+    RECT m_viewport;                     // 0x1c
+    int m_projection;                    // 0x2c, 1 perspective, 0 orthographic
+    float m_near;                        // 0x30
+    float m_far;                         // 0x34
+    float m_fovX;                        // 0x38
+    float m_fovY;                        // 0x3c
+    float m_halfWidth;                   // 0x40, of an orthographic view
+    float m_halfHeight;                  // 0x44
+    MEPlaneList m_clipPlanes;            // 0x48, in camera space
+    MEPlaneList m_worldClipPlanes;       // 0x18c, the same planes in world space
+    METransform m_viewTransform;         // 0x2d0, from world to camera space
+    METransform m_cameraTransform;       // 0x300, its inverse: where the camera is
+    METransform m_modelTransform;        // 0x330, from model to world space
+    METransform m_inverseModelTransform; // 0x360
+    int m_maxTextureWidth;               // 0x390
+    int m_maxTextureHeight;              // 0x394
+    HDC m_targetDC;                      // 0x398, NULL for m_hdc
+    HDC m_hdc;                           // 0x39c, the window's
+    undefined4 m_drawMode;               // 0x3a0, 0 wire frame, 1 without textures, 2 normal
+    MEFog m_fog;                         // 0x3a4
+    bool m_noMipMapping;                 // 0x3b8, when set a texture gets its first image only
+
+    // Stacks that keep a transform or projection while another one is used.
+    ME3DMatrixSet m_modelStack;          // 0x3bc
+    ME3DMatrixSet m_viewStack;           // 0x3d0
+    ME3DMatrixSet m_projectionStack;     // 0x3e4
+    bool m_drawNormals;                  // 0x3f8
+    undefined m_unk0x3f9[0x03];          // 0x3f9
+    std::vector<MEDrawEntry> m_drawList; // 0x3fc, blended faces, drawn far to near
+
+    // The buffers AllocateFace shares between faces.
+    std::vector<MERefEntry> m_vertexPool; // 0x40c
+    std::vector<MERefEntry2> m_indexPool; // 0x41c
+};
+
+// VTABLE: GRACHTEN 0x004ef7fc
+class ME3DSWAPI : public ME3DAPI {
+public:
+    ME3DSWAPI(HWND p_hwnd, int p_width, int p_height, bool p_windowed, int p_depth);
+    // FUNCTION: GRACHTEN 0x004b1b70
+    // ME3DSWAPI::`scalar deleting destructor'
+    virtual ~ME3DSWAPI();
+    void SetPerspective(float p_near, float p_far, float p_fovX);       // vtable+0x0c
+    void SetOrthographic(float p_near, float p_far, float p_halfWidth); // vtable+0x10
+    MEVertexBuffer* CreateVertexBuffer(int p_count);                    // vtable+0x64
+    void SetViewTransform(const METransform& p_view);                   // vtable+0x14
+    void SetModelTransform(const METransform& p_transform);             // vtable+0x18
+    void SetAlphaTest(bool p_on, float p_ref);                          // vtable+0x7c, empty in the exe
+    void SetCullMode(int p_mode);                                       // vtable+0x80, empty in the exe
+    void ApplyFog(const MEFog& p_fog);                                  // vtable+0x88, empty in the exe
+    void DrawLines(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount, int p_firstIndex, int p_indexCount); // vtable+0x8c, does nothing here
+    void DrawTriangles(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount, int p_firstIndex, int p_indexCount); // vtable+0x90
+    virtual void DrawPolygon(MEPolygon* p_polygon) = 0;                 // vtable+0x94, fills it
+    virtual void DrawLine(MEVertex* p_vertices) = 0;                    // vtable+0x98, from the first vertex to the second
+
+    void SetProjection(); // fills m_scaleX to m_depthOffset from the projection
+
+    METransform m_modelViewTransform; // 0x42c, m_viewTransform times the transform
+    float m_scaleX;                   // 0x45c
+    float m_centerX;                  // 0x460
+    float m_scaleY;                   // 0x464, negative, the screen's y goes down
+    float m_centerY;                  // 0x468
+    float m_depthScale;               // 0x46c, the far plane lands at g_maxDepth
+    float m_depthOffset;              // 0x470
+    int m_vertexCapacity;             // 0x474, how many m_vertices has room for
+    MEVector3* m_vertices;            // 0x478, the vertices DrawTriangles has moved by m_modelViewTransform; deleted by the destructor
+};
+
+// VTABLE: GRACHTEN 0x004eea5c
+class MED3D : public ME3DAPI {
+public:
+    MED3D(HWND p_hwnd, int p_width, int p_height, bool p_windowed, int p_depth, GUID* p_driver, GUID* p_device);
+    // FUNCTION: GRACHTEN 0x0048ff10
+    // MED3D::`scalar deleting destructor'
+    virtual ~MED3D();
+    void ReleaseObjects(); // releases the DirectDraw and Direct3D objects
+    static bool IsDirectDraw7Available();
+    bool CreateDirectDraw(GUID* p_driver); // also sets the window's cooperative level and the display mode
+    bool CreateSurfaces();                 // the primary surface and the one drawn to
+    bool CreateDevice(GUID* p_device);     // also prints the device caps
+    bool CreateZBuffer();
+    bool RestoreSurfaces();                                             // after a lost surface
+    void ToD3DMatrix(const METransform& p_transform, float* p_matrix);  // makes a 4x4 Direct3D matrix
+    void SetPerspective(float p_near, float p_far, float p_fovX);       // vtable+0x0c
+    void SetOrthographic(float p_near, float p_far, float p_halfWidth); // vtable+0x10
+    void SetAlphaTest(bool p_on, float p_ref);                          // vtable+0x7c, alpha test, or colour keying without it
+    void Flip();                                                        // vtable+0x40
+    void ApplyFog(const MEFog& p_fog);                                  // vtable+0x88
+    bool BeginScene();                                                  // vtable+0x38
+    bool EndScene();                                                    // vtable+0x3c
+    bool SetDialogMode(bool p_on);                                      // vtable+0x44
+    CString GetName();                                                  // vtable+0x04
+    METexture* CreateTexture();                                         // vtable+0x34
+    bool HasAlphaTest();                                                // vtable+0x60
+    void SetDefaultStates();                                            // 0x00491bb0, the constructor's render and texture stage states
+    MEVertexBuffer* CreateVertexBuffer(int p_count);                    // vtable+0x64
+    HDC GetDC();                                                        // vtable+0x6c
+    void ReleaseDC(HDC p_dc);                                           // vtable+0x70
+    void SetTexture(METexture* p_texture);                              // vtable+0x84
+    void Disable8BitTextures();                                         // vtable+0x68
+    bool FindTextureFormats();                                          // asks the device and fills in the missing ones
+    void SetViewport(const RECT* p_viewport);                           // vtable+0x08
+    void SetViewTransform(const METransform& p_view);                   // vtable+0x14
+    void SetModelTransform(const METransform& p_transform);             // vtable+0x18, also hands it to the device
+    void Clear(const MEColor& p_color);                                 // vtable+0x20
+    void ClearViewport(const MEColor& p_color);                         // vtable+0x24
+    void ClearDepth();                                                  // vtable+0x28
+    void SetDepthMode(bool p_test, bool p_write);                       // vtable+0x74
+    void SetBlendMode(int p_mode);                                      // vtable+0x78
+    void SetCullMode(int p_mode);                                       // vtable+0x80
+    void DrawLines(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount, int p_firstIndex, int p_indexCount); // vtable+0x8c
+    void DrawTriangles(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount, int p_firstIndex, int p_indexCount); // vtable+0x90
+
+    bool m_primaryDriver;          // 0x42c, the default driver, no other card: CMovieModule needs it
+    undefined m_unk0x42d[0x03];    // 0x42d
+    GUID m_deviceGuid;             // 0x430, the Direct3D device CreateDevice made
+    bool m_videoTextures;          // 0x440, textures go to video memory and are managed
+    bool m_hardware;               // 0x441, vertex buffers go to system memory without it
+    undefined m_unk0x442[0x02];    // 0x442
+    IMEDirectDraw7* m_ddraw;       // 0x444
+    LPDIRECTDRAWSURFACE m_primary; // 0x448, Flip flips it or blits to it; released by ReleaseObjects
+    LPDIRECTDRAWSURFACE m_surface; // 0x44c, GetDC and ReleaseDC go to it
+    LPDIRECTDRAWSURFACE m_zbuffer; // 0x450, ClearDepth needs it
+    IMED3D7* m_d3d;                // 0x454, name guessed; released by ReleaseObjects
+    IMED3DDevice* m_device;        // 0x458
+    MED3DDeviceDesc7 m_caps;       // 0x45c, what the device can do
+    // The texture formats FindTextureFormats picks.
+    DDPIXELFORMAT m_rgb8;   // 0x548, Disable8BitTextures copies m_rgb16 here
+    DDPIXELFORMAT m_rgb16;  // 0x568
+    DDPIXELFORMAT m_rgba16; // 0x588
+    DDPIXELFORMAT m_rgb32;  // 0x5a8, 24 or 32 bits
+    DDPIXELFORMAT m_rgba32; // 0x5c8
+};
+
+// VTABLE: GRACHTEN 0x004eef10
+class MEGDI : public ME3DSWAPI {
+public:
+    MEGDI(HWND p_hwnd);
+    // FUNCTION: GRACHTEN 0x004a4d50
+    // MEGDI::`scalar deleting destructor'
+    virtual ~MEGDI();
+    CString GetName();                            // vtable+0x04
+    void Clear(const MEColor& p_color);           // vtable+0x20, fills the back buffer with the colour
+    void ClearViewport(const MEColor& p_color);   // vtable+0x24, fills the viewport with the colour
+    void Flip();                                  // vtable+0x40, copies the back buffer to the window
+    void UpdateSize();                            // vtable+0x5c, also makes a new back buffer of the window's size
+    void ClearDepth();                            // vtable+0x28, empty in the exe
+    void SetDepthMode(bool p_test, bool p_write); // vtable+0x74, empty in the exe
+    void SetBlendMode(int p_mode);                // vtable+0x78, empty in the exe
+    void SetTexture(METexture* p_texture);        // vtable+0x84, empty in the exe
+    void DrawPolygon(MEPolygon* p_polygon);       // vtable+0x94
+    void DrawLine(MEVertex* p_vertices);          // vtable+0x98
+    HDC GetDC();                                  // vtable+0x6c
+
+    HDC m_dc;            // 0x47c
+    HBITMAP m_bitmap;    // 0x480, the back buffer
+    HGDIOBJ m_oldBitmap; // 0x484, what m_dc had selected before
+};
+
+// The pixel format MEGenesisDriver's m_createTexture takes. names guessed
+struct MEGenesisPixelFormat {
+    int m_format; // 0x00, 7 (16-bit), 1 (8-bit with palette) or 0xf (the palette)
+    int m_flags;  // 0x04
+};
+
+// The table of functions at 0x480 of MEGenesis, probably the Genesis
+// driver. Plain function pointers: Flip jumps through one without
+// passing an object. name guessed
+// A corner as the Genesis driver draws it: screen position, texture
+// coordinates and colour, each channel 0 to 255. names follow the Genesis3D
+// SDK's DRV_TLVertex and are guessed
+struct GE_TLVertex { // SIZE 0x24
+    float x, y, z; // 0x00
+    float u, v;    // 0x0c
+    float r, g, b; // 0x14
+    float a;       // 0x20
+};
+
+struct MEGenesisDriver {
+    undefined m_unk0x00[0x24]; // 0x00
+    void (*m_shutdown)();      // 0x24
+    undefined m_unk0x28[0x0c]; // 0x28
+    // 0x34, makes a texture handle; 0 on failure.
+    undefined4(__fastcall* m_createTexture)(int p_width, int p_height, int p_levels, MEGenesisPixelFormat* p_format);
+    void(__fastcall* m_destroyTexture)(undefined4 p_handle); // 0x38
+    // 0x3c and 0x40 lock and unlock one level of a texture.
+    undefined4(__fastcall* m_lock)(undefined4 p_handle, int p_level, void** p_bits);
+    undefined4(__fastcall* m_unlock)(undefined4 p_handle, int p_level);
+    // 0x44, gives a texture the palette texture p_palette.
+    undefined4(__fastcall* m_setPalette)(undefined4 p_handle, undefined4 p_palette);
+    undefined m_unk0x48[0x10];                                                    // 0x48
+    BOOL(__fastcall* m_beginScene)(undefined4 p_a, undefined4 p_b, RECT* p_rect); // 0x58
+    void (*m_endScene)();                                                         // 0x5c
+    undefined m_unk0x60[0x18];                                                    // 0x60
+    // 0x78 and 0x80 draw a polygon, without and with a texture.
+    void(__fastcall* m_renderGouraudPoly)(GE_TLVertex* p_vertices, int p_count, undefined4 p_flags);
+    undefined4 m_unk0x7c; // 0x7c
+    void(__fastcall* m_renderTexturePoly)(GE_TLVertex* p_vertices, int p_count, undefined4 p_texture, undefined4 p_flags);
+};
+
+// Genesis3D's vector and transform types, which the game links in; its two
+// helpers are in engine/genesis.h. The names follow the Genesis3D SDK and are
+// guessed: nothing in the exe names them.
+struct geVec3d {
+    float X; // 0x00
+    float Y; // 0x04
+    float Z; // 0x08
+};
+
+struct geXForm3d { // SIZE 0x30
+    float AX, AY, AZ; // 0x00
+    float BX, BY, BZ; // 0x0c
+    float CX, CY, CZ; // 0x18
+    geVec3d Translation; // 0x24
+};
+
+// What MEGenesis's BeginScene resets. name guessed
+struct MEGenesisState { // SIZE 0xb0
+    undefined m_unk0x00[0x30]; // 0x00
+    geXForm3d m_xform;         // 0x30
+    geVec3d m_unk0x60;         // 0x60
+    float m_unk0x6c;           // 0x6c
+    float m_unk0x70;           // 0x70
+    float m_unk0x74[5];        // 0x74
+    undefined m_unk0x88[0x28]; // 0x88
+};
+
+// VTABLE: GRACHTEN 0x004eefb0
+class MEGenesis : public ME3DSWAPI {
+public:
+    MEGenesis(HWND p_hwnd, int p_width, int p_height, bool p_windowed); // 0x004a52a0;
+    // FUNCTION: GRACHTEN 0x004a55a0
+    // MEGenesis::`scalar deleting destructor'
+    virtual ~MEGenesis();
+    CString GetName();                            // vtable+0x04
+    METexture* CreateTexture();                   // vtable+0x34
+    bool BeginScene();                            // vtable+0x38, resets the state and the viewport
+    void Flip();                                  // vtable+0x40
+    void SetDepthMode(bool p_test, bool p_write); // vtable+0x74, clears flag 4 / 8 when true
+    void SetBlendMode(BOOL p_on);                 // vtable+0x78, sets flag 1
+    void Clear(const MEColor& p_color);           // vtable+0x20, empty in the exe
+    void ClearViewport(const MEColor& p_color);   // vtable+0x24, empty in the exe
+    void ClearDepth();                            // vtable+0x28, empty in the exe
+    HDC GetDC();                                  // vtable+0x6c, folded with MEOpenGL's
+    void SetAlphaTest(bool p_on, float p_ref);    // vtable+0x7c, empty in the exe
+    void SetCullMode(int p_mode);                 // vtable+0x80, empty in the exe
+    void SetTexture(METexture* p_texture);        // vtable+0x84
+    void ApplyFog(const MEFog& p_fog);            // vtable+0x88, empty in the exe
+    void DrawPolygon(MEPolygon* p_polygon);       // vtable+0x94
+    void DrawLine(MEVertex* p_vertices);          // vtable+0x98, empty in the exe
+
+    HMODULE m_library;         // 0x47c, freed by the destructor
+    MEGenesisDriver* m_driver; // 0x480
+    MEGenesisState m_state;    // 0x484
+    undefined4 m_flags;        // 0x534
+    undefined4 m_texture;      // 0x538, the handle of the texture set last
+};
+
+// VTABLE: GRACHTEN 0x004ef050
+class MEOpenGL : public ME3DAPI {
+public:
+    MEOpenGL(HWND p_hwnd, int p_width, int p_height, bool p_windowed, int p_depth, const char* p_library);
+    // FUNCTION: GRACHTEN 0x004a5c50
+    // MEOpenGL::`scalar deleting destructor'
+    virtual ~MEOpenGL();
+    CString GetName();                                                  // vtable+0x04
+    void SetViewport(const RECT* p_viewport);                           // vtable+0x08
+    void SetPerspective(float p_near, float p_far, float p_fovX);       // vtable+0x0c
+    void SetOrthographic(float p_near, float p_far, float p_halfWidth); // vtable+0x10
+    void ApplyFog(const MEFog& p_fog);                                  // vtable+0x88
+    void SetViewTransform(const METransform& p_view);                   // vtable+0x14
+    void SetModelTransform(const METransform& p_transform);             // vtable+0x18, also loads the model-view matrix
+    void Clear(const MEColor& p_color);                                 // vtable+0x20
+    void ClearViewport(const MEColor& p_color);                         // vtable+0x24
+    void ClearDepth();                                                  // vtable+0x28
+    METexture* CreateTexture();                                         // vtable+0x34
+    bool EndScene();                                                    // vtable+0x3c
+    void Flip();                                                        // vtable+0x40
+    void SetPixel(const MEVector2& p_pos, const MEColor& p_color);      // vtable+0x48
+    void FillRectangle(const MEVector2& p_min, const MEVector2& p_max, const MEColor& p_color); // vtable+0x50, clears to black
+    MEVertexBuffer* CreateVertexBuffer(int p_count);                    // vtable+0x64
+    // vtable+0x6c, name guessed. MEGenesis uses the same function. Inline:
+    // the constructor inlines it.
+    // FUNCTION: GRACHTEN 0x004a5c30
+    HDC GetDC() { return m_targetDC ? m_targetDC : m_hdc; }
+    bool SetFullscreen();                         // the display to m_width x m_height at m_bitDepth bits, the window over all of it
+    void SetDepthMode(bool p_test, bool p_write); // vtable+0x74
+    void SetBlendMode(int p_mode);                // vtable+0x78
+    void SetAlphaTest(bool p_on, float p_ref);    // vtable+0x7c
+    void SetCullMode(int p_mode);                 // vtable+0x80
+    void SetTexture(METexture* p_texture);        // vtable+0x84
+    void DrawLines(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount, int p_firstIndex, int p_indexCount); // vtable+0x8c
+    void DrawTriangles(MEVertexBuffer* p_buffer, MEIndexList* p_list, int p_firstVertex, int p_vertexCount, int p_firstIndex, int p_indexCount); // vtable+0x90
+
+    HGLRC m_context; // 0x42c, the destructor deletes it
+};
+
+// The 3D API in use. name guessed
+extern ME3DAPI* g_3dAPI;
+
+// std::fill_n over dwords, called from GrowMap in me3dstack.cpp.
+// The element type is a guess. name guessed
+// TEMPLATE: GRACHTEN 0x0047bd50
+// ?fill_n@std@@YAXPAHIABH@Z
+
+#endif // ME3DAPI_H

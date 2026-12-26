@@ -1,0 +1,589 @@
+// The class of the object at 0x0051fc78 and the entries it keeps. The exe has
+// no RTTI for them and never names them: every name here is a guess.
+
+#ifndef OBJECTLIST_H
+#define OBJECTLIST_H
+
+#include "decomp.h"
+#include "engine/mereferencable.h" // MEReferencable::ReleaseCount (0x00404530)
+#include "engine/me3dapi.h" // MEVector2
+#include "engine/metransform.h"
+#include "engine/mecontrol.h" // MELightControl, for the MERefPtr at 0x4c
+
+class CWaterControl;
+class CLevel;
+class CCanalBounds;
+class CBridgeBounds;
+class MEControl;
+struct CPathNode;
+class CWaterArea;
+class CCharacterInfo;
+class CTrackInfo;
+class CPickUpControl;
+class MELensFlareControl;
+class MEActuator;
+class MEGravityActuator;
+class CWaterActuator;
+
+#include <vector>
+
+// CRaceModule advances these times until the boat finishes. StartRace
+// resets everything except the championship points. Names guessed.
+struct CRaceProgress { // SIZE 0x20, name guessed
+    long m_laps;      // 0x00, completed laps, name guessed
+    float m_lapTime;  // 0x04, name guessed
+    float m_lastLap;  // 0x08, name guessed
+    float m_bestLap;  // 0x0c, name guessed
+    long m_waypoint;  // 0x10, index of the next waypoint, name guessed
+    float m_unk0x14;  // 0x14, advances with the total time
+    float m_raceTime; // 0x18, name guessed
+    int m_points;     // 0x1c, name guessed
+};
+
+// The race sorts this same list at CObjectList + 0x0c. A step of 0x34
+// takes the address of the reference at 0x08 to the next one at 0x3c.
+// Name guessed.
+class CObjectEntry { // SIZE 0x34
+public:
+    // FUNCTION: GRACHTEN 0x004033b0
+    ~CObjectEntry() {}
+
+    // AddEntry leaves the lap fields for StartRace. The assignment to the
+    // smart pointer in the body gives VC6 the unwind state for the insert.
+    // Names guessed.
+    CObjectEntry(unsigned long p_kind, CCharacterInfo* p_character) : m_position(0.0f, 0.0f)
+    {
+        m_kind = p_kind;
+        m_character = p_character;
+        m_boat = NULL;
+        m_race.m_points = 0;
+    }
+
+    // The entry holds one reference through the pointer at 0x08, so the
+    // members VC6 writes for it are not plain copies: the copy that
+    // std::_Construct makes (0x00404270, called by the block's insert) hands
+    // over the pointer and gives the new entry a reference of its own, and
+    // the assignment the insert makes (CObjectEntry::operator=, 0x004042e0)
+    // drops the old reference before taking the new one. The dwords at 0x0c
+    // to 0x30 travel as they are. names guessed
+    CObjectEntry(const CObjectEntry& p_other) :
+        m_kind(p_other.m_kind), m_character(p_other.m_character), m_boat(p_other.m_boat)
+    {
+        // The copy in _Construct uses fixed offsets for these eight words.
+        m_raceWords[0] = p_other.m_raceWords[0];
+        m_raceWords[1] = p_other.m_raceWords[1];
+        m_raceWords[2] = p_other.m_raceWords[2];
+        m_raceWords[3] = p_other.m_raceWords[3];
+        m_raceWords[4] = p_other.m_raceWords[4];
+        m_raceWords[5] = p_other.m_raceWords[5];
+        m_raceWords[6] = p_other.m_raceWords[6];
+        m_raceWords[7] = p_other.m_raceWords[7];
+        m_position = p_other.m_position;
+    }
+
+    // The vector insert calls this. The sorts inline it in different ways.
+    // Copy the X/Z position as a pair so that std::swap uses the same stores.
+    // FUNCTION: GRACHTEN 0x004042e0
+    CObjectEntry& operator=(const CObjectEntry& p_other)
+    {
+        m_kind = p_other.m_kind;
+        m_character = p_other.m_character;
+        m_boat = p_other.m_boat;
+        m_raceWords[0] = p_other.m_raceWords[0];
+        m_raceWords[1] = p_other.m_raceWords[1];
+        m_raceWords[2] = p_other.m_raceWords[2];
+        m_raceWords[3] = p_other.m_raceWords[3];
+        m_raceWords[4] = p_other.m_raceWords[4];
+        m_raceWords[5] = p_other.m_raceWords[5];
+        m_raceWords[6] = p_other.m_raceWords[6];
+        m_raceWords[7] = p_other.m_raceWords[7];
+        m_position = p_other.m_position;
+        return *this;
+    }
+
+    unsigned long m_kind;       // 0x00, 1 the player, 2 the computer
+    CCharacterInfo* m_character;     // 0x04
+    MERefPtr<MEControl> m_boat; // 0x08, the boat MakeBoats made
+    // The entry copies move whole words, including before StartRace has
+    // set the times. Copying the struct as a whole produces rep movsd.
+    union {
+        CRaceProgress m_race; // 0x0c, name guessed
+        unsigned long m_raceWords[8];
+    };
+    MEVector2 m_position; // 0x2c, last X/Z used for waypoint crossings, name guessed
+};
+
+// The race start (CObjectList::StartRace, 0x00403760) swaps two entries
+// through it while it sorts them.
+// TEMPLATE: GRACHTEN 0x00404370
+// ?swap@std@@YAXAAVCObjectEntry@@0@Z
+
+// A block of entries written the way the original has it: the 0x10 bytes of a
+// std::vector of CObjectEntry (the byte at 0x00 is the vector's empty
+// allocator, 0x04/0x08/0x0c are _First/_Last/_End). ~vector (0x00403ee0) reads
+// `this' through exactly those three; nothing in the exe calls it any more
+// (only the linker's fold thunk at 0x004e2226 is left).
+//
+// Nothing decompiled has a vector of entries as a real member yet, so the one
+// copy of the destructor is kept in the build by an explicit call on a zeroed
+// block of memory in the CScenery constructor stub. name guessed
+class CEntryVector { // SIZE 0x10
+public:
+    // FUNCTION: GRACHTEN 0x00403ee0
+    ~CEntryVector() { ((std::vector<CObjectEntry>*) this)->~vector(); } // name guessed
+
+    unsigned char m_allocator; // 0x00, the vector's empty allocator
+    CObjectEntry* m_first;     // 0x04, _First, name guessed
+    CObjectEntry* m_last;      // 0x08, _Last, name guessed
+    CObjectEntry* m_end;       // 0x0c, _End, name guessed
+};
+
+// One 16-byte entry of the vector at 0x08 of CStage: a point on the
+// ground (x and z) first; the level editor picks the entry within 1 of the
+// mouse (CLevelEditor::FindPoint, 0x0042a450). names guessed
+struct CStartPoint { // SIZE 0x10
+    // The editor calls this constructor when moving a start point.
+    // FUNCTION: GRACHTEN 0x00428050
+    // ??0CStartPoint@@QAE@XZ
+    CStartPoint() : m_position(0.0f, 0.0f), m_direction(0.0f, 0.0f) {}
+
+    MEVector2 m_position;  // 0x00, x and z
+    MEVector2 m_direction; // 0x08, the stage save writes it as a second point; GetTransform faces along it
+
+    METransform GetTransform() const; // name guessed: at the point, facing along 0x08
+};
+
+// Both start point inserts call the 16-byte copy at 0x00486320 for
+// uninitialized elements. Keep just _Construct out of line.
+namespace std {
+template<>
+inline void allocator<CStartPoint>::construct(CStartPoint* p_dest, const CStartPoint& p_point)
+{
+#pragma inline_depth(0)
+    _Construct(p_dest, p_point);
+#pragma inline_depth()
+}
+}
+
+// An element of the vector at 0x74 of CStage. name guessed
+struct CStageBoat { // SIZE 0x10
+    CString m_boatFile;            // 0x00, a file; the stage save writes it relative to the game's folder
+    CString m_pathFile;            // 0x04, a file, the same
+    CPathNode* m_graph;            // 0x08, root of this boat's path
+    MERefPtr<MEControl> m_control; // 0x0c, released by the compiler's destructor (0x00412680)
+
+    // The compiler's destructor, written out of line in game/
+    // itemlistsource.cpp. name guessed
+    ~CStageBoat(); // 0x00412680
+};
+
+// The compiler's `scalar deleting destructor' for this class without a vtable:
+// the scenery's destructor (0x00411620) calls it with 0 for every element,
+// and VC6 makes one for a destructor call it does not inline. name guessed
+// SYNTHETIC: GRACHTEN 0x00413350
+// CStageBoat::`scalar deleting destructor'
+
+// The insert of the start points, called by the loader (0x00411d30).
+// TEMPLATE: GRACHTEN 0x00412af0
+// ?insert@?$vector@UCStartPoint@@V?$allocator@UCStartPoint@@@std@@@std@@QAEPAUCStartPoint@@PAU3@ABU3@@Z
+
+// The loader's insert copies and fills uninitialized ranges out of line.
+// TEMPLATE: GRACHTEN 0x00413180
+// ?_Ucopy@?$vector@UCStartPoint@@V?$allocator@UCStartPoint@@@std@@@std@@IAEPAUCStartPoint@@PBU3@0PAU3@@Z
+
+// TEMPLATE: GRACHTEN 0x004131c0
+// ?_Ufill@?$vector@UCStartPoint@@V?$allocator@UCStartPoint@@@std@@@std@@IAEXPAUCStartPoint@@IABU3@@Z
+
+// The editor inserts start points with the count overload.
+// TEMPLATE: GRACHTEN 0x0042c2f0
+// ?insert@?$vector@UCStartPoint@@V?$allocator@UCStartPoint@@@std@@@std@@QAEXPAUCStartPoint@@IABU3@@Z
+
+// The insert of CStage's AI list with the element copy it calls and
+// the list's out-of-line destructor. names guessed
+
+// TEMPLATE: GRACHTEN 0x00412e70
+// ?insert@?$vector@UCStageBoat@@V?$allocator@UCStageBoat@@@std@@@std@@QAEXPAUCStageBoat@@IABU3@@Z
+
+// TEMPLATE: GRACHTEN 0x004132e0
+// ?_Construct@std@@YAXPAUCStageBoat@@ABU2@@Z
+
+// The AI list vector's out-of-line destructor. Nothing calls it: the item
+// source's destructor (0x00411620) inlines the same loop.
+// TEMPLATE: GRACHTEN 0x00412ab0
+// ??1?$vector@UCStageBoat@@V?$allocator@UCStageBoat@@@std@@@std@@QAE@XZ
+
+// The stage at 0x04 of CObjectList. The comparator at 0x00403130 checks
+// completed laps and reads the next waypoint for each boat. Name guessed.
+class CStage { // SIZE 0x84
+public:
+    CStage();                   // 0x00411130, an empty stage for the editor
+    CStage(const char* p_name); // 0x00411340, loads the stage and its path.iff
+    ~CStage();                  // 0x00411620
+
+    // The compiler's `scalar deleting destructor' for this class without a
+    // vtable: VC6 makes one for a `delete` it does not inline
+    // (CLevelEditor::Close).
+    // SYNTHETIC: GRACHTEN 0x004247d0
+    // CStage::`scalar deleting destructor'
+    // True when p_control is one of the controls of the vector at 0x64. The
+    // scenery's save function (0x0040fe80) asks it. name guessed
+    bool HasControl(MEControl* p_control); // 0x00411d00
+
+    CString m_name;                         // 0x00, a name
+    long m_laps;                            // 0x04, the value 0x00403130 compares against; the stage save writes it as LAPS
+    std::vector<CStartPoint> m_startPoints; // 0x08, one STRT chunk each
+    std::vector<CWaterArea*> m_waypoints;   // 0x18, name guessed: WAYP chunks indexed by m_race.m_waypoint
+    CPathNode* m_graph;                     // 0x28, handed to CRacerAIController::SetGraph by 0x00403520
+    // CLevelEditor::Update calls back() on it (0x00427815) and reads the
+    // pointer through the shared getter 0x0042bc20. name guessed
+    std::vector<MERefPtr<MEControl> > m_pickups; // 0x2c, one PKUP chunk each, CPickUpControls
+    MERefPtr<MEControl> m_skyBox; // 0x3c, name guessed: the MESkyBoxControl the SKY chunk makes
+    CString m_sky; // 0x40, name guessed: the SKY chunk
+    MERefPtr<MELensFlareControl> m_lensFlare; // 0x44, name guessed
+    MERefPtr<MELightControl> m_ambientLight; // 0x48, name guessed
+    MERefPtr<MELightControl> m_directionalLight; // 0x4c, name guessed: the character menu puts its choice here (0x00416790)
+    MEFog m_fog; // 0x50, name guessed
+    // Controls of the level whose STSC chunks the stage save writes, when the
+    // scenery knows them. name guessed
+    std::vector<MEControl*> m_controls; // 0x64
+    // CAvoidBoatsBehaviour (0x0045a560) walks it; AISC chunks. names guessed
+    std::vector<CStageBoat> m_boats; // 0x74
+
+    // Adds the stage's pick-ups, buoys, AI boats and scenery to the world. name guessed
+    void AddToWorld(); // 0x004119e0
+};
+
+
+// The vector that starts at 0x2c of CStage holds four-byte
+// elements: CLevelEditor::Update takes the object at 0x0051fc7c, calls
+// back() on +0x2c (call at 0x00427815) and hands the element straight to
+// CString::operator char const* (0x0042bc20). names guessed
+// TEMPLATE: GRACHTEN 0x0042bcd0
+// std::vector<CString,std::allocator<CString> >::back
+
+// The same vector's operator[], four-byte elements like back(). The level
+// editor and 0x0044f360 call it out of line. name guessed
+// TEMPLATE: GRACHTEN 0x0042bcc0
+// ??A?$vector@VCString@@V?$allocator@VCString@@@std@@@std@@QAEAAVCString@@I@Z
+
+// The reference an entry holds on its control. A MERefPtr<MEControl> whose
+// default constructor also goes through AddRefHolder and whose destructor
+// uses MERelease: CLevelEditor::Update (0x004247f0) calls the first and
+// inlines the second for its local entry. Class and member names guessed.
+class CSceneryItemRef { // SIZE 0x04
+public:
+    CSceneryItemRef() : m_ptr(NULL) { AddRefHolder(); }
+
+    CSceneryItemRef(const CSceneryItemRef& p_other) : m_ptr(p_other.m_ptr)
+    {
+        if (m_ptr) {
+            m_ptr->AddRef();
+        }
+    }
+
+    ~CSceneryItemRef() { MERelease(m_ptr); }
+
+    CSceneryItemRef& operator=(const CSceneryItemRef& p_other)
+    {
+        if (m_ptr != p_other.m_ptr) {
+            Clear();
+            m_ptr = p_other.m_ptr;
+            AddRefHolder();
+        }
+        return *this;
+    }
+
+    CSceneryItemRef& operator=(MEControl* p_ptr)
+    {
+        if (m_ptr != p_ptr) {
+            Clear();
+            m_ptr = p_ptr;
+            if (m_ptr) {
+                m_ptr->AddRef();
+            }
+        }
+        return *this;
+    }
+
+    void AddRefHolder()
+    {
+        if (m_ptr) {
+            m_ptr->AddRef();
+        }
+    }
+
+    MEControl* operator->() const { return m_ptr; }
+    operator MEControl*() const { return m_ptr; }
+
+    void Clear()
+    {
+        if (m_ptr) {
+            m_ptr->Release();
+            m_ptr = NULL;
+        }
+    }
+
+    MEControl* m_ptr; // 0x00
+};
+
+// One 0x44-byte entry of the list CScenery keeps at 0x38: a placed
+// control and what it was made from. name guessed
+struct CSceneryItem { // SIZE 0x44
+    // Inlined into the item list loader (0x00411d30). name guessed
+    CSceneryItem() : m_floats(false), m_detail(2) {}
+
+    CString m_file;            // 0x00
+    CString m_splineFile;      // 0x04
+    METransform m_transform;   // 0x08, where the control is placed
+    bool m_floats;             // 0x38
+    unsigned long m_detail;    // 0x3c
+    CSceneryItemRef m_control; // 0x40, the control
+};
+
+// FUNCTION: GRACHTEN 0x0040fe00
+// CSceneryItem::~CSceneryItem
+
+class MEIFFReader;
+class MEIFFOStream;
+void WriteIffString(MEIFFOStream& p_writer, const CString& p_value); // 0x00466810
+void WriteIffBool(MEIFFOStream& p_writer, unsigned char p_value);   // 0x004666d0
+void WriteIffInt(MEIFFOStream& p_writer, long p_value);            // 0x00466750
+void WriteTransform(MEIFFOStream& p_writer, const METransform& p_transform); // 0x0046b1c0
+
+// What an STSC chunk holds for one placed object: its two names, its
+// transform, 0x38 and 0x3c. The scenery's save (0x0040fe80) inlines the
+// copy in its own file (game/iffids/ids_0040db40.cpp); the stage save
+// (0x00412700) calls the out-of-line ones. names guessed
+void ReadSceneryItem(MEIFFReader& p_reader, CSceneryItem* p_entry);  // 0x0040e3b0
+void WriteSceneryItem(MEIFFOStream& p_writer, CSceneryItem* p_entry); // 0x0040e430
+
+// The other object of the list: 0x00 of CObjectList. The loader at 0x00403d00
+// makes it with `new 0x58` and the constructor at 0x0040e620. name guessed
+class CScenery { // SIZE 0x58
+public:
+    // The constructor at 0x0040e620 starts by building the string at 0x00 from
+    // its argument with CString::CString(LPCTSTR), and SetScenery
+    // (0x00403d00) copies that string out of the object to compare it. The
+    // argument of the constructor is therefore the name. name guessed
+    CScenery();                   // 0x0040e470
+    CScenery(const char* p_name); // 0x0040e620, reads a SCEN chunk
+    ~CScenery();                  // 0x0040e880
+    void AddToWorld();            // 0x0040eae0, adds the source to the world and switches its ambient sounds on
+    // The first entry whose control at 0x40 is p_control, or NULL when the
+    // source has none. name guessed
+    CSceneryItem* FindControl(MEControl* p_control); // 0x0040f030, name guessed
+
+    // Takes the control out of the level's sectors and puts it back in the
+    // one it is in now, while the last entry has no second name. name guessed
+    void UpdateSector(MEControl* p_control); // 0x0040f050, name guessed
+    void RemoveControl(MEControl* p_control); // 0x0040f100, name guessed
+    // Adds a copy of p_entry, makes its control and returns the copy.
+    // name guessed
+    CSceneryItem* AddEntry(const CSceneryItem& p_entry); // 0x0040ebb0
+    void Relight();                                      // 0x0040f210, calls the level's slot 0x3c with 1
+    void EnableAmbientSounds(bool p_enable);             // 0x0040f220, name guessed
+
+    CString m_name; // 0x00, the name of the source
+    // The constructors (0x0040e470 and 0x0040e620) make it with
+    // `new 0xb0` and MEContainerControl's constructor; 0x0040f100 calls
+    // RemoveChild on it. name guessed
+    MERefPtr<MEContainerControl> m_container;
+    MERefPtr<CLevel> m_level; // 0x08, the destructor releases it; 0x0040f100 calls CLevel's 0x0044b070 on it
+    // The file names come from the save function (0x0040fe80), which writes
+    // them as LVFN, CBFN, BBFN and WFN. names guessed
+    CString m_levelFile;                    // 0x0c, name guessed
+    MERefPtr<CCanalBounds> m_canalBounds;   // 0x10, the reader loads it; CUsePowerupBehaviour::UseTorpedo tests a line against it with slot 0x2c
+    CString m_canalBoundsFile;              // 0x14, name guessed
+    MERefPtr<CBridgeBounds> m_bridgeBounds; // 0x18, the reader loads it; 0x0040eae0 adds it to the world
+    CString m_bridgeBoundsFile;             // 0x1c, name guessed
+    MERefPtr<CWaterControl> m_water;        // 0x20, the type is a guess: CMineControl::Explode calls 0x00457aa0 on it; the character menu (0x004161f0) assigns it with reference counting
+    CString m_waterFile0;                   // 0x24, name guessed: the three water files; the constructors (0x0040e470, 0x0040e620) leave them empty one by one, which is why they are not an array
+    CString m_waterFile1;                   // 0x28, name guessed
+    CString m_waterFile2;                   // 0x2c, name guessed
+    // The actuators the constructors (0x0040e470 and 0x0040e620) make; the
+    // game hands them to AddObserver in 0x0040eae0. names guessed
+    MERefPtr<MEGravityActuator> m_gravity;    // 0x30
+    MERefPtr<CWaterActuator> m_waterActuator; // 0x34
+    std::vector<CSceneryItem> m_items;        // 0x38
+    std::vector<MEVector3> m_bookPoints;      // 0x48, saved as BOOK chunks
+};
+
+// Finishers by time, other boats by laps, waypoint and distance. Names guessed.
+bool SortItemLess(CObjectEntry* p_a, CObjectEntry* p_b); // 0x00403130, name guessed
+
+// The comparator the walk at 0x00403760 uses while it moves through the entry
+// block: it swaps p_a and p_b when this returns true. An entry of the player's
+// kind (the player's, 1) is never moved; the others
+// come in the order of the float the boat at 0x08 keeps at 0x124, the larger
+// one first. names guessed
+bool EntryLess(CObjectEntry* p_a, CObjectEntry* p_b); // 0x00403b80, name guessed
+
+// The block of 0x34-byte entries at 0x0c of CObjectList: the first entry, one
+// past the last one and one past the storage. ~CObjectList (0x00403250) calls
+// this destructor inline: it releases the reference counted object of every
+// entry and frees the block with a bare operator delete, clearing the three
+// pointers by hand, so this is not a std::vector (compare CEntryArray in
+// unknowns.h). The release is a call to the out-of-line
+// MEReferencable::ReleaseCount (0x00404530); the entry destructor 0x004033b0,
+// which other functions of this file call, has the same code inlined.
+// names guessed
+class CEntryBlock { // SIZE 0x0c
+public:
+    ~CEntryBlock()
+    {
+        CObjectEntry* pLast = m_last;
+        for (CObjectEntry* pEntry = m_first; pEntry != pLast; ++pEntry) {
+            if (pEntry->m_boat.m_ptr) {
+                pEntry->m_boat.m_ptr->ReleaseCount();
+                pEntry->m_boat.m_ptr = NULL;
+            }
+        }
+        operator delete((void*) m_first);
+        m_first = NULL;
+        m_last = NULL;
+        m_end = NULL;
+    }
+
+    CObjectEntry* m_first; // 0x00, name guessed
+    CObjectEntry* m_last; // 0x04, name guessed
+    CObjectEntry* m_end; // 0x08, name guessed
+};
+
+// The object at 0x0051fc78: two pointers, a byte and, at 0x0c, the block of
+// 0x34-byte entries (0x0c first, 0x10 one past the last, 0x14 one past the
+// storage). name guessed
+class CObjectList { // SIZE 0x18
+public:
+    CObjectList(); // 0x00403230, name guessed
+    ~CObjectList(); // 0x00403250
+
+    // Drops the entries of the block. name guessed
+    void DropEntries(); // 0x00403300, name guessed
+
+    // Adds a racer: 1 the player, 2 the computer. Nothing without a character.
+    void AddEntry(unsigned long p_kind, CCharacterInfo* p_character); // 0x004033e0
+
+    // The player's entry, or NULL.
+    CObjectEntry* FindPlayer(); // 0x00403490
+
+    // The entry of a boat, or NULL.
+    CObjectEntry* FindEntry(unsigned long p_boat); // 0x004034b0
+
+    // The place of p_entry in the block, or -1 when it is not one of the
+    // entries. name guessed
+    long IndexOfEntry(CObjectEntry* p_entry); // 0x004034d0, name guessed
+
+    // Makes a boat for every entry, with a CUserController for the player and a
+    // CRacerAIController for the computer.
+    void MakeBoats(); // 0x00403520
+
+    // Gives every entry back the reference counted object it holds, the same
+    // body as ~CObjectEntry (0x004033b0) once per entry. The game module's
+    // destructor (0x0041faf0) calls it on the global list. name guessed
+    void ReleaseEntries(); // 0x00403700, name guessed
+
+    // Gets the entries ready for a race: the player's boat gets a new
+    // CUserController, the entries are sorted with EntryLess (0x00403b80), and
+    // every entry's race fields and boat are reset, the boats placed on the
+    // start points of the stage in turn. names guessed
+    void StartRace(); // 0x00403760, name guessed
+
+    // Entry p_index of the block. name guessed
+    CObjectEntry& GetEntry(unsigned long p_index) { return m_block.m_first[p_index]; }
+
+    unsigned int GetEntryCount() const // name guessed
+    {
+        CObjectEntry* first = m_block.m_first;
+        return first == NULL ? 0 : m_block.m_last - first;
+    }
+
+    // Gives every entry that holds a boat to CBoatControl::SetRacing with
+    // 1, which is what notes the game time the boat went. name guessed
+    void SwitchOnBoats(); // 0x00403bc0, name guessed
+
+    // Drops the two source objects and empties the entry block the way
+    // DropEntries (0x00403300) does, without freeing the block itself.
+    // name guessed
+    void Reset(); // 0x00403c10, name guessed
+
+    // Compares the name the scenery at 0x00 holds with p_name - both made
+    // lower case and with every '/' turned into a '\\' - and replaces the
+    // source when they differ, or when there is no source yet. True when the
+    // source was replaced. names guessed
+    bool SetScenery(const char* p_name); // 0x00403d00
+
+    // Drops the stage at 0x04 and makes a new one for p_name, keeping no
+    // pointer to the old one in between. name guessed
+    void SetStage(const char* p_name); // 0x00403e10
+
+    // Loads the scenery and the stage of a track. The step this adds to the
+    // loading total is 0.04 when the scenery changed and 1.0 when it did not.
+    void SetSources(CTrackInfo* p_track); // 0x00403e90
+
+    CScenery* m_scenery;       // 0x00, deleted by ~CObjectList (0x00403250)
+    CStage* m_stage;           // 0x04, deleted by ~CObjectList (0x00403250)
+    unsigned char m_allocator; // 0x08
+    CEntryBlock m_block;       // 0x0c, name guessed
+};
+
+// The one instance, in game/objectlist.cpp. name guessed
+extern CObjectList g_objectList;
+
+// The block's insert: `_M' copies of one entry before `_Where'. AddEntry
+// (0x004033e0) calls it out of line; the function inlines the vector's own
+// copy, fill and destroy loops and calls the entry's members (std::
+// _Construct 0x00404270, CObjectEntry::operator= 0x004042e0 and
+// ~CObjectEntry 0x004033b0). name guessed
+// TEMPLATE: GRACHTEN 0x00403f30
+// std::vector<CObjectEntry,std::allocator<CObjectEntry> >::insert
+
+// The STL's own construction of one entry in place, `new ((void *) _P)
+// CObjectEntry(_V)' from <xmemory>; the insert above calls it six times. The
+// `test' of the destination at the top is the placement new's, the name is the
+// STL's own.
+// TEMPLATE: GRACHTEN 0x00404270
+// ?_Construct@std@@YAXPAVCObjectEntry@@ABV2@@Z
+
+// TEMPLATE: GRACHTEN 0x00410050
+// ??1?$vector@UCSceneryItem@@V?$allocator@UCSceneryItem@@@std@@@std@@QAE@XZ
+
+// The out-of-line members of the two vectors above that the scenery keeps:
+// the entry vector's _Destroy, size, _Ucopy and _Ufill, the point vector's
+// _Ucopy and _Ufill, and the two std::_Construct the loops call. names guessed
+
+// TEMPLATE: GRACHTEN 0x00410280
+// std::vector<CSceneryItem,std::allocator<CSceneryItem> >::_Destroy
+
+// TEMPLATE: GRACHTEN 0x004102b0
+// std::vector<CSceneryItem,std::allocator<CSceneryItem> >::size
+
+// TEMPLATE: GRACHTEN 0x004102e0
+// std::vector<CSceneryItem,std::allocator<CSceneryItem> >::_Ucopy
+
+// TEMPLATE: GRACHTEN 0x00410320
+// std::vector<CSceneryItem,std::allocator<CSceneryItem> >::_Ufill
+
+// The loader's insert into the entry vector and the copies it calls.
+// TEMPLATE: GRACHTEN 0x00410090
+// ?insert@?$vector@UCSceneryItem@@V?$allocator@UCSceneryItem@@@std@@@std@@QAEPAUCSceneryItem@@PAU3@ABU3@@Z
+
+// TEMPLATE: GRACHTEN 0x004103c0
+// ?fill@std@@YAXPAUCSceneryItem@@0ABU2@@Z
+
+// TEMPLATE: GRACHTEN 0x00410450
+// ?copy_backward@std@@YAPAUCSceneryItem@@PAU2@00@Z
+
+// TEMPLATE: GRACHTEN 0x00410350
+// std::vector<MEVector3,std::allocator<MEVector3> >::_Ucopy
+
+// TEMPLATE: GRACHTEN 0x00410390
+// std::vector<MEVector3,std::allocator<MEVector3> >::_Ufill
+
+// The decorated name, because other element types have a std::_Construct too.
+// TEMPLATE: GRACHTEN 0x00410510
+// ?_Construct@std@@YAXPAUCSceneryItem@@ABU2@@Z
+
+// TEMPLATE: GRACHTEN 0x004105a0
+// ?_Construct@std@@YAXPAUMEVector3@@ABU2@@Z
+
+#endif // OBJECTLIST_H

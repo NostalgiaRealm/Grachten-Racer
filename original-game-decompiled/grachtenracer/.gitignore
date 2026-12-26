@@ -1,0 +1,32 @@
+# Original game files are copyrighted. Never commit them.
+/orig
+*.iso
+*.exe
+*.dll
+*.mpg
+/Media/
+
+# Build output
+/build/
+*.obj
+*.pdb
+*.ilk
+*.map
+!tests/**/*.map
+
+# Local tooling. No trailing slash: these also match the links tools/worktree.sh makes.
+/.venv
+__pycache__/
+*.gpr
+*.rep/
+/ghidra/
+.claude/settings.local.json
+
+# Microsoft compiler (copyrighted, never commit)
+/toolchain
+reccmp-user.yml
+reccmp-build.yml
+
+# Website
+/web/.venv/
+/web/.pytest_cache/

@@ -1,0 +1,518 @@
+#ifndef MENU_H
+#define MENU_H
+
+#include <vector>
+
+#include "module.h"
+#include "textboxcontrol.h"
+#include "grachtenapp.h"
+#include "engine/mecontrol.h"
+#include "shuttercontrol.h"
+
+class CScenery;
+
+// The menus are modules. CMenuModule and CSimpleMenu come from the RTTI; their
+// own methods and members are not known yet.
+
+class CChampionshipInfo;
+class CTrackInfo;
+
+// Held by CMenuModule at 0x18 and deleted with it. The RTTI next to its
+// functions (vtable 0x004eca3c) calls it C3DMenuControl; its slot 0x00 is not
+// a destructor. name guessed
+// SIZE 0x34
+// VTABLE: GRACHTEN 0x004eca3c
+class C3DMenuControl {
+public:
+    class Page;
+
+    // SIZE 0x1c
+    struct Item {              // name guessed
+        Item(int p_index, const CString& p_label, const CString& p_focus, float p_distance, bool p_active, Page* p_page, Page* p_subPage); // 0x004154e0, name guessed
+        bool Read(class MEScriptReader& p_reader); // 0x00415660, name guessed
+        inline ~Item();        // deletes the page it opens; inlined into ~Page
+
+        // The menu file reader's out-of-line copy, with ~Page inlined.
+        // FUNCTION: GRACHTEN 0x00415560
+        // C3DMenuControl::Item::~Item
+
+
+        int m_index;               // 0x00, into CSimpleMenu's table at 0x90
+        bool m_active;             // 0x04
+        undefined m_unk0x05[0x03]; // 0x05
+        CString m_label;           // 0x08
+        CString m_focus;           // 0x0c, ShowItem looks up the light with this name
+        float m_distance;          // 0x10, ShowItem copies it to the menu's m_distance
+        Page* m_page;              // 0x14, the page it is on
+        Page* m_subPage;           // 0x18, the page it opens
+    };
+
+    // One page of the menu: its items. name guessed
+    // SIZE 0x18
+    class Page {
+    public:
+        // The vtable+0x0c functions of CChampionshipMenu, CCharacterMenu and
+        // CTrackMenu new one per page. names guessed
+        Page(const CString& p_title, Item* p_parent); // 0x00414d70
+        ~Page(); // deletes its items, and through them the pages they open
+        void AddItem(Item* p_item); // name guessed
+        bool Read(class MEScriptReader& p_reader); // 0x00415070, name guessed
+        int Count() { return m_items.size(); } // name guessed
+        void SetTitle(const CString& p_title) { m_title = p_title; } // name guessed
+        Item* Get(int p_index)                 // name guessed
+        {
+            if (p_index >= 0 && p_index < m_items.size()) {
+                return m_items[p_index];
+            }
+            return NULL;
+        }
+
+        Item* m_opener;             // 0x00, the item that opened this page
+        CString m_title;            // 0x04
+        std::vector<Item*> m_items; // 0x08, name guessed
+
+    private:
+        std::vector<Item*>& Items() { return m_items; } // name guessed
+    };
+
+    // Shows the menu at once when it has all three. names guessed
+    C3DMenuControl(undefined4 p_container, MEPivotFocusCam* p_camera, Page* p_page);
+    // The main menu's: reads the pages from a .mnu file. name guessed
+    C3DMenuControl(undefined4 p_container, MEPivotFocusCam* p_camera, const char* p_file); // 0x004146c0
+    ~C3DMenuControl();
+    void UpdateCamera();   // CMenuModule::Update runs it every frame; tilts the camera's zoom with its angle
+    void GoBack();         // name guessed: back to the page that holds the item that opened this one; CMainMenu runs it for item 702
+    void Previous();       // name guessed: the item before, or the last one
+    void Next();           // name guessed: the item after, or the first one
+    void Select();         // name guessed: picks the item and opens its page, if it has one
+    Item* GetCurrentItem(); // 0x00414c40, name guessed
+    inline Item* CurrentItem(); // GetCurrentItem inlined, in game/3dmenucontrol.cpp
+    Page* GetPage();                                 // 0x00414c70, name guessed
+    virtual void ShowItem(Item* p_item, bool p_now); // vtable+0x00
+    // Slots 0x04 to 0x0c are the linker's one copy of an empty function
+    // (0x004b0ef0, annotated in engine/medialog.h).
+    virtual void OnLeave(Item*) {} // vtable+0x04
+    virtual void OnSelect(Item*) {} // vtable+0x08, the argument type is a guess
+    virtual void OnBack(Item*) {} // vtable+0x0c
+    void SetFocusOffset(MEVector3 p_offset); // 0x00416760
+    Page* GetFirstPage() const { return m_firstPage; }
+
+    bool m_ready;              // 0x04, there is a page to show
+    undefined m_unk0x05[0x03]; // 0x05
+    undefined4 m_container;    // 0x08
+    MEPivotFocusCam* m_camera; // 0x0c, the camera
+    MEVector3 m_focusOffset;   // 0x10
+    Page* m_firstPage;         // 0x1c, the first page; the destructor deletes it
+    Page* m_page;              // 0x20, the current page
+    int m_index;               // 0x24, the current item on it
+    float m_distance;          // 0x28, 1.0 at first; passed to the camera's SetDistance
+    bool m_now;                // 0x2c, set when the camera goes to the item at once; its angle then does not change m_distance
+    undefined m_unk0x2d[0x03]; // 0x2d
+    Item* m_selectedItem;      // 0x30
+};
+
+// One 16-byte entry of the table CSimpleMenu keeps at 0x90. The destructor
+// of ~CSimpleMenu runs ~CString on every entry, so the string is at the
+// front. name guessed
+struct CSimpleMenuEntry {
+    CSimpleMenuEntry(const char* p_text, bool p_active, const char* p_model, int p_value)
+        : m_text(p_text), m_active(p_active), m_model(p_model), m_value(p_value)
+    {
+    }
+    CSimpleMenuEntry(const CString& p_text, bool p_active, const char* p_model, int p_value)
+        : m_text(p_text), m_active(p_active), m_model(p_model), m_value(p_value)
+    {
+    }
+
+    CString m_text;      // 0x00, the text
+    bool m_active;       // 0x04
+    const char* m_model; // 0x08, name guessed: the .meo file shown for it
+    int m_value;         // 0x0c
+};
+
+// The slot at CMenuModule+0x30 holds a control pointer that is read through
+// an out-of-line getter (0x0042bc20) which just returns it. Class name
+// guessed.
+class CMenuControlHolder { // SIZE 0x04, name guessed
+public:
+    // CMenuModule's constructor and destructor show both inlined.
+    CMenuControlHolder() : m_ptr(NULL) {}
+    ~CMenuControlHolder()
+    {
+        if (m_ptr) {
+            m_ptr->Release();
+            m_ptr = NULL;
+        }
+    }
+
+    void Clear() // name guessed
+    {
+        if (m_ptr) {
+            m_ptr->Release();
+            m_ptr = NULL;
+        }
+    }
+
+    void* Get();            // 0x0042bc20, name guessed
+    MEPivotFocusCam* m_ptr; // 0x00, the menu's camera
+};
+
+// VTABLE: GRACHTEN 0x004ecbd0
+class CMenuModule : public CModule {
+public:
+    CMenuModule();
+    // FUNCTION: GRACHTEN 0x0041a1b0
+    // CMenuModule::`scalar deleting destructor'
+    virtual ~CMenuModule();
+    void Close();                    // vtable+0x10, frees 0x18 and 0x30
+    virtual void Open();             // vtable+0x0c, builds the menu's world
+    int Update();                    // vtable+0x14, also reads the input and runs the menu
+    virtual int HandleKeys();        // vtable+0x20, the result goes to 0x48; moves through the menu with the keys
+    virtual int GetBackChoice() = 0; // vtable+0x24
+    virtual int GetChoice();         // vtable+0x28
+    virtual void Animate();          // vtable+0x2c
+
+    void SetState(int p_state); // name guessed: what leaving the old state and entering the new one takes
+    void RestoreItem();  // 0x0041b400
+    void RememberItem(); // 0x0041b4c0
+    void UpdateState();  // 0x0041ae20
+    void ShowPage();     // 0x0041a6c0, name guessed
+
+    C3DMenuControl* m_menu;                      // 0x18
+    undefined4 m_unk0x1c;                        // 0x1c
+    C3DMenuControl::Page* m_shownPage;           // 0x20, the page ShowPage last showed
+    MERefPtr<MEControl> m_help;                  // 0x24, the help text (a CHelpTextControl) in state 2
+    MERefPtr<CTextBoxControl> m_textBox;         // 0x28, the current page's text box
+    MERefPtr<CShutterControl> m_shutter;         // 0x2c
+    CMenuControlHolder m_camera;                 // 0x30, the menu's camera
+    MERefPtr<MEReferencable> m_ambientLight;     // 0x34
+    MERefPtr<MEReferencable> m_directionalLight; // 0x38
+    MEContainerControl* m_container;             // 0x3c, what the menu pages hang in
+    float m_farPlane;                            // 0x40, 200 at first
+    float m_fieldOfView;                         // 0x44, pi / 2 at first
+    int m_choice;                                // 0x48, Update returns it in state 7
+    METransform m_cameraMatrix;                  // 0x4c, Animate copies m_camera's matrix here
+    int m_state;                                 // 0x7c, 2 help text, 3 choosing, 7 done
+    undefined4 m_leaveTime;                      // 0x80
+    float m_repeatDelay;                         // 0x84, seconds until a held arrow key repeats
+    bool m_nextHeld;                             // 0x88, right or down is held
+    bool m_previousHeld;                         // 0x89, left or up is held
+    bool m_selectHeld;                           // 0x8a, return or space is held
+    bool m_escapeHeld;                           // 0x8b, escape is held
+};
+
+// VTABLE: GRACHTEN 0x004ecca0
+class CSimpleMenu : public CMenuModule {
+public:
+    CSimpleMenu();
+    // The destructor is the compiler's.
+    // FUNCTION: GRACHTEN 0x0041d730
+    // CSimpleMenu::`scalar deleting destructor'
+
+    // FUNCTION: GRACHTEN 0x0041d750
+    // CSimpleMenu::~CSimpleMenu
+
+    void Open(); // vtable+0x0c, puts the menu's model on the camera
+    void SetEntries(int p_title, const std::vector<CSimpleMenuEntry>& p_entries); // 0x0041d8b0, name guessed
+    int GetChoice();  // vtable+0x28
+    void Close(); // vtable+0x10
+    void Animate(); // vtable+0x2c
+
+    // The menu items. A VC6 vector keeps its first pointer four bytes into
+    // the object, so _First/_Last/_End land at 0x90, 0x94 and 0x98.
+    // name guessed
+    std::vector<CSimpleMenuEntry> m_entries; // 0x8c
+};
+
+// The entry vector's code, kept from the first menu file that fills one.
+
+// TEMPLATE: GRACHTEN 0x00417510
+// std::vector<CSimpleMenuEntry,std::allocator<CSimpleMenuEntry> >::~vector<CSimpleMenuEntry,std::allocator<CSimpleMenuEntry> >
+
+// The decorated names, because the two overloads share one name.
+// TEMPLATE: GRACHTEN 0x00417550
+// ?insert@?$vector@UCSimpleMenuEntry@@V?$allocator@UCSimpleMenuEntry@@@std@@@std@@QAEXPAUCSimpleMenuEntry@@IABU3@@Z
+
+// TEMPLATE: GRACHTEN 0x0041e0e0
+// ?insert@?$vector@UCSimpleMenuEntry@@V?$allocator@UCSimpleMenuEntry@@@std@@@std@@QAEPAUCSimpleMenuEntry@@PAU3@ABU3@@Z
+
+// TEMPLATE: GRACHTEN 0x00417830
+// ?_Construct@std@@YAXPAUCSimpleMenuEntry@@ABU2@@Z
+
+// The single-entry insert calls these helpers.
+// TEMPLATE: GRACHTEN 0x0041d430
+// ?_Ucopy@?$vector@UCSimpleMenuEntry@@V?$allocator@UCSimpleMenuEntry@@@std@@@std@@IAEPAUCSimpleMenuEntry@@PBU3@0PAU3@@Z
+
+// TEMPLATE: GRACHTEN 0x0041d400
+// ?_Destroy@?$vector@UCSimpleMenuEntry@@V?$allocator@UCSimpleMenuEntry@@@std@@@std@@IAEXPAUCSimpleMenuEntry@@0@Z
+
+// The capacity, which SetEntries (0x0041d8b0) calls.
+// TEMPLATE: GRACHTEN 0x0041dd30
+// ?capacity@?$vector@UCSimpleMenuEntry@@V?$allocator@UCSimpleMenuEntry@@@std@@@std@@QBEIXZ
+
+// TEMPLATE: GRACHTEN 0x00485f60
+// ?size@?$vector@UCSimpleMenuEntry@@V?$allocator@UCSimpleMenuEntry@@@std@@@std@@QBEIXZ
+
+// TEMPLATE: GRACHTEN 0x0041d470
+// ?_Ufill@?$vector@UCSimpleMenuEntry@@V?$allocator@UCSimpleMenuEntry@@@std@@@std@@IAEXPAUCSimpleMenuEntry@@IABU3@@Z
+
+// TEMPLATE: GRACHTEN 0x0041d4a0
+// ?fill@std@@YAXPAUCSimpleMenuEntry@@0ABU2@@Z
+
+// TEMPLATE: GRACHTEN 0x0041d4e0
+// ?copy_backward@std@@YAPAUCSimpleMenuEntry@@PAU2@00@Z
+
+// GLOBAL: GRACHTEN 0x0050a3a8
+// ??_R0?AVCChampionshipMenu@@@8
+// VTABLE: GRACHTEN 0x004eca60
+class CChampionshipMenu : public CMenuModule {
+public:
+    CChampionshipMenu();
+    // FUNCTION: GRACHTEN 0x00415b40
+    // CChampionshipMenu::`scalar deleting destructor'
+    virtual ~CChampionshipMenu();
+    void Open();       // vtable+0x0c, builds the menu's world
+    CString GetName();    // vtable+0x18
+    void Close();       // vtable+0x10
+    undefined4 GetHelpTextId(); // vtable+0x1c
+    int GetBackChoice();        // vtable+0x24
+    int GetChoice();        // vtable+0x28
+    void Animate();       // vtable+0x2c
+
+    CChampionshipInfo* GetSelected(); // name guessed: the championship the menu points at
+};
+
+// GLOBAL: GRACHTEN 0x0050a3c8
+// ??_R0?AVCTrackMenu@@@8
+// VTABLE: GRACHTEN 0x004ecce0
+class CTrackMenu : public CMenuModule {
+public:
+    CTrackMenu();
+    void Open();       // vtable+0x0c, builds the menu's world
+    CString GetName();    // vtable+0x18
+    void Close();       // vtable+0x10
+    undefined4 GetHelpTextId(); // vtable+0x1c
+    int GetBackChoice();        // vtable+0x24
+    int GetChoice();        // vtable+0x28, starts the chosen track
+    void Animate();       // vtable+0x2c
+    CTrackInfo* GetSelected(); // 0x0041e720, name guessed: the track the menu points at
+
+    undefined4 m_unk0x8c; // 0x8c
+};
+
+// The compiler's destructor for CMainMenu: it only runs the base's, so it is
+// a jump to CMenuModule::~CMenuModule. CTrackMenu's is the same code and the
+// linker kept this copy for both.
+// SYNTHETIC: GRACHTEN 0x00417e20
+// CMainMenu::~CMainMenu
+
+// The compiler's `scalar deleting destructor' for CTrackMenu, the copy
+// CMainMenu's vtable shares: both classes' destructor is the base's, the
+// calls go through the thunk at 0x00417e20 and the linker kept this one
+// copy. name guessed
+// SYNTHETIC: GRACHTEN 0x0041e380
+// CTrackMenu::`scalar deleting destructor'
+
+class CCharacterInfo;
+
+// One of the seven items of the main menu: its number, its turn and place on
+// the circle, and its model (Media\\Menu\\Main\\champion.meo and so on).
+// The start-up code in menuitems.cpp (0x00417a60) fills the table at
+// 0x005208c0. Names guessed.
+struct CMainMenuItem { // SIZE 0x20
+    // The place comes in as a CThreeDwords: the constructor copies it one value
+    // at a time and the table's initializer builds it in place through 0x00413490.
+    CMainMenuItem(int p_id, struct CMainMenuRotation p_rotation, CThreeDwords p_position, const char* p_file);
+
+    int m_id;               // 0x00
+    MEVector3 m_rotation;   // 0x04
+    MEVector3 m_position;   // 0x10
+    const char* m_file;     // 0x1c
+};
+
+// SIZE 0xa4
+// VTABLE: GRACHTEN 0x004ecb04
+class CMainMenu : public CMenuModule {
+public:
+    CMainMenu();
+    CString GetName();    // vtable+0x18
+    void Open();       // vtable+0x0c, builds the menu's world and names its pages
+    void Close();       // vtable+0x10
+    undefined4 GetHelpTextId(); // vtable+0x1c
+    int GetBackChoice();        // vtable+0x24
+    int HandleKeys();        // vtable+0x20, just calls CMenuModule::HandleKeys
+    int GetChoice();        // vtable+0x28, picks the next module from the chosen item
+    void Animate();       // vtable+0x2c, animates the models before drawing the menu
+    int GetItemId(const CString& p_name); // 0x00418ee0, name guessed
+
+    float m_creditsTime;           // 0x8c, starts at 3.5
+    float m_creditsDelay;          // 0x90, starts at 0.5
+    float m_creditsSpeed;          // 0x94, angular velocity of the credits model's first layer
+    float m_creditsAngle;          // 0x98, starts at pi / 5
+    MEParticleSystem* m_champagne; // 0x9c, the champagne at the high scores; none without a 3D API
+    float m_idleTime;              // 0xa0, seconds without input; the demo starts after 120
+};
+
+// The page queue's destructor, out of line in the exe as in our build.
+// TEMPLATE: GRACHTEN 0x00418e80
+// ??1?$queue@PAVPage@C3DMenuControl@@V?$deque@PAVPage@C3DMenuControl@@V?$allocator@PAVPage@C3DMenuControl@@@std@@@std@@@std@@QAE@XZ
+
+// GLOBAL: GRACHTEN 0x0050a388
+// ??_R0?AVCCharacterMenu@@@8
+// VTABLE: GRACHTEN 0x004eca98
+class CCharacterMenu : public CMenuModule {
+public:
+    CCharacterMenu();
+    // The destructor is the compiler's.
+    // FUNCTION: GRACHTEN 0x00415fe0
+    // CCharacterMenu::`scalar deleting destructor'
+
+    // FUNCTION: GRACHTEN 0x00416000
+    // CCharacterMenu::~CCharacterMenu
+
+    CString GetName();    // vtable+0x18
+    undefined4 GetHelpTextId(); // vtable+0x1c
+    int GetBackChoice();        // vtable+0x24
+    int GetChoice();        // vtable+0x28
+    void Animate();       // vtable+0x2c, bobs the camera up and down
+    CCharacterInfo* GetSelectedEntry(); // 0x004160a0, name guessed
+
+    void Open();       // vtable+0x0c, builds the quay with the boats to choose from
+    void Close();       // vtable+0x10, hands the chosen scenery and character to g_objectList
+
+    void ShowValues();   // 0x00416820
+    void UpdateValues(); // 0x00416c00
+    CString GetText(int p_index); // name guessed: texts 10072 to 10074
+
+    MERefPtr<CTextBoxControl> m_valuesBox; // 0x8c, the box with the boat's three values (0x00416820)
+    CScenery* m_savedScenery;              // 0x90, becomes g_objectList's scenery
+    MERefPtr<MELightControl> m_savedLight; // 0x94, becomes the stage's directional light (0x00416790)
+};
+
+// VTABLE: GRACHTEN 0x004ec6f0
+class CProfileMenu : public CSimpleMenu {
+public:
+    CProfileMenu(); // name guessed
+    // FUNCTION: GRACHTEN 0x00406ca0
+    // CProfileMenu::`scalar deleting destructor'
+
+    // FUNCTION: GRACHTEN 0x00406d90
+    // CProfileMenu::~CProfileMenu
+    void Open();         // vtable+0x0c, "new profile" and the saved profiles
+    CString GetName();      // vtable+0x18
+    undefined4 GetHelpTextId();   // vtable+0x1c
+    int GetBackChoice();          // vtable+0x24
+};
+
+// VTABLE: GRACHTEN 0x004ec724
+class COptionsMenu : public CSimpleMenu {
+public:
+    // The original has no separate constructor: 0x004060b0 (grachtenapp.cpp)
+    // inlines the base constructor and the vtable store.
+    COptionsMenu(); // name guessed
+    // The destructor is the compiler's.
+    // FUNCTION: GRACHTEN 0x00406c80
+    // COptionsMenu::`scalar deleting destructor'
+
+    // FUNCTION: GRACHTEN 0x00406d00
+    // COptionsMenu::~COptionsMenu
+    void Open();       // vtable+0x0c, the nine options with their current settings
+    CString GetName();    // vtable+0x18
+    undefined4 GetHelpTextId(); // vtable+0x1c
+    int GetBackChoice();        // vtable+0x24
+};
+
+// VTABLE: GRACHTEN 0x004ec6bc
+class CDifficultyMenu : public CSimpleMenu {
+public:
+    CDifficultyMenu(); // name guessed
+    // FUNCTION: GRACHTEN 0x00406cc0
+    // CDifficultyMenu::`scalar deleting destructor'
+
+    // FUNCTION: GRACHTEN 0x00406e20
+    // CDifficultyMenu::~CDifficultyMenu
+    void Open();          // vtable+0x0c, the three difficulties
+    CString GetName();       // vtable+0x18
+    undefined4 GetHelpTextId(); // vtable+0x1c
+    int GetBackChoice();        // vtable+0x24
+};
+
+// VTABLE: GRACHTEN 0x004ec688
+class CControlsMenu : public CSimpleMenu {
+public:
+    CControlsMenu(); // name guessed
+    // FUNCTION: GRACHTEN 0x00406ce0
+    // CControlsMenu::`scalar deleting destructor'
+
+    // FUNCTION: GRACHTEN 0x00406eb0
+    // CControlsMenu::~CControlsMenu
+    void Open();            // vtable+0x0c, keyboard and joystick
+    CString GetName();     // vtable+0x18
+    undefined4 GetHelpTextId(); // vtable+0x1c
+    int GetBackChoice();        // vtable+0x24
+};
+
+// VTABLE: GRACHTEN 0x004ec654
+class CSoundVolumeMenu : public CSimpleMenu {
+public:
+    CSoundVolumeMenu(bool p_cdMusic); // name guessed
+    // FUNCTION: GRACHTEN 0x00406bd0
+    // CSoundVolumeMenu::`scalar deleting destructor'
+
+    // FUNCTION: GRACHTEN 0x00406bf0
+    // CSoundVolumeMenu::~CSoundVolumeMenu
+    void Open();           // vtable+0x0c, five volumes, the current one chosen
+    CString GetName();        // vtable+0x18
+    undefined4 GetHelpTextId(); // vtable+0x1c
+    int GetBackChoice();        // vtable+0x24
+
+    bool m_cdMusic; // 0x9c, set for the CD music, clear for the sound effects
+};
+
+// Whether the application shows one of four screens.
+inline bool IsOnScreen(int p_a, int p_b, int p_c, int p_d)
+{
+    return theApp.m_screen == p_a || theApp.m_screen == p_b || theApp.m_screen == p_c || theApp.m_screen == p_d;
+}
+
+// The members of CMenuHistory::s_items in menumodule.cpp. Names guessed.
+// VC6 registers the guarded cleanup of CMenuHistory::s_items with atexit.
+// TEMPLATE: GRACHTEN 0x00419f50
+// $E30
+
+// GLOBAL: GRACHTEN 0x005209a0
+// $S31
+
+// The destructor follows the guarded exit code at 0x00419f50.
+// TEMPLATE: GRACHTEN 0x00419f70
+// ??1?$map@VCString@@HU?$less@VCString@@@std@@V?$allocator@H@3@@std@@QAE@XZ
+
+// _Tree::insert
+// TEMPLATE: GRACHTEN 0x0041b730
+// ?insert@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@VCString@@HU?$less@VCString@@@std@@V?$allocator@H@3@@3@U?$less@VCString@@@3@V?$allocator@H@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map1af03554
+
+// erase(iterator)
+// TEMPLATE: GRACHTEN 0x0041b970
+// ?erase@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@VCString@@HU?$less@VCString@@@std@@V?$allocator@H@3@@3@U?$less@VCString@@@3@V?$allocator@H@3@@std@@QAE?AViterator@12@V312@@Z
+
+// _Erase
+// TEMPLATE: GRACHTEN 0x0041bd50
+// ?_Erase@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@VCString@@HU?$less@VCString@@@std@@V?$allocator@H@3@@3@U?$less@VCString@@@3@V?$allocator@H@3@@std@@IAEXPAU_Node@12@@Z
+
+// _Insert
+// TEMPLATE: GRACHTEN 0x0041c010
+// ?_Insert@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@VCString@@HU?$less@VCString@@@std@@V?$allocator@H@3@@3@U?$less@VCString@@@3@V?$allocator@H@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBVCString@@H@2@@Z
+
+// _Lbound
+// TEMPLATE: GRACHTEN 0x0041c250
+// ?_Lbound@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@VCString@@HU?$less@VCString@@@std@@V?$allocator@H@3@@3@U?$less@VCString@@@3@V?$allocator@H@3@@std@@IBEPAU_Node@12@ABVCString@@@Z
+
+// _Buynode
+// TEMPLATE: GRACHTEN 0x0041c350
+// ?_Buynode@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@VCString@@HU?$less@VCString@@@std@@V?$allocator@H@3@@3@U?$less@VCString@@@3@V?$allocator@H@3@@std@@IAEPAU_Node@12@PAU312@D@Z
+
+// _Construct of a value
+// TEMPLATE: GRACHTEN 0x0041c3d0
+// ?_Construct@std@@YAXPAU?$pair@$$CBVCString@@H@1@ABU21@@Z
+
+#endif // MENU_H

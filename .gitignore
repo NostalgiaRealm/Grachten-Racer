@@ -1,0 +1,9 @@
+/work/
+/toolchain/
+/third_party/
+/node_modules/
+/dist/
+/release/
+/build/
+*.pyc
+__pycache__/

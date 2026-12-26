@@ -1,0 +1,21 @@
+#!/bin/bash
+# Runs the original Dutch game silently in Wine on its own 640x480 display.
+# Usage on the Fedora host, or through distrobox-host-exec:
+#   /home/rick/Documents/Work/Ports/references/quiet-audio/quiet-audio bash run-original.sh INSTALLED_GAME EXTRACTED_DISC NEW_WORK_FOLDER [DISPLAY] [SECONDS]
+# EXTRACTED_DISC is the unpacked Grachtenracer.iso, shown to the game as CD drive R: (Wine gives D: to a real drive).
+# INSTALLED_GAME is the folder that wise_extract.py makes from Setup.EXE. NEW_WORK_FOLDER must not exist.
+# Control and photograph it from another shell: DISPLAY=:93 xdotool ... and DISPLAY=:93 import -window root shot.png
+set -eu
+game=$(realpath "$1"); disc=$(realpath "$2"); work=$3; screen=${4:-93}; seconds=${5:-300}
+[ -e "$work" ] && { echo "Choose a new work folder"; exit 1; }
+mkdir -p "$work"; work=$(realpath "$work")
+export WINEPREFIX="$work/prefix" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d"
+Xvfb ":$screen" -screen 0 640x480x24 >/dev/null 2>&1 & xvfb=$!
+trap 'wineserver -k || true; kill $xvfb || true' EXIT
+export DISPLAY=":$screen"; unset WAYLAND_DISPLAY; sleep 1
+wineboot -i >/dev/null 2>&1
+wine reg add "HKLM\\Software\\Wine\\Drives" /v r: /d cdrom /f >/dev/null 2>&1; wineserver -w
+ln -s "$disc" "$WINEPREFIX/dosdevices/r:"
+cp -r "$game" "$WINEPREFIX/drive_c/GR"; chmod -R u+w "$WINEPREFIX/drive_c/GR"
+cd "$WINEPREFIX/drive_c/GR"; wine GrachtenRacer.exe >"$work/wine.log" 2>&1 &
+sleep "$seconds"

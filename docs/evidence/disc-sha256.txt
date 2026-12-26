@@ -1,0 +1,56 @@
+bdfe6424e45032357c9a7723879c107c45fe6cf99d533d8b2437fcd3a9962f89  ./App.ico
+903376c288ab7168756070362d229b4cb5dce677819587ee028f626e44b5a91b  ./Autorun.inf
+e8477fe732efb0dd22d67539e982a41292a2a931b3ccf1ecd1838d17cfae6137  ./Check.exe
+572387372791a7bc8d336fbbb6af6a9651a627124599f862ac2bd235145b7b80  ./DirectX/CFGMGR32.DLL
+9c74f6c83cd1f10ff9afa346291177e96d102233a3f81dc5b1a8912b681244c8  ./DirectX/DirectX.cab
+23909dcc544720d0299ab4fdbda70d0f979847114b1b2e242eaf31ac08cedb7d  ./DirectX/directx.inf
+e1ab548cc74c1a81002176174122f75c555f4b0ba9857f3da99e2a0339392a46  ./DirectX/dsetup32.dll
+58224deca14927e84d876f1a353d9996303fa61be6990da2470d5635ad692f18  ./DirectX/dsetup.dll
+472cf7c9c8941c985dde1712575cce4d466a77cd5952c823f16970687036891b  ./DirectX/DXSETUP.exe
+f5a6079f0f4ed85d865cea7d4e758884092ffa9f9175244a86ecbe1ddef32f91  ./DirectX/mpfull.exe
+51f2682279e28386aa9c0eb8ba4f8ac3000c9ff75cf7e2456e8cdd9f0c544159  ./DirectX/setupapi.dll
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./grgame.dat
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./grgame.idx
+f79d64d82c9487888a228bed7dc1940e477f81386ba0d3e3ddc39c08e46e1de7  ./Helpdesk/Drivers (MultiMedia)/dxm6ptch.exe
+921f0f260de64db000cf1fbb770883aa13bd998a6c7d9ab4ea802b16a10b8369  ./Helpdesk/Drivers (MultiMedia)/enduser.exe
+71ea16f45fa4f7d7b409a6baf2f2b4b5e1fd2f43749a1a98b58f8481ac58598d  ./Helpdesk/Drivers (MultiMedia)/Indeo.exe
+0f3d2649e36a897b87b0f1fc66fc798c251b4f04594c91173ca4ba8b337b07a1  ./Helpdesk/Drivers (MultiMedia)/mpfull_dutch.exe
+1ba62353326c9a4592b92e92f26877e5bbc087d5f7743b4a557b0a34be8271d9  ./Helpdesk/Drivers (MultiMedia)/mpfull.exe
+17bc958ca730e85b07080a17996be2bb167f4a1506caabb309ca768f9cf4321f  ./Helpdesk/Drivers (MultiMedia)/mpie4ful.exe
+87629302848a4f53e99d790cc1b9f100a7323026ddbd433df9b9ac5424ebe23a  ./Helpdesk/Drivers (Video)/3Dfx/Voodoo3 3500 TV AGP/v33500tv-w9x-us-1.04.02.exe
+f256302abd393f4d46a54699d987d33c7152fe2a5b1bd0ca36ddfb660e184166  ./Helpdesk/Drivers (Video)/3Dfx/Voodoo 5/v5-w9x-all-1.00.01.exe
+34a0062bbc5a1c5768ae76dba40fb972c14f1c5d9ca1e1a0e0eb173baa8cf4b9  ./Helpdesk/Drivers (Video)/3Dfx/Voodoo Banshee/vb-w9x-figs-1.04.00.exe
+653dea57ee48c97d3f6214d9245e742ee36f5cba686a74f1be47b9611b877f75  ./Helpdesk/Drivers (Video)/3Dfx/Voodoo III/v3-w9x-1.05.00.exe
+8ebbde22b7a7aa4e99e239de1401a89ba98c383718643ef7db501f797ad7aebd  ./Helpdesk/Drivers (Video)/3Dfx/Voodoo II/v2-w9x-3.02.02.exe
+afde9cfc18080ba4bd94972b783867a9c713e6df3643fef84db5da19414ceea8  ./Helpdesk/Drivers (Video)/3Dfx/Voodoo I/vg-w9x-q3.exe
+112dedb6c3f2f89bec174f6607efa61e9df905029a61032dc3cac6973dac71a7  ./Helpdesk/Drivers (Video)/ATI/Rage 128 Pro/Leesmij.txt
+69cc8b3c6ad6f7e1313c820c7ae6edcb2fc3a08ad31b7c8308ad4def6a1b00cf  ./Helpdesk/Drivers (Video)/ATI/Rage 128 Pro/w98_r128_4_12_6269_EN.exe
+9ec67bfc3896db9a0385d7d97651cdb8abb0b1210a14f65451aacc3e33c7dea8  ./Helpdesk/Drivers (Video)/ATI/RAGE II - II+/Leesmij.txt
+7eb0d590af8e889c96a2ab63c3f7fd75e972b1f875fd3d8d23732496623ead17  ./Helpdesk/Drivers (Video)/ATI/RAGE II - II+/w82420en.exe
+778ab9e951f6240906dc5541c74be6c9e544cf123b7b8150059c0f92b9b1d44d  ./Helpdesk/Drivers (Video)/ATI/Rage Pro/ReadMe.txt
+20761c1ac3fe90edac16ead22a93d7414e16655cce19008196659a222a69484c  ./Helpdesk/Drivers (Video)/ATI/Rage Pro/rpro_j5111b20.exe
+f10b49002b01be9ce441439d783c41ea80c997a2521634bced05a19e55f76af8  ./Helpdesk/Drivers (Video)/ATI/Rage Pro/w82560en.exe
+64a7615471a77aa36f284eb0ae4d104703dee6d5e1eebd7482353eb4e55e8ae7  ./Helpdesk/Drivers (Video)/Diamond/Diamond Auto-Update Wizard/WzrdUpd.exe
+5504e79521e31f3514e468fb4789aa468ef03f3342cdc15794a956b4507a9fd8  ./Helpdesk/Drivers (Video)/Diamond/Monster Fusion/Fus95213.exe
+1bb897592e69f91f720e127430afc5100bea4df0b60cf62d23af20823895f2b9  ./Helpdesk/Drivers (Video)/Diamond/SpeedStar A70 and A50/ss95208.exe
+30ef0ab4404c434ffa3e77731c63193ebcbe40eece6d166767e2a29b9600dcce  ./Helpdesk/Drivers (Video)/Diamond/SpeedStar A70 and A50/ss95208.txt
+c625c6d2abc595ade98b5c5681d7e3d6961608704c8f34d9e10ce0ece663be33  ./Helpdesk/Drivers (Video)/Diamond/SpeedStar A90/a90_w9x_104.exe
+cbf44c20152518619123d2447c1695e151404d6687666a3be64ebf998da04d1b  ./Helpdesk/Drivers (Video)/Diamond/SpeedStar A90/a90_w9x_104.txt
+a66b461a621338795811ee30d0a5d6b1ed6bc6c56b457180fafc7dce652a53cf  ./Helpdesk/Drivers (Video)/Diamond/Viper II/viperII_w9x_90109.exe
+7369c18465ac37a2f0cb8861dbb2a553aa241abb857bfefd5b98892e3265b1b6  ./Helpdesk/Drivers (Video)/Diamond/Viper II/viperII_w9x_90109.txt
+c9f2299dda7f9fd20ea87b839f09dffe414afe728a67f917af5a5347027870a8  ./Helpdesk/Drivers (Video)/Diamond/Viper V330/Readme.txt
+62298dafb9c1a51415ab09549be70398ddef435e6fdb3977d5a8a6bb431efdba  ./Helpdesk/Drivers (Video)/Diamond/Viper V330/vpr0130.exe
+e13f147de56f49f1ce42657aed388b0e12bc17bde880eccbfc4430d84cc7be40  ./Helpdesk/Drivers (Video)/Diamond/Viper V550/v550_w9x_368.exe
+e13f147de56f49f1ce42657aed388b0e12bc17bde880eccbfc4430d84cc7be40  ./Helpdesk/Drivers (Video)/Diamond/Viper V770 Ultra/v770_w9x_368.exe
+b4a7ab4e307274dce4e56bf3302faf403dff683f0c38b4b064c002d346d99b44  ./Helpdesk/Drivers (Video)/Elsa/GloriaSynergy/GLSY_W98.EXE
+b8bea0ac1fe66d702136282c3d040085de5c4c75d7ad6ef726823583415503d9  ./Helpdesk/Drivers (Video)/Matrox/G200/w9x_552.exe
+14c75187b42064acf9a3920045810388563594be00c471e72f69c8259130ff9a  ./Helpdesk/Drivers (Video)/Matrox/G400/tgl130.exe
+b8bea0ac1fe66d702136282c3d040085de5c4c75d7ad6ef726823583415503d9  ./Helpdesk/Drivers (Video)/Matrox/G400/w9x_552.exe
+7930df4ba62c7e781ccdfe156128d55ddc82ece883121d85852fbb74e70ac02b  ./Helpdesk/Drivers (Video)/NVidia/W9x-618.exe
+32373a0ef21f0847c100bf4d4ce2e648f09bbd57a22c36cf998a0274c0c1a933  ./Helpdesk/Drivers (Video)/S3/StealthIIIS540/s540_win9x_82016.exe
+a34ecbf2a4c45c41d466b05ecd2a8814f4b8956606d226f5a397155b48d3943b  ./Helpdesk/Drivers (Video)/S3/Trio3D2X/362368_win9x_10028.exe
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./Media/BLAZEMGR.dat
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./Media/BLAZEMGR.idx
+42b5f2f5affcafc21f4e40afce168eb39f83fab4956416f2aaa6c2ebc5005af8  ./Media/Movies/Intro.mpg
+115f6d873dc4fc95142e1fa6e2d4c9a0a5a32bb037bf42a60fa7e0a232e40e3b  ./Media/Movies/Winner.mpg
+abe870a82cc8976ad845baf4daeb1ac1755545717e23f6309b65107fafd7ae5c  ./Setup.EXE
