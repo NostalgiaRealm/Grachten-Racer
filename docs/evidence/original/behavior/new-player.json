@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "name": "SpeedyHenk",
+  "championship": "",
+  "difficulty": 1,
+  "joystick": 0,
+  "rotateMap": 1,
+  "extraHelp": 1,
+  "helpSeen": []
+ },
+ "helpSeenAfterWelcomeText": [
+  "MainMenu"
+ ],
+ "selectedProfile": 0,
+ "musicVolume": 1,
+ "effectsVolume": 1,
+ "details": [
+  2,
+  2,
+  2,
+  2,
+  1
+ ],
+ "skipVideos": 0,
+ "highScoreFileWrittenWithoutTimes": false,
+ "openChampionships": [
+  "Amsterdam"
+ ],
+ "openCharacters": [
+  "Joe Average",
+  "Cap'n Ahab",
+  "Plenty",
+  "Peder",
+  "Schnelle Olga",
+  "Bella di Veloce"
+ ]
+}

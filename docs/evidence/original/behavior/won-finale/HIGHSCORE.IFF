@@ -1,0 +1,1299 @@
+FORM HIGH {
+	FORM TRHI {
+		NAME {
+			"Amstel" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 41.07 
+			}
+			BTIM {
+				"SpeedyHenk" 42.2 
+			}
+			BTIM {
+				"SpeedyHenk" 43.33 
+			}
+			BTIM {
+				"SpeedyHenk" 44.46 
+			}
+			BTIM {
+				"SpeedyHenk" 45.59 
+			}
+			BTIM {
+				"SpeedyHenk" 46.72 
+			}
+			BTIM {
+				"SpeedyHenk" 47.85 
+			}
+			BTIM {
+				"SpeedyHenk" 48.98 
+			}
+			BTIM {
+				"SpeedyHenk" 50.11 
+			}
+			BTIM {
+				"SpeedyHenk" 51.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 128.19 
+			}
+			BTIM {
+				"SpeedyHenk" 131.56 
+			}
+			BTIM {
+				"SpeedyHenk" 134.93 
+			}
+			BTIM {
+				"SpeedyHenk" 138.3 
+			}
+			BTIM {
+				"SpeedyHenk" 141.67 
+			}
+			BTIM {
+				"SpeedyHenk" 145.04 
+			}
+			BTIM {
+				"SpeedyHenk" 148.41 
+			}
+			BTIM {
+				"SpeedyHenk" 151.78 
+			}
+			BTIM {
+				"SpeedyHenk" 155.15 
+			}
+			BTIM {
+				"SpeedyHenk" 158.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Centraal Station" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 43.07 
+			}
+			BTIM {
+				"SpeedyHenk" 44.2 
+			}
+			BTIM {
+				"SpeedyHenk" 45.33 
+			}
+			BTIM {
+				"SpeedyHenk" 46.46 
+			}
+			BTIM {
+				"SpeedyHenk" 47.59 
+			}
+			BTIM {
+				"SpeedyHenk" 48.72 
+			}
+			BTIM {
+				"SpeedyHenk" 49.85 
+			}
+			BTIM {
+				"SpeedyHenk" 50.98 
+			}
+			BTIM {
+				"SpeedyHenk" 52.11 
+			}
+			BTIM {
+				"SpeedyHenk" 53.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 130.19 
+			}
+			BTIM {
+				"SpeedyHenk" 133.56 
+			}
+			BTIM {
+				"SpeedyHenk" 136.93 
+			}
+			BTIM {
+				"SpeedyHenk" 140.3 
+			}
+			BTIM {
+				"SpeedyHenk" 143.67 
+			}
+			BTIM {
+				"SpeedyHenk" 147.04 
+			}
+			BTIM {
+				"SpeedyHenk" 150.41 
+			}
+			BTIM {
+				"SpeedyHenk" 153.78 
+			}
+			BTIM {
+				"SpeedyHenk" 157.15 
+			}
+			BTIM {
+				"SpeedyHenk" 160.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Gouden Bocht" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 45.07 
+			}
+			BTIM {
+				"SpeedyHenk" 46.2 
+			}
+			BTIM {
+				"SpeedyHenk" 47.33 
+			}
+			BTIM {
+				"SpeedyHenk" 48.46 
+			}
+			BTIM {
+				"SpeedyHenk" 49.59 
+			}
+			BTIM {
+				"SpeedyHenk" 50.72 
+			}
+			BTIM {
+				"SpeedyHenk" 51.85 
+			}
+			BTIM {
+				"SpeedyHenk" 52.98 
+			}
+			BTIM {
+				"SpeedyHenk" 54.11 
+			}
+			BTIM {
+				"SpeedyHenk" 55.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 132.19 
+			}
+			BTIM {
+				"SpeedyHenk" 135.56 
+			}
+			BTIM {
+				"SpeedyHenk" 138.93 
+			}
+			BTIM {
+				"SpeedyHenk" 142.3 
+			}
+			BTIM {
+				"SpeedyHenk" 145.67 
+			}
+			BTIM {
+				"SpeedyHenk" 149.04 
+			}
+			BTIM {
+				"SpeedyHenk" 152.41 
+			}
+			BTIM {
+				"SpeedyHenk" 155.78 
+			}
+			BTIM {
+				"SpeedyHenk" 159.15 
+			}
+			BTIM {
+				"SpeedyHenk" 162.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Waterlooplein" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 47.07 
+			}
+			BTIM {
+				"SpeedyHenk" 48.2 
+			}
+			BTIM {
+				"SpeedyHenk" 49.33 
+			}
+			BTIM {
+				"SpeedyHenk" 50.46 
+			}
+			BTIM {
+				"SpeedyHenk" 51.59 
+			}
+			BTIM {
+				"SpeedyHenk" 52.72 
+			}
+			BTIM {
+				"SpeedyHenk" 53.85 
+			}
+			BTIM {
+				"SpeedyHenk" 54.98 
+			}
+			BTIM {
+				"SpeedyHenk" 56.11 
+			}
+			BTIM {
+				"SpeedyHenk" 57.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 134.19 
+			}
+			BTIM {
+				"SpeedyHenk" 137.56 
+			}
+			BTIM {
+				"SpeedyHenk" 140.93 
+			}
+			BTIM {
+				"SpeedyHenk" 144.3 
+			}
+			BTIM {
+				"SpeedyHenk" 147.67 
+			}
+			BTIM {
+				"SpeedyHenk" 151.04 
+			}
+			BTIM {
+				"SpeedyHenk" 154.41 
+			}
+			BTIM {
+				"SpeedyHenk" 157.78 
+			}
+			BTIM {
+				"SpeedyHenk" 161.15 
+			}
+			BTIM {
+				"SpeedyHenk" 164.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Rijksmuseum" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 49.07 
+			}
+			BTIM {
+				"SpeedyHenk" 50.2 
+			}
+			BTIM {
+				"SpeedyHenk" 51.33 
+			}
+			BTIM {
+				"SpeedyHenk" 52.46 
+			}
+			BTIM {
+				"SpeedyHenk" 53.59 
+			}
+			BTIM {
+				"SpeedyHenk" 54.72 
+			}
+			BTIM {
+				"SpeedyHenk" 55.85 
+			}
+			BTIM {
+				"SpeedyHenk" 56.98 
+			}
+			BTIM {
+				"SpeedyHenk" 58.11 
+			}
+			BTIM {
+				"SpeedyHenk" 59.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 136.19 
+			}
+			BTIM {
+				"SpeedyHenk" 139.56 
+			}
+			BTIM {
+				"SpeedyHenk" 142.93 
+			}
+			BTIM {
+				"SpeedyHenk" 146.3 
+			}
+			BTIM {
+				"SpeedyHenk" 149.67 
+			}
+			BTIM {
+				"SpeedyHenk" 153.04 
+			}
+			BTIM {
+				"SpeedyHenk" 156.41 
+			}
+			BTIM {
+				"SpeedyHenk" 159.78 
+			}
+			BTIM {
+				"SpeedyHenk" 163.15 
+			}
+			BTIM {
+				"SpeedyHenk" 166.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Jordaan" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 51.07 
+			}
+			BTIM {
+				"SpeedyHenk" 52.2 
+			}
+			BTIM {
+				"SpeedyHenk" 53.33 
+			}
+			BTIM {
+				"SpeedyHenk" 54.46 
+			}
+			BTIM {
+				"SpeedyHenk" 55.59 
+			}
+			BTIM {
+				"SpeedyHenk" 56.72 
+			}
+			BTIM {
+				"SpeedyHenk" 57.85 
+			}
+			BTIM {
+				"SpeedyHenk" 58.98 
+			}
+			BTIM {
+				"SpeedyHenk" 60.11 
+			}
+			BTIM {
+				"SpeedyHenk" 61.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 138.19 
+			}
+			BTIM {
+				"SpeedyHenk" 141.56 
+			}
+			BTIM {
+				"SpeedyHenk" 144.93 
+			}
+			BTIM {
+				"SpeedyHenk" 148.3 
+			}
+			BTIM {
+				"SpeedyHenk" 151.67 
+			}
+			BTIM {
+				"SpeedyHenk" 155.04 
+			}
+			BTIM {
+				"SpeedyHenk" 158.41 
+			}
+			BTIM {
+				"SpeedyHenk" 161.78 
+			}
+			BTIM {
+				"SpeedyHenk" 165.15 
+			}
+			BTIM {
+				"SpeedyHenk" 168.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Brouwersgracht" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 53.07 
+			}
+			BTIM {
+				"SpeedyHenk" 54.2 
+			}
+			BTIM {
+				"SpeedyHenk" 55.33 
+			}
+			BTIM {
+				"SpeedyHenk" 56.46 
+			}
+			BTIM {
+				"SpeedyHenk" 57.59 
+			}
+			BTIM {
+				"SpeedyHenk" 58.72 
+			}
+			BTIM {
+				"SpeedyHenk" 59.85 
+			}
+			BTIM {
+				"SpeedyHenk" 60.98 
+			}
+			BTIM {
+				"SpeedyHenk" 62.11 
+			}
+			BTIM {
+				"SpeedyHenk" 63.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 140.19 
+			}
+			BTIM {
+				"SpeedyHenk" 143.56 
+			}
+			BTIM {
+				"SpeedyHenk" 146.93 
+			}
+			BTIM {
+				"SpeedyHenk" 150.3 
+			}
+			BTIM {
+				"SpeedyHenk" 153.67 
+			}
+			BTIM {
+				"SpeedyHenk" 157.04 
+			}
+			BTIM {
+				"SpeedyHenk" 160.41 
+			}
+			BTIM {
+				"SpeedyHenk" 163.78 
+			}
+			BTIM {
+				"SpeedyHenk" 167.15 
+			}
+			BTIM {
+				"SpeedyHenk" 170.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Wallen" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 55.07 
+			}
+			BTIM {
+				"SpeedyHenk" 56.2 
+			}
+			BTIM {
+				"SpeedyHenk" 57.33 
+			}
+			BTIM {
+				"SpeedyHenk" 58.46 
+			}
+			BTIM {
+				"SpeedyHenk" 59.59 
+			}
+			BTIM {
+				"SpeedyHenk" 60.72 
+			}
+			BTIM {
+				"SpeedyHenk" 61.85 
+			}
+			BTIM {
+				"SpeedyHenk" 62.98 
+			}
+			BTIM {
+				"SpeedyHenk" 64.11 
+			}
+			BTIM {
+				"SpeedyHenk" 65.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 142.19 
+			}
+			BTIM {
+				"SpeedyHenk" 145.56 
+			}
+			BTIM {
+				"SpeedyHenk" 148.93 
+			}
+			BTIM {
+				"SpeedyHenk" 152.3 
+			}
+			BTIM {
+				"SpeedyHenk" 155.67 
+			}
+			BTIM {
+				"SpeedyHenk" 159.04 
+			}
+			BTIM {
+				"SpeedyHenk" 162.41 
+			}
+			BTIM {
+				"SpeedyHenk" 165.78 
+			}
+			BTIM {
+				"SpeedyHenk" 169.15 
+			}
+			BTIM {
+				"SpeedyHenk" 172.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Fondaco dei Turchi" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 57.07 
+			}
+			BTIM {
+				"SpeedyHenk" 58.2 
+			}
+			BTIM {
+				"SpeedyHenk" 59.33 
+			}
+			BTIM {
+				"SpeedyHenk" 60.46 
+			}
+			BTIM {
+				"SpeedyHenk" 61.59 
+			}
+			BTIM {
+				"SpeedyHenk" 62.72 
+			}
+			BTIM {
+				"SpeedyHenk" 63.85 
+			}
+			BTIM {
+				"SpeedyHenk" 64.98 
+			}
+			BTIM {
+				"SpeedyHenk" 66.11 
+			}
+			BTIM {
+				"SpeedyHenk" 67.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 144.19 
+			}
+			BTIM {
+				"SpeedyHenk" 147.56 
+			}
+			BTIM {
+				"SpeedyHenk" 150.93 
+			}
+			BTIM {
+				"SpeedyHenk" 154.3 
+			}
+			BTIM {
+				"SpeedyHenk" 157.67 
+			}
+			BTIM {
+				"SpeedyHenk" 161.04 
+			}
+			BTIM {
+				"SpeedyHenk" 164.41 
+			}
+			BTIM {
+				"SpeedyHenk" 167.78 
+			}
+			BTIM {
+				"SpeedyHenk" 171.15 
+			}
+			BTIM {
+				"SpeedyHenk" 174.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"San Polo" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 59.07 
+			}
+			BTIM {
+				"SpeedyHenk" 60.2 
+			}
+			BTIM {
+				"SpeedyHenk" 61.33 
+			}
+			BTIM {
+				"SpeedyHenk" 62.46 
+			}
+			BTIM {
+				"SpeedyHenk" 63.59 
+			}
+			BTIM {
+				"SpeedyHenk" 64.72 
+			}
+			BTIM {
+				"SpeedyHenk" 65.85 
+			}
+			BTIM {
+				"SpeedyHenk" 66.98 
+			}
+			BTIM {
+				"SpeedyHenk" 68.11 
+			}
+			BTIM {
+				"SpeedyHenk" 69.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 146.19 
+			}
+			BTIM {
+				"SpeedyHenk" 149.56 
+			}
+			BTIM {
+				"SpeedyHenk" 152.93 
+			}
+			BTIM {
+				"SpeedyHenk" 156.3 
+			}
+			BTIM {
+				"SpeedyHenk" 159.67 
+			}
+			BTIM {
+				"SpeedyHenk" 163.04 
+			}
+			BTIM {
+				"SpeedyHenk" 166.41 
+			}
+			BTIM {
+				"SpeedyHenk" 169.78 
+			}
+			BTIM {
+				"SpeedyHenk" 173.15 
+			}
+			BTIM {
+				"SpeedyHenk" 176.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Ponte di Rialto" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 61.07 
+			}
+			BTIM {
+				"SpeedyHenk" 62.2 
+			}
+			BTIM {
+				"SpeedyHenk" 63.33 
+			}
+			BTIM {
+				"SpeedyHenk" 64.46 
+			}
+			BTIM {
+				"SpeedyHenk" 65.59 
+			}
+			BTIM {
+				"SpeedyHenk" 66.72 
+			}
+			BTIM {
+				"SpeedyHenk" 67.85 
+			}
+			BTIM {
+				"SpeedyHenk" 68.98 
+			}
+			BTIM {
+				"SpeedyHenk" 70.11 
+			}
+			BTIM {
+				"SpeedyHenk" 71.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 148.19 
+			}
+			BTIM {
+				"SpeedyHenk" 151.56 
+			}
+			BTIM {
+				"SpeedyHenk" 154.93 
+			}
+			BTIM {
+				"SpeedyHenk" 158.3 
+			}
+			BTIM {
+				"SpeedyHenk" 161.67 
+			}
+			BTIM {
+				"SpeedyHenk" 165.04 
+			}
+			BTIM {
+				"SpeedyHenk" 168.41 
+			}
+			BTIM {
+				"SpeedyHenk" 171.78 
+			}
+			BTIM {
+				"SpeedyHenk" 175.15 
+			}
+			BTIM {
+				"SpeedyHenk" 178.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Ca' d'Oro" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 63.07 
+			}
+			BTIM {
+				"SpeedyHenk" 64.2 
+			}
+			BTIM {
+				"SpeedyHenk" 65.33 
+			}
+			BTIM {
+				"SpeedyHenk" 66.46 
+			}
+			BTIM {
+				"SpeedyHenk" 67.59 
+			}
+			BTIM {
+				"SpeedyHenk" 68.72 
+			}
+			BTIM {
+				"SpeedyHenk" 69.85 
+			}
+			BTIM {
+				"SpeedyHenk" 70.98 
+			}
+			BTIM {
+				"SpeedyHenk" 72.11 
+			}
+			BTIM {
+				"SpeedyHenk" 73.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 150.19 
+			}
+			BTIM {
+				"SpeedyHenk" 153.56 
+			}
+			BTIM {
+				"SpeedyHenk" 156.93 
+			}
+			BTIM {
+				"SpeedyHenk" 160.3 
+			}
+			BTIM {
+				"SpeedyHenk" 163.67 
+			}
+			BTIM {
+				"SpeedyHenk" 167.04 
+			}
+			BTIM {
+				"SpeedyHenk" 170.41 
+			}
+			BTIM {
+				"SpeedyHenk" 173.78 
+			}
+			BTIM {
+				"SpeedyHenk" 177.15 
+			}
+			BTIM {
+				"SpeedyHenk" 180.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Ponte dell'Accademia" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 65.07 
+			}
+			BTIM {
+				"SpeedyHenk" 66.2 
+			}
+			BTIM {
+				"SpeedyHenk" 67.33 
+			}
+			BTIM {
+				"SpeedyHenk" 68.46 
+			}
+			BTIM {
+				"SpeedyHenk" 69.59 
+			}
+			BTIM {
+				"SpeedyHenk" 70.72 
+			}
+			BTIM {
+				"SpeedyHenk" 71.85 
+			}
+			BTIM {
+				"SpeedyHenk" 72.98 
+			}
+			BTIM {
+				"SpeedyHenk" 74.11 
+			}
+			BTIM {
+				"SpeedyHenk" 75.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 152.19 
+			}
+			BTIM {
+				"SpeedyHenk" 155.56 
+			}
+			BTIM {
+				"SpeedyHenk" 158.93 
+			}
+			BTIM {
+				"SpeedyHenk" 162.3 
+			}
+			BTIM {
+				"SpeedyHenk" 165.67 
+			}
+			BTIM {
+				"SpeedyHenk" 169.04 
+			}
+			BTIM {
+				"SpeedyHenk" 172.41 
+			}
+			BTIM {
+				"SpeedyHenk" 175.78 
+			}
+			BTIM {
+				"SpeedyHenk" 179.15 
+			}
+			BTIM {
+				"SpeedyHenk" 182.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"San Stefano" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 67.07 
+			}
+			BTIM {
+				"SpeedyHenk" 68.2 
+			}
+			BTIM {
+				"SpeedyHenk" 69.33 
+			}
+			BTIM {
+				"SpeedyHenk" 70.46 
+			}
+			BTIM {
+				"SpeedyHenk" 71.59 
+			}
+			BTIM {
+				"SpeedyHenk" 72.72 
+			}
+			BTIM {
+				"SpeedyHenk" 73.85 
+			}
+			BTIM {
+				"SpeedyHenk" 74.98 
+			}
+			BTIM {
+				"SpeedyHenk" 76.11 
+			}
+			BTIM {
+				"SpeedyHenk" 77.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 154.19 
+			}
+			BTIM {
+				"SpeedyHenk" 157.56 
+			}
+			BTIM {
+				"SpeedyHenk" 160.93 
+			}
+			BTIM {
+				"SpeedyHenk" 164.3 
+			}
+			BTIM {
+				"SpeedyHenk" 167.67 
+			}
+			BTIM {
+				"SpeedyHenk" 171.04 
+			}
+			BTIM {
+				"SpeedyHenk" 174.41 
+			}
+			BTIM {
+				"SpeedyHenk" 177.78 
+			}
+			BTIM {
+				"SpeedyHenk" 181.15 
+			}
+			BTIM {
+				"SpeedyHenk" 184.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Santa Maria" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 69.07 
+			}
+			BTIM {
+				"SpeedyHenk" 70.2 
+			}
+			BTIM {
+				"SpeedyHenk" 71.33 
+			}
+			BTIM {
+				"SpeedyHenk" 72.46 
+			}
+			BTIM {
+				"SpeedyHenk" 73.59 
+			}
+			BTIM {
+				"SpeedyHenk" 74.72 
+			}
+			BTIM {
+				"SpeedyHenk" 75.85 
+			}
+			BTIM {
+				"SpeedyHenk" 76.98 
+			}
+			BTIM {
+				"SpeedyHenk" 78.11 
+			}
+			BTIM {
+				"SpeedyHenk" 79.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 156.19 
+			}
+			BTIM {
+				"SpeedyHenk" 159.56 
+			}
+			BTIM {
+				"SpeedyHenk" 162.93 
+			}
+			BTIM {
+				"SpeedyHenk" 166.3 
+			}
+			BTIM {
+				"SpeedyHenk" 169.67 
+			}
+			BTIM {
+				"SpeedyHenk" 173.04 
+			}
+			BTIM {
+				"SpeedyHenk" 176.41 
+			}
+			BTIM {
+				"SpeedyHenk" 179.78 
+			}
+			BTIM {
+				"SpeedyHenk" 183.15 
+			}
+			BTIM {
+				"SpeedyHenk" 186.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"San Marco" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 71.07 
+			}
+			BTIM {
+				"SpeedyHenk" 72.2 
+			}
+			BTIM {
+				"SpeedyHenk" 73.33 
+			}
+			BTIM {
+				"SpeedyHenk" 74.46 
+			}
+			BTIM {
+				"SpeedyHenk" 75.59 
+			}
+			BTIM {
+				"SpeedyHenk" 76.72 
+			}
+			BTIM {
+				"SpeedyHenk" 77.85 
+			}
+			BTIM {
+				"SpeedyHenk" 78.98 
+			}
+			BTIM {
+				"SpeedyHenk" 80.11 
+			}
+			BTIM {
+				"SpeedyHenk" 81.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 93.6294 
+			}
+			BTIM {
+				"SpeedyHenk" 158.19 
+			}
+			BTIM {
+				"SpeedyHenk" 161.56 
+			}
+			BTIM {
+				"SpeedyHenk" 164.93 
+			}
+			BTIM {
+				"SpeedyHenk" 168.3 
+			}
+			BTIM {
+				"SpeedyHenk" 171.67 
+			}
+			BTIM {
+				"SpeedyHenk" 175.04 
+			}
+			BTIM {
+				"SpeedyHenk" 178.41 
+			}
+			BTIM {
+				"SpeedyHenk" 181.78 
+			}
+			BTIM {
+				"SpeedyHenk" 185.15 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Press to detonate" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 73.07 
+			}
+			BTIM {
+				"SpeedyHenk" 74.2 
+			}
+			BTIM {
+				"SpeedyHenk" 75.33 
+			}
+			BTIM {
+				"SpeedyHenk" 76.46 
+			}
+			BTIM {
+				"SpeedyHenk" 77.59 
+			}
+			BTIM {
+				"SpeedyHenk" 78.72 
+			}
+			BTIM {
+				"SpeedyHenk" 79.85 
+			}
+			BTIM {
+				"SpeedyHenk" 80.98 
+			}
+			BTIM {
+				"SpeedyHenk" 82.11 
+			}
+			BTIM {
+				"SpeedyHenk" 83.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 160.19 
+			}
+			BTIM {
+				"SpeedyHenk" 163.56 
+			}
+			BTIM {
+				"SpeedyHenk" 166.93 
+			}
+			BTIM {
+				"SpeedyHenk" 170.3 
+			}
+			BTIM {
+				"SpeedyHenk" 173.67 
+			}
+			BTIM {
+				"SpeedyHenk" 177.04 
+			}
+			BTIM {
+				"SpeedyHenk" 180.41 
+			}
+			BTIM {
+				"SpeedyHenk" 183.78 
+			}
+			BTIM {
+				"SpeedyHenk" 187.15 
+			}
+			BTIM {
+				"SpeedyHenk" 190.52 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Through your thick skull" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 75.07 
+			}
+			BTIM {
+				"SpeedyHenk" 76.2 
+			}
+			BTIM {
+				"SpeedyHenk" 77.33 
+			}
+			BTIM {
+				"SpeedyHenk" 78.46 
+			}
+			BTIM {
+				"SpeedyHenk" 79.59 
+			}
+			BTIM {
+				"SpeedyHenk" 80.72 
+			}
+			BTIM {
+				"SpeedyHenk" 81.85 
+			}
+			BTIM {
+				"SpeedyHenk" 82.98 
+			}
+			BTIM {
+				"SpeedyHenk" 84.11 
+			}
+			BTIM {
+				"SpeedyHenk" 85.24 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 162.19 
+			}
+			BTIM {
+				"SpeedyHenk" 165.56 
+			}
+			BTIM {
+				"SpeedyHenk" 168.93 
+			}
+			BTIM {
+				"SpeedyHenk" 172.3 
+			}
+			BTIM {
+				"SpeedyHenk" 175.67 
+			}
+			BTIM {
+				"SpeedyHenk" 179.04 
+			}
+			BTIM {
+				"SpeedyHenk" 182.41 
+			}
+			BTIM {
+				"SpeedyHenk" 185.78 
+			}
+			BTIM {
+				"SpeedyHenk" 189.15 
+			}
+			BTIM {
+				"SpeedyHenk" 192.52 
+			}
+
+		}
+
+	}
+
+}

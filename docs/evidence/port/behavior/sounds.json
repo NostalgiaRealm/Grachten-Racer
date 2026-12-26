@@ -1,0 +1,46 @@
+{
+ "menuTurnToAnotherItem": "Media/Menu/Main/MainSel.wav",
+ "panelRises": "Media/Menu/PanelUp.wav",
+ "countdown": "Media/Countdown.wav",
+ "start": "Media/Go!.wav",
+ "waypoint": "Media/Waypoint.wav",
+ "lapAndFinish": "Media/Lap.wav",
+ "bonusPickedUp": "Media/Powerups/PickUpUp.wav",
+ "turbo": "Media/Boats/Turboloop.wav",
+ "torpedo": [
+  "GoTorpedoBoat.wav",
+  "TorpedoLoop.wav",
+  "HitTorpedoBoat.wav"
+ ],
+ "missile": {
+  "fire": "GoHMissileBoat.wav",
+  "right": [
+   "HomingMisLoop.wav",
+   "HitTorpedoBoat.wav"
+  ],
+  "left": [
+   "TorpedoLoop.wav",
+   "HitHMissileBoat.wav"
+  ]
+ },
+ "mine": [
+  "GoMineBoat.wav",
+  "MineExplo.wav"
+ ],
+ "spring": "Jump.wav",
+ "boats": [
+  "Motorloop.wav per boat",
+  "Splash.wav",
+  "SplashBig.wav",
+  "Scrape.wav",
+  "Collision0-2.wav",
+  "SmallCollision0-1.wav"
+ ],
+ "panelLowers": "Media/Menu/PanelDown.wav",
+ "menuMusic": {
+  "file": "Media/Menu/MenuMusicLoop.wav",
+  "loops": true,
+  "screens": "all menus, still credits and podium",
+  "silentIn": "films, races, sightseeing, moving credits, high scores, demo"
+ }
+}

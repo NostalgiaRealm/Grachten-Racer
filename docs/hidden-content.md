@@ -105,5 +105,7 @@ A port can show these in a viewer. They have no place in the game, so none shoul
 
 ## For "Developer tools and unreleased content"
 
-Ready to offer: debug text, direct entry to Short Fuse, viewer for unused models, textures and sounds, pick-up names. The editor only with its writing kept away from the player's files, and marked as unfinished because its markers are missing.
+Ready to offer: debug text, direct entry to Short Fuse, viewer for unused models, textures and sounds, pick-up names. 
+
+**The port leaves the level editor out.** It is a tool for Windows: it picks and saves every scenery, stage, boat, model and picture through Windows file dialogs, builds its texture list from BMP files that are not on the disc, and its markers for start points and way points are missing. The portable part of the decompilation does not build it either. Everything it would show, the two sceneries, can be sailed in Sightseeing.
 No debug menu, test room, hidden character, hidden level other than Short Fuse, or cheat code was found.

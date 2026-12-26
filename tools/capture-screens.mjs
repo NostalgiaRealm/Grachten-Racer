@@ -3,8 +3,10 @@
 //   node tools/capture-screens.mjs [part...]
 // Pictures go to docs/evidence/port/. Then: node tools/capture-screens.mjs fill (writes the names
 // into docs/screens.json) and node tools/screens.mjs check docs/screens.json --out work/compare
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { launch, openDev, root } from './lib/browser.mjs';
+import { launch, openDev, openGame, root } from './lib/browser.mjs';
+import { describe } from './lib/screen-texts.mjs';
 import { serve } from './serve.mjs';
 
 const out = `${root}docs/evidence/port/`;
@@ -32,15 +34,15 @@ const parts = {
     await g.to(0); await g.help('help-championship-menu');
     g.press(13); await g.menu();
     for (let i = 0; i < 10; i++) { await g.to(i); await g.shot(`character-menu-${g.characters[i]}-new`); }
-    await g.to(0); await g.help('help-character-menu');
+    await g.to(6); await g.help('help-character-menu'); await g.to(0);
     g.press(27); await g.menu(); g.press(27); await g.menu();
     await g.choose(/Quick/); await g.shot('quick-race-championship-menu'); await g.help('help-quick-race-championship-menu');
     g.press(13); await g.menu(); await g.help('help-track-menu');
-    g.press(13); await g.menu(); await g.shot('quick-race-character-menu');
+    g.press(13); await g.menu(); await g.to(6); await g.shot('quick-race-character-menu'); await g.to(0);
     for (let i = 0; i < 3; i++) { g.press(27); await g.menu(); }
     await g.choose(/Sightseeing/); await g.shot('sightseeing-menu-amsterdam'); await g.help('help-sightseeing-menu');
     await g.to(1); await g.shot('sightseeing-menu-venetie');
-    await g.to(0); g.press(13); await g.menu(); await g.shot('sightseeing-character-menu');
+    await g.to(0); g.press(13); await g.menu(); await g.to(6); await g.shot('sightseeing-character-menu');
   }],
   options: ['new', async (g) => {
     await g.start(1);
@@ -177,12 +179,12 @@ const parts = {
 const helpers = () => {
   const g = window.g = {};
   const canvas = document.getElementById('canvas');
-  const FRAME = 1000 / 60;
+  const FRAME = window.frameTime;
   let sailing = false, held = {}, memory = {}, time = 0, drive, at = 0;
   const K = { up: 38, down: 40, left: 37, right: 39 };
   g.characters = ['joe-average', 'capn-ahab', 'plenty', 'peder', 'schnelle-olga', 'bella-di-veloce', 'vinnie', 'shirley', 'esther', 'shaft'];
   g.key = (k, down) => engine.gr_key(k, down);
-  g.press = (k) => { engine.gr_key(k, 1); for (let i = 0; i < 4; i++) engine.gr_frame(FRAME); engine.gr_key(k, 0); };
+  g.press = (k) => { engine.gr_key(k, 1); for (let i = 0; i < 60 / FRAME; i++) engine.gr_frame(FRAME); engine.gr_key(k, 0); };
   g.hold = (keys) => { for (const k of g.held || []) engine.gr_key(k, 0); for (const k of keys) engine.gr_key(k, 1); g.held = keys; };
   g.sail = (on) => { sailing = on; if (!on) { for (const n in K) engine.gr_key(K[n], 0); held = {}; } };
   const frame = () => {
@@ -195,7 +197,7 @@ const helpers = () => {
     engine.gr_frame(FRAME);
   };
   const REAL = files.progress.bind(files);
-  g.run = async (ms) => { for (let t = 0; t < ms; t += FRAME) { if (!sailing && t + 60 < ms) { engine.gr_frame(2 * FRAME); t += FRAME; at++; } else frame(); if (at % 300 === 0) await new Promise((r) => setTimeout(r)); } };
+  g.run = async (ms) => { for (let t = 0; t < ms; t += FRAME) { if (!sailing && FRAME > 10 && t + 60 < ms) { engine.gr_frame(2 * FRAME); t += FRAME; at++; } else frame(); if (at % 300 === 0) await new Promise((r) => setTimeout(r)); } };
   g.until = async (test, ms) => {
     for (let t = 0; t < ms; t += 50) { if (test(engine.state())) return; await g.run(50); }
     throw new Error(`waited for ${test}: ${JSON.stringify(engine.state()).slice(0, 300)}`);
@@ -204,18 +206,21 @@ const helpers = () => {
   const context = copy.getContext('2d', { alpha: false, willReadFrequently: true });
   g.shot = async (id) => {
     // In the menus the model turns: look for the moment at which the original was photographed.
-    if (/menu|^exit|^loading|^credits-still/.test(id) && references[id]) {
+    // The ceremony and the films go on, so there the search stops soon after the best moment.
+    const film = /film/.test(id), goesOn = film || /^award-(won|lost)[-a-z]*\d/.test(id);
+    if ((goesOn || /menu|^exit|^loading|^credits-still/.test(id)) && references[id]) {
       const image = await createImageBitmap(await (await fetch(`/docs/${references[id]}`)).blob());
       context.drawImage(image, 0, 0);
       const wanted = context.getImageData(0, 0, 640, 480).data;
-      let best = Infinity, picture;
-      for (let i = 0; i < 900 && best > 20; i++) {
+      let best = Infinity, at = 0, picture;
+      for (let i = 0; i < (goesOn ? 420 : 900) && best > 20 && (!goesOn || i - at < (film ? (best < 6000 ? 8 : 200) : 90)); i++) {
+        if (film) await new Promise((r) => setTimeout(r, FRAME));
         frame();
         context.drawImage(canvas, 0, 0);
         const now = context.getImageData(0, 0, 640, 480);
         let bad = 0;
         for (let j = 0; j < wanted.length && bad < best; j += 12) if (Math.abs(wanted[j] - now.data[j]) > 24) bad++;
-        if (bad < best) { best = bad; picture = now; }
+        if (bad < best) { best = bad; at = i; picture = now; }
         if (i % 60 === 0) await new Promise((r) => setTimeout(r));
       }
       context.putImageData(picture, 0, 0);
@@ -266,7 +271,7 @@ const helpers = () => {
   };
   const award = async (folder, count) => {
     await g.until((s) => s.screen === 5 && engine.gr_mode() === 9 || s.menu, 40000);
-    for (let i = 0; i < count; i++) { await g.run(i ? 1000 : 300); await g.shot(`${folder}-${String(i).padStart(2, '0')}`); }
+    for (let i = 0; i < count; i++) { await g.run(i ? 400 : 1500); await g.shot(`${folder}-${String(i).padStart(2, '0')}`); }
   };
   g.championship = async (name) => {
     await g.start(1);
@@ -310,7 +315,7 @@ parts.final[1] = ((before) => before)(async (g) => {
   await g.award('award-won-final', 7);
   g.press(13);
   await g.until((s) => s.mode === 1, 20000);
-  for (let i = 0; i < 5; i++) { await g.run(i ? 3000 : 1000); await new Promise((r) => setTimeout(r, i ? 3000 : 1000)); await g.shot(`winner-film-${String(i).padStart(2, '0')}`); }
+  for (let i = 0; i < 5; i++) { await new Promise((r) => setTimeout(r, i ? 1500 : 300)); await g.shot(`winner-film-${String(i).padStart(2, '0')}`); }
 });
 parts.lap = ['new', async (g) => {
   await g.start(1);
@@ -320,6 +325,10 @@ parts.lap = ['new', async (g) => {
   await g.run(600); await g.shot('race-new-lap-text'); await g.run(1800); await g.shot('race-lap-note');
 }];
 
+parts.volume = ['new', async (g) => {
+  await g.start(1); await g.choose(/Opties/); await g.choose(/^Effect/);
+  for (const [i, step] of ['softest', 'soft', 'medium', 'loud', 'loudest'].entries()) { await g.to(i); await g.shot(`effects-volume-menu-${step}`); }
+}];
 parts['no-stick'] = ['new', async (g) => {
   await g.start(1); await g.choose(/Opties/); await g.choose(/^Bestur/);
   await g.shot('controls-menu-no-joystick-keyboard'); await g.to(1); await g.shot('controls-menu-no-joystick');
@@ -361,7 +370,7 @@ parts.intro = ['new', async (g) => {
   engine.gr_open(21);
   const times = [2, 5, 8, 11, 14, 17, 20, 23]; const from = performance.now();
   for (const [i, t] of times.entries()) {
-    while (performance.now() - from < t * 1000 && engine.gr_mode() !== 2) { engine.gr_frame(16); await new Promise((r) => setTimeout(r, 16)); }
+    while (performance.now() - from < (t - 1) * 1000 && engine.gr_mode() !== 2) { engine.gr_frame(16); await new Promise((r) => setTimeout(r, 16)); }
     if (i !== 3) await g.shot(`intro-film-${String(i).padStart(2, '0')}`);
   }
 }];
@@ -433,20 +442,26 @@ parts['behave-options'] = ['full', async (g) => {
 }];
 parts['behave-scores'] = ['full', async (g) => {
   await g.start(1); await g.choose(/Highscores/, 0); await g.until((s) => s.screen === 19, 20000);
-  // The pages: watch when the text box changes.
-  const canvas = document.getElementById('canvas'), c = new OffscreenCanvas(60, 6).getContext('2d', { willReadFrequently: true });
-  const changes = []; let last = null;
-  for (let t = 0; t < 24000; t += 100) {
+  // The pages: watch when the title of the text box changes, until the first title is back.
+  const canvas = document.getElementById('canvas'), c = new OffscreenCanvas(300, 16).getContext('2d', { willReadFrequently: true });
+  const pages = [], length = [];
+  const distance = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) n += a[i] !== b[i]; return n; };
+  let last = null, since = 0;
+  for (let t = 0; t < 260000; t += 100) {
     await g.run(100);
-    c.drawImage(canvas, 170, 95, 300, 16, 0, 0, 60, 6);
-    const d = c.getImageData(0, 0, 60, 6).data; let bright = '';
-    for (let i = 0; i < d.length; i += 4) bright += d[i] > 130 && d[i + 1] > 150 ? 1 : 0;
-    const differs = last === null ? 0 : [...bright].filter((b, i) => b !== last[i]).length;
-    if (differs > 25) changes.push(t);
-    last = bright;
+    c.drawImage(canvas, 170, 95, 300, 16, 0, 0, 300, 16);
+    const d = c.getImageData(0, 0, 300, 16).data, bits = [];
+    for (let i = 0; i < d.length; i += 4) bits.push(d[i] > 130 && d[i + 1] > 150 ? 1 : 0);
+    if (last && distance(bits, last) > 120) { length.push(t - since); since = t; }
+    if (t - since === 2500) {
+      pages.push(bits);
+      if (pages.length > 2 && distance(bits, pages[1]) < 60) break; // the first page may have started before
+    }
+    last = bits;
   }
-  const gaps = changes.slice(1).map((t, i) => t - changes[i]).filter((n) => n > 1500);
-  await g.record('options', ['highScorePageSeconds'], Math.round(gaps[Math.floor(gaps.length / 2)] / 1000));
+  const middle = length.sort((x, y) => x - y)[Math.floor(length.length / 2)];
+  await g.record('options', ['highScorePageSeconds'], Math.round(middle / 1000));
+  await g.record('options', ['highScoreTracks'], (pages.length - 2) / 2);
 }];
 // A new time goes into lists that are full; then count what the port wrote.
 parts['behave-rows'] = ['slow', async (g) => {
@@ -461,7 +476,6 @@ parts['behave-rows'] = ['slow', async (g) => {
   const after = lists(read()), amstel = after.find((t) => t.track === 'Amstel');
   if (amstel.text === before) throw new Error('the new time is not in the file');
   await g.record('options', ['highScoreRows'], Math.max(...amstel.rows));
-  await g.record('options', ['highScoreTracks'], after.length);
 }];
 parts['behave-sounds'] = ['help', async (g) => {
   const played = g.listen();
@@ -510,21 +524,121 @@ parts['behave-sounds'] = ['help', async (g) => {
     silentIn: order.every((n) => silent[n]) ? order.join(', ') : JSON.stringify(silent) });
 }];
 
+// The rules of a championship. Only the laps, the others' speed and earlier points are set.
+const rules = (text) => `async (g) => {
+  const won = () => new TextDecoder('windows-1252').decode(engine.saves()['PROFILE.IFF']).match(/CHAM \\{\\s*"([^"]*)"/)[1];
+  const mine = () => engine.state().race.boats.find((b) => b.player).points;
+  // To the podium of Amsterdam or the finale from its last race, with these points before it.
+  const last = async (track, me, other, speed) => {
+    engine.gr_race(track, 0, 4, 0); await g.until((s) => s.race?.state === 2, 40000);
+    engine.gr_test(0, 1); engine.gr_test(2, speed); engine.gr_test(3, me); engine.gr_test(4, other); g.sail(true);
+    await g.until((s) => s.race.state === 7, 500000); g.sail(false); await g.run(1500); g.press(13); await g.until((s) => s.race.state === 9, 5000); await g.run(1000);
+  };
+  const podium = async () => { g.press(13); await g.until((s) => s.screen === 5, 40000); await g.run(3000); g.press(13); await g.until((s) => s.screen !== 5, 40000); await g.run(500); };
+  await g.start(1);
+  ${text}
+}`;
+parts['behave-four-wins'] = ['new', rules(`
+  engine.gr_race(0, 0, 4, 0);
+  for (let i = 0; i < 4; i++) {
+    await g.until((s) => s.race?.state === 2, 60000);
+    if (!i) { await g.record('championship', ['laps'], JSON.parse(engine.module.UTF8ToString(engine.gr_route(9))).of); await g.record('championship', ['boats'], engine.state().race.boats.length); }
+    engine.gr_test(0, 1); engine.gr_test(2, 25); g.sail(true); await g.until((s) => s.race.state === 7, 500000); g.sail(false); await g.run(1500);
+    const before = mine(); g.press(13); await g.until((s) => s.race.state === 9, 5000); await g.run(1000);
+    if (!i) {
+      await g.record('championship', ['pointsAddedWhen'], before === 0 && mine() > 0 ? 'Enter in the finish table' : 'at another moment');
+      await g.record('championship', ['points'], engine.state().race.boats.map((b) => b.points).sort((a, b) => b - a));
+    }
+    if (i < 3) g.press(13);
+    if (i < 3) await g.until((s) => s.race?.state === 6, 60000);
+  }
+  const player = mine(); await podium();
+  await g.record('championship', ['amsterdamFourWins'], { player, championshipSaved: won() });
+`)];
+parts['behave-lost'] = ['new', rules(`
+  await last(3, 0, 50, 40); await podium();
+  await g.record('championship', ['amsterdamLost'], { championshipSaved: won() });
+  await g.record('championship', ['retryAfterLoss'], engine.state().screen !== 1);
+  engine.gr_race(1, 0, 4, 0); await g.until((s) => s.race?.state === 2, 40000); engine.gr_test(3, 5); await g.run(500);
+  g.press(27); await g.run(700); g.press(38); await g.run(400); g.press(13); await g.until((s) => s.screen !== 4, 20000); const to = engine.state().screen; await g.menu();
+  await g.choose(/Kampioenschap/); g.press(13); await g.menu(); g.press(13); await g.until((s) => s.race?.state === 2, 40000);
+  await g.record('championship', ['escapeDuringRace'], to === 1 && mine() === 0 ? 'back to the main menu, points are lost' : to + ' ' + mine());
+`)];
+parts['behave-tie'] = ['new', rules(`
+  await last(3, 0, 0, 25);
+  engine.gr_test(3, 9); engine.gr_test(4, 9); await podium();
+  await g.record('championship', ['tieForFirstPlaceCounts'], won() === 'Amsterdam');
+  const saved = won();
+  await g.record('championship', ['savedWhen'], saved ? 'Enter on the podium, written at once' : 'not');
+`)];
+parts['behave-earlier'] = ['won3', rules(`
+  await last(3, 15, 0, 25); await podium(); const after = engine.state();
+  await g.record('championship', ['winningAnEarlierChampionshipAgain'], won() === 'Venetië' ? 'keeps the furthest one' : 'now ' + won());
+  await last(15, 15, 0, 25); g.press(13); await g.until((s) => s.screen === 5, 40000); await g.run(3000); g.press(13); await g.until((s) => s.screen !== 5, 40000);
+  await g.record('championship', ['filmAfter'], after.screen !== 22 && engine.state().screen === 22 && won() === 'Venetië Finale' ? 'Venetië Finale only, after the podium' : after.screen + ' ' + engine.state().screen);
+`)];
+parts['behave-unused'] = ['complete', async (g) => {
+  const read = new Set(), old = files.readFile.bind(files);
+  files.readFile = (name) => { read.add(name.toUpperCase()); return old(name); };
+  await g.start(1);
+  const opened = [];
+  for (const [i, [, , screen]] of engine.tracks().entries()) { engine.gr_race(i, i % 10, screen, 1); await g.until((s) => s.race?.state === 2, 40000); opened.push(i); await g.run(3000); }
+  for (const screen of [1, 2, 3, 6, 7, 13, 23, 24, 26, 27, 28, 29, 17, 18]) { engine.gr_open(screen); await g.run(1500); }
+  engine.gr_award(0); await g.run(4000);
+  if (read.size < 300) throw new Error(`only ${read.size} files were read`);
+  const original = await (await fetch('/docs/evidence/original/behavior/unused-files.json')).json();
+  const unused = (names) => names.filter((n) => ![...read].some((r) => r.replaceAll('\\', '/').endsWith(n.toUpperCase())));
+  await g.record('unused-files', [], { models: unused(original.models), sounds: unused(original.sounds) });
+}];
+
 const list = JSON.parse(readFileSync(`${root}docs/screens.json`));
 const wanted = process.argv.slice(2);
 if (wanted[0] === 'fill') {
-  let missing = 0;
-  for (const one of list.screens) {
-    if (existsSync(`${out}${one.id}.png`)) one.port = `evidence/port/${one.id}.png`; else { missing++; console.log('missing', one.id); }
-  }
+  const missing = describe(list, (id) => existsSync(`${out}${id}.png`));
   writeFileSync(`${root}docs/screens.json`, JSON.stringify(list, null, 2) + '\n');
-  process.exit(missing ? 1 : 0);
+  for (const id of missing) console.log('missing', id);
+  process.exit(missing.length ? 1 : 0);
+}
+// The players' files, as the original writes them.
+const seen = '--seen';
+const presets = { first: ['new'], new: ['new', seen], help: ['new', seen], stick: ['new', seen, '--joystick'], easy: ['new', seen, '--difficulty', '0'], fixed: ['new', seen, '--no-rotate'],
+  complete: ['complete', seen], full: ['full', seen], slow: ['full', seen],
+  won0: ['new', seen], won1: ['complete', seen, '--won', '1'], won2: ['complete', seen, '--won', '2'], won3: ['complete', seen, '--won', '3'], won4: ['complete', seen, '--won', '4'] };
+const change = (file, from, to) => writeFileSync(file, readFileSync(file, 'latin1').replace(from, to), 'latin1');
+for (const [name, [preset, ...args]] of Object.entries(presets)) {
+  const folder = `${root}work/saves/${name}`;
+  if (existsSync(folder)) continue;
+  const made = spawnSync('python3', ['-I', `${root}tools/make-save.py`, preset, folder, ...args], { encoding: 'utf8' });
+  if (made.status) throw new Error(made.stderr);
+  if (name === 'help') change(`${folder}/profile.iff`, /\s*"PickUp"/, ''); // this help still has to come
+  if (name === 'slow') change(`${folder}/highscore.iff`, /(BTIM \{\s*"[^"]*"\s*)([\d.]+)/g, (_, a, n) => a + Number((n * 10).toFixed(3))); // easy to beat
 }
 const server = await serve(root);
 const browser = await launch();
 let failed = 0, count = 0;
 const values = {};
-const queue = (wanted.length ? wanted : Object.keys(parts));
+const queue = (wanted.length ? wanted : [...Object.keys(parts), 'settings']);
+// The original's windows for its settings are the cogwheel's panel in the port.
+const windows = { window: [525, 223, 0], 'from-options-menu': [640, 480, 0], video: [294, 298, 0], 'video-drivers': [294, 298, 0], sound: [294, 303, 1], 'sound-drivers': [294, 303, 1], detail: [342, 228, 'enhanced'], trouble: [509, 179, 2] };
+if (queue.includes('settings')) {
+  queue.splice(queue.indexOf('settings'), 1);
+  const site = await serve(`${root}${process.env.DIST || 'dist/web'}`);
+  for (const [name, [width, height, at]] of Object.entries(windows)) {
+    const page = await openGame(browser, site.url, '?edition=grachtenracer&screen=1', { viewport: { width, height } });
+    await page.waitForTimeout(1500);
+    await page.evaluate((at) => {
+      if (at === 'enhanced') grachten.settings.set('enhanced', true);
+      grachten.openPanel();
+      const part = at === 'enhanced' ? document.querySelector('#enhanced') : document.querySelectorAll('#settings section')[at];
+      if (at) part.scrollIntoView();
+    }, at);
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${out}settings-${name}.png` }); count++;
+    await page.context().close();
+  }
+  site.close();
+  console.log('ok   settings');
+}
 await Promise.all(Array.from({ length: Number(process.env.JOBS || 4) }, async () => {
   while (queue.length) {
     const name = queue.shift();
@@ -540,7 +654,7 @@ await Promise.all(Array.from({ length: Number(process.env.JOBS || 4) }, async ()
         values[file] ??= {};
         if (path.length) values[file][path[0]] = value; else Object.assign(values[file], value);
       });
-      await page.evaluate((all) => { window.references = all; }, Object.fromEntries(list.screens.map((s) => [s.id, s.reference])));
+      await page.evaluate((all) => { window.references = all.list; window.frameTime = all.time; }, { time: Number(process.env.FRAME || 1000 / 60), list: Object.fromEntries(list.screens.map((s) => [s.id, s.reference])) });
       await page.evaluate(`(${helpers})()`);
       await page.evaluate(`(${run})(window.g)`);
       page.problems = page.problems.filter((p) => !/404/.test(p)); // saves that a preset does not have

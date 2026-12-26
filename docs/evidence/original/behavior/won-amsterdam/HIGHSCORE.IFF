@@ -1,0 +1,78 @@
+FORM HIGH {
+	FORM TRHI {
+		NAME {
+			"Amstel" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 135.353 
+			}
+			BTIM {
+				"SpeedyHenk" 137.238 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 272.65 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Centraal Station" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 143.606 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 143.606 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Gouden Bocht" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 121.121 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 121.121 
+			}
+
+		}
+
+	}
+	FORM TRHI {
+		NAME {
+			"Waterlooplein" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 130.342 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 130.342 
+			}
+
+		}
+
+	}
+
+}

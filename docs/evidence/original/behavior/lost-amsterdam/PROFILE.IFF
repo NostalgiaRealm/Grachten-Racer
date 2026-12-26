@@ -1,0 +1,27 @@
+FORM LIST {
+	FORM PLYR {
+		NAME {
+			"SpeedyHenk" 
+		}
+		CHAM {
+			"" 
+		}
+		DIFF {
+			1 
+		}
+		UJOY {
+			0 
+		}
+		MAPR {
+			1 
+		}
+		EHLP {
+			1 
+		}
+		HELP {
+			"MainMenu" "PickUp" "ChampGame" 
+		}
+
+	}
+
+}

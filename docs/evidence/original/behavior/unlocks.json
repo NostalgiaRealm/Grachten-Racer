@@ -1,0 +1,88 @@
+{
+ "afterNothing": {
+  "championships": [
+   "Amsterdam"
+  ],
+  "characters": [
+   "Joe Average",
+   "Cap'n Ahab",
+   "Plenty",
+   "Peder",
+   "Schnelle Olga",
+   "Bella di Veloce"
+  ]
+ },
+ "afterAmsterdam": {
+  "championships": [
+   "Amsterdam",
+   "Mokum"
+  ],
+  "characters": [
+   "Joe Average",
+   "Cap'n Ahab",
+   "Plenty",
+   "Peder",
+   "Schnelle Olga",
+   "Bella di Veloce",
+   "Vinnie"
+  ]
+ },
+ "afterMokum": {
+  "championships": [
+   "Amsterdam",
+   "Mokum",
+   "Venetië"
+  ],
+  "characters": [
+   "Joe Average",
+   "Cap'n Ahab",
+   "Plenty",
+   "Peder",
+   "Schnelle Olga",
+   "Bella di Veloce",
+   "Vinnie",
+   "Shirley"
+  ]
+ },
+ "afterVenetië": {
+  "championships": [
+   "Amsterdam",
+   "Mokum",
+   "Venetië",
+   "Venetië Finale"
+  ],
+  "characters": [
+   "Joe Average",
+   "Cap'n Ahab",
+   "Plenty",
+   "Peder",
+   "Schnelle Olga",
+   "Bella di Veloce",
+   "Vinnie",
+   "Shirley",
+   "Esther"
+  ]
+ },
+ "afterVenetiëFinale": {
+  "championships": [
+   "Amsterdam",
+   "Mokum",
+   "Venetië",
+   "Venetië Finale"
+  ],
+  "characters": [
+   "Joe Average",
+   "Cap'n Ahab",
+   "Plenty",
+   "Peder",
+   "Schnelle Olga",
+   "Bella di Veloce",
+   "Vinnie",
+   "Shirley",
+   "Esther",
+   "Shaft"
+  ]
+ },
+ "enterOnLockedRow": "nothing happens",
+ "quickRaceUsesSameLocks": true
+}

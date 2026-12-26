@@ -1,0 +1,21 @@
+FORM HIGH {
+	FORM TRHI {
+		NAME {
+			"Amstel" 
+		}
+		FORM LABE {
+			BTIM {
+				"SpeedyHenk" 291.226 
+			}
+
+		}
+		FORM TOBE {
+			BTIM {
+				"SpeedyHenk" 291.226 
+			}
+
+		}
+
+	}
+
+}

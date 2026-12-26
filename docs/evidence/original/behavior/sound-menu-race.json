@@ -1,0 +1,182 @@
+{
+ "recording": "sound-menu-race.flac",
+ "offsetSeconds": 9.9,
+ "note": "game time in seconds plus the offset is the place in the recording. Game time stands still while paused for 4 s, so add 4 s after resume.",
+ "cues": [
+  [
+   0.0,
+   "main menu shown"
+  ],
+  [
+   5.0,
+   "Right"
+  ],
+  [
+   6.74,
+   "Right"
+  ],
+  [
+   8.48,
+   "Right"
+  ],
+  [
+   10.22,
+   "Up"
+  ],
+  [
+   12.67,
+   "Enter championship"
+  ],
+  [
+   15.92,
+   "championship menu"
+  ],
+  [
+   15.92,
+   "Escape"
+  ],
+  [
+   19.12,
+   "main"
+  ],
+  [
+   20.86,
+   "Enter quick race"
+  ],
+  [
+   30.54,
+   "start race"
+  ],
+  [
+   32.15,
+   "countdown state"
+  ],
+  [
+   36.11,
+   "go"
+  ],
+  [
+   36.16,
+   "picked turbo"
+  ],
+  [
+   40.16,
+   "use turbo"
+  ],
+  [
+   43.46,
+   "picked torpedo"
+  ],
+  [
+   47.46,
+   "use torpedo"
+  ],
+  [
+   51.5,
+   "picked missile"
+  ],
+  [
+   55.5,
+   "use missile"
+  ],
+  [
+   58.8,
+   "picked mine"
+  ],
+  [
+   62.81,
+   "use mine"
+  ],
+  [
+   66.85,
+   "picked spring"
+  ],
+  [
+   70.85,
+   "use spring"
+  ],
+  [
+   74.09,
+   "pause"
+  ],
+  [
+   74.33,
+   "resume"
+  ],
+  [
+   89.3,
+   "waypoint"
+  ],
+  [
+   92.61,
+   "stop race"
+  ],
+  [
+   95.85,
+   "main menu again"
+  ]
+ ],
+ "foundInRecording": {
+  "MenuMusicLoop.wav": "repeats every 4.57 s from 6.2 s",
+  "MainSel.wav": [
+   13.53,
+   15.28,
+   16.99,
+   19.45,
+   27.65
+  ],
+  "PanelUp.wav": [
+   6.16,
+   22.01,
+   25.27,
+   30.21,
+   33.43,
+   36.67,
+   41.26,
+   109.28
+  ],
+  "PanelDown.wav": [
+   21.19,
+   24.46,
+   29.4,
+   32.64,
+   35.85,
+   39.07,
+   108.47,
+   120.75
+  ],
+  "countdown.wav": [
+   42.93,
+   43.93,
+   44.93
+  ],
+  "Go!.wav": [
+   45.92
+  ],
+  "waypoint.wav": [
+   63.87,
+   73.82,
+   103.34
+  ],
+  "PickUpUp.wav": [
+   53.25,
+   61.29,
+   68.57,
+   76.63
+  ],
+  "GoTorpedoBoat.wav": [
+   57.42
+  ],
+  "GoHMissileBoat.wav": [
+   65.43
+  ],
+  "Jump.wav": [
+   80.76
+  ]
+ },
+ "notFound": [
+  "Turboloop.wav",
+  "GoMineBoat.wav",
+  "lap.wav (no lap was finished)"
+ ]
+}

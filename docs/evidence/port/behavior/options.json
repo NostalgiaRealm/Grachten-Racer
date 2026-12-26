@@ -1,0 +1,23 @@
+{
+ "difficulty": [
+  "Makkelijk",
+  "Normaal",
+  "Moeilijk"
+ ],
+ "highScoreTracks": 16,
+ "highScorePageSeconds": 5,
+ "volumeSteps": {
+  "Zachtst": 0.2,
+  "Zacht": 0.4,
+  "Gemiddeld": 0.6,
+  "Hard": 0.8,
+  "Hardst": 1
+ },
+ "maximumPlayers": 16,
+ "maximumNameLength": 15,
+ "newPlayerRowHiddenWhenFull": true,
+ "menusWrapAround": true,
+ "demoAfterSeconds": 120,
+ "demoLastsSeconds": 300,
+ "highScoreRows": 10
+}

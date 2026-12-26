@@ -1,6 +1,6 @@
 {
   "reference": "Grachten Racer 1.0.0.0, Dutch CD (Davilex 2000), GrachtenRacer.exe with its default setting DirectX 7, in Wine 11.23 on a virtual 640x480 24-bit display, 26 December 2026",
-  "port": "",
+  "port": "The port’s own engine at 640 by 480 in Chromium, with the saves of tools/make-save.py, photographed by tools/capture-screens.mjs. Pictures are drawn half a pixel to the right and down, as DirectX 7 did, only for this comparison.",
   "gamma": 1,
   "screens": [
     {
@@ -9,8 +9,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost-after-help.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-after-help.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-00",
@@ -18,8 +19,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/00.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-00.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-01",
@@ -27,8 +29,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/01.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-01.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-02",
@@ -36,8 +39,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/02.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-02.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-03",
@@ -45,8 +49,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/03.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-03.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-04",
@@ -54,8 +59,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/04.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-04.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-05",
@@ -63,8 +69,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/05.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-05.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-06",
@@ -72,8 +79,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/06.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-06.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-07",
@@ -81,8 +89,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/07.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-07.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-08",
@@ -90,8 +99,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/08.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-08.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-lost-09",
@@ -99,8 +109,9 @@
       "how": "End a championship without the most points. The camera moves from the boats to the podium.",
       "reference": "evidence/original/award-lost/09.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-lost-09.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-final-00",
@@ -108,8 +119,9 @@
       "how": "Win Venetië Finale.",
       "reference": "evidence/original/award-won-final/00.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-final-00.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-final-01",
@@ -117,8 +129,9 @@
       "how": "Win Venetië Finale.",
       "reference": "evidence/original/award-won-final/01.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-final-01.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-final-02",
@@ -126,8 +139,9 @@
       "how": "Win Venetië Finale.",
       "reference": "evidence/original/award-won-final/02.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-final-02.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-final-03",
@@ -135,8 +149,9 @@
       "how": "Win Venetië Finale.",
       "reference": "evidence/original/award-won-final/03.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-final-03.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-final-04",
@@ -144,8 +159,9 @@
       "how": "Win Venetië Finale.",
       "reference": "evidence/original/award-won-final/04.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-final-04.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-final-05",
@@ -153,8 +169,9 @@
       "how": "Win Venetië Finale.",
       "reference": "evidence/original/award-won-final/05.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-final-05.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-final-06",
@@ -162,8 +179,9 @@
       "how": "Win Venetië Finale.",
       "reference": "evidence/original/award-won-final/06.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-final-06.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-00",
@@ -171,8 +189,9 @@
       "how": "Win one of the first three championships. A tie for first place counts.",
       "reference": "evidence/original/award-won/00.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-00.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-01",
@@ -180,8 +199,9 @@
       "how": "Win one of the first three championships. A tie for first place counts.",
       "reference": "evidence/original/award-won/01.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-01.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-02",
@@ -189,8 +209,9 @@
       "how": "Win one of the first three championships. A tie for first place counts.",
       "reference": "evidence/original/award-won/02.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-02.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-03",
@@ -198,8 +219,9 @@
       "how": "Win one of the first three championships. A tie for first place counts.",
       "reference": "evidence/original/award-won/03.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-03.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-04",
@@ -207,8 +229,9 @@
       "how": "Win one of the first three championships. A tie for first place counts.",
       "reference": "evidence/original/award-won/04.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-04.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-05",
@@ -216,8 +239,9 @@
       "how": "Win one of the first three championships. A tie for first place counts.",
       "reference": "evidence/original/award-won/05.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-05.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "award-won-06",
@@ -225,16 +249,9 @@
       "how": "Win one of the first three championships. A tie for first place counts.",
       "reference": "evidence/original/award-won/06.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "cd-missing-message",
-      "source": "CGrachtenApp::InitInstance and IsCDPresent, string 10165",
-      "how": "Start without a disc that holds Media/BLAZEMGR.dat in any drive.",
-      "reference": "evidence/original/cd-missing-message.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/award-won-06.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before. Deliberate: the names have more room, as the original draws a long name through the points."
     },
     {
       "id": "championship-menu-amsterdam-complete",
@@ -242,8 +259,9 @@
       "how": "Kampioenschap, save made by tools/make-save.py complete. Select the championship named in the id.",
       "reference": "evidence/original/championship-menu-amsterdam-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-amsterdam-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-menu-amsterdam-new",
@@ -251,8 +269,9 @@
       "how": "Kampioenschap, new player (tools/make-save.py new). Championships after Amsterdam are locked: dark, and Enter does nothing.",
       "reference": "evidence/original/championship-menu-amsterdam-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-amsterdam-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-menu-mokum-after-first-win",
@@ -260,8 +279,9 @@
       "how": "Kampioenschap after really winning Amsterdam and restarting the program.",
       "reference": "evidence/original/championship-menu-mokum-after-first-win.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-mokum-after-first-win.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-menu-mokum-complete",
@@ -269,8 +289,9 @@
       "how": "Kampioenschap, save made by tools/make-save.py complete. Select the championship named in the id.",
       "reference": "evidence/original/championship-menu-mokum-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-mokum-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-menu-mokum-new",
@@ -278,8 +299,9 @@
       "how": "Kampioenschap, new player (tools/make-save.py new). Championships after Amsterdam are locked: dark, and Enter does nothing.",
       "reference": "evidence/original/championship-menu-mokum-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-mokum-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-menu-venetie-complete",
@@ -287,8 +309,9 @@
       "how": "Kampioenschap, save made by tools/make-save.py complete. Select the championship named in the id.",
       "reference": "evidence/original/championship-menu-venetie-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-venetie-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-menu-venetie-finale-complete",
@@ -296,8 +319,9 @@
       "how": "Kampioenschap, save made by tools/make-save.py complete. Select the championship named in the id.",
       "reference": "evidence/original/championship-menu-venetie-finale-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-venetie-finale-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-menu-venetie-finale-new",
@@ -305,8 +329,9 @@
       "how": "Kampioenschap, new player (tools/make-save.py new). Championships after Amsterdam are locked: dark, and Enter does nothing.",
       "reference": "evidence/original/championship-menu-venetie-finale-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-venetie-finale-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-menu-venetie-finale-three-won",
@@ -314,8 +339,9 @@
       "how": "Kampioenschap with a save in which the first three championships were won (make-save.py complete --won 3).",
       "reference": "evidence/original/championship-menu-venetie-finale-three-won.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-venetie-finale-three-won.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-menu-venetie-new",
@@ -323,8 +349,9 @@
       "how": "Kampioenschap, new player (tools/make-save.py new). Championships after Amsterdam are locked: dark, and Enter does nothing.",
       "reference": "evidence/original/championship-menu-venetie-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-menu-venetie-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "championship-standings-final",
@@ -332,8 +359,9 @@
       "how": "Enter in the finish table of a championship race.",
       "reference": "evidence/original/championship-standings-final.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-standings-final.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "championship-standings-lost",
@@ -341,8 +369,9 @@
       "how": "Enter in the finish table of a championship race.",
       "reference": "evidence/original/championship-standings-lost.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-standings-lost.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "championship-standings-race-2",
@@ -350,8 +379,9 @@
       "how": "Enter in the finish table of a championship race.",
       "reference": "evidence/original/championship-standings-race-2.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-standings-race-2.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "championship-standings-race-3",
@@ -359,8 +389,9 @@
       "how": "Enter in the finish table of a championship race.",
       "reference": "evidence/original/championship-standings-race-3.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-standings-race-3.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "championship-standings-race-4",
@@ -368,8 +399,9 @@
       "how": "Enter in the finish table of a championship race.",
       "reference": "evidence/original/championship-standings-race-4.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-standings-race-4.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "championship-standings-won",
@@ -377,8 +409,9 @@
       "how": "Enter in the finish table of a championship race.",
       "reference": "evidence/original/championship-standings-won.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/championship-standings-won.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "character-menu-bella-di-veloce-complete",
@@ -386,8 +419,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-bella-di-veloce-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-bella-di-veloce-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-bella-di-veloce-new",
@@ -395,8 +429,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-bella-di-veloce-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-bella-di-veloce-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-capn-ahab-complete",
@@ -404,8 +439,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-capn-ahab-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-capn-ahab-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-capn-ahab-new",
@@ -413,8 +449,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-capn-ahab-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-capn-ahab-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-esther-complete",
@@ -422,8 +459,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-esther-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-esther-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-esther-new",
@@ -431,8 +469,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-esther-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-esther-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-joe-average-complete",
@@ -440,8 +479,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-joe-average-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-joe-average-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-joe-average-new",
@@ -449,8 +489,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-joe-average-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-joe-average-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-peder-complete",
@@ -458,8 +499,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-peder-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-peder-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-peder-new",
@@ -467,8 +509,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-peder-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-peder-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-plenty-complete",
@@ -476,8 +519,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-plenty-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-plenty-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-plenty-new",
@@ -485,8 +529,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-plenty-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-plenty-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-schnelle-olga-complete",
@@ -494,8 +539,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-schnelle-olga-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-schnelle-olga-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-schnelle-olga-new",
@@ -503,8 +549,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-schnelle-olga-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-schnelle-olga-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-shaft-after-final-win",
@@ -512,8 +559,9 @@
       "how": "Character menu in the state named at the end of the id (after really winning the championship, or with three won).",
       "reference": "evidence/original/character-menu-shaft-after-final-win.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-shaft-after-final-win.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-shaft-complete",
@@ -521,8 +569,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-shaft-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-shaft-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-shaft-new",
@@ -530,8 +579,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-shaft-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-shaft-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-shaft-three-won",
@@ -539,8 +589,9 @@
       "how": "Character menu in the state named at the end of the id (after really winning the championship, or with three won).",
       "reference": "evidence/original/character-menu-shaft-three-won.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-shaft-three-won.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-shirley-after-first-win",
@@ -548,8 +599,9 @@
       "how": "Character menu in the state named at the end of the id (after really winning the championship, or with three won).",
       "reference": "evidence/original/character-menu-shirley-after-first-win.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-shirley-after-first-win.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-shirley-complete",
@@ -557,8 +609,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-shirley-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-shirley-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-shirley-new",
@@ -566,8 +619,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-shirley-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-shirley-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-vinnie-after-first-win",
@@ -575,8 +629,9 @@
       "how": "Character menu in the state named at the end of the id (after really winning the championship, or with three won).",
       "reference": "evidence/original/character-menu-vinnie-after-first-win.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-vinnie-after-first-win.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-vinnie-complete",
@@ -584,8 +639,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-vinnie-complete.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-vinnie-complete.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "character-menu-vinnie-new",
@@ -593,8 +649,9 @@
       "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
       "reference": "evidence/original/character-menu-vinnie-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/character-menu-vinnie-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "controls-menu-joystick",
@@ -602,8 +659,9 @@
       "how": "Opties, Besturing, with a joystick connected.",
       "reference": "evidence/original/controls-menu-joystick.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/controls-menu-joystick.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "controls-menu-keyboard",
@@ -611,8 +669,9 @@
       "how": "Opties, Besturing, with a joystick connected.",
       "reference": "evidence/original/controls-menu-keyboard.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/controls-menu-keyboard.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "controls-menu-no-joystick",
@@ -620,8 +679,9 @@
       "how": "Opties, Besturing on a computer without a joystick. Made here by clearing g_joystick->m_available (0x5229cc, +4) before the menu opened.",
       "reference": "evidence/original/controls-menu-no-joystick.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/controls-menu-no-joystick.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "controls-menu-no-joystick-keyboard",
@@ -629,8 +689,9 @@
       "how": "Opties, Besturing on a computer without a joystick. Made here by clearing g_joystick->m_available (0x5229cc, +4) before the menu opened.",
       "reference": "evidence/original/controls-menu-no-joystick-keyboard.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/controls-menu-no-joystick-keyboard.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "credits-moving-00",
@@ -638,8 +699,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/00.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-00.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-01",
@@ -647,8 +709,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/01.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-01.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-02",
@@ -656,8 +719,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/02.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-02.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-03",
@@ -665,8 +729,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/03.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-03.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-04",
@@ -674,8 +739,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/04.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-04.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-05",
@@ -683,8 +749,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/05.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-05.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-06",
@@ -692,8 +759,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/06.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-06.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-07",
@@ -701,8 +769,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/07.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-07.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-08",
@@ -710,8 +779,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/08.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-08.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-09",
@@ -719,8 +789,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/09.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-09.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-10",
@@ -728,8 +799,9 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/10.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-10.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-moving-11",
@@ -737,16 +809,18 @@
       "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
       "reference": "evidence/original/credits-moving/11.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-moving-11.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "credits-still",
       "source": "CStaticCreditsModule (screen 17), Media/Menu picture",
-      "how": "Main menu, Credits. Any of Enter, Space or Escape goes back.",
+      "how": "Main menu, Credits. Only Escape leaves it.",
       "reference": "evidence/original/credits-still.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/credits-still.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "demo-00",
@@ -754,8 +828,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/00.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-00.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "demo-01",
@@ -763,8 +838,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/01.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-01.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "demo-02",
@@ -772,8 +848,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/02.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-02.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "demo-03",
@@ -781,8 +858,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/03.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-03.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "demo-04",
@@ -790,8 +868,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/04.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-04.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "demo-05",
@@ -799,8 +878,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/05.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-05.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "demo-06",
@@ -808,8 +888,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/06.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-06.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "demo-07",
@@ -817,8 +898,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/07.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-07.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "demo-08",
@@ -826,8 +908,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/08.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-08.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "demo-09",
@@ -835,8 +918,9 @@
       "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
       "reference": "evidence/original/demo/09.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/demo-09.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "difficulty-menu-easy",
@@ -844,8 +928,9 @@
       "how": "Opties, Moeilijkheid.",
       "reference": "evidence/original/difficulty-menu-easy.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/difficulty-menu-easy.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "difficulty-menu-hard",
@@ -853,8 +938,9 @@
       "how": "Opties, Moeilijkheid.",
       "reference": "evidence/original/difficulty-menu-hard.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/difficulty-menu-hard.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "difficulty-menu-normal",
@@ -862,8 +948,9 @@
       "how": "Opties, Moeilijkheid.",
       "reference": "evidence/original/difficulty-menu-normal.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/difficulty-menu-normal.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "effects-volume-menu-loud",
@@ -871,8 +958,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/effects-volume-menu-loud.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/effects-volume-menu-loud.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "effects-volume-menu-loudest",
@@ -880,8 +968,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/effects-volume-menu-loudest.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/effects-volume-menu-loudest.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "effects-volume-menu-medium",
@@ -889,8 +978,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/effects-volume-menu-medium.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/effects-volume-menu-medium.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "effects-volume-menu-soft",
@@ -898,8 +988,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/effects-volume-menu-soft.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/effects-volume-menu-soft.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "effects-volume-menu-softest",
@@ -907,8 +998,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/effects-volume-menu-softest.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/effects-volume-menu-softest.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "exit-question",
@@ -916,8 +1008,9 @@
       "how": "Main menu, Einde, Enter. \"Ja\" is selected first.",
       "reference": "evidence/original/exit-question.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/exit-question.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "exit-question-other",
@@ -925,8 +1018,9 @@
       "how": "As exit-question, then Up or Down.",
       "reference": "evidence/original/exit-question-other.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/exit-question-other.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "help-award",
@@ -934,8 +1028,9 @@
       "how": "F1 on the podium.",
       "reference": "evidence/original/help-award.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-award.png",
+      "ignore": [],
+      "difference": "Another moment of the camera’s way to the podium, and other racers and points, as another race went before."
     },
     {
       "id": "help-championship-menu",
@@ -943,8 +1038,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-championship-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-championship-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-championship-race",
@@ -952,8 +1048,9 @@
       "how": "F1 while sailing. The game pauses and Enter closes the text.",
       "reference": "evidence/original/help-championship-race.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-championship-race.png",
+      "ignore": [],
+      "difference": "The same text over another moment of a race."
     },
     {
       "id": "help-character-menu",
@@ -961,8 +1058,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-character-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-character-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-controls-menu",
@@ -970,8 +1068,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-controls-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-controls-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-difficulty-menu",
@@ -979,8 +1078,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-difficulty-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-difficulty-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-hidden-track-menu",
@@ -988,8 +1088,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-hidden-track-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-hidden-track-menu.png",
+      "ignore": [],
+      "difference": "Another track was selected behind the text. Deliberate: the text is that of the track menu. The original shows the text about cities here, a mistake in its choice of texts."
     },
     {
       "id": "help-main-menu",
@@ -997,8 +1098,9 @@
       "how": "Appears by itself the first time a player sees the main menu, later with F1.",
       "reference": "evidence/original/help-main-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-main-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-options-menu",
@@ -1006,8 +1108,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-options-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-options-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-profile-menu",
@@ -1015,8 +1118,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-profile-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-profile-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-quick-race",
@@ -1024,8 +1128,9 @@
       "how": "F1 while sailing. The game pauses and Enter closes the text.",
       "reference": "evidence/original/help-quick-race.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-quick-race.png",
+      "ignore": [],
+      "difference": "The same text over another moment of a race."
     },
     {
       "id": "help-quick-race-championship-menu",
@@ -1033,8 +1138,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-quick-race-championship-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-quick-race-championship-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-sightseeing",
@@ -1042,8 +1148,9 @@
       "how": "F1 while sailing. The game pauses and Enter closes the text.",
       "reference": "evidence/original/help-sightseeing.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-sightseeing.png",
+      "ignore": [],
+      "difference": "The same text over another moment of a race."
     },
     {
       "id": "help-sightseeing-menu",
@@ -1051,8 +1158,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-sightseeing-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-sightseeing-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-track-menu",
@@ -1060,8 +1168,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-track-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-track-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "help-volume-menu",
@@ -1069,8 +1178,9 @@
       "how": "F1 in the menu named in the id. Enter closes it.",
       "reference": "evidence/original/help-volume-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/help-volume-menu.png",
+      "ignore": [],
+      "difference": "The same text over the model, which turns, or over that of another row."
     },
     {
       "id": "hidden-character-menu",
@@ -1078,8 +1188,9 @@
       "how": "Hidden tracks menu, track, Enter.",
       "reference": "evidence/original/hidden-character-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/hidden-character-menu.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "hidden-character-menu-new",
@@ -1087,8 +1198,9 @@
       "how": "Hidden tracks menu, track, Enter.",
       "reference": "evidence/original/hidden-character-menu-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/hidden-character-menu-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "hidden-race-countdown",
@@ -1096,8 +1208,9 @@
       "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
       "reference": "evidence/original/hidden-race-countdown.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/hidden-race-countdown.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "hidden-track-menu-press-to-detonate",
@@ -1105,8 +1218,9 @@
       "how": "Still credits, hold Ctrl+Alt+L+B, then in the moving credits hold Ctrl+Alt+L+I. The title is \"Kies een stad\", as in the original.",
       "reference": "evidence/original/hidden-track-menu-press-to-detonate.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/hidden-track-menu-press-to-detonate.png",
+      "ignore": [],
+      "difference": "The model turns. Deliberate: the title is “Kies een etappe”. The original says “Kies een stad” above two tracks."
     },
     {
       "id": "hidden-track-menu-through-your-thick-skull",
@@ -1114,8 +1228,9 @@
       "how": "Still credits, hold Ctrl+Alt+L+B, then in the moving credits hold Ctrl+Alt+L+I. The title is \"Kies een stad\", as in the original.",
       "reference": "evidence/original/hidden-track-menu-through-your-thick-skull.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/hidden-track-menu-through-your-thick-skull.png",
+      "ignore": [],
+      "difference": "The model turns. Deliberate: the title is “Kies een etappe”. The original says “Kies een stad” above two tracks."
     },
     {
       "id": "high-scores-empty",
@@ -1123,8 +1238,9 @@
       "how": "Main menu, Highscores with only the times that were just sailed. Free places are shown as in the picture.",
       "reference": "evidence/original/high-scores-empty.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/high-scores-empty.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "high-scores-first-page",
@@ -1132,8 +1248,9 @@
       "how": "Main menu, Highscores with the save made by tools/make-save.py full (16 players, longest names, full score lists). A page every 5 seconds: Beste etappe, Beste ronde, next track.",
       "reference": "evidence/original/high-scores-first-page.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/high-scores-first-page.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "high-scores-page-2",
@@ -1141,8 +1258,9 @@
       "how": "Main menu, Highscores with the save made by tools/make-save.py full (16 players, longest names, full score lists). A page every 5 seconds: Beste etappe, Beste ronde, next track.",
       "reference": "evidence/original/high-scores-page-2.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/high-scores-page-2.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "high-scores-page-3",
@@ -1150,8 +1268,9 @@
       "how": "Main menu, Highscores with the save made by tools/make-save.py full (16 players, longest names, full score lists). A page every 5 seconds: Beste etappe, Beste ronde, next track.",
       "reference": "evidence/original/high-scores-page-3.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/high-scores-page-3.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "high-scores-page-4",
@@ -1159,48 +1278,9 @@
       "how": "Main menu, Highscores with the save made by tools/make-save.py full (16 players, longest names, full score lists). A page every 5 seconds: Beste etappe, Beste ronde, next track.",
       "reference": "evidence/original/high-scores-page-4.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "installer-folder",
-      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
-      "how": "Start Setup.EXE from the disc.",
-      "reference": "evidence/original/installer-folder.png",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "installer-name",
-      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
-      "how": "Start Setup.EXE from the disc.",
-      "reference": "evidence/original/installer-name.png",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "installer-shortcuts",
-      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
-      "how": "Start Setup.EXE from the disc.",
-      "reference": "evidence/original/installer-shortcuts.png",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "installer-start",
-      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
-      "how": "Start Setup.EXE from the disc.",
-      "reference": "evidence/original/installer-start.png",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "installer-welcome",
-      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
-      "how": "Start Setup.EXE from the disc.",
-      "reference": "evidence/original/installer-welcome.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/high-scores-page-4.png",
+      "ignore": [],
+      "difference": "The camera and the boats of the demonstration are chosen at random, so another track and moment are behind the same text."
     },
     {
       "id": "intro-film-00",
@@ -1208,8 +1288,9 @@
       "how": "Start the game and press nothing. Enter or Escape skips the film.",
       "reference": "evidence/original/intro-film/00.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/intro-film-00.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "intro-film-01",
@@ -1217,8 +1298,9 @@
       "how": "Start the game and press nothing. Enter or Escape skips the film.",
       "reference": "evidence/original/intro-film/01.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/intro-film-01.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "intro-film-02",
@@ -1226,8 +1308,9 @@
       "how": "Start the game and press nothing. Enter or Escape skips the film.",
       "reference": "evidence/original/intro-film/02.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/intro-film-02.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "intro-film-04",
@@ -1235,8 +1318,9 @@
       "how": "Start the game and press nothing. Enter or Escape skips the film.",
       "reference": "evidence/original/intro-film/04.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/intro-film-04.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "intro-film-05",
@@ -1244,8 +1328,9 @@
       "how": "Start the game and press nothing. Enter or Escape skips the film.",
       "reference": "evidence/original/intro-film/05.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/intro-film-05.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "intro-film-06",
@@ -1253,8 +1338,9 @@
       "how": "Start the game and press nothing. Enter or Escape skips the film.",
       "reference": "evidence/original/intro-film/06.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/intro-film-06.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "intro-film-07",
@@ -1262,76 +1348,45 @@
       "how": "Start the game and press nothing. Enter or Escape skips the film.",
       "reference": "evidence/original/intro-film/07.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "level-editor-quit",
-      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
-      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
-      "reference": "evidence/original/level-editor-quit.png",
-      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "level-editor-scenery",
-      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
-      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
-      "reference": "evidence/original/level-editor-scenery.png",
-      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "level-editor-stage",
-      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
-      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
-      "reference": "evidence/original/level-editor-stage.png",
-      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
-    },
-    {
-      "id": "level-editor-wire",
-      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
-      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
-      "reference": "evidence/original/level-editor-wire.png",
-      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/intro-film-07.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "loading-championship",
       "source": "CShutterControl, shuttercontrol.cpp, strings 10012-10020 and 10008",
       "how": "Choose a character. The boat on the bar follows the loading. Stopped at the progress in docs/original-screens.md.",
       "reference": "evidence/original/loading-championship.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/loading-championship.png",
+      "ignore": [],
+      "difference": "The boat on the bar stands where the loading was at that moment."
     },
     {
       "id": "loading-hidden-track",
       "source": "CShutterControl::ShowSecretLevel",
       "how": "Start a hidden track. The keys are replaced by \"You've found the secret level...\".",
       "reference": "evidence/original/loading-hidden-track.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/loading-hidden-track.png",
+      "ignore": [],
+      "difference": "The boat on the bar stands where the loading was at that moment."
     },
     {
       "id": "loading-quick-race",
       "source": "CShutterControl, shuttercontrol.cpp, strings 10012-10020 and 10008",
       "how": "Choose a character. The boat on the bar follows the loading. Stopped at the progress in docs/original-screens.md.",
       "reference": "evidence/original/loading-quick-race.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/loading-quick-race.png",
+      "ignore": [],
+      "difference": "The boat on the bar stands where the loading was at that moment."
     },
     {
       "id": "loading-san-marco",
       "source": "CShutterControl, shuttercontrol.cpp, strings 10012-10020 and 10008",
       "how": "Choose a character. The boat on the bar follows the loading. Stopped at the progress in docs/original-screens.md.",
       "reference": "evidence/original/loading-san-marco.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/loading-san-marco.png",
+      "ignore": [],
+      "difference": "The boat on the bar stands where the loading was at that moment."
     },
     {
       "id": "main-menu-championship",
@@ -1339,8 +1394,9 @@
       "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
       "reference": "evidence/original/main-menu-championship.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/main-menu-championship.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "main-menu-credits",
@@ -1348,8 +1404,9 @@
       "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
       "reference": "evidence/original/main-menu-credits.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/main-menu-credits.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "main-menu-exit",
@@ -1357,8 +1414,9 @@
       "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
       "reference": "evidence/original/main-menu-exit.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/main-menu-exit.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "main-menu-high-scores",
@@ -1366,8 +1424,9 @@
       "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
       "reference": "evidence/original/main-menu-high-scores.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/main-menu-high-scores.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "main-menu-options",
@@ -1375,8 +1434,9 @@
       "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
       "reference": "evidence/original/main-menu-options.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/main-menu-options.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "main-menu-quick-race",
@@ -1384,8 +1444,9 @@
       "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
       "reference": "evidence/original/main-menu-quick-race.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/main-menu-quick-race.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "main-menu-sightseeing",
@@ -1393,8 +1454,9 @@
       "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
       "reference": "evidence/original/main-menu-sightseeing.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/main-menu-sightseeing.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "music-volume-menu-loud",
@@ -1402,8 +1464,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/music-volume-menu-loud.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/music-volume-menu-loud.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "music-volume-menu-loudest",
@@ -1411,8 +1474,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/music-volume-menu-loudest.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/music-volume-menu-loudest.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "music-volume-menu-medium",
@@ -1420,8 +1484,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/music-volume-menu-medium.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/music-volume-menu-medium.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "music-volume-menu-soft",
@@ -1429,8 +1494,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/music-volume-menu-soft.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/music-volume-menu-soft.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "music-volume-menu-softest",
@@ -1438,8 +1504,9 @@
       "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
       "reference": "evidence/original/music-volume-menu-softest.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/music-volume-menu-softest.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "new-profile-empty",
@@ -1447,7 +1514,7 @@
       "how": "Opties, Speler, Nieuwe speler. Typing stops at 15 characters.",
       "reference": "evidence/original/new-profile-empty.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
+      "port": "evidence/port/new-profile-empty.png",
       "ignore": []
     },
     {
@@ -1456,7 +1523,7 @@
       "how": "Opties, Speler, Nieuwe speler. Typing stops at 15 characters.",
       "reference": "evidence/original/new-profile-longest.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
+      "port": "evidence/port/new-profile-longest.png",
       "ignore": []
     },
     {
@@ -1465,8 +1532,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-advanced.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-advanced.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-back",
@@ -1474,8 +1542,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-back.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-back.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-controls",
@@ -1483,8 +1552,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-controls.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-controls.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-difficulty",
@@ -1492,8 +1562,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-difficulty.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-difficulty.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-difficulty-hard",
@@ -1501,8 +1572,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-difficulty-hard.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-difficulty-hard.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-effects-softest",
@@ -1510,8 +1582,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-effects-softest.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-effects-softest.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-effects-volume",
@@ -1519,8 +1592,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-effects-volume.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-effects-volume.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-extra-help",
@@ -1528,8 +1602,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-extra-help.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-extra-help.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-extra-help-off",
@@ -1537,8 +1612,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-extra-help-off.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-extra-help-off.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-full-longest-name",
@@ -1546,8 +1622,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-full-longest-name.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-full-longest-name.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-longest-name",
@@ -1555,8 +1632,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-longest-name.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-longest-name.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-music-soft",
@@ -1564,8 +1642,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-music-soft.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-music-soft.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-music-volume",
@@ -1573,8 +1652,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-music-volume.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-music-volume.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-profile",
@@ -1582,8 +1662,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-profile.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-profile.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-rotate-map",
@@ -1591,8 +1672,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-rotate-map.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-rotate-map.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "options-menu-rotate-map-off",
@@ -1600,8 +1682,9 @@
       "how": "Main menu, Opties, select the row or set the value named in the id.",
       "reference": "evidence/original/options-menu-rotate-map-off.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/options-menu-rotate-map-off.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "profile-menu-first",
@@ -1609,8 +1692,9 @@
       "how": "Opties, Speler.",
       "reference": "evidence/original/profile-menu-first.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/profile-menu-first.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "profile-menu-full-end",
@@ -1618,8 +1702,9 @@
       "how": "Opties, Speler with the save made by tools/make-save.py full (16 players, longest names, full score lists). \"Nieuwe speler\" is gone when 16 players exist.",
       "reference": "evidence/original/profile-menu-full-end.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/profile-menu-full-end.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "profile-menu-full-top",
@@ -1627,8 +1712,9 @@
       "how": "Opties, Speler with the save made by tools/make-save.py full (16 players, longest names, full score lists). \"Nieuwe speler\" is gone when 16 players exist.",
       "reference": "evidence/original/profile-menu-full-top.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/profile-menu-full-top.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "profile-menu-new",
@@ -1636,8 +1722,9 @@
       "how": "Opties, Speler.",
       "reference": "evidence/original/profile-menu-new.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/profile-menu-new.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "quick-race-championship-menu",
@@ -1645,8 +1732,9 @@
       "how": "Main menu, Quick race. Same rules for locks as the championship menu.",
       "reference": "evidence/original/quick-race-championship-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/quick-race-championship-menu.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "quick-race-character-menu",
@@ -1654,8 +1742,9 @@
       "how": "Quick race, championship, track.",
       "reference": "evidence/original/quick-race-character-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/quick-race-character-menu.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "race-camera-1",
@@ -1663,8 +1752,9 @@
       "how": "Keys 1 to 4 while sailing.",
       "reference": "evidence/original/race-camera-1.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-camera-1.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-camera-2",
@@ -1672,8 +1762,9 @@
       "how": "Keys 1 to 4 while sailing.",
       "reference": "evidence/original/race-camera-2.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-camera-2.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-camera-3",
@@ -1681,8 +1772,9 @@
       "how": "Keys 1 to 4 while sailing.",
       "reference": "evidence/original/race-camera-3.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-camera-3.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-camera-4",
@@ -1690,8 +1782,9 @@
       "how": "Keys 1 to 4 while sailing.",
       "reference": "evidence/original/race-camera-4.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-camera-4.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-countdown-1",
@@ -1699,8 +1792,9 @@
       "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
       "reference": "evidence/original/race-countdown-1.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-countdown-1.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "race-countdown-2",
@@ -1708,8 +1802,9 @@
       "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
       "reference": "evidence/original/race-countdown-2.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-countdown-2.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "race-countdown-3",
@@ -1717,8 +1812,9 @@
       "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
       "reference": "evidence/original/race-countdown-3.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-countdown-3.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "race-countdown-go",
@@ -1726,8 +1822,9 @@
       "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
       "reference": "evidence/original/race-countdown-go.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-countdown-go.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "race-debug-text",
@@ -1735,8 +1832,9 @@
       "how": "F11 while sailing. A developer display that was left in the game.",
       "reference": "evidence/original/race-debug-text.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-debug-text.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-finish-table-hidden",
@@ -1744,8 +1842,9 @@
       "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
       "reference": "evidence/original/race-finish-table-hidden.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-finish-table-hidden.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "race-finish-table-lost",
@@ -1753,8 +1852,9 @@
       "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
       "reference": "evidence/original/race-finish-table-lost.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-finish-table-lost.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "race-finish-table-lost-later",
@@ -1762,8 +1862,9 @@
       "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
       "reference": "evidence/original/race-finish-table-lost-later.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-finish-table-lost-later.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "race-finish-table-quick",
@@ -1771,8 +1872,9 @@
       "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
       "reference": "evidence/original/race-finish-table-quick.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-finish-table-quick.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "race-finish-table-race-2",
@@ -1780,8 +1882,9 @@
       "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
       "reference": "evidence/original/race-finish-table-race-2.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-finish-table-race-2.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "race-finish-table-race-3",
@@ -1789,8 +1892,9 @@
       "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
       "reference": "evidence/original/race-finish-table-race-3.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-finish-table-race-3.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "race-finish-table-race-4",
@@ -1798,8 +1902,9 @@
       "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
       "reference": "evidence/original/race-finish-table-race-4.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-finish-table-race-4.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "race-finish-table-san-marco",
@@ -1807,8 +1912,9 @@
       "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
       "reference": "evidence/original/race-finish-table-san-marco.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-finish-table-san-marco.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "race-finish-table-won",
@@ -1816,8 +1922,9 @@
       "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
       "reference": "evidence/original/race-finish-table-won.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-finish-table-won.png",
+      "ignore": [],
+      "difference": "Another race, so other names, times, points and another place behind the same table."
     },
     {
       "id": "race-lap-note",
@@ -1825,8 +1932,9 @@
       "how": "After a lap the lap time stays in the clock for a few seconds and blinks.",
       "reference": "evidence/original/race-lap-note.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-lap-note.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-look-back",
@@ -1834,8 +1942,9 @@
       "how": "Hold Shift or 5 while sailing.",
       "reference": "evidence/original/race-look-back.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-look-back.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-look-back-key-5",
@@ -1843,8 +1952,9 @@
       "how": "Hold Shift or 5 while sailing.",
       "reference": "evidence/original/race-look-back-key-5.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-look-back-key-5.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-map-not-rotating",
@@ -1852,8 +1962,9 @@
       "how": "Turn off \"Roteer het route kaartje\" and start a race.",
       "reference": "evidence/original/race-map-not-rotating.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-map-not-rotating.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-new-lap-text",
@@ -1861,8 +1972,9 @@
       "how": "Finish a lap with \"Extra help\" on: \"Ronde 2\" for two seconds.",
       "reference": "evidence/original/race-new-lap-text.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-new-lap-text.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-pause",
@@ -1870,8 +1982,9 @@
       "how": "P, Tab or Pause while sailing. The whole map is shown.",
       "reference": "evidence/original/race-pause.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-pause.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "race-pause-during-countdown",
@@ -1879,8 +1992,9 @@
       "how": "P, Tab or Pause while sailing. The whole map is shown.",
       "reference": "evidence/original/race-pause-during-countdown.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-pause-during-countdown.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "race-pickup-mine",
@@ -1888,8 +2002,9 @@
       "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
       "reference": "evidence/original/race-pickup-mine.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-pickup-mine.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-pickup-missile",
@@ -1897,8 +2012,9 @@
       "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
       "reference": "evidence/original/race-pickup-missile.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-pickup-missile.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-pickup-spring",
@@ -1906,8 +2022,9 @@
       "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
       "reference": "evidence/original/race-pickup-spring.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-pickup-spring.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-pickup-torpedo",
@@ -1915,8 +2032,9 @@
       "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
       "reference": "evidence/original/race-pickup-torpedo.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-pickup-torpedo.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-pickup-turbo",
@@ -1924,8 +2042,9 @@
       "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
       "reference": "evidence/original/race-pickup-turbo.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-pickup-turbo.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-shutter-next-0",
@@ -1933,8 +2052,9 @@
       "how": "The panel slides over the picture before and after loading.",
       "reference": "evidence/original/race-shutter-next-0.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-shutter-next-0.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-shutter-next-1",
@@ -1942,8 +2062,9 @@
       "how": "The panel slides over the picture before and after loading.",
       "reference": "evidence/original/race-shutter-next-1.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-shutter-next-1.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-shutter-next-2",
@@ -1951,8 +2072,9 @@
       "how": "The panel slides over the picture before and after loading.",
       "reference": "evidence/original/race-shutter-next-2.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-shutter-next-2.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-shutter-raising",
@@ -1960,8 +2082,9 @@
       "how": "The panel slides over the picture before and after loading.",
       "reference": "evidence/original/race-shutter-raising.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-shutter-raising.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-start-centraal-station",
@@ -1969,8 +2092,9 @@
       "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
       "reference": "evidence/original/race-start-centraal-station.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-start-centraal-station.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "race-start-gouden-bocht",
@@ -1978,8 +2102,9 @@
       "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
       "reference": "evidence/original/race-start-gouden-bocht.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-start-gouden-bocht.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "race-start-waterlooplein",
@@ -1987,8 +2112,9 @@
       "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
       "reference": "evidence/original/race-start-waterlooplein.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-start-waterlooplein.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "race-stop-question-no",
@@ -1996,8 +2122,9 @@
       "how": "Escape while sailing. \"Nee\" is selected first.",
       "reference": "evidence/original/race-stop-question-no.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-stop-question-no.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-stop-question-yes",
@@ -2005,8 +2132,9 @@
       "how": "Escape while sailing. \"Nee\" is selected first.",
       "reference": "evidence/original/race-stop-question-yes.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-stop-question-yes.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-mine",
@@ -2014,8 +2142,9 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-mine.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-mine.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-mine-later",
@@ -2023,8 +2152,9 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-mine-later.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-mine-later.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-missile",
@@ -2032,8 +2162,9 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-missile.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-missile.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-missile-later",
@@ -2041,8 +2172,9 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-missile-later.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-missile-later.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-spring",
@@ -2050,8 +2182,9 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-spring.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-spring.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-spring-later",
@@ -2059,8 +2192,9 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-spring-later.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-spring-later.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-torpedo",
@@ -2068,8 +2202,9 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-torpedo.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-torpedo.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-torpedo-later",
@@ -2077,8 +2212,9 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-torpedo-later.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-torpedo-later.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-turbo",
@@ -2086,8 +2222,9 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-turbo.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-turbo.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "race-use-turbo-later",
@@ -2095,72 +2232,81 @@
       "how": "Ctrl or Space with the bonus on board.",
       "reference": "evidence/original/race-use-turbo-later.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/race-use-turbo-later.png",
+      "ignore": [],
+      "difference": "The picture moves: another moment of another race, with another place on the canal, other boats near and other times. The parts of the display, their places, colours and fonts are the same."
     },
     {
       "id": "settings-detail",
       "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
       "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
       "reference": "evidence/original/settings-detail.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/settings-detail.png",
+      "ignore": [],
+      "difference": "Deliberate: the window of Windows for this is the port’s settings panel (the cogwheel), which also works with touch and a controller. The port always has the original’s highest detail. The choices under “Verbeterd beeld” go beyond it."
     },
     {
       "id": "settings-from-options-menu",
       "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
       "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
       "reference": "evidence/original/settings-from-options-menu.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/settings-from-options-menu.png",
+      "ignore": [],
+      "difference": "Deliberate: the window of Windows for this is the port’s settings panel (the cogwheel), which also works with touch and a controller. “Geavanceerde instellingen” opens the panel at once, without a page with four buttons."
     },
     {
       "id": "settings-sound",
       "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
       "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
       "reference": "evidence/original/settings-sound.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/settings-sound.png",
+      "ignore": [],
+      "difference": "Deliberate: the window of Windows for this is the port’s settings panel (the cogwheel), which also works with touch and a controller. A sound driver and the number of voices have no use here. Music and effects have their volumes in the game’s own options."
     },
     {
       "id": "settings-sound-drivers",
       "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
       "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
       "reference": "evidence/original/settings-sound-drivers.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/settings-sound-drivers.png",
+      "ignore": [],
+      "difference": "Deliberate: the window of Windows for this is the port’s settings panel (the cogwheel), which also works with touch and a controller. A sound driver and the number of voices have no use here. Music and effects have their volumes in the game’s own options."
     },
     {
       "id": "settings-trouble",
       "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
       "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
       "reference": "evidence/original/settings-trouble.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/settings-trouble.png",
+      "ignore": [],
+      "difference": "Deliberate: the window of Windows for this is the port’s settings panel (the cogwheel), which also works with touch and a controller. The four switches are for faults of old video cards and drivers, which the port does not use."
     },
     {
       "id": "settings-video",
       "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
       "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
       "reference": "evidence/original/settings-video.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/settings-video.png",
+      "ignore": [],
+      "difference": "Deliberate: the window of Windows for this is the port’s settings panel (the cogwheel), which also works with touch and a controller. A driver, colour depth and a window do not exist in a browser. Resolution, scale, MSAA and full screen are there."
     },
     {
       "id": "settings-video-drivers",
       "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
       "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
       "reference": "evidence/original/settings-video-drivers.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/settings-video-drivers.png",
+      "ignore": [],
+      "difference": "Deliberate: the window of Windows for this is the port’s settings panel (the cogwheel), which also works with touch and a controller. A driver, colour depth and a window do not exist in a browser. Resolution, scale, MSAA and full screen are there."
     },
     {
       "id": "settings-window",
       "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
       "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
       "reference": "evidence/original/settings-window.png",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/settings-window.png",
+      "ignore": [],
+      "difference": "Deliberate: the window of Windows for this is the port’s settings panel (the cogwheel), which also works with touch and a controller. “Geavanceerde instellingen” opens the panel at once, without a page with four buttons."
     },
     {
       "id": "sightseeing-character-menu",
@@ -2168,8 +2314,9 @@
       "how": "Sightseeing, city.",
       "reference": "evidence/original/sightseeing-character-menu.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/sightseeing-character-menu.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "sightseeing-menu-amsterdam",
@@ -2177,8 +2324,9 @@
       "how": "Main menu, Sightseeing.",
       "reference": "evidence/original/sightseeing-menu-amsterdam.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/sightseeing-menu-amsterdam.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "sightseeing-menu-venetie",
@@ -2186,8 +2334,9 @@
       "how": "Main menu, Sightseeing.",
       "reference": "evidence/original/sightseeing-menu-venetie.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/sightseeing-menu-venetie.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "sightseeing-pause",
@@ -2195,8 +2344,9 @@
       "how": "P, Tab or Pause while sailing. The whole map is shown.",
       "reference": "evidence/original/sightseeing-pause.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/sightseeing-pause.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "sightseeing-start",
@@ -2204,8 +2354,9 @@
       "how": "Sightseeing, city, character. No countdown, clock, position or other boats.",
       "reference": "evidence/original/sightseeing-start.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/sightseeing-start.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "sightseeing-stop-question",
@@ -2213,8 +2364,9 @@
       "how": "Escape while sailing. \"Nee\" is selected first.",
       "reference": "evidence/original/sightseeing-stop-question.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/sightseeing-stop-question.png",
+      "ignore": [],
+      "difference": "The boats rock and the clouds and water move, so the moment is a little different. The layout, text and artwork are the same."
     },
     {
       "id": "track-menu-accademia",
@@ -2222,8 +2374,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-accademia.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-accademia.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-amstel",
@@ -2231,8 +2384,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-amstel.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-amstel.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-brouwersgracht",
@@ -2240,8 +2394,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-brouwersgracht.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-brouwersgracht.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-ca-doro",
@@ -2249,8 +2404,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-ca-doro.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-ca-doro.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-centraal-station",
@@ -2258,8 +2414,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-centraal-station.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-centraal-station.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-fondaco",
@@ -2267,8 +2424,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-fondaco.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-fondaco.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-gouden-bocht",
@@ -2276,8 +2434,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-gouden-bocht.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-gouden-bocht.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-jordaan",
@@ -2285,8 +2444,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-jordaan.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-jordaan.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-rialto",
@@ -2294,8 +2454,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-rialto.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-rialto.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-rijksmuseum",
@@ -2303,8 +2464,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-rijksmuseum.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-rijksmuseum.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-san-marco",
@@ -2312,8 +2474,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-san-marco.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-san-marco.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-san-polo",
@@ -2321,8 +2484,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-san-polo.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-san-polo.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-san-stefano",
@@ -2330,8 +2494,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-san-stefano.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-san-stefano.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-santa-maria",
@@ -2339,8 +2504,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-santa-maria.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-santa-maria.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-wallen",
@@ -2348,8 +2514,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-wallen.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-wallen.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "track-menu-waterlooplein",
@@ -2357,8 +2524,9 @@
       "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
       "reference": "evidence/original/track-menu-waterlooplein.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/track-menu-waterlooplein.png",
+      "ignore": [],
+      "difference": "The model turns all the time and was photographed at a slightly other angle. The place, the text and the panel are the same."
     },
     {
       "id": "winner-film-00",
@@ -2366,8 +2534,9 @@
       "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
       "reference": "evidence/original/winner-film/00.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/winner-film-00.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "winner-film-01",
@@ -2375,8 +2544,9 @@
       "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
       "reference": "evidence/original/winner-film/01.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/winner-film-01.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "winner-film-02",
@@ -2384,8 +2554,9 @@
       "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
       "reference": "evidence/original/winner-film/02.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/winner-film-02.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "winner-film-03",
@@ -2393,8 +2564,9 @@
       "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
       "reference": "evidence/original/winner-film/03.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/winner-film-03.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     },
     {
       "id": "winner-film-04",
@@ -2402,53 +2574,99 @@
       "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
       "reference": "evidence/original/winner-film/04.png",
       "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
-      "port": "",
-      "ignore": []
+      "port": "evidence/port/winner-film-04.png",
+      "ignore": [],
+      "difference": "The neighbouring picture of the same film."
     }
   ],
-  "replaced": [],
+  "replaced": [
+    {
+      "original": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg, CTroubleDlg",
+      "port": "source/ui/settings-panel.js",
+      "screens": [
+        "settings-detail",
+        "settings-from-options-menu",
+        "settings-sound",
+        "settings-sound-drivers",
+        "settings-trouble",
+        "settings-video",
+        "settings-video-drivers",
+        "settings-window"
+      ]
+    },
+    {
+      "original": "CMovieModule (DirectShow)",
+      "port": "port/src/game/moviemodule.cpp, port/platform/movie.cpp",
+      "screens": [
+        "intro-film-00",
+        "intro-film-01",
+        "intro-film-02",
+        "intro-film-04",
+        "intro-film-05",
+        "intro-film-06",
+        "intro-film-07",
+        "winner-film-00",
+        "winner-film-01",
+        "winner-film-02",
+        "winner-film-03",
+        "winner-film-04"
+      ]
+    },
+    {
+      "original": "ME3DApi of DirectX 5, DirectX 7 and OpenGL",
+      "port": "port/platform/mewebgl.cpp",
+      "screens": [
+        "main-menu-championship",
+        "race-start-gouden-bocht"
+      ]
+    }
+  ],
   "behavior": [
     {
       "id": "new-player",
       "source": "CGrachtenApp::ChooseFirstProfile (grachtenapp.cpp) and SaveProfiles",
       "how": "Start without saves, close, read profile.iff and GrachtenRacer.cfg. The raw files are in evidence/original/behavior/new-player/.",
       "reference": "evidence/original/behavior/new-player.json",
-      "port": ""
+      "port": "evidence/port/behavior/new-player.json",
+      "difference": "Deliberate: the textures are at their highest detail, as the original chooses itself for a fast computer. The original’s test computer was measured as slower."
     },
     {
       "id": "unlocks",
       "source": "CGrachtenApp::IsChampionshipUnlocked and IsCharacterUnlocked (0x405f60)",
       "how": "New player, real win of Amsterdam, make-save.py --won 1 to 4, and a real win of the last race of Venetië Finale.",
       "reference": "evidence/original/behavior/unlocks.json",
-      "port": ""
+      "port": "evidence/port/behavior/unlocks.json"
     },
     {
       "id": "championship",
       "source": "CGrachtenApp::HandleChampionshipChoice (0x4073b0) and CChampionshipRaceModule",
       "how": "Sailed Amsterdam once to a loss and once to four wins, with shortened laps and slowed opponents. Raw saves in evidence/original/behavior/{lost-amsterdam,won-amsterdam,won-finale}/.",
       "reference": "evidence/original/behavior/championship.json",
-      "port": ""
+      "port": "evidence/port/behavior/championship.json",
+      "difference": "Deliberate: a won championship is written at once. The original writes it when the program closes, so a crash loses it, and a browser page has no such moment."
     },
     {
       "id": "options",
       "source": "optionsmenu.cpp, soundvolumemenu.cpp, profilemenu.cpp, newprofilemenu.cpp, demomodule.cpp, highscoremodule.cpp",
       "how": "Set each option in the original and read the written files; counts read from the running program.",
       "reference": "evidence/original/behavior/options.json",
-      "port": ""
+      "port": "evidence/port/behavior/options.json"
     },
     {
       "id": "sounds",
       "source": "grachtenapp.cpp OpenScreen, shuttercontrol.cpp, racemodule.cpp, gamemodule.cpp, modulemusic.cpp and the pick-up controls",
       "how": "From the source, with a recording of the original checked against it (docs/original-screens.md).",
       "reference": "evidence/original/behavior/sounds.json",
-      "port": ""
+      "port": "evidence/port/behavior/sounds.json",
+      "difference": "The music of races is on the audio tracks of the CD, which the pictures’ build does not play. Every other sound is the same."
     },
     {
       "id": "unused-files",
       "source": "static search of GrachtenRacer.exe and all .iff, .bct and .meo files",
       "how": "Names of installed files that neither the program nor a data file mentions. The port must not load them by accident; offer them only in the developer section.",
       "reference": "evidence/original/behavior/unused-files.json",
-      "port": ""
+      "port": "evidence/port/behavior/unused-files.json",
+      "difference": "The list of unused code is not something the port can measure. The files are the same."
     }
   ],
   "cases": {
@@ -2770,5 +2988,77 @@
     "unused-files": [
       "unused-files"
     ]
-  }
+  },
+  "outside": [
+    {
+      "id": "cd-missing-message",
+      "source": "CGrachtenApp::InitInstance and IsCDPresent, string 10165",
+      "how": "Start without a disc that holds Media/BLAZEMGR.dat in any drive.",
+      "reference": "evidence/original/cd-missing-message.png",
+      "why": "The question for the CD. The port needs no CD."
+    },
+    {
+      "id": "installer-folder",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-folder.png",
+      "why": "The installer. The port has nothing to install in a browser, and its desktop packages have their own."
+    },
+    {
+      "id": "installer-name",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-name.png",
+      "why": "The installer. The port has nothing to install in a browser, and its desktop packages have their own."
+    },
+    {
+      "id": "installer-shortcuts",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-shortcuts.png",
+      "why": "The installer. The port has nothing to install in a browser, and its desktop packages have their own."
+    },
+    {
+      "id": "installer-start",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-start.png",
+      "why": "The installer. The port has nothing to install in a browser, and its desktop packages have their own."
+    },
+    {
+      "id": "installer-welcome",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-welcome.png",
+      "why": "The installer. The port has nothing to install in a browser, and its desktop packages have their own."
+    },
+    {
+      "id": "level-editor-quit",
+      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
+      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
+      "reference": "evidence/original/level-editor-quit.png",
+      "why": "A tool that no player can reach. It needs the file dialogs of Windows and files that are not on the disc (docs/hidden-content.md)."
+    },
+    {
+      "id": "level-editor-scenery",
+      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
+      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
+      "reference": "evidence/original/level-editor-scenery.png",
+      "why": "A tool that no player can reach. It needs the file dialogs of Windows and files that are not on the disc (docs/hidden-content.md)."
+    },
+    {
+      "id": "level-editor-stage",
+      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
+      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
+      "reference": "evidence/original/level-editor-stage.png",
+      "why": "A tool that no player can reach. It needs the file dialogs of Windows and files that are not on the disc (docs/hidden-content.md)."
+    },
+    {
+      "id": "level-editor-wire",
+      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
+      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
+      "reference": "evidence/original/level-editor-wire.png",
+      "why": "A tool that no player can reach. It needs the file dialogs of Windows and files that are not on the disc (docs/hidden-content.md)."
+    }
+  ]
 }

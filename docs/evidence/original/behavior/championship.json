@@ -1,0 +1,26 @@
+{
+ "points": [
+  5,
+  3,
+  1,
+  0,
+  0,
+  0
+ ],
+ "laps": 3,
+ "boats": 6,
+ "pointsAddedWhen": "Enter in the finish table",
+ "amsterdamFourWins": {
+  "player": 20,
+  "championshipSaved": "Amsterdam"
+ },
+ "amsterdamLost": {
+  "championshipSaved": ""
+ },
+ "savedWhen": "Enter on the podium, written to disc when the program closes or an options choice is made",
+ "tieForFirstPlaceCounts": true,
+ "winningAnEarlierChampionshipAgain": "keeps the furthest one",
+ "retryAfterLoss": false,
+ "escapeDuringRace": "back to the main menu, points are lost",
+ "filmAfter": "Venetië Finale only, after the podium"
+}

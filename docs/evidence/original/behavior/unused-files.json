@@ -1,0 +1,44 @@
+{
+ "models": [
+  "InGameInfo/Hpinright_pointer.meo",
+  "Locations/Amsterdam/Kiosk.meo",
+  "Menu/Main/Champagne.meo",
+  "Menu/Options/Speakertje.meo",
+  "Menu/Boats/Al_erik_character.meo",
+  "Menu/Boats/Du_karl_character.meo",
+  "Menu/Boats/It_diablo_character.meo",
+  "Menu/Boats/Italiaan.meo",
+  "Menu/Boats/Zw_crusher_character.meo",
+  "Menu/Boats/Zw_jz_character.meo",
+  "Locations/Amsterdam/Items/Afvalbaklores.meo",
+  "Locations/Amsterdam/Items/Constructionschuit.meo",
+  "Locations/Amsterdam/Items/Hekje_lores.meo",
+  "Locations/Amsterdam/Items/Left.meo",
+  "Locations/Amsterdam/Items/Lowfence.meo",
+  "Locations/Amsterdam/Items/Mensen1.meo",
+  "Locations/Amsterdam/Items/Mensen2.meo",
+  "Locations/Amsterdam/Items/Mensen3.meo",
+  "Locations/Amsterdam/Items/Right.meo",
+  "Locations/Amsterdam/Items/Rondvaartboot.meo",
+  "Locations/Amsterdam/Items/Schuitje.meo",
+  "Locations/Amsterdam/Items/Tramback.meo",
+  "Locations/Amsterdam/Items/Tramfront.meo",
+  "Locations/Amsterdam/Items/Trashlores.meo",
+  "Locations/Amsterdam/Items/Vrachtschip.meo",
+  "Locations/Venice/Items/marktkraam.meo",
+  "Locations/Venice/Items/overdektroebootje.meo",
+  "Locations/Venice/Items/trashbigpile.meo",
+  "Locations/Venice/Items/trashlores.meo",
+  "Locations/Venice/Items/tree1.meo",
+  "Locations/Venice/Items/tree3.meo"
+ ],
+ "sounds": [
+  "Audio Scenery/SceneryWater/EendLanden.wav",
+  "Audio Scenery/SceneryWater/EendOpVliegen.wav",
+  "Audio Scenery/SceneryWater/Waterfietslp.wav"
+ ],
+ "code": [
+  "level editor (screen 16)",
+  "force feedback (SetForce)"
+ ]
+}
