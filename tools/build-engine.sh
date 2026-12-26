@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the game program for one edition: tools/build-engine.sh [grachtenracer|kameleon]
+# Builds the game program for one edition: tools/build-engine.sh [grachtenracer|thamesracer|kameleon]
 # The result is build/engine/<edition>/site/grachtenracer.{js,wasm}
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

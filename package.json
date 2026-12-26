@@ -13,7 +13,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "engine": "bash tools/build-engine.sh grachtenracer && bash tools/build-engine.sh kameleon",
+    "engine": "bash tools/build-engine.sh grachtenracer && bash tools/build-engine.sh thamesracer && bash tools/build-engine.sh kameleon",
     "build": "node tools/update-game-data.mjs --check && node tools/build-web.mjs",
     "start": "node tools/serve.mjs",
     "screens": "node tools/screens.mjs check docs/screens.json",

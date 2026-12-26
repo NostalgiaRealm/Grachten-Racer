@@ -4,6 +4,7 @@ import { fetchOk, onServerBusy } from './fetch-retry.js';
 import { GameFiles } from './engine/files.js';
 import { loadSaves } from './saves.js';
 import { Settings } from './settings.js';
+import { SCREEN, groupsFor, withLanguage } from './engine/engine.js';
 import { LANGUAGES, setLanguage, t } from './strings.js';
 import { choose } from './ui/chooser.js';
 
@@ -33,7 +34,8 @@ async function run({ edition, language }) {
   onServerBusy(showBusy);
   const url = (file) => new URL(file, document.baseURI).href;
   const files = await GameFiles.open(url('data/'), language.data);
-  const first = ['core', 'intro', 'menu'].filter((group) => group in files.manifest.groups).slice(0, 2);
+  const first = withLanguage(files.manifest, groupsFor(files.manifest, SCREEN.INTRO), language.code);
+  if (first.every((group) => !group.startsWith('intro'))) first.push('menu'); // no film to load the menu under
   const loading = files.ready(first);
   const timer = setInterval(() => showProgress(files.progress(first)), 100);
   let module;
@@ -43,7 +45,7 @@ async function run({ edition, language }) {
     clearInterval(timer);
   }
   const app = new App({
-    engineModule: module, wasmUrl: url(edition.wasm), files, edition, settings, saves: loadSaves(edition.id),
+    engineModule: module, wasmUrl: url(edition.wasm), files, edition, language: language.code, settings, saves: loadSaves(edition.id),
     musicUrl: (track) => (edition.music?.[track] ? url(edition.music[track]) : null),
     otherVersion: RELEASE.editions.length > 1 ? () => location.assign(location.pathname) : null,
     quit: () => (isDesktop ? window.close() : location.assign(location.pathname)),

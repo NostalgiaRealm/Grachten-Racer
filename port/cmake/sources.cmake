@@ -10,7 +10,7 @@ set(PORT_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 # An edition is another release of the same program, such as Kameleon. Its folder in
 # original-game-decompiled/ holds only the files whose code differs from the Dutch
 # program; port/editions/ holds the port's versions of those that need one.
-set(EDITION "grachtenracer" CACHE STRING "Which release to build: grachtenracer, kameleon")
+set(EDITION "grachtenracer" CACHE STRING "Which release to build: grachtenracer, thamesracer, kameleon")
 if(EDITION STREQUAL "grachtenracer")
     set(EDITION_SRC ${CMAKE_CURRENT_BINARY_DIR}/no-edition)
     set(EDITION_PORT_SRC ${CMAKE_CURRENT_BINARY_DIR}/no-edition)

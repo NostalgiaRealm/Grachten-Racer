@@ -136,11 +136,6 @@ EMSCRIPTEN_KEEPALIVE int gr_samples() { return g_renderer ? g_renderer->GetSampl
 EMSCRIPTEN_KEEPALIVE int gr_start(int p_screen)
 {
     mkdir("/save", 0777);
-    CGameInfo* info = GetGameInfo();
-    if (!info->m_ok || info->GetChampionships().empty()) {
-        Report("ERROR: Media/GameInfo.iff can't be read");
-        return 0;
-    }
     g_renderer = new MEWebGL;
     if (!g_renderer->m_ok) {
         return 0;
@@ -156,6 +151,12 @@ EMSCRIPTEN_KEEPALIVE int gr_start(int p_screen)
     SetGameStrings();
     g_stringTable.Load("\\media\\language.iff");
     theApp.InitInstance();
+    // After InitInstance, which says in which language it is.
+    CGameInfo* info = GetGameInfo();
+    if (!info->m_ok || info->GetChampionships().empty()) {
+        Report("ERROR: Media/GameInfo.iff can't be read");
+        return 0;
+    }
     srand(p_screen ? (unsigned int) (emscripten_get_now() * 1000.0) : 1);
     g_nextScreen = p_screen;
     theApp.Start();

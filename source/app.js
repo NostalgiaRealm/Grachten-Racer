@@ -1,5 +1,5 @@
 // The game on the page: the loop, the size of the picture, every way to steer, and the buttons.
-import { Engine, MODE, SCREEN, TRACK_SCREENS } from './engine/engine.js';
+import { Engine, MODE, SCREEN, TRACK_SCREENS, withLanguage } from './engine/engine.js';
 import { Gamepads, PAD } from './input/gamepad.js';
 import { Keyboard, VK } from './input/keyboard.js';
 import { bindHold, Wheel } from './input/touch.js';
@@ -28,7 +28,7 @@ const ICONS = {
 };
 
 export class App {
-  /** options: { engineModule, wasmUrl, files, musicUrl, saves, edition, settings, keeps, otherVersion, quit }. */
+  /** options: { engineModule, wasmUrl, files, musicUrl, saves, edition, language, settings, keeps, otherVersion, quit }. */
   constructor(options) {
     Object.assign(this, options);
     this.canvas = $('canvas');
@@ -45,7 +45,7 @@ export class App {
     this.last = 0;
     this.releases = [];
     this.engine = new Engine({
-      createEngine: options.engineModule, wasmUrl: options.wasmUrl, canvas: this.canvas, files: options.files, musicUrl: options.musicUrl,
+      createEngine: options.engineModule, wasmUrl: options.wasmUrl, canvas: this.canvas, files: options.files, language: options.language, musicUrl: options.musicUrl,
       handlers: {
         saved: () => this.store(),
         screen: (n) => this.screenOpened(n),
@@ -85,7 +85,7 @@ export class App {
 
   screenOpened(screen) {
     this.screen = screen;
-    this.files.keep([...KEPT, ...(this.engine.groups || [])]);
+    this.files.keep([...withLanguage(this.files.manifest, KEPT, this.language), ...(this.engine.groups || [])]);
     this.settlePad();
     const soon = [SCREEN.CHAMPIONSHIP_MENU, SCREEN.QUICK_RACE_CHAMPIONSHIPS, SCREEN.QUICK_RACE_TRACKS, SCREEN.SIGHTSEEING_TRACKS];
     if (soon.includes(screen) && !navigator.connection?.saveData) this.files.prefetch(['race', 'boats', 'scenery AMSTERDAM']);

@@ -11,7 +11,57 @@
         "code": "nl",
         "label": "Nederlands"
       }
-    ]
+    ],
+    "music": {
+      "2": "music/2.mp3",
+      "3": "music/3.mp3",
+      "4": "music/4.mp3"
+    }
+  },
+  "thamesracer": {
+    "engine": "thamesracer",
+    "title": "Thames Racer",
+    "folders": [
+      "work/thames/files/MAINDIR",
+      "work/mya/thames/disc"
+    ],
+    "languages": [
+      {
+        "code": "en",
+        "label": "English",
+        "title": "London Thames Racer"
+      },
+      {
+        "code": "de",
+        "label": "Deutsch",
+        "title": "Speedboat Raser Europa"
+      },
+      {
+        "code": "fr",
+        "label": "Français",
+        "title": "Venise-Londres-Amsterdam Racing"
+      },
+      {
+        "code": "es",
+        "label": "Español",
+        "title": "Venecia-Londres-Amsterdam Racing"
+      },
+      {
+        "code": "it",
+        "label": "Italiano",
+        "title": "Venezia Racing"
+      },
+      {
+        "code": "nl",
+        "label": "Nederlands",
+        "title": "Grachten Racer"
+      }
+    ],
+    "music": {
+      "2": "music/2.mp3",
+      "3": "music/3.mp3",
+      "4": "music/4.mp3"
+    }
   },
   "kameleon": {
     "engine": "kameleon",

@@ -50,13 +50,23 @@ export function readTextureIndex(data) {
 /** The models of the cities in the menus are in the folders of the cities. */
 const isMenuModel = (name) => /\/LOCATIONS\/.*(SELECT\d?|\/MENU_\w+)\.MEO$/.test(name.replaceAll('\\', '/').toUpperCase());
 
-/** What needs a file, or a texture by the file it was made from. */
+/** The folder of a film, and the end of a name: only one language needs it. */
+const MOVIE_LANGUAGE = { NL: 'dutch', DE: 'german', UK: 'english', FR: 'french', SP: 'spanish', IT: 'italian' };
+
+/** What needs a file, or a texture by the file it was made from; "core german" is only for German. */
 export function groupOf(name) {
+  const language = /_(dutch|german|english|french|spanish|italian)\.\w+$/i.exec(name)?.[1].toLowerCase();
+  return language ? `${groupOfAll(name)} ${language}` : groupOfAll(name);
+}
+
+function groupOfAll(name) {
   const folder = name.replaceAll('\\', '/').toUpperCase().split('/');
   if (folder[0] !== 'MEDIA') return 'core';
   if (isMenuModel(name)) return 'menu';
   switch (folder[1]) {
-    case 'MOVIES': return folder[2].startsWith('INTRO') ? 'intro' : 'winner';
+    case 'MOVIES':
+      if (folder.length > 3) return `intro ${MOVIE_LANGUAGE[folder[2]]}`;
+      return folder[2].startsWith('INTRO') ? 'intro' : 'winner';
     case 'MENU': return /^(PANEL(UP|DOWN)|MENUMUSICLOOP)\.WAV$/.test(folder[2]) ? 'core' : 'menu'; // the shutter; the music is there from the start
     case 'AWARDSCREEN': return 'award';
     case 'LOCATIONS': return folder[3] === 'SKYBOX' ? `sky ${folder[4]}` : `scenery ${folder[2]}`;
@@ -66,6 +76,25 @@ export function groupOf(name) {
     case 'AUDIOTEST.WAV': return 'unused';
     default: return 'core';
   }
+}
+
+/** What the tracks of a city take from the folder of another one: { names, models: their text }, by city. */
+function borrowedFiles(files) {
+  const result = new Map();
+  for (const [name, path] of files) {
+    const [, location] = /^MEDIA\/LOCATIONS\/([^/]+)\/.*\.IFF$/.exec(name) || [];
+    if (!location) continue;
+    if (!result.has(location)) result.set(location, { names: new Set(), models: [] });
+    const { names, models } = result.get(location);
+    for (const [found] of readFileSync(path, 'latin1').toUpperCase().matchAll(/MEDIA[\\/]+LOCATIONS[\\/][^\0-\x1f"]+/g)) {
+      const other = found.replace(/[\\/]+/g, '/');
+      if (other.startsWith(`MEDIA/LOCATIONS/${location}/`) || other.includes('/SKYBOX/') || !files.has(other) || names.has(other)) continue;
+      names.add(other);
+      names.add(other.replace(/\.MEO$/, '_ST.IFF')); // where it can be hit
+      if (other.endsWith('.MEO')) models.push(readFileSync(files.get(other), 'latin1').toUpperCase());
+    }
+  }
+  return result;
 }
 
 /** Smaller for gzip: { data, coding }. */
@@ -99,16 +128,19 @@ async function main() {
     const files = readFiles(editions[id]);
     const plan = { id, files: {}, textures: {}, groups: new Map(), skies: {} };
     const menuModels = [...files].filter(([name]) => isMenuModel(name)).map(([, path]) => readFileSync(path, 'latin1').toUpperCase());
+    const borrowed = borrowedFiles(files);
     const add = (original, name, texture) => {
       const key = `${hash(original)}-${original.length}${texture ? `-${texture.width}` : ''}`;
       if (!blobs.has(key)) blobs.set(key, { ...encode(name, original, texture), users: new Set() });
       const group = groupOf(texture ? texture.name : name);
       const image = texture?.name.replaceAll('\\', '/').split('/').pop().toUpperCase();
-      const also = image && group !== 'menu' && menuModels.some((model) => model.includes(image)) ? 'menu' : null;
+      const also = image && group !== 'menu' && menuModels.some((model) => model.includes(image)) ? ['menu'] : [];
+      for (const [location, { names, models }] of borrowed) {
+        if (group !== `scenery ${location}` && (texture ? group.startsWith('scenery ') && models.some((model) => model.includes(image)) : names.has(name))) also.push(`scenery ${location}`);
+      }
       // Editions that differ here don't share the pack, so that nobody loads the other's.
-      blobs.get(key).users.add(`${id} ${group}`);
-      if (also) blobs.get(key).users.add(`${id} ${also}`);
-      for (const one of also ? [group, also] : [group]) {
+      for (const one of [group, ...also]) {
+        blobs.get(key).users.add(`${id} ${one}`);
         if (!plan.groups.has(one)) plan.groups.set(one, new Set());
         plan.groups.get(one).add(key);
       }

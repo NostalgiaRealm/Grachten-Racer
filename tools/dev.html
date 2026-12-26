@@ -10,7 +10,7 @@ const { default: createEngine } = await import(`${site}.js`);
 const files = await GameFiles.open('/build/data/', edition + '.json');
 await files.ready(Object.keys(files.manifest.groups));
 const canvas = document.getElementById('canvas');
-const engine = new Engine({ createEngine, wasmUrl: `${site}.wasm`, canvas, files, musicUrl: () => null,
+const engine = new Engine({ createEngine, wasmUrl: `${site}.wasm`, canvas, files, language: q.get('lang') || (edition === 'thamesracer' ? 'en' : 'nl'), musicUrl: () => null,
   handlers: { print: (t, e) => (e ? console.error : console.log)(t), screen: (n) => console.log('screen', n) } });
 // ?saves=folder: start with these files of a player, such as those of tools/make-save.py.
 const saves = {};

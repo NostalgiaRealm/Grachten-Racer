@@ -20,10 +20,18 @@ export const TRACK_SCREENS = new Set([SCREEN.CHAMPIONSHIP_RACE, SCREEN.QUICK_RAC
 
 const CHARACTER_SCREENS = new Set([SCREEN.CHAMPIONSHIP_CHARACTERS, SCREEN.QUICK_RACE_CHARACTERS, SCREEN.SIGHTSEEING_CHARACTERS, SCREEN.SECRET_CHARACTERS]);
 
+/** The names of the languages in the game's files, and the letters its installer wrote in Language.cfg. */
+const LANGUAGE = { nl: ['dutch', 'NL'], de: ['german', 'DE'], en: ['english', 'UK'], fr: ['french', 'FR'], es: ['spanish', 'SP'], it: ['italian', 'IT'] };
+
+/** With the files that only this language needs. */
+export function withLanguage(manifest, groups, language) {
+  return groups.flatMap((group) => [group, `${group} ${LANGUAGE[language]?.[0]}`]).filter((group) => group in manifest.groups);
+}
+
 /** The groups of tools/build-assets.mjs that a screen needs. */
 export function groupsFor(manifest, screen, scenery, stage) {
-  if (screen === SCREEN.INTRO) return 'intro' in manifest.groups ? ['core', 'intro'] : ['core'];
-  if (screen === SCREEN.WINNER) return 'winner' in manifest.groups ? ['core', 'winner'] : ['core'];
+  if (screen === SCREEN.INTRO) return ['core', 'intro'];
+  if (screen === SCREEN.WINNER) return ['core', 'winner'];
   if (TRACK_SCREENS.has(screen) || scenery) return ['core', 'race', 'boats', `scenery ${path(scenery).split('/')[2]}`, `sky ${manifest.skies[path(stage)]}`];
   if (screen === SCREEN.AWARD) return ['core', 'award', 'menu', 'boats'];
   if (CHARACTER_SCREENS.has(screen)) return ['core', 'menu', 'boats'];
@@ -35,10 +43,11 @@ const path = (name) => name.replace(/\\/g, '/').toUpperCase();
 export class Engine {
   /**
    * handlers: saved(), screen(n), settings(), quit(), movie(on), print(text, isError).
+   * language: two letters, as in tools/editions.json.
    * musicUrl(track): the address of a track of the CD, or null.
    */
-  constructor({ createEngine, wasmUrl, canvas, files, musicUrl, handlers }) {
-    Object.assign(this, { createEngine, wasmUrl, canvas, files, handlers });
+  constructor({ createEngine, wasmUrl, canvas, files, language, musicUrl, handlers }) {
+    Object.assign(this, { createEngine, wasmUrl, canvas, files, language, handlers });
     this.audio = new Audio(files, musicUrl);
     this.waiting = null; // the groups of the screen that is about to open
     this.log = [];
@@ -47,12 +56,12 @@ export class Engine {
   async load(saves) {
     const { handlers, files } = this;
     const host = {
-      readFile: (name) => files.readFile(name),
+      readFile: (name) => (name === 'LANGUAGE.CFG' ? new TextEncoder().encode(LANGUAGE[this.language]?.[1]) : files.readFile(name)),
       hasFile: (name) => files.hasFile(name),
       readTexture: (offset) => files.readTexture(offset),
       prepareScreen: (screen, scenery, stage) => {
         this.next = screen;
-        this.waiting = groupsFor(files.manifest, screen, scenery, stage);
+        this.waiting = withLanguage(files.manifest, groupsFor(files.manifest, screen, scenery, stage), this.language);
         const progress = files.progress(this.waiting);
         if (progress === 1) {
           this.groups = this.waiting;

@@ -10,11 +10,7 @@ const server = await serve(root);
 const browser = await launch(process.env.BROWSER_ENGINE);
 const query = `?edition=${edition}&w=320&h=240`;
 const list = await openDev(browser, server.url, query);
-const tracks = await list.evaluate(() => {
-  const names = [];
-  for (let t = 0; engine.gr_race(t, 0, 9, 0); t++) names.push([engine.state().championship, engine.state().track]);
-  return names;
-});
+const tracks = await list.evaluate(() => engine.tracks());
 await list.close();
 const only = process.argv[4]?.split(',').map(Number);
 let next = 0;
@@ -23,13 +19,11 @@ const work = async () => {
   while (next < tracks.length) {
     const t = next++;
     if (only && !only.includes(t)) continue;
-    const [championship, track] = tracks[t];
-    const sight = championship === tracks.at(-3)[0];
-    const screen = sight ? 12 : t >= tracks.length - 2 ? 15 : 9;
+    const [championship, track, screen] = tracks[t];
     const page = await openDev(browser, server.url, query);
     const result = await page.evaluate(async ([t, screen, frames]) => {
       for (const pack of files.packs) pack.data = null;
-      await files.ready(['core']);
+      await files.ready(Object.keys(files.manifest.groups).filter((group) => /^core/.test(group)));
       engine.gr_race(t, t % 6, screen, screen === 12 ? 0 : 1);
       if (engine.waiting) await files.ready(engine.waiting);
       let most = 0;
