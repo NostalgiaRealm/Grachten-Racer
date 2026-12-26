@@ -9,7 +9,7 @@ import { cpSync, existsSync, linkSync, mkdirSync, readdirSync, readFileSync, rmS
 import { basename, extname, join } from 'node:path';
 
 const root = join(import.meta.dirname, '..');
-const out = join(root, 'dist/web');
+const out = join(root, process.env.OUT || 'dist/web'); // OUT: while a check still uses the other
 const all = JSON.parse(readFileSync(join(root, 'tools/editions.json')));
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(all);
 const { version } = JSON.parse(readFileSync(join(root, 'package.json')));
@@ -40,8 +40,8 @@ for (const id of wanted) {
   for (const [track, file] of Object.entries(music || {})) tracks[track] = put('music', basename(file), readFileSync(join(root, file)));
   editions.push({
     id, title, card,
-    engine: put('engine', `${engine}.js`, readFileSync(join(site, `${engine}.js`))),
-    wasm: put('engine', `${engine}.wasm`, readFileSync(join(site, `${engine}.wasm`))),
+    engine: put('engine', `${engine}.js`, readFileSync(join(site, 'grachtenracer.js'))),
+    wasm: put('engine', `${engine}.wasm`, readFileSync(join(site, 'grachtenracer.wasm'))),
     languages: languages.map((l) => ({ ...l, data: data(l.data || id) })),
     music: tracks,
   });

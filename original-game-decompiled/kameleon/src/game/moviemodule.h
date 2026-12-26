@@ -1,0 +1,23 @@
+#ifndef MOVIEMODULE_H
+#define MOVIEMODULE_H
+
+#include "module.h"
+
+// The class chain comes from the RTTI. Its own slots are not declared yet.
+// VTABLE: GRACHTEN 0x004ed06c
+// SIZE 0x0c, 0x54 in the Dutch program
+class CMovieModule : public CModule {
+public:
+    CMovieModule(CString p_file); // p_file name guessed
+    // FUNCTION: GRACHTEN 0x0042d880
+    // CMovieModule::`scalar deleting destructor'
+    virtual ~CMovieModule();
+    void Open();  // vtable+0x0c, starts the movie
+    void Close(); // vtable+0x10
+    int Update(); // vtable+0x14
+
+    CString m_file;     // 0x04, name guessed
+    bool m_replacedAPI; // 0x08
+};
+
+#endif // MOVIEMODULE_H

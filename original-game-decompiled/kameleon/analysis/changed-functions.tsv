@@ -1,0 +1,56 @@
+dutch	kameleon	file	function	note
+0047d600	0047e880	engine/mecontainercontrol.cpp	void MEContainerControl::AddChild(MEControl* p_child)	a container that already has children joins with all of them.
+	0047ea40	engine/mecontainercontrol.cpp	void MEContainerControl::AttachChildren()	Gives the navigators and the lights of the children to the world, and those of their children. The original counts wrong, and this does what it does: the loop over the lights uses its counter for the child as well. With more than one light, or with one light and one child, it reads past an end. No file of the game has lights there. names guessed
+004a2040	004a03f0	engine/med3denum.cpp	BOOL WINAPI DriverEnumCallback(GUID* p_guid, LPSTR p_description, LPSTR p_name, LPVOID p_context, void* p_monitor)	also asks how much memory the card has.
+	004604a0	game/advancedcommands.cpp	void CAdvancedDlg::OnSound()	The box for the sound: driver 1 is A3D, 0 is no sound. name guessed
+00460c60	00460640	game/advancedcommands.cpp	void CAdvancedDlg::OnAudio()	also sets the box for the sound.
+004608f0	004602c0	game/advanceddlg.cpp	CAdvancedDlg::CAdvancedDlg(CWnd* p_parent) : CDialog(0x81, p_parent)	
+004609d0	00460390	game/advanceddlg.cpp	void CAdvancedDlg::DoDataExchange(CDataExchange* p_dx)	
+00460a40	004603e0	game/advanceddlg.cpp	BOOL CAdvancedDlg::OnInitDialog()	no trouble button; the box for the sound shows what is set.
+0042ddd0	0042cdf0	game/awardmodule.cpp	void CAwardModule::Open()	the text on the stand is in the chosen language.
+00416820	00417320	game/charactermenu.cpp	void CCharacterMenu::ShowValues()	the column of the numbers is wider and the one after it narrower.
+0042cad0	0042bd60	game/creditsmodule.cpp	void CCreditsModule::Open()	another logo.
+0042cbb0	0042be40	game/creditsmodule.cpp	void CCreditsModule::UpdateState()	another logo, and Ctrl+Alt+L+I for the hidden tracks is gone.
+	0042bf00	game/creditsmodule.cpp	int CCreditsModule::Update()	This does what Escape did in the still credits, which this module replaces.
+00461410	00460c80	game/detaildlg.cpp	BOOL CDetailDlg::OnInitDialog()	a fourth view distance, which moves the texts of the water one number up, and "no scenery" is 4.
+00461800	00461090	game/detaildlg.cpp	void CDetailDlg::OnOK()	"no scenery" is 4.
+0043f640	0043e660	game/directorcamera.cpp	void CDirectorCamera::Update()	also changes when the helicopter camera no longer sees its target.
+0043fa80	0043eab0	game/editcontrol.cpp	void CEditControl::OnKeyDown(UINT p_key, int p_repeat, int p_flags)	adds only the first character; ToAscii ends the text with nothing.
+004622d0	00461b60	game/gameconfig.cpp	void CGameConfig::SetDefaults()	another 3D API (2, OpenGL), 500 instead of 400 MHz for the highest detail, and the sharpest textures with more than 20 MB of video memory.
+00401870	00401870	game/gameinfo.cpp	CGameInfo::CGameInfo() :	each language has a file of its own.
+0041f860	0041ed50	game/gamemodule.cpp	CGameModule::CGameModule()	every view distance is twice as far, and there is a fourth.
+00421300	004207f0	game/gamemodule.cpp	void CGameModule::ShowQuestion(bool p_show)	the chosen answer has a colour of its own.
+00413530	00414000	game/gamestrings.cpp	void SetGameStrings()	40 texts differ. 10186 is new, so the ones up to 10194 moved up one.
+	00405550	game/grachtenapp.cpp	CString CGrachtenApp::GetTitle()	The title of the main window; it replaces the text in CMainWindow's constructor. name guessed
+00405030	00405580	game/grachtenapp.cpp	BOOL CGrachtenApp::InitInstance()	the language is new, the CD is no longer needed and the first player is Foppe.
+00405750	00405d30	game/grachtenapp.cpp	int CGrachtenApp::ExitInstance()	only the name of the settings file.
+00405890	00405e70	game/grachtenapp.cpp	bool CGrachtenApp::Start()	four lines more in the log.
+004059e0	00405ff0	game/grachtenapp.cpp	bool CGrachtenApp::ShowAdvancedDialog()	only the name of the settings file.
+004060b0	004066a0	game/grachtenapp.cpp	void CGrachtenApp::OpenScreen(int p_screen)	the menu music gets the volume of the settings each time it starts, both credits screens are the moving credits, and the intro has a folder for each language.
+00407940	00408020	game/grachtenapp.cpp	void CGrachtenApp::HandleOptionsChoice(int p_choice)	only the name of the settings file.
+00442410	00441240	game/helicamera.cpp	CHeliCamera::CHeliCamera() : MECameraControl(NULL), m_velocity(0.0f, 0.0f, 0.0f), m_justPlaced(true), m_targetInSight(true)	
+004425b0	004413e0	game/helicamera.cpp	void CHeliCamera::Update()	also looks whether a wall is in the way; CDirectorCamera uses it.
+0040f290	0040fdc0	game/iffids/ids_0040db40.cpp	void ReadScenery(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk, CScenery* p_source)	the detail level that leaves the scenery out is 4. The dialog gives that now.
+00411340	00411e40	game/itemlistsource.cpp	CStage::CStage(const char* p_name)	a track can have its own picture for the water, next to its file.
+004247f0	00423c80	game/leveleditor.cpp	int CLevelEditor::Update()	the path of a spline is stored relative to the game's folder, as that of a model was.
+00429930	00428e30	game/leveleditor.cpp	void CLevelEditor::SaveScenery()	writes the text file only.
+0042a040	00429470	game/leveleditor.cpp	void CLevelEditor::SaveStage()	writes the text file only.
+0042b0b0	0042a410	game/leveleditor.cpp	void CLevelEditor::PlaceBoat(const MEVector2* p_point, const MEVector2* p_direction)	does not save the boat.
+00417f20	00418930	game/mainmenu.cpp	void CMainMenu::Animate()	Kameleon: the models of the main menu stand still. m_idleTime stays 0 too, so the demo that the Dutch program starts after two minutes (GetChoice above) never comes.
+0040ca60	0040d540	game/mainwindow.cpp	CMainWindow::CMainWindow()	the title comes from the application.
+0041a6c0	00419c40	game/menumodule.cpp	void CMenuModule::ShowPage()	the box is at the top left, and the chosen item has a colour of its own.
+0042f740	0042eaf0	game/module.cpp	CModule::CModule()	no music to set up.
+0042f7c0	0042cb60	game/modulemusic.cpp	void CModule::PlayRandomTrack() // name guessed	The Kameleon program plays no CD tracks. CGameModule::UpdateState (0x0041fc60) still calls this at the start of a race; the linker folded it with other empty functions.
+0042f820	0042eb50	game/modulemusic.cpp	int CModule::Update()	
+0042d800	0042ca80	game/moviemodule.cpp	CMovieModule::CMovieModule(CString p_file) : m_file(p_file), m_replacedAPI(false)	
+0042d8a0	0042cb10	game/moviemodule.cpp	CMovieModule::~CMovieModule()	
+0042d910	0042cb60	game/moviemodule.cpp	void CMovieModule::Open()	
+0042da90	0042cb60	game/moviemodule.cpp	void CMovieModule::Close()	
+0042dae0	0042cb70	game/moviemodule.cpp	int CMovieModule::Update()	
+0041c640	0041bc00	game/newprofilemenu.cpp	void CNewProfileMenu::Open()	a name has 8 letters at most, not 15.
+0041cad0	0041c0c0	game/optionsmenu.cpp	void COptionsMenu::Open()	no item for the controls, so keyboard or joystick can no longer be chosen here.
+0044ea60	0044dba0	game/shuttercontrol.cpp	CShutterControl::CShutterControl() :	the panel is in the chosen language, and it makes no sound.
+0044f430	0044e5c0	game/shuttercontrol.cpp	void CShutterControl::Draw()	the panel shrinks to the middle of the screen instead of sliding off its top. At -1.1, the height where it stops, nothing of it is left.
+0044f5d0	0044e780	game/shuttercontrol.cpp	void CShutterControl::Update()	a step is at least 0.005, and with a slide time of 0 the panel is up or down at once. Nothing in the program sets that time.
+	00454ab0	game/watercontrol.cpp	void CWaterControl::SetTexture(const char* p_file) // names guessed	The picture on the water. CStage's constructor (0x00411e40) uses it too. name guessed
+004561d0	004554d0	game/watercontrol.cpp	void CWaterControl::SetArea(const MEVector2& p_min, const MEVector2& p_max)	another picture, through SetTexture.

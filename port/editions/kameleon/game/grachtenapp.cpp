@@ -524,7 +524,7 @@ void CGrachtenApp::HandleChoice(int p_choice)
             OpenScreen(SCREEN_CREDITS);
             break;
         case CHOICE_CREDITS_DONE:
-        case CHOICE_QUIT: // the original forgets this one
+        case CHOICE_QUIT: // not in the original
             OpenScreen(SCREEN_MAIN_MENU);
             break;
         }

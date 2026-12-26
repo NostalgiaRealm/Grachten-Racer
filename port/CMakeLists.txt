@@ -198,6 +198,16 @@ MENavigator::~MENavigator()
 {
     PortForgetMove((MEPhysicsNavigator*) this);
 ")
+# A sound can still play when its boat is gone.
+patch_source(engine/mecontrol.cpp
+    "MEControl::~MEControl()
+{
+"
+    "void PortForgetSounds(const void* p_object);
+MEControl::~MEControl()
+{
+    PortForgetSounds(this);
+")
 # What depended on the number of pictures a second. Waves come as often as with 60 of them.
 patch_source(game/boatcontrol.cpp "#include \"boatcontrol.h\"" "#include \"boatcontrol.h\"
 #include \"smooth.h\"")

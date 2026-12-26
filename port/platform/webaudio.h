@@ -29,6 +29,7 @@ public:
     float GetVolume();
     void SetNumFallbackSources(DWORD) {} // the page has no limit
     void Clear() {}
+    void Forget(const void* p_object);
     void Flush(); // gives the 3D sounds their place
     ME3DAudioSource* Create3DSource(const char* p_name, MEObject* p_object);
     ME3DAudioSource* Clone3DSource(ME3DAudioSource* p_source, MEObject* p_object);

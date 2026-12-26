@@ -7,8 +7,10 @@ const ARGS = {
   chromium: ['--use-gl=angle', '--use-angle=gl', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'],
 };
 
+export const launchOptions = (engine) => ({ args: ARGS[engine] || [], ...(engine === 'chromium' ? { channel: 'chromium' } : {}) });
+
 export async function launch(engine = 'chromium', options = {}) {
-  return playwright[engine].launch({ args: [...(ARGS[engine] || []), ...(options.args || [])], ...(engine === 'chromium' ? { channel: 'chromium' } : {}), ...options.launch });
+  return playwright[engine].launch({ ...launchOptions(engine), args: [...(ARGS[engine] || []), ...(options.args || [])], ...options.launch });
 }
 
 /** A page of the engine without the port's own page around it: tools/dev.html. */

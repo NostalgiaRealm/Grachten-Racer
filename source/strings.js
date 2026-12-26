@@ -75,6 +75,7 @@ const WORDS = {
   about: ['Over deze port', 'About this port', 'À propos de ce portage', 'Acerca de este port', 'Informazioni su questo port'],
   aboutText: ['Spel: Davilex en Lost Boys, 2000. Gedecompileerde broncode: NL-Retro-Decomps (MIT). Films: pl_mpeg van Dominic Szablewski (MIT). Port: NostalgiaRealm.', 'Game: Davilex and Lost Boys, 2000. Decompiled source: NL-Retro-Decomps (MIT). Films: pl_mpeg by Dominic Szablewski (MIT). Port: NostalgiaRealm.', 'Jeu : Davilex et Lost Boys, 2000. Source décompilée : NL-Retro-Decomps (MIT). Films : pl_mpeg de Dominic Szablewski (MIT). Portage : NostalgiaRealm.', 'Juego: Davilex y Lost Boys, 2000. Código descompilado: NL-Retro-Decomps (MIT). Vídeos: pl_mpeg de Dominic Szablewski (MIT). Port: NostalgiaRealm.', 'Gioco: Davilex e Lost Boys, 2000. Sorgente decompilato: NL-Retro-Decomps (MIT). Filmati: pl_mpeg di Dominic Szablewski (MIT). Port: NostalgiaRealm.'],
   otherVersion: ['Andere versie kiezen', 'Choose another version', 'Choisir une autre version', 'Elegir otra versión', 'Scegli un’altra versione'],
+  chooseVersion: ['Welke boot neem je?', 'Which boat will you take?', 'Quel bateau prenez-vous ?', '¿Qué barco eliges?', 'Quale barca prendi?'],
   chooserTitle: ['Kies je boot', 'Pick your boat', 'Choisis ton bateau', 'Elige tu barco', 'Scegli la tua barca'],
   playerName: ['Naam', 'Name', 'Nom', 'Nombre', 'Nome'],
   erase: ['Wissen', 'Delete', 'Effacer', 'Borrar', 'Cancella'],

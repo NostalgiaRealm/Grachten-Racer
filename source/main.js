@@ -20,7 +20,7 @@ async function run({ edition, language }) {
   showProgress(0);
   const url = (file) => new URL(file, document.baseURI).href;
   const files = await GameFiles.open(url('data/'), language.data);
-  const first = ['core', 'intro'];
+  const first = ['core', 'intro', 'menu'].filter((group) => group in files.manifest.groups).slice(0, 2);
   const loading = files.ready(first);
   const timer = setInterval(() => showProgress(files.progress(first)), 100);
   let module;
@@ -55,6 +55,7 @@ async function start() {
   } else {
     document.getElementById('loading').hidden = true;
     choice = await choose(document.getElementById('chooser'), editions, settings);
+    document.getElementById('loading').hidden = false;
   }
   settings.set('edition', choice.edition.id);
   settings.set('language', choice.language.code);

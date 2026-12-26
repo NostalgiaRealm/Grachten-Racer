@@ -1,0 +1,96 @@
+====== DE SCHIPPERS VAN DE KAMELEON STARTED ======================
+OS: Major version: 6, minor version: 2, service packs: 
+CPU: Vendor: AuthenticAMD
+CPU: Vendor classified as: AMD
+CPU: Speed: 3403 MHz
+CPU: Name: AMD Ryzen 9 5950X 16-Core Processor            
+CPU: Classified as: AMD Unknown New
+CPU: Has MMX: True
+CPU: Has 3DNOW: False
+MIXER: Source line was not found
+MIXER: Source line was not found
+====================== INITIALIZING 3D API ========================
+OPENGL: Create width = 640, height = 480, bpp = 16, windowed = 0
+OPENGL: Unable to import: SwapBuffers
+OPENGL: Unable to import: ChoosePixelFormat
+OPENGL: Unable to import: DescribePixelFormat
+OPENGL: Unable to import: SetPixelFormat
+OPENGL: Vendor: Mesa.
+OPENGL: Renderer: llvmpipe (LLVM 23.1.6, 256 bits).
+OPENGL: Version: 4.6 (Compatibility Profile) Mesa 26.3.2.
+================= INITIALIZING 3D API FINISHED ====================
+====================== INITIALIZING AUDIO =========================
+A3DAudio::No audio hardware found
+================= INITIALIZING AUDIO FINISHED =====================
+MIXER: Source line was not found
+MIXER: Source line was not found
+IFF: C:\GR\MEDIA\MENU\MAIN\CHAMPION_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\TIMETRIAL_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\SIGHTS_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\HISCORE_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\OPTIONS_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\CREDITS_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\EXIT_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\CHAMPAGNE.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\LEEG_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\CHAMPION_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\TIMETRIAL_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\SIGHTS_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\HISCORE_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\OPTIONS_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\CREDITS_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\EXIT_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\CHAMPAGNE.IFF, unable to open stream.
+Loading of level took: 117 ms
+Loading of canal bounds took: 28 ms
+Loading of bridge bounds took: 0 ms
+Loading of water took: 12 ms
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_06_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOERDERIJEN\BOERDERIJ_03_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOERDERIJEN\SILO_01_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOERDERIJEN\SILO_02_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_02_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_08_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_10_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_09_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_03_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOERDERIJEN\SCHUUR_01_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOERDERIJEN\HOOI_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_04_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_05_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_07_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOERDERIJEN\BOERDERIJ_04_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\OTHER\LUCHTBALLON_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV1_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV2_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV3_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV4_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV5_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV6_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV7_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV8_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV9_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\PV10_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\LENTEN_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BEESTEN\SCHAAP_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BEESTEN\SCHAAP2_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BEESTEN\SCHAAP3_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\OTHER\SPACEINVADER_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\LOCATIONS\FRIESLAND\BOMEN\BOOM_01_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\POWERUPS\TURBO_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\POWERUPS\SPRING_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\POWERUPS\MINES_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\POWERUPS\MISSILE_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\POWERUPS\TORPEDO_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\INGAMEINFO\WAY_POINTER_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\POWERUPS\W_MINE_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\POWERUPS\W_MISSILE_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\POWERUPS\W_TORPEDO_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\CHAMPION_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\TIMETRIAL_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\SIGHTS_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\HISCORE_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\OPTIONS_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\CREDITS_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\EXIT_ST.IFF, unable to open stream.
+IFF: C:\GR\MEDIA\MENU\MAIN\CHAMPAGNE.IFF, unable to open stream.

@@ -481,11 +481,21 @@ bool MEWebGL::ReadPixels(unsigned char* p_pixels)
     return glGetError() == GL_NO_ERROR;
 }
 
-// The colour at the edge of the 4 by 3 picture, halfway its left side.
+// The colour at the edges of the 4 by 3 picture, or black when they have more than one.
 MEColor MEWebGL::GetEdgeColour()
 {
-    unsigned char pixel[4] = {0, 0, 0, 0};
+    unsigned char first[4] = {0, 0, 0, 0};
+    int left = (m_targetWidth - m_width) / 2;
+    int bottom = (m_targetHeight - m_height) / 2;
     glBindFramebuffer(GL_FRAMEBUFFER, m_target);
-    glReadPixels((m_targetWidth - m_width) / 2 + 1, (m_targetHeight - m_height) / 2 + m_height / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, pixel);
-    return MEColor(pixel[0], pixel[1], pixel[2]);
+    for (int i = 0; i < 6; i++) {
+        unsigned char pixel[4] = {0, 0, 0, 0};
+        glReadPixels(i % 2 ? left + m_width - 2 : left + 1, bottom + m_height * (1 + i / 2) / 4, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, i ? pixel : first);
+        for (int j = 0; i && j < 3; j++) {
+            if (abs(pixel[j] - first[j]) > 16) {
+                return MEColor(0, 0, 0);
+            }
+        }
+    }
+    return MEColor(first[0], first[1], first[2]);
 }

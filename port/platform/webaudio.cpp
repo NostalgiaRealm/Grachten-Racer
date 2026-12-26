@@ -76,6 +76,23 @@ void MEWebAudioManager::Flush()
     }
 }
 
+// The original goes on asking a boat that is gone where it is.
+void MEWebAudioManager::Forget(const void* p_object)
+{
+    for (unsigned int i = 0; i < m_sources.size(); i++) {
+        if (m_sources[i]->m_object == p_object) {
+            m_sources[i]->m_object = NULL;
+        }
+    }
+}
+
+void PortForgetSounds(const void* p_object)
+{
+    if (MEWebAudioManager* manager = dynamic_cast<MEWebAudioManager*>(g_audioManager)) {
+        manager->Forget(p_object);
+    }
+}
+
 ME3DAudioSource* MEWebAudioManager::Create3DSource(const char* p_name, MEObject* p_object)
 {
     return new MEWeb3DAudioSource(p_name, p_object);
@@ -131,6 +148,10 @@ void MEWebVoice::Copy(const MEWebVoice& p_voice)
 // Calls to the page cost time, so only for what can be heard.
 void MEWebVoice::Set(float p_pitch, float p_left, float p_right)
 {
+    if (!isfinite(p_pitch + p_left + p_right)) {
+        MEDebugPrint("ERROR: sound: no number for pitch or volume\n");
+        return;
+    }
     p_pitch = HostClamp(p_pitch, 0.0f, 8.0f);
     if (fabs(p_pitch - m_pitch) > 0.0005f || fabs(p_left - m_left) > 0.0005f || fabs(p_right - m_right) > 0.0005f) {
         m_pitch = p_pitch;

@@ -5,7 +5,7 @@
 #include "engine/meutil.h"
 
 MEFrameAPI::MEFrameAPI()
-    : ME3DAPI(NULL, 0, 0, true, 32), m_beside(0, 0, 0), m_started(false), m_targetWidth(1), m_targetHeight(1), m_wide(true), m_skips(false), m_texture(NULL), m_alphaTest(0.0f), m_faceFog(0)
+    : ME3DAPI(NULL, 0, 0, true, 32), m_beside(0, 0, 0), m_besideAlways(false), m_started(false), m_targetWidth(1), m_targetHeight(1), m_wide(true), m_skips(false), m_texture(NULL), m_alphaTest(0.0f), m_faceFog(0)
 {
     m_state.m_lines = false;
     m_state.m_depthTest = true;
@@ -231,7 +231,7 @@ void MEFrameAPI::Clear(const MEColor& p_color)
     m_frameIndices.clear();
     Command command = {};
     command.m_clear = true;
-    const MEColor& color = p_color == g_colorBlack ? m_beside : p_color;
+    const MEColor& color = m_besideAlways || p_color == g_colorBlack ? m_beside : p_color;
     command.m_clearColour[0] = color.m_red / 255.0f;
     command.m_clearColour[1] = color.m_green / 255.0f;
     command.m_clearColour[2] = color.m_blue / 255.0f;

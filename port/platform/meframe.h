@@ -58,7 +58,7 @@ public:
     // Fills the 4 by 3 screen with a texture, for the videos.
     void DrawPicture(METexture* p_texture);
     // What is beside a picture of 4 by 3, instead of black.
-    void SetBeside(const MEColor& p_color) { m_beside = p_color; }
+    void SetBeside(const MEColor& p_color, bool p_always = false) { m_beside = p_color; m_besideAlways = p_always; }
 
     virtual MEDeviceTexture* UploadTexture(std::vector<MEImage*>& p_images, int p_levels, unsigned int* p_size) = 0;
     // A texture can be in a frame that isn't drawn yet, so it goes after that.
@@ -130,6 +130,7 @@ private:
     void DrawFlat(const State& p_state, const MEVertex* p_corners, MEDeviceTexture* p_texture);
 
     MEColor m_beside;
+    bool m_besideAlways;
     bool m_wide;
     bool m_skips;
 

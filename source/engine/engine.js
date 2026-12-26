@@ -21,9 +21,9 @@ const CHARACTER_SCREENS = new Set([SCREEN.CHAMPIONSHIP_CHARACTERS, SCREEN.QUICK_
 
 /** The groups of tools/build-assets.mjs that a screen needs. */
 export function groupsFor(manifest, screen, scenery, stage) {
-  if (screen === SCREEN.INTRO) return ['core', 'intro'];
-  if (screen === SCREEN.WINNER) return ['core', 'winner'];
-  if (TRACK_SCREENS.has(screen)) return ['core', 'race', 'boats', `scenery ${path(scenery).split('/')[2]}`, `sky ${manifest.skies[path(stage)]}`];
+  if (screen === SCREEN.INTRO) return 'intro' in manifest.groups ? ['core', 'intro'] : ['core'];
+  if (screen === SCREEN.WINNER) return 'winner' in manifest.groups ? ['core', 'winner'] : ['core'];
+  if (TRACK_SCREENS.has(screen) || scenery) return ['core', 'race', 'boats', `scenery ${path(scenery).split('/')[2]}`, `sky ${manifest.skies[path(stage)]}`];
   if (screen === SCREEN.AWARD) return ['core', 'award', 'menu', 'boats'];
   if (CHARACTER_SCREENS.has(screen)) return ['core', 'menu', 'boats'];
   return ['core', 'menu'];

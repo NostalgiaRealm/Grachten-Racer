@@ -2,7 +2,28 @@
   "grachtenracer": {
     "engine": "grachtenracer",
     "title": "Grachten Racer",
-    "folders": ["work/installed", "work/disc"],
-    "languages": [{ "code": "nl", "label": "Nederlands" }]
+    "folders": [
+      "work/installed",
+      "work/disc"
+    ],
+    "languages": [
+      {
+        "code": "nl",
+        "label": "Nederlands"
+      }
+    ]
+  },
+  "kameleon": {
+    "engine": "kameleon",
+    "title": "De Schippers van de Kameleon",
+    "folders": [
+      "work/kam1game"
+    ],
+    "languages": [
+      {
+        "code": "nl",
+        "label": "Nederlands"
+      }
+    ]
   }
 }

@@ -42,10 +42,10 @@ void CGrachtenApp::ChooseFirstProfile()
      "    case SCREEN_STATIC_CREDITS:\n    case SCREEN_CREDITS:\n        return", 1),
     ("    case SCREEN_CREDITS:\n    case SCREEN_HIGH_SCORES:\n    case SCREEN_DEMO:\n        g_pendingTrack",
      "    case SCREEN_STATIC_CREDITS:\n    case SCREEN_CREDITS:\n    case SCREEN_HIGH_SCORES:\n    case SCREEN_DEMO:\n        g_pendingTrack", 1),
-    # The program never got a CHOICE_QUIT there, because the still credits had none: after any
-    # other key than Escape its credits stay behind the closed shutter until Escape.
+    # Escape gives CHOICE_CREDITS_DONE. CHOICE_QUIT comes only when the renderer stops, and
+    # the program does nothing with it there.
     ("        case CHOICE_CREDITS_DONE:\n            OpenScreen(SCREEN_MAIN_MENU);",
-     "        case CHOICE_CREDITS_DONE:\n        case CHOICE_QUIT: // the original forgets this one\n            OpenScreen(SCREEN_MAIN_MENU);", 1),
+     "        case CHOICE_CREDITS_DONE:\n        case CHOICE_QUIT: // not in the original\n            OpenScreen(SCREEN_MAIN_MENU);", 1),
     ("Media/Movies/Intro.mpg", "Media/Movies/NL/Intro.mpg", 1),
     ("        theApp.m_menuMusic->Play(true);\n",
      "        theApp.m_menuMusic->Play(true);\n        theApp.m_menuMusic->SetVolume(theApp.m_config.m_audio.m_musicVolume);\n", 1),
@@ -59,6 +59,12 @@ make(KAMELEON, "game/shuttercontrol.cpp", ["The Kameleon program's shuttercontro
      "            float side = PortSideSpace() * (half + half); // name guessed\n"
      "            MEDrawRectangle(corner - side, corner, side, half + half, &m_panel, &g_colorBlack);\n"
      "            MEDrawRectangle(0.5f + half, corner, side, half + half, &m_panel, &g_colorBlack);\n"
+     "        }\n"
+     "        if (PortTopSpace() + PortBottomSpace() > 0.0f) {\n"
+     "            float top = PortTopSpace() * (half + half);       // name guessed\n"
+     "            float bottom = PortBottomSpace() * (half + half); // name guessed\n"
+     "            MEDrawRectangle(corner, corner - top, half + half, top, &m_panel, &g_colorBlack);\n"
+     "            MEDrawRectangle(corner, 0.5f + half, half + half, bottom, &m_panel, &g_colorBlack);\n"
      "        }\n", 1),
     # The original's smallest step makes the panel faster above 285 pictures a second.
     ("    if (step < 0.005) {\n        step = 0.005f;\n    }\n", "", 1),

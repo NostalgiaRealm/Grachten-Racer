@@ -1,0 +1,3018 @@
+
+## 401870->401870 game/gameinfo.cpp CGameInfo::CGameInfo() :
+-mov <_afxPchNil>
+-call <METransform::METransform>
+-mov <_afxPchNil>
++call <CGameInfoRecord>
+-mov <_afxPchNil>
+-call <METransform::METransform>
+-mov <_afxPchNil>
++call <CGameInfoRecord>
+-call <CKeyDef::CKeyDef>
++mov <b520f7c>
++cmp #5
+-push '\\Media\\GameInfo.iff'
++push '\\Media\\GameInfo_german.iff'
++call <??H@YG?AVCString@@ABV0@PBD@Z>
++call <MEIFFReader::MEIFFReader>
++push #1036831949
++call <void MEIFFReader::SetProgress>
++call <MEIFFReadChunk::MEIFFReadChunk>
++mov <MEIffID g_idGINF>
++mov <MEIffID g_idGINF>
++call <CString MEIffID::GetText>
++call <CString MEIffID::GetText>
++push 'ERROR: %s, unexpected chunk %s, expected %s.\n'
++call <void MEDebugPrint>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++call <MEIFFReader::~MEIFFReader>
++call <void ReadGameInfo>
++call <void MEIFFReadChunk::Close>
++call <MEIFFReader::~MEIFFReader>
++mov #1
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++call <CString GetModulePath>
++push '\\Media\\GameInfo_english.iff'
++call <??H@YG?AVCString@@ABV0@PBD@Z>
++call <MEIFFReader::MEIFFReader>
++push #1036831949
++call <void MEIFFReader::SetProgress>
++call <MEIFFReadChunk::MEIFFReadChunk>
++mov <MEIffID g_idGINF>
++mov <MEIffID g_idGINF>
++call <CString MEIffID::GetText>
++call <CString MEIffID::GetText>
++push 'ERROR: %s, unexpected chunk %s, expected %s.\n'
++call <void MEDebugPrint>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++call <MEIFFReader::~MEIFFReader>
++call <void ReadGameInfo>
++call <void MEIFFReadChunk::Close>
++call <MEIFFReader::~MEIFFReader>
++mov #1
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++call <CString GetModulePath>
++push '\\Media\\GameInfo_french.iff'
++call <CString GetModulePath>
++push '\\Media\\GameInfo_spanish.iff'
++call <??H@YG?AVCString@@ABV0@PBD@Z>
++push #1036831949
++push <MEIffID g_idGINF>
++call <bool MEFindOnCD>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++call <CString GetModulePath>
++push '\\Media\\GameInfo_italian.iff'
++call <??H@YG?AVCString@@ABV0@PBD@Z>
++push #1036831949
++push <MEIffID g_idGINF>
++call <bool MEFindOnCD>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++call <CString GetModulePath>
++push '\\Media\\GameInfo_dutch.iff'
++call <??H@YG?AVCString@@ABV0@PBD@Z>
++push #1036831949
++push <MEIffID g_idGINF>
++call <bool MEFindOnCD>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++push 'Unknown language setting in registry\n'
++call <void MEDebugPrint>
++jae <b401f2c>
+
+## 405030->405580 game/grachtenapp.cpp BOOL CGrachtenApp::InitInstance()
+-push #0
+-push 'Another instance of GrachtenRacer is running, calling show for window handle 0x%x.\n'
++push 'Another instance of the program is running, calling show for window handle 0x%x.\n'
+-push #0
++call <void MEDeleteLog>
++push '====== DE SCHIPPERS VAN DE KAMELEON STARTED ======================\n'
++call <void MEDebugPrint>
+-push #0
+-call <void MEDeleteLog>
+-push '====================== GRACHTENRACER STARTED ======================\n'
+-call <void MEDebugPrint>
+-push '\\media\\language.iff'
++cmp #5
++push '\\Media\\Language_german.iff'
+-call <bool CGrachtenApp::IsCDPresent>
+-push #0
+-push #0
+-push #10165
++push '\\Media\\Language_english.iff'
+-call <const char* CStringTable::GetString>
+-call <?AfxMessageBox@@YGHPBDII@Z>
+-push #0
+-call <_exit>
++call <bool CStringTable::Load>
++push '\\Media\\Language_french.iff'
++mov <CStringTable g_stringTable; // name guessed>
++call <bool CStringTable::Load>
++push '\\Media\\Language_spanish.iff'
++mov <CStringTable g_stringTable; // name guessed>
++call <bool CStringTable::Load>
++push '\\Media\\Language_italian.iff'
++mov <CStringTable g_stringTable; // name guessed>
++call <bool CStringTable::Load>
++push 'Unknown language setting in registry\n'
++call <void MEDebugPrint>
+-push '\\GrachtenRacer.cfg'
++push '\\DeSchippersVanDeKameleon.cfg'
+-call <void CGrachtenApp::ChooseFirstProfile>
++call <bool MEIFFReadChunk::NextChunk>
++call <MEIFFReadChunk::MEIFFReadChunk>
++call <CProfile::CProfile>
++call <void ReadProfileEntry>
++mov <MEIffID g_appIdPLYR>
++call <?insert@?$vector@UCProfile@@V?$allocator@UCProfile@@@std@@@std@@QAEPAU>
++call <void MEIFFReadChunk::Close>
++call <CProfile::~CProfile>
++call <bool MEIFFReadChunk::NextChunk>
++mov <MEIffID g_appIdPLYR>
++call <CString MEIffID::GetText>
++call <CString MEIffID::GetText>
++push '\\profile.iff'
++push 'ERROR: %s, unexpected chunk %s, expected %s.\n'
++call <void MEDebugPrint>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++call <??1?$vector@VCString@@V?$allocator@VCString@@@std@@@std@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++push #10148
++mov <CStringTable g_stringTable; // name guessed>
++call <const char* CStringTable::GetString>
++call <void CGrachtenApp::SelectProfile>
+-push '\\GrachtenRacer.cfg'
++push '\\DeSchippersVanDeKameleon.cfg'
+-call <bool MEIFFReadChunk::NextChunk>
+-call <MEIFFReadChunk::MEIFFReadChunk>
+-call <CProfile::CProfile>
+-call <void ReadProfileEntry>
+-mov <MEIffID g_appIdPLYR>
+-call <?insert@?$vector@UCProfile@@V?$allocator@UCProfile@@@std@@@std@@QAEPAU>
+-call <void MEIFFReadChunk::Close>
+-call <CProfile::~CProfile>
+-call <bool MEIFFReadChunk::NextChunk>
+-mov <MEIffID g_appIdPLYR>
+-call <CString MEIffID::GetText>
+-call <CString MEIffID::GetText>
+-push '\\profile.iff'
+-push 'ERROR: %s, unexpected chunk %s, expected %s.\n'
+-call <void MEDebugPrint>
+-call <??1CString@@QAE@XZ>
+-call <??1CString@@QAE@XZ>
+-call <??1?$vector@VCString@@V?$allocator@VCString@@@std@@@std@@QAE@XZ>
+-call <??1CString@@QAE@XZ>
+-call <??1CString@@QAE@XZ>
+
+## 405750->405d30 game/grachtenapp.cpp int CGrachtenApp::ExitInstance()
+-push '\\GrachtenRacer.cfg'
++push '\\DeSchippersVanDeKameleon.cfg'
+
+## 405890->405e70 game/grachtenapp.cpp bool CGrachtenApp::Start()
++push '====================== INITIALIZING 3D API ========================\n'
++call <void MEDebugPrint>
++push '================= INITIALIZING 3D API FINISHED ====================\n'
++call <void MEDebugPrint>
++push '====================== INITIALIZING AUDIO =========================\n'
++call <void MEDebugPrint>
++mov <MEAudioManager* g_audioManager>
++push '================= INITIALIZING AUDIO FINISHED =====================\n'
++call <void MEDebugPrint>
+
+## 4059e0->405ff0 game/grachtenapp.cpp bool CGrachtenApp::ShowAdvancedDialog()
+-push '\\GrachtenRacer.cfg'
++push '\\DeSchippersVanDeKameleon.cfg'
+-call <??1CButton@@UAE@XZ>
+
+## 4060b0->4066a0 game/grachtenapp.cpp void CGrachtenApp::OpenScreen(int p_screen)
+-push #164
++push #144
+-push #140
++call V
++push #120
+-push #152
++push #132
+-call <MERefPtr<MEReferencable>
+-push #144
++call <int MEReferencable::ReleaseCount>
++call <void CRefHolder::AddRefHolder>
++push #124
+-push #124
++push #104
+-push #140
++push #120
+-push #144
++push #124
+-push #152
+-call <??2@YAPAXI@Z>
+-call V
+-call V
+-push #1
+-call <void CGrachtenApp::MakeLoadShutter>
+-mov <CObjectList g_objectList>
+-call <void CObjectList::SetSources>
+-call <int MEReferencable::ReleaseCount>
+-call <void CRefHolder::AddRefHolder>
+-push #144
++push #132
++call <??2@YAPAXI@Z>
++call V
++call V
++push #1
++call <void CGrachtenApp::MakeLoadShutter>
++mov <CObjectList g_objectList>
++call <void CObjectList::SetSources>
++call <int MEReferencable::ReleaseCount>
++call <void CRefHolder::AddRefHolder>
++push #124
+-push #144
++push #124
+-push #152
+-call <??2@YAPAXI@Z>
+-call V
+-call V
+-push #1
+-call <void CGrachtenApp::MakeLoadShutter>
+-mov <CObjectList g_objectList>
+-call <void CObjectList::SetSources>
+-call <int MEReferencable::ReleaseCount>
+-call <void CRefHolder::AddRefHolder>
+-push #96
++push #132
++call <??2@YAPAXI@Z>
++call V
++call V
++push #1
++call <void CGrachtenApp::MakeLoadShutter>
++mov <CObjectList g_objectList>
++call <void CObjectList::SetSources>
++call <int MEReferencable::ReleaseCount>
++call <void CRefHolder::AddRefHolder>
++push #76
+-push #144
++push #124
+-push #152
++push #132
+-push #144
++push #124
+-push #140
++push #120
+-push #32
+-call <??2@YAPAXI@Z>
+-call <CStaticCreditsModule::CStaticCreditsModule>
+-call V
+-call V
+-call <void CGrachtenApp::MakeLoadShutter>
+-mov <CObjectList g_objectList>
+-call <void CObjectList::SetSources>
+-call <int MEReferencable::ReleaseCount>
+-push #120
++call V
++call V
++call <void CGrachtenApp::MakeLoadShutter>
++mov <CObjectList g_objectList>
++call <void CObjectList::SetSources>
++call <int MEReferencable::ReleaseCount>
++call <void CRefHolder::AddRefHolder>
++push #100
+-push #124
++call <void CRefHolder::AddRefHolder>
++push #104
+-push #108
++push #88
+-push #84
+-call <??2@YAPAXI@Z>
+-push 'Media/Movies/Intro.mpg'
++mov <_afxPchNil>
++cmp #5
++push 'NL'
++push 'DE'
++push 'EN'
++push 'FR'
++push 'SP'
++push 'IT'
++call <??4CString@@QAEABV0@PBD@Z>
++push #12
++call <??2@YAPAXI@Z>
++push '/Intro.mpg'
++push 'Media/Movies/'
++call <??0CString@@QAE@PBD@Z>
++call <??H@YG?AVCString@@ABV0@0@Z>
++mov #7
++call <??H@YG?AVCString@@ABV0@0@Z>
+-push #84
++test #4
++and #4294967291
++call <??1CString@@QAE@XZ>
++test #2
++and #4294967293
++call <??1CString@@QAE@XZ>
++test #1
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++push #12
+-push #156
++push #136
+-push #156
++push #136
+-push #40
++push #20
+-push #156
++push #136
+-push #156
++push #136
+-push #160
++push #140
+-push #160
+-call <??2@YAPAXI@Z>
+-call <CSimpleMenu::CSimpleMenu>
++push #140
++call <??2@YAPAXI@Z>
++call <CSimpleMenu::CSimpleMenu>
++mov #0
++call V
+-and #0
+-mov #3691004003
+-push #1764884544
++or #805322855
++push #1760428096
++push #64
++push #64
++imul #18
++jo <b407173>
+
+## 407940->408020 game/grachtenapp.cpp void CGrachtenApp::HandleOptionsChoice(int p_choice)
+-push '\\GrachtenRacer.cfg'
++push '\\DeSchippersVanDeKameleon.cfg'
+-jns <a407bdf>
+-jns <a407be3>
+-jp <a407bef>
+-jp <a407bf3>
+-jnp <a407bf7>
+-jns <a407bfb>
++mov #3355459712
++add #214
++add #228
++add #89
+
+## 408ad0->408fd0 game/grachtenapp.cpp bool SaveHighScores(const char* p_path, bool p_binary, CHighScores* p_list)
+-call <?begin@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@>
+-call <?erase@?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V>
+-call <??3@YAXPAX@Z>
+-call <??3@YAXPAX@Z>
++call <??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$al>
+-call <std::basic_filebuf<char,std::char_traits<char> <char,>
++mov <class std::basic_filebuf<char, struct std::char_traits<char>
++call <?close@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@XZ>
++push #1
++call <??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPA>
++call <??1locale@std@@QAE@XZ>
++mov <class std::basic_streambuf<char, struct std::char_traits<char>
++call <??1locale@std@@QAE@XZ>
+
+## 409fa0->40a650 game/meiffid.cpp bool SaveProfiles(const char* p_path, bool p_binary, std::vector<CProfile>* p_list)
+-call <?erase@?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V>
+-call <??3@YAXPAX@Z>
+-call <??3@YAXPAX@Z>
++call <??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$al>
+-call <std::basic_filebuf<char,std::char_traits<char> <char,>
++mov <class std::basic_filebuf<char, struct std::char_traits<char>
++call <_fclose>
++push #2
++call <?_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_>
++push #1
++call <??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPA>
++call <??1locale@std@@QAE@XZ>
++call <??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ>
+
+## 40ca60->40d540 game/mainwindow.cpp CMainWindow::CMainWindow()
++mov <CGrachtenApp theApp>
++mov <class CMainWindow : public CFrameWnd {>
++call <b405550>
+-push 'GrachtenRacer'
+-mov <class CMainWindow : public CFrameWnd {>
++call <??1CString@@QAE@XZ>
+
+## 40f290->40fdc0 game/iffids/ids_0040db40.cpp void ReadScenery(MEIFFReader& p_reader, MEIFFReadChunk& p_chunk, CScenery* p_source)
+-mov <GetTickCount>
+-cmp #3
++cmp #4
+
+## 411340->411e40 game/itemlistsource.cpp CStage::CStage(const char* p_name)
++push 'water.bmp'
++call <??0CString@@QAE@PBD@Z>
++call <CString MEGetFolder>
++call <??H@YG?AVCString@@ABV0@PBD@Z>
++call <??1CString@@QAE@XZ>
++call <?MakeUpper@CString@@QAEXXZ>
++mov <METextureCache g_textureCache; // name guessed>
++call <METextureInfo* METextureCache::Find>
++mov <CObjectList g_objectList>
++call <??0CString@@QAE@PBD@Z>
++call <CString MEGetFolder>
++mov <CString MEMaterial::s_textureFolder>
++call <??4CString@@QAEABV0@PBD@Z>
++call <??1CString@@QAE@XZ>
++mov <CObjectList g_objectList>
++call <b454ab0>
++call <??1CString@@QAE@XZ>
+
+## 413530->414000 game/gamestrings.cpp void SetGameStrings()
+-push 'OpenGL (alleen als DirectX niet werkt)'
++push 'OpenGL'
+-push '3dfx OpenGL (Voodoo 1 and 2)'
++push '3dfx OpenGL (Voodoo 1 en 2)'
+-push 'Welkom bij Grachten Racer!'
++push 'Welkom bij de Schippers Van De Kameleon!'
+-push 'Je hebt mijnen opgepakt.'
++push 'Je hebt een melkbus opgepakt.'
+-push 'Je hebt een springveer opgepakt.'
++push 'Je hebt een springer opgepakt.'
+-push 'Grachten Racer'
++push 'Hoofdmenu'
+-push 'Quick race'
++push 'Quickrace'
+-push 'Sightseeing'
++push 'Rondneuzen'
+-push 'Highscores'
++push 'Ranglijst'
+-push 'Opties'
++push 'Instellingen'
+-push 'Einde'
++push 'Afsluiten'
+-push 'Grachten Racer afsluiten?'
++push 'Afsluiten?'
+-push 'Kies een Quick race'
++push 'Kies een kampioenschap'
+-push 'Kies een stad'
++push 'Kies een startpositie'
+-push 'Programming:\n\nRemco Straatman\nArjen Beij\nJorrit Rouwé'
++push 'Coding:\n\nMichiel den Outer\nArjen Beij\nRemco Straatman\nJorrit Rouwé'
+-push '3D Design/Modelling:\n\nLuuk Jonckbloedt'
++push 'Design:\n\nKim van Heest\nPaul IJsendoorn\nMathieu van den Berk'
+-push 'Project management:\n\nMichael Deen\nWim Elhorst'
++push 'Project Management:\n\nGerard Brom'
+-push 'Installer:\n\nDittmar Tukker\nMenno Zeilstra'
++push 'Installer:\n\nFrank Compagner'
++push 'Frisian Culture Consultant:\n\nJan Willem Kempenaar'
++push '3D Design Consultancy:\n\nJeroen Brinkhuis\nMichiel van Iperen'
+-push '3D Design/Modelling:\n\nEzra Szigetti\nFreek van Haagen\nFerdinand van der Horst\nDaan Wijlens'
++push 'Project management:\n\nDanielle Raaphorst'
+-push 'Project management:\n\nLoek Wermerbol'
+-push 'kampioenschap. En je krijgt een'
++push 'kampioenschap.'
+-push 'nieuwe boot tot je beschikking.'
+-push 'Je krijgt de laatste boot'
+-push 'tot je beschikking.'
+-push 'SpeedyHenk'
++push 'Foppe'
++push 'Erg Hoog (Zeer snelle computers)'
++push #10186
++mov <CStringTable g_stringTable; // name guessed>
++call <void CStringTable::SetString>
+-push #10186
++push #10187
+-push #10187
++push #10188
+-push #10188
++push #10189
+-push #10189
+-mov <CStringTable g_stringTable; // name guessed>
+-call <void CStringTable::SetString>
+-push 'Op advies van het Davilex Service Center kun je een van de volgende opties uitzetten.'
+-push "&Video's afspelen."
++push 'Je kan een van de volgende opties uitzetten.'
++push '&Geluid.'
++push #10192
++mov <CStringTable g_stringTable; // name guessed>
++call <void CStringTable::SetString>
+-push #10192
++push #10193
+-push #10193
+-mov <CStringTable g_stringTable; // name guessed>
+-call <void CStringTable::SetString>
+-push '&DirectX 7 gebruiken i.p.v. langzamere DirectX 5.'
++push '&DirectX 7, DirectX 5 of OpenGL gebruiken'
++push #10195
++mov <CStringTable g_stringTable; // name guessed>
++call <void CStringTable::SetString>
+
+## 416820->417320 game/charactermenu.cpp void CCharacterMenu::ShowValues()
+-push #1041361797
++push #1043274400
+-push #1041361797
++push #1038710997
+
+## 417f20->418930 game/mainmenu.cpp void CMainMenu::Animate()
+-push #-1
+-mov <CGame* g_game>
+-fmul {0.001}
+-fld {3600}
+-call <__CIfmod>
+-fmul {0.001}
+-fld {0.5}
+-test #1
+-call <bool MEPivotFocusCam::IsZooming>
+-call <bool MEPivotFocusCam::IsTurning>
+-fmul {3}
+-push 'Model "champion.meo"'
+-fsin
+-fmul {0.6283186}
+-call <??0CString@@QAE@PBD@Z>
+-call V
+-or #4294967295
+-call <??1CString@@QAE@XZ>
+-call <MEVector3 METransform::GetTranslation>
+-fmul {2.356194}
+-call <METransform::METransform>
+-mov #12
+-push 'Model "timetrial.meo"'
+-call <??0CString@@QAE@PBD@Z>
+-call V
+-call <??1CString@@QAE@XZ>
+-call <MERefPtr<MEModel>
+-push 'Layer 1.0'
+-call <MEModelPart* MEModel::FindPart>
+-call <int MEReferencable::ReleaseCount>
+-fmul {-6.283185}
+-call <METransform::METransform>
+-call <METransform::METransform>
+-call <METransform METransform::operator*>
+-call <?erase@?$vector@UMEModelPartFrame@@V?$allocator@UMEModelPartFrame@@@st>
+-mov #12
+-call <?insert@?$vector@UMEModelPartFrame@@V?$allocator@UMEModelPartFrame@@@s>
+-or #4294967295
+-call <CThreeDwords::CThreeDwords>
+-fld <a5208ec>
+-fld <a5208e8>
+-fadd <a5208e4>
+-call <METransform::METransform>
+-mov #12
+-push 'Model "sights.meo"'
+-call <??0CString@@QAE@PBD@Z>
+-call V
+-call <??1CString@@QAE@XZ>
+-add #100
+-call <CThreeDwords::CThreeDwords>
+-fsin
+-fmul {0.3141593}
+-fsub {0.5}
+-fmul {0.1570796}
+-fld <a52090c>
+-fld <a520908>
+-fadd <a520904>
+-call <METransform::METransform>
+-mov #12
+-push 'Model "hiscore.meo"'
+-call <??0CString@@QAE@PBD@Z>
+-call V
+-or #4294967295
+-call <??1CString@@QAE@XZ>
+-call <CThreeDwords::CThreeDwords>
+-fmul {0.3141593}
+-fld <a52092c>
+-fld <a520928>
+-fadd <a520924>
+-call <METransform::METransform>
+-mov #12
+-or #4294967295
+-push <static MEVector3 g_champagneOffset>
+-call <METransform::METransform>
+-call <METransform METransform::operator*>
+-fmul {4}
+-fsin
+-mov #12
+-add #276
+-or #4294967295
+-fadd {1}
+-push 'Model "credits.meo"'
+-call <??0CString@@QAE@PBD@Z>
+-call V
+-call <??1CString@@QAE@XZ>
+-call <MERefPtr<MEModel>
+-push 'Layer 1.0'
+-call <MEModelPart* MEModel::FindPart>
+-call <int MEReferencable::ReleaseCount>
+-fcomp {0}
+-test #65
+-fld {-7.5}
+-fmul {0.5}
+-fld {-7.5}
+-fcomp {0}
+-test #65
+-fmul {-0.5}
+-fcomp {0}
+-test #65
+-mov <static const float g_creditsTime>
+-mov <static const float g_creditsDelay>
+-mov <static const float g_creditsAngle>
+-call <METransform::METransform>
+-add #60
+-call <?erase@?$vector@UMEModelPartFrame@@V?$allocator@UMEModelPartFrame@@@st>
+-mov #12
+-call <?insert@?$vector@UMEModelPartFrame@@V?$allocator@UMEModelPartFrame@@@s>
+-call <CThreeDwords::CThreeDwords>
+-fld <a52094c>
+-fld <a520948>
+-fadd <a520944>
+-call <METransform::METransform>
+-mov #12
+-or #4294967295
+-push 'Model "options.meo"'
+-call <??0CString@@QAE@PBD@Z>
+-call V
+-call <??1CString@@QAE@XZ>
+-call <MERefPtr<MEModel>
+-push 'Layer 1.0'
+-call <MEModelPart* MEModel::FindPart>
+-call <int MEReferencable::ReleaseCount>
+-fmul {1.570796}
+-call <METransform::METransform>
+-add #60
+-call <?erase@?$vector@UMEModelPartFrame@@V?$allocator@UMEModelPartFrame@@@st>
+-mov #12
+-call <?insert@?$vector@UMEModelPartFrame@@V?$allocator@UMEModelPartFrame@@@s>
+-or #4294967295
+-call <MERefPtr<MEModel>
+-push 'Layer 2.0'
+-call <MEModelPart* MEModel::FindPart>
+-call <int MEReferencable::ReleaseCount>
+-fmul {3.141593}
+-call <METransform::METransform>
+-add #60
+-call <?erase@?$vector@UMEModelPartFrame@@V?$allocator@UMEModelPartFrame@@@st>
+-mov #12
+-push #1
+-call <?insert@?$vector@UMEModelPartFrame@@V?$allocator@UMEModelPartFrame@@@s>
+-mov <a520968>
+-fld <a52096c>
+-fadd <a520964>
+-fsub {0.3}
+-call <METransform::METransform>
+-mov #12
+-or #4294967295
+-push 'Model "exit.meo"'
+-call <??0CString@@QAE@PBD@Z>
+-call V
+-call <??1CString@@QAE@XZ>
+-fadd <a520984>
+-fld <a520988>
+-fld <a52098c>
+-call <METransform::METransform>
+-mov #12
+-mov #12
+-call <void CMenuModule::Animate>
++jmp <void CMenuModule::Animate>
+
+## 4189b0->418940 game/mainmenu.cpp void CMainMenu::Open()
+-cmp <a5209b0>
++cmp <b521930>
++add #28
+-call <?push_back@?$deque@PAVPage@C3DMenuControl@@V?$allocator@PAVPage@C3DMen>
+-call <??Diterator@?$deque@PAVPage@C3DMenuControl@@V?$allocator@PAVPage@C3DMe>
++call <CStartPoint>
++call <CStartPoint>
++call <b4190a0>
+-call <??Diterator@?$deque@PAVPage@C3DMenuControl@@V?$allocator@PAVPage@C3DMe>
+-call <??Diterator@?$deque@PAVPage@C3DMenuControl@@V?$allocator@PAVPage@C3DMe>
+-add #8
+-add #24
+-call <?push_back@?$deque@PAVPage@C3DMenuControl@@V?$allocator@PAVPage@C3DMen>
++call <b47c400>
++call <b47c400>
++add #4
++add #4
++add #4
++add #4
++add #4
++call <??3@YAXPAX@Z>
++call <??3@YAXPAX@Z>
+
+## 41a1d0->419760 game/menumodule.cpp CMenuModule::~CMenuModule()
+-call <CMusic::~CMusic>
+
+## 41a6c0->419c40 game/menumodule.cpp void CMenuModule::ShowPage()
+-mov <static MEColor g_titleColor>
++mov <b521938>
+-call <MEVector2 CTextBoxControl::GetSize>
+-fld {1}
+-fadd <static MESize2 g_pageOffset>
+-fld <a5209cc>
+
+## 41ae20->41a320 game/menumodule.cpp void CMenuModule::UpdateState()
+-mov #65
+-mov #65
+-mov #65
+
+## 41b200->41a700 game/menumodule.cpp void CMenuModule::Animate()
+-add #56
++add #36
+
+## 41c590->41bb60 game/module.h 
+-call <CMusic::~CMusic>
+
+## 41c640->41bc00 game/newprofilemenu.cpp void CNewProfileMenu::Open()
+-push #15
++push #8
+
+## 41cad0->41c0c0 game/optionsmenu.cpp void COptionsMenu::Open()
+-push #10140
+-mov <CStringTable g_stringTable; // name guessed>
+-call <const char* CStringTable::GetString>
+-call <??0CString@@QAE@PBD@Z>
+-mov <CGrachtenApp theApp>
+-call <bool CGrachtenApp::UsesJoystick>
+-push #10157
+-push #10156
+-mov <CStringTable g_stringTable; // name guessed>
+-call <const char* CStringTable::GetString>
+-call <??YCString@@QAEABV0@PBD@Z>
+-mov 'Media/Menu/Options/Controls.meo'
+-call <?insert@?$vector@UCSimpleMenuEntry@@V?$allocator@UCSimpleMenuEntry@@@s>
+-call <??1CString@@QAE@XZ>
+-call <??0CString@@QAE@ABV0@@Z>
+-call <??1CString@@QAE@XZ>
+
+## 41d840->41cd80 game/simplemenu.cpp void CSimpleMenu::Open()
+-add #48
++add #28
+
+## 41f1e0->41e690 game/championshipracemodule.cpp CChampionshipRaceModule::~CChampionshipRaceModule()
+-jmp <CRaceModule::~CRaceModule>
++jmp <CCreditsModule::~CCreditsModule>
+
+## 41f860->41ed50 game/gamemodule.cpp CGameModule::CGameModule()
++mov <b4eed84>
+
+## 41f9a0->41eea0 game/gamemodule.cpp CGameModule::~CGameModule()
+-call <CMusic::~CMusic>
+
+## 420130->41f620 game/gamemodule.cpp void CGameModule::PreloadSounds()
+-add #80
++add #60
+
+## 420770->41fc60 game/gamemodule.cpp void CGameModule::UpdateState()
+-call <void CModule::PlayRandomTrack>
++call <void Clear>
+
+## 420b90->420080 game/gamemodule.cpp void CGameModule::MakeResultsBox(bool p_open)
+-add #44
++add #24
+
+## 420eb0->4203a0 game/gamemodule.cpp void CGameModule::TogglePause()
+-add #44
++add #24
+
+## 421300->4207f0 game/gamemodule.cpp void CGameModule::ShowQuestion(bool p_show)
+-add #48
++add #28
+-mov <static MEColor g_textColorLight>
++mov <b521998>
+
+## 421a40->420ef0 game/racemodule.cpp void CRaceModule::UpdateState()
+-loope <a421ced>
++call V
+
+## 423b10->422f70 ? ?
+-mov <static CString g_levelFileName>
++mov <b521a08>
+
+## 423c30->423090 ? ?
+-mov <static CString g_sceneryFileName>
++mov <b5219f0>
+
+## 423c90->4230f0 ? ?
+-mov <static CString g_stagesDir>
++mov <b5219e8>
+
+## 424060->4234e0 game/leveleditor.h 
+-call <CMusic::~CMusic>
+
+## 4247f0->423c80 game/leveleditor.cpp int CLevelEditor::Update()
+-add #72
+-call <?size@?$vector@UMEVideoListItem@@V?$allocator@UMEVideoListItem@@@std@@>
++mov #715827883
+-add #72
+-call <?size@?$vector@UMEVideoListItem@@V?$allocator@UMEVideoListItem@@@std@@>
++mov #715827883
++call <CString GetModulePath>
++mov #13
++call <??H@YG?AVCString@@ABV0@PBD@Z>
++call <void MakeRelativePath>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
+-mov <a520028>
++mov <a50ace0>
+-mov #28
++mov #30
++add #-4
+
+## 429040->428540 game/leveleditor.cpp void CLevelEditor::LoadScenery()
+-mov <CGame* g_game>
+-push #1
+-call <void CGame::SetPaused>
+-mov <MEInputDevice* g_activeInput>
+-call V
+-mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
+-push #1
+-call V
++mov <CGame* g_game>
++push #1
++call <void CGame::SetPaused>
++mov <MEInputDevice* g_activeInput>
++call V
++mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
++push #1
++call V
+
+## 429930->428e30 game/leveleditor.cpp void CLevelEditor::SaveScenery()
+-call <??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$al>
+-call <std::basic_ofstream<char,std::char_traits<char> <cha>
+-call <void WriteScenery>
+-call <??1MEIFFOStream@@UAE@XZ>
+-call <??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
+-call <??1CString@@QAE@XZ>
+-call <?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+-push '.bin'
+-call <??H@YG?AVCString@@ABV0@PBD@Z>
+-mov <CObjectList g_objectList>
+-call <MEIFFOStream::MEIFFOStream>
+-call <??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
+-call <??1CString@@QAE@XZ>
++mov <class std::basic_ios<char, struct std::char_traits<char>
++call <??1ios_base@std@@UAE@XZ>
+
+## 42a040->429470 game/leveleditor.cpp void CLevelEditor::SaveStage()
+-mov #1
++push #1
++push #1
++cmp #1
++push #1
+-call <MEIFFOStream::MEIFFOStream>
+-call <??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$al>
+-call <std::basic_ofstream<char,std::char_traits<char> <cha>
+-call <void WriteStage>
+-call <??1MEIFFOStream@@UAE@XZ>
+-call <??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
+-call <??1CString@@QAE@XZ>
+-call <?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+-push '.bin'
+-call <??H@YG?AVCString@@ABV0@PBD@Z>
+-mov <a51fc7c>
+-call <??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
+-call <??1CString@@QAE@XZ>
++mov <class std::basic_ios<char, struct std::char_traits<char>
++call <??1ios_base@std@@UAE@XZ>
++push #1
+
+## 42b0b0->42a410 game/leveleditor.cpp void CLevelEditor::PlaceBoat(const MEVector2* p_point, const MEVector2* p_direction)
+-call <?GetPathName@CFileDialog@@QBE?AVCString@@XZ>
+-push '.bin'
+-call <??H@YG?AVCString@@ABV0@PBD@Z>
+-push #1
+-push #1
+-call <MEIFFOStream::MEIFFOStream>
+-call <??1MEIFFOStream@@UAE@XZ>
+-call <??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ>
+-call <void WriteBoatControl>
+-call <??_DMEIFFOStream@@QAEXXZ>
+-call <??1CString@@QAE@XZ>
+-call <??1CString@@QAE@XZ>
+
+## 42cad0->42bd60 game/creditsmodule.cpp void CCreditsModule::Open()
+-push 'XPLogo_alpha.bmp'
+-push 'XPLogo.bmp'
++push 'BridgeLogo_alpha.bmp'
++push 'BridgeLogo.bmp'
+
+## 42cbb0->42be40 game/creditsmodule.cpp void CCreditsModule::UpdateState()
+-mov <MEKeyboard* g_keyboard>
+-mov #20
+-mov #5
+-push 'XPLogo_alpha.bmp'
+-push 'XPLogo.bmp'
++push 'BridgeLogo_alpha.bmp'
++push 'BridgeLogo.bmp'
+
+## 42cd10->41eea0 game/demomodule.cpp CDemoModule::~CDemoModule()
+-mov <class CDemoModule : public CGameModule {>
+-jmp <CGameModule::~CGameModule>
++push #-1
++mov <class CGameModule : public CModule {>
++call <??3@YAXPAX@Z>
++call <int MEReferencable::ReleaseCount>
++call <int MEReferencable::ReleaseCount>
++call <int MEReferencable::ReleaseCount>
++push #1
++call V
++push #1
++call V
++push #1
++call V
++push #1
++call V
++push #1
++call V
++mov <class CModule {>
+
+## 42cfa0->42c220 game/highscoremodule.cpp CHighScoreModule::~CHighScoreModule()
+-jmp <CDemoModule::~CDemoModule>
++jmp <b42bf90>
+
+## 42d800->42ca80 game/moviemodule.cpp CMovieModule::CMovieModule(CString p_file) : m_file(p_file), m_replacedAPI(false)
+-call <MEMovie::MEMovie>
+
+## 42d8a0->42cb10 game/moviemodule.cpp CMovieModule::~CMovieModule()
+-call <MEMovie::~MEMovie>
+-call <CMusic::~CMusic>
+
+## 42d910->42cb60 game/moviemodule.cpp void CMovieModule::Open()
+-push #-1
+-mov <a51ffa8>
+-call <int CGameConfig::GetSkipVideos>
+-mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
+-push <??_R0?AVMED3D@@@8>
+-push <??_R0?AVME3DAPI@@@8>
+-call <___RTDynamicCast>
+-mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
+-push #1
+-call V
+-push #1512
+-mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
+-call <??2@YAPAXI@Z>
+-mov <a51fecc>
+-push #16
+-push #480
+-push #640
+-call <MED3D::MED3D>
+-mov #1
+-call <GetLogicalDrives>
+-mov <GetDriveTypeA>
+-test #1
+-mov 'X:\\'
+-add #65
+-call V
+-cmp #5
+-call <??H@YG?AVCString@@PBDABV0@@Z>
+-call <bool MEFileExists>
+-call <??1CString@@QAE@XZ>
+-cmp #26
+-call <??4CString@@QAEABV0@ABV0@@Z>
+-call <??1CString@@QAE@XZ>
+-call <BOOL MEMovie::Open>
+-call <BOOL MEMovie::Play>
+
+## 42da90->42cb60 game/moviemodule.cpp void CMovieModule::Close()
+-mov <a51ffa8>
+-call <int CGameConfig::GetSkipVideos>
+-call <void MEMovie::Close>
+-mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
+-push #1
+-call V
+-mov <a51fecc>
+-mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
+-mov <a51ffa8>
+-call <void MEDisplayConfig::CreateAPI>
+
+## 42dae0->42cb70 game/moviemodule.cpp int CMovieModule::Update()
+-mov <a51ffa8>
+-call <int CGameConfig::GetSkipVideos>
+-call <BOOL MEMovie::Update>
+-mov #25
+-call <bool MEReadInput>
+-mov <MEKeyboard* g_keyboard>
+-mov #25
+
+## 42dcd0->42cd00 game/awardmodule.h 
+-call <CMusic::~CMusic>
+
+## 42ddd0->42cdf0 game/awardmodule.cpp void CAwardModule::Open()
++push #228
+-push #228
++add #4
++mov #1
++mov <_afxPchNil>
++mov <b520f7c>
++cmp #5
++push 'VICTORYSTAND2_german.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'VICTORYSTAND2_french.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'VICTORYSTAND2_italian.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'VICTORYSTAND2_spanish.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'VICTORYSTAND2_english.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'Unknown language setting in registry\n'
++call <void MEDebugPrint>
++push 'MEDIA\\AWARDSCREEN\\FRONT.BMP'
++call <??0CString@@QAE@PBD@Z>
++call <CString MENormalizeName>
++call <CString MEGetFolder>
++mov <CString MEMaterial::s_textureFolder>
++call <??4CString@@QAEABV0@PBD@Z>
++call <??1CString@@QAE@XZ>
++call <MERefPtr<MEModel>
++call <int MEReferencable::ReleaseCount>
++call <MERefPtr<MEModel>
++call <int MEReferencable::ReleaseCount>
++call <??0CString@@QAE@ABV0@@Z>
++call <CString MEGetFileName>
++push 'VICTORYSTAND2.bmp'
++call <__mbsicmp>
++call <MEMaterial::MEMaterial>
++call <??4CString@@QAEABV0@ABV0@@Z>
++call <??4CString@@QAEABV0@ABV0@@Z>
++call <MERefPtr<MEReferencable>
++call <MERefPtr<MEModel>
++call <int MEReferencable::ReleaseCount>
++mov #0
++call <void CRefHolder::AddRefHolder>
++call <int MEReferencable::ReleaseCount>
++call <int MEReferencable::ReleaseCount>
++call <MEMaterial::~MEMaterial>
++call <??1CString@@QAE@XZ>
++mov #0
+-call <void CAwardModule::ShowResults>
+-call <??1CString@@QAE@XZ>
+-call <??1CString@@QAE@XZ>
++call <b42e190>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++call <??1CString@@QAE@XZ>
++or #210
++mov #3741336273
+
+## 42e8e0->42dc70 game/awardmodule.cpp void CAwardModule::UpdateState()
+-jmp <a42ec19>
+
+## 42ee00->4d8c8f game/awardmodule.cpp void CAwardModule::ShowResults()
+-push #-1
+-push #408
+-call <??2@YAPAXI@Z>
+-push <static MESize2 g_awardTitleSize>
+-push <static MESize2 g_awardTextSize>
+-push 'Media\\textures\\Font_Shadow.bmp'
+-push 'textbox_ii_alpha.bmp'
+-push 'textbox_ii.bmp'
+-call <CTextBoxControl::CTextBoxControl>
+-add #116
+-or #4294967295
+-call <MERefPtr<MEReferencable>
+-call <void CRefHolder::AddRefHolder>
+-mov <static MEColor g_awardTitleColor>
+-push #10102
+-mov <static MEColor g_awardTitleColor>
+-fld {-0.003}
+-mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
+-mov <static const float g_border>
+-fdivr {0.00625}
+-mov <CStringTable g_stringTable; // name guessed>
+-call <const char* CStringTable::GetString>
+-push #0
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-call <?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q>
+-call <void CTextBoxControl::SetTitle>
+-push #1
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-push #1008981770
+-call <void CTextBoxControl::AddColumn>
+-push #1043878380
+-call <void CTextBoxControl::AddColumn>
+-push #1017370378
+-call <void CTextBoxControl::AddColumn>
+-push #1
+-push #1024416809
+-call <void CTextBoxControl::AddColumn>
+-push #1000593162
+-call <void CTextBoxControl::AddColumn>
+-push #1036831949
+-call <void CTextBoxControl::AddColumn>
+-push #1017370378
+-call <void CTextBoxControl::AddColumn>
+-push #2
+-push #1058139013
+-call <void CTextBoxControl::AddColumn>
+-push #1008981770
+-call <void CTextBoxControl::AddColumn>
+-push #1
+-push <static MEColor g_awardRowColor>
+-push <static MEColor g_awardRowColor>
+-call <void CTextBoxControl::AddRow>
+-push #1
+-push <static MEColor g_awardRowColor>
+-push <static MEColor g_awardRowColor>
+-call <void CTextBoxControl::AddRow>
+-push #1
+-push <static MEColor g_awardRowColor>
+-push <static MEColor g_awardRowColor>
+-call <void CTextBoxControl::AddRow>
+-push #1
+-push <static MEColor g_awardRowColor>
+-push <static MEColor g_awardRowColor>
+-call <void CTextBoxControl::AddRow>
+-mov <a51fc84>
+-mov <a51fc88>
+-mov #1321528399
+-call <?insert@?$vector@PAVCCanalBoundsNode@@V?$allocator@PAVCCanalBoundsNode>
+-add #52
+-and #4294967292
+-cmp #4
+-add #4
+-add #-4
+-cmp #1
+-mov #1
+-mov <a51ff74>
+-call <CGameInfo* GetGameInfo>
+-call <CGameInfo* GetGameInfo>
+-call <int CGameInfo::FindChampionship>
+-and #234
+-add #10126
+-cmp #3
+-mov <_afxPchNil>
+-cmp #1
+-mov <CGrachtenApp theApp>
+-call <CProfile* CGrachtenApp::GetProfile>
+-mov <CGrachtenApp theApp>
+-call <CProfile* CGrachtenApp::GetProfile>
+-push '%d. %s'
+-call <?Format@CString@@QAAXPBDZZ>
+-mov <_afxPchNil>
+-push '%d'
+-call <?Format@CString@@QAAXPBDZZ>
+-push #0
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-or #4294967295
+-call <?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q>
+-push #1
+-call <void CTextBoxControl::SetCell>
+-push #1
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-push #0
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-or #4294967295
+-push #1
+-call <?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-and #3
+-call <?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE>
+-push #3
+-call <void CTextBoxControl::SetCell>
+-push #1
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-push #10103
+-mov <CStringTable g_stringTable; // name guessed>
+-call <const char* CStringTable::GetString>
+-push #0
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-or #4294967295
+-push #1
+-call <?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-and #3
+-call <?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE>
+-push #5
+-call <void CTextBoxControl::SetCell>
+-push #1
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-call <??1CString@@QAE@XZ>
+-call <??1CString@@QAE@XZ>
+-mov <CStringTable g_stringTable; // name guessed>
+-call <const char* CStringTable::GetString>
+-push #0
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-or #4294967295
+-push #1
+-call <?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-and #3
+-call <?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE>
+-push #7
+-call <void CTextBoxControl::SetCell>
+-push #1
+-call <?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AA>
+-cmp #4
+-call <void CTextBoxControl::Open>
+-call <MEVector2 CTextBoxControl::GetSize>
+-fld {1}
+-fld <a520cbc>
+-fmul {0.5}
+-call <MEVector2 CTextBoxControl::GetSize>
+-fld {1}
+-fmul {0.5}
+-mov #1
+-mov #0
+-mov <MEWorld* g_world; // name guessed>
+-call <void MEContainerControl::AddChild>
+-push #408
+-call <??2@YAPAXI@Z>
+-push <static MESize2 g_awardTextSize>
+-push <static MESize2 g_awardTextSize>
+-push 'Media\\textures\\Font_Shadow.bmp'
+-push 'textbox_ii_alpha.bmp'
+-push 'textbox_ii.bmp'
+-call <CTextBoxControl::CTextBoxControl>
+-call <int MEReferencable::ReleaseCount>
+-mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
+-mov <static const float g_border>
+-fdivr {0.00625}
+-mov <static MESize2 g_awardTextSize>
+-call <void CTextBoxControl::AddColumn>
+-push #1
+-push #2
+-push #1056964608
+-call <void CTextBoxControl::AddColumn>
+-mov <static MESize2 g_awardTextSize>
+-call <void CTextBoxControl::AddColumn>
+-push #1
+-push <static MEColor g_awardRowColor>
+-push <static MEColor g_awardRowColor>
+-call <void CTextBoxControl::AddRow>
+-push #10005
+-mov <CStringTable g_stringTable; // name guessed>
+-call <const char* CStringTable::GetString>
+-or #4294967295
+-call <?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Q>
+-push #1
+-call <void CTextBoxControl::SetCell>
+-cmp #255
+-call <??3@YAXPAX@Z>
+-call <void CTextBoxControl::SetHighlight>
+-call <MEVector2 CTextBoxControl::GetSize>
+-fld {1}
+-fmul {0.5}
+-mov #1
+-mov #0
+-mov <MEWorld* g_world; // name guessed>
+-call <void MEContainerControl::AddChild>
+-call <??3@YAXPAX@Z>
++cmp <_afxDataNil>
++add #-12
++call <InterlockedDecrement>
++sub #12
++call <?FreeData@CString@@KIXPAUCStringData@@@Z>
+
+## 42f740->42eaf0 game/module.cpp CModule::CModule() : m_track(-1), m_lastTime(g_game->m_time)
+-call <CMusic::CMusic>
+-mov #4294967295
+-mov <CGame* g_game>
+
+## 42f7c0->42cb60 game/modulemusic.cpp void CModule::PlayRandomTrack() // name guessed
+-call <_rand>
+-mov #3
+-call <bool CMusic::Load>
+-call <bool CMusic::Play>
+-call <bool CMusic::IsPlaying>
+-mov #4294967295
+-mov <CGame* g_game>
+-mov <CGame* g_game>
+
+## 42f820->42eb50 game/modulemusic.cpp int CModule::Update()
+-mov <CGame* g_game>
+-cmp #5000
+-call <bool CMusic::IsPlaying>
+-mov <CGame* g_game>
+-push #1
+-call <void CGame::SetPaused>
+-call <_rand>
+-mov #3
+-call <bool CMusic::Load>
+-call <bool CMusic::Play>
+-call <bool CMusic::IsPlaying>
+-mov #4294967295
+-mov <CGame* g_game>
+-mov <CGame* g_game>
+-call <void CGame::SetPaused>
+-mov <CGame* g_game>
+
+## 42f900->4b8003 game/staticcreditsmodule.cpp CStaticCreditsModule::CStaticCreditsModule() : m_shutterRaised(false)
+-call <CModule::CModule>
+-mov <class CStaticCreditsModule : public CModule {>
++call <a4dbb59>
++and #0
++and #0
++mov 'I*N'
+
+## 433360->4cf5b3 game/boatcontrol.cpp void WriteVector(MEIFFOStream& p_writer, const MEVector3* p_vector)
+-call <void WriteIffFloat>
+-call <void WriteIffFloat>
+-call <void WriteIffFloat>
++and #0
++push #0
++call <a4d092f>
++call <_wcslen>
++call <a4d069a>
+
+## 43f640->43e660 game/directorcamera.cpp void CDirectorCamera::Update()
++cmp #2
+
+## 43fa80->43eab0 game/editcontrol.cpp void CEditControl::OnKeyDown(UINT p_key, int p_repeat, int p_flags)
+-call <??YCString@@QAEABV0@PBD@Z>
++call <??YCString@@QAEABV0@D@Z>
+
+## 442410->441240 game/helicamera.cpp CHeliCamera::CHeliCamera() : MECameraControl(NULL), m_velocity(0.0f, 0.0f, 0.0f), m_justPlaced(true)
++mov #1
+-mov #1
+
+## 4425b0->4413e0 game/helicamera.cpp void CHeliCamera::Update()
++mov <CObjectList g_objectList>
++push #0
++push #0
++call V
++sete
+
+## 449ad0->448950 game/level.h 
++call <??0_Lockit@std@@QAE@XZ>
++mov <b522964>
++mov <b522964>
++mov <b522968>
++mov <b522968>
++call <??1_Lockit@std@@QAE@XZ>
+-call <?begin@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@>
+-setne
+-call <?_Erase@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U>
+-call <?begin@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@>
+-call <??Eiterator@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@st>
++call <??0_Lockit@std@@QAE@XZ>
++mov <b522964>
++mov <b522964>
++mov <b522968>
++mov <b522968>
++call <??1_Lockit@std@@QAE@XZ>
+-call <int MEReferencable::ReleaseCount>
++push #1
++call V
+
+## 449c70->448ad0 game/iffids/ids_00449150.cpp #pragma inline_depth(7)
+-or #4294967295
+-push #220
++push #212
+-call <?_Init@?$_Tree@PAUMEFace@@PAU1@U_Kfn@?$set@PAUMEFace@@U?$less@PAUMEFac>
+-push #1
+-call <?_Buynode@?$_Tree@PAUCPathNode@@PAU1@U_Kfn@?$set@PAUCPathNode@@U?$less>
+-mov #1
+-call <?_Buynode@?$_Tree@PAUCPathNode@@PAU1@U_Kfn@?$set@PAUCPathNode@@U?$less>
++call <b44a870>
++call <b44a870>
+
+## 44a270->4490a0 game/level.cpp void CLevel::Update()
++mov <b522968>
+
+## 44a2d0->449100 game/level.cpp void CLevel::Draw()
++mov <b522968>
+
+## 44a4c0->449300 game/level.cpp bool CLevel::Collide(MECollisionTree* p_ray, MEHit* p_hit, MEControl* p_skip)
++mov <b522968>
++mov <b522968>
+-call <?_Inc@const_iterator@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocato>
+-call <?erase@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U?>
++call <b44a3e0>
++call <b44a430>
+
+## 44aed0->449d10 game/level.cpp bool CLevel::IsVisible(const MEVector2& p_point)
++mov <b522968>
+
+## 44ea60->44dba0 game/shuttercontrol.cpp CShutterControl::CShutterControl() :
++mov <b520f7c>
++cmp #5
++push 'Media\\Texture\\Main_Logo_Panel_german.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'Media\\Texture\\Main_Logo_Panel_english.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'Media\\Texture\\Main_Logo_Panel_french.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'Media\\Texture\\Main_Logo_Panel_spanish.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'Media\\Texture\\Main_Logo_Panel_italian.bmp'
++call <??4CString@@QAEABV0@PBD@Z>
++push 'Unknown language setting in registry\n'
++call <void MEDebugPrint>
+-call <void CRefHolder::AddRefHolder>
+-mov <MEAudioManager* g_audioManager>
+-push #1
+-push 'Media\\Menu\\PanelUp.wav'
+-call <MEStereoAudioSource* MEAudioManager::GetStereoSource>
+-push #1
+-mov <MEAudioManager* g_audioManager>
+-push 'Media\\Menu\\PanelDown.wav'
+-call <MEStereoAudioSource* MEAudioManager::GetStereoSource>
+
+## 44f430->44e5c0 game/shuttercontrol.cpp void CShutterControl::Draw()
++fmul {0.5}
+-push #1065353216
+-push #1065353216
+-push #0
++fmul {-0.9090909}
++fsubr {0.5}
++fsubr {0.5}
+
+## 44f5d0->44e780 game/shuttercontrol.cpp void CShutterControl::Update()
++fmul {1000}
++fcomp {0.005}
++test #1
+-fmul {1000}
++fcomp {0}
++test #64
++mov #1
+-fmul {1000}
++fcomp {0}
++test #64
+-and #285230326
+-test #246
+
+## 4561d0->4554d0 game/watercontrol.cpp void CWaterControl::SetArea(const MEVector2& p_min, const MEVector2& p_max)
+-push #-1
+-call <MEMaterial::MEMaterial>
+-push 'cloud2.bmp'
+-call <??4CString@@QAEABV0@PBD@Z>
+-call <MERefPtr<MEReferencable>
+-call <int MEReferencable::ReleaseCount>
+-call <int MEReferencable::ReleaseCount>
++push 'water.bmp'
++call <b454ab0>
+-call <MEMaterial::~MEMaterial>
+
+## 4608f0->4602c0 game/advanceddlg.cpp CAdvancedDlg::CAdvancedDlg(CWnd* p_parent) : CDialog(0x81, p_parent)
+-call <??0CWnd@@QAE@XZ>
+-mov <class CButton>
+
+## 4609d0->460390 game/advanceddlg.cpp void CAdvancedDlg::DoDataExchange(CDataExchange* p_dx)
+-push #1016
+-call <?DDX_Control@@YGXPAVCDataExchange@@HAAVCWnd@@@Z>
+-add #332
++add #272
+
+## 460a40->4603e0 game/advanceddlg.cpp BOOL CAdvancedDlg::OnInitDialog()
+-mov <CStringTable g_stringTable; // name guessed>
+-call <const char* CStringTable::GetString>
+-call <?SetWindowTextA@CWnd@@QAEXPBD@Z>
+-push #10167
++push #1021
++call <?GetDlgItem@CWnd@@QBEPAV1@H@Z>
++mov <a51ffd4>
++cmp #1
++sete
++push #0
++push #241
++call <SendMessageA>
+
+## 460c60->460640 game/advancedcommands.cpp void CAdvancedDlg::OnAudio()
++push #1021
++call <?GetDlgItem@CWnd@@QBEPAV1@H@Z>
++mov <a51ffd4>
++cmp #1
++sete
++push #0
++push #241
++call <SendMessageA>
+
+## 461410->460c80 game/detaildlg.cpp BOOL CDetailDlg::OnInitDialog()
+-call <?SetWindowTextA@CWnd@@QAEXPBD@Z>
++push #0
++push #323
++call V
+-push #0
+-push #323
+-call V
++call <?SetWindowTextA@CWnd@@QAEXPBD@Z>
++mov <CStringTable g_stringTable; // name guessed>
++call <const char* CStringTable::GetString>
++push #0
++push #323
++call V
++push #10190
+-cmp #3
++cmp #4
++test #15
+
+## 461800->461090 game/detaildlg.cpp void CDetailDlg::OnOK()
+-push #3
++push #4
++mov #3154134544
+
+## 462020->4618b0 game/iffids4.cpp bool CGameConfig::Save(const char* p_path)
++push #0
++push #0
+-call <?begin@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@>
+-call <?erase@?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V>
+-call <??3@YAXPAX@Z>
+-call <??3@YAXPAX@Z>
++call <??1?$_Tree@PAXU?$pair@QAXK@std@@U_Kfn@?$map@PAXKU?$less@PAX@std@@V?$al>
+-call <std::basic_filebuf<char,std::char_traits<char> <char,>
++mov <class std::basic_filebuf<char, struct std::char_traits<char>
++call <?close@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QAEPAV12@XZ>
++push #1
++call <??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPA>
++call <??1locale@std@@QAE@XZ>
++mov <class std::basic_streambuf<char, struct std::char_traits<char>
++call <??1locale@std@@QAE@XZ>
+
+## 4622d0->461b60 game/gameconfig.cpp void CGameConfig::SetDefaults()
++mov #1
++call <DdDriverData* GetFirstDriver>
++push 'CSettings::AutoDetect: Video memory %d\n'
++call <void MEDebugPrint>
+-mov #1
+-mov #0
++mov #2
+-cmp #400
++cmp #500
+-and #70
++mov #2
+
+## 4624d0->4aa0e0 game/gameconfig.cpp int CGameConfig::GetSkipVideos() const
+-call <bool MED3D::IsDirectDraw7Available>
+-mov #1
++mov <MEWorld* g_world; // name guessed>
++call <void MEWorld::AddNavigator>
+
+## 464f20->464410 game/gameinfoparamsopen.cpp MEIFFReader::MEIFFReader(const char* p_name)
+-push #1
+-call <?_Buynode@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@V>
+-mov #1
+-call <?_Buynode@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@V>
++call <b467430>
+
+## 465160->464640 game/gameinfoparamsopen.cpp MEIFFReader::~MEIFFReader()
+-call <?_Erase@?$_Tree@JU?$pair@$$CBJPAX@std@@U_Kfn@?$map@JPAXU?$less@J@std@@>
++mov <b52355c>
++call <b4673f0>
++mov <b52355c>
+-call <?_Inc@const_iterator@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog>
+-call <?erase@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@>
++call <b467b70>
++call <b466ff0>
++call <??0_Lockit@std@@QAE@XZ>
++mov <b523558>
++mov <b523558>
++mov <b52355c>
++mov <b52355c>
++call <??1_Lockit@std@@QAE@XZ>
+
+## 465300->464810 game/gameinfoparams.cpp void MEIFFReader::AddLink(long p_id, void* p_object)
++mov <b52355c>
+-call <?_Dec@const_iterator@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog>
++call <b467a80>
+
+## 465440->464950 game/gameinfoparams.cpp MEIFFOStream::MEIFFOStream(const char* p_path, bool p_binary)
++mov <class std::basic_ofstream<char, struct std::char_traits<char>
+-mov <class std::basic_ofstream<char, struct std::char_traits<char>
+-push #1
+-call <?_Buynode@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@V>
++mov #0
++mov #0
++call <b467740>
+-call <?_Buynode@?$_Tree@VCString@@U?$pair@$$CBVCString@@H@std@@U_Kfn@?$map@V>
+-mov #1
+-mov <class MEIFFOStream : public std::ofstream { // SIZE 0xac>
++mov #8
++mov 'ðJF'
+
+## 465760->464c70 game/gameinfoparams.cpp unsigned long MEIFFOStream::GetLinkId(void* p_object)
++mov <b520fa4>
+-call <?_Dec@const_iterator@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog>
++call <b467b10>
+
+## 469f20->403410 engine/meutil.cpp bool MEFindOnCD(CString& p_path, CString& p_out)
+-call <GetLogicalDrives>
+-mov <CreateFileA>
+-test #1
+-mov 'X:\\'
+-add #65
+-call <GetDriveTypeA>
+-cmp #5
+-call <??H@YG?AVCString@@PBDABV0@@Z>
+-push #0
+-push #128
+-push #3
+-push #0
+-push #0
+-push #2147483648
+-call <??0CString@@QAE@PBD@Z>
+-call <CString MENormalizeName>
+-call <void* CMenuControlHolder::Get>
+-call V
++call <MEIFFReader::MEIFFReader>
++call <MEIFFReader::~MEIFFReader>
++call <void MEIFFReader::SetProgress>
++call <MEIFFReadChunk::MEIFFReadChunk>
++call <CString MEIffID::GetText>
++call <CString MEIffID::GetText>
++push 'ERROR: %s, unexpected chunk %s, expected %s.\n'
++call <void MEDebugPrint>
+-cmp #-1
+-cmp #26
+-call <CloseHandle>
+-call <??4CString@@QAEABV0@ABV0@@Z>
+-call <??1CString@@QAE@XZ>
++call <MEIFFReader::~MEIFFReader>
++call <void ReadGameInfo>
++call <void MEIFFReadChunk::Close>
++call <MEIFFReader::~MEIFFReader>
+-call <??4CString@@QAEABV0@PBD@Z>
+
+## 46c6c0->46c020 ? ?
+-jmp <??1?$map@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std>
++jmp <??1?$map@VCString@@HU?$less@VCString@@@std@@V?$allocator@H@3@@std@@QAE>
+
+## 46e580->46e3f0 ? ?
+-mov <_Ios_init>
++mov <b5238ed>
+
+## 46ea40->46e8b0 ? ?
+-jmp <??1METextureCache@@QAE@XZ>
++jmp <b46e8c0>
+
+## 46eb80->46ea20 engine/metextureinfo.cpp METextureCache::METextureCache()
++call <??0_Lockit@std@@QAE@XZ>
++cmp <b5238f4>
++mov <b5238f4>
++mov <b5238f4>
++mov <b5238f0>
++mov <b5238f0>
++call <??1_Lockit@std@@QAE@XZ>
++call <??3@YAXPAX@Z>
++mov <b5238f4>
+
+## 4784a0->478620 engine/me3dapi.cpp ME3DAPI::ME3DAPI(HWND p_hwnd, int p_width, int p_height, bool p_windowed, int p_depth)
++push #-1
++call <CStartPoint>
++call <CStartPoint>
++call <CStartPoint>
++call <CStartPoint>
++call <CStartPoint>
++call <CStartPoint>
+
+## 478980->478c00 engine/me3dapi.cpp ME3DAPI::~ME3DAPI()
+-call <void ME3DMatrixSet::FreeArrays>
+-call <void ME3DMatrixSet::FreeArrays>
+-call <void ME3DMatrixSet::FreeArrays>
++mov #16
++call <b47c5f0>
++mov #48
++call <??1?$queue@PAVPage@C3DMenuControl@@V?$deque@PAVPage@C3DMenuControl@@V?>
++call <??3@YAXPAX@Z>
++call <CStartPoint>
++call <??3@YAXPAX@Z>
++mov #48
++call <b47cda0>
+
+## 478ce0->479100 engine/me3dapi.cpp void ME3DAPI::SetScreenSpace(bool p_on, bool p_aspect)
++call <?_Construct@std@@YAXPAUMEModelPartFrame@@ABU2@@Z>
++call <void ME3DMatrixSet::AddTransform>
++call <?_Construct@std@@YAXPAUMEModelPartFrame@@ABU2@@Z>
++add #956
++call <?_Construct@std@@YAXPAUMEModelPartFrame@@ABU2@@Z>
+-mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
++call <void ME3DMatrixSet::AddTransform>
++call <?_Construct@std@@YAXPAUMEModelPartFrame@@ABU2@@Z>
++mov <ME3DAPI* g_3dAPI; // name guessed: the 3D API in use>
+-call <const METransform* METransformQuery::Get>
++push #-1
++call <b47ce00>
++add #1004
++call <b47c250>
++add #-48
++call <b47c250>
+-call <const METransform* METransformQuery::Get>
++push #1
++call <b47c360>
++call <b47bab0>
+
+## 479030->479510 engine/me3dapi.cpp void __fastcall KeepProjection(ME3DAPI* p_api)
+-add #996
+-call <void ME3DMatrixSet::AddProjection>
+-add #996
+-call <void ME3DMatrixSet::AddProjection>
++call <b47c400>
++call <b47c400>
++call <?_Construct@std@@YAXPAUMELensFlarePart@@ABU2@@Z>
++call <b47c400>
++push #4096
++call <??2@YAPAXI@Z>
++push #8
++mov #2
++call <??2@YAPAXI@Z>
++add #4
++add #2048
++call <b47cdd0>
++add #4
++call <b47cdd0>
++call <b47ccb0>
++call <b47cdd0>
++call <b47cdd0>
+
+## 479090->4797b0 engine/me3dapi.cpp void ME3DAPI::RestoreProjection()
+-push #1
++push #-1
+-call <const char* METransformQuery::GetEntry>
+-push #1
++push #-1
+-call <const char* METransformQuery::GetEntry>
+-push #1
++push #-1
+-call <const char* METransformQuery::GetEntry>
+-push #1
++push #-1
+-call <const char* METransformQuery::GetEntry>
+-push #1
++push #-1
+-call <const char* METransformQuery::GetEntry>
+-push #1
++push #-1
+-call <const char* METransformQuery::GetEntry>
+-call <const char* METransformQuery::GetEntry>
+-call <const char* METransformQuery::GetEntry>
++push #-1
++call <ME3DStackIterator ME3DStackIterator::operator->
++push #-1
++call <ME3DStackIterator ME3DStackIterator::operator->
++call <??3@YAXPAX@Z>
++call <??3@YAXPAX@Z>
++call <CStartPoint>
++call <??3@YAXPAX@Z>
++add #4096
++call <b47cdd0>
++add #-16
++call <b47c560>
+
+## 479850->47a0c0 engine/me3dapi.cpp void ME3DAPI::PushModelTransform()
+-add #956
++mov #12
++push #4080
++call <??2@YAPAXI@Z>
++push #8
++mov #2
++call <??2@YAPAXI@Z>
++add #4
++add #2016
++call <b47cda0>
++add #4
++call <b47cda0>
++call <b47ccb0>
++call <b47cda0>
++mov #12
+
+## 479870->47a270 engine/me3dapi.cpp void ME3DAPI::PopModelTransform()
++mov #715827883
++mov #3233857729
++mov #84
++call <??3@YAXPAX@Z>
++call <??3@YAXPAX@Z>
++call <CStartPoint>
++call <??3@YAXPAX@Z>
++add #4080
++add #-48
++call <??3@YAXPAX@Z>
++call <??3@YAXPAX@Z>
++call <??3@YAXPAX@Z>
++add #4080
+
+## 47aee0->47c0f0 engine/me3dstack.cpp void ME3DMatrixSet::AddTransform(METransform& p_transform)
+-push #-1
+-mov #85
+-add #85
+-mov #3233857729
+-mov #1052688
+-mov #1
+-push 'deque<T> too long'
+-call <??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PB>
+-call <??0length_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$a>
+-push <_TI3?AVlength_error@std@@>
+-call <__CxxThrowException@8>
+-cmp #8
+-mov #8
+-cmp #1
+-mov #1052688
+-mov #3233857729
++push #4080
++call <??2@YAPAXI@Z>
++push #8
++mov #2
++call <??2@YAPAXI@Z>
++add #4
++add #20
++add #4
++add #20
+-call <int* CopyInts>
+-call <?fill_n@std@@YAXPAHIABH@Z>
+-call <int* CopyInts>
+-call <int* CopyInts>
+-call <?fill_n@std@@YAXPAHIABH@Z>
++add #4
+-mov #3233857729
+-cmp #0
+-push #4080
+-call <??2@YAPAXI@Z>
+-mov #85
+-mov #12
++add #20
+
+## 47b100->47bbf0 engine/me3dstack.cpp void ME3DMatrixSet::AddProjection(const ME3DProjection& p_projection)
+-push #-1
+-add #256
+-mov #1048575
+-mov #1
+-push 'deque<T> too long'
+-call <??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PB>
+-call <??0length_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$a>
+-push <_TI3?AVlength_error@std@@>
+-call <__CxxThrowException@8>
+-cmp #8
+-mov #8
+-cmp #1
+-mov #1048575
++push #4096
++call <??2@YAPAXI@Z>
++push #8
++mov #2
++add #2048
++call <b47cdd0>
+-call <int* CopyInts>
+-call <?fill_n@std@@YAXPAHIABH@Z>
+-call <int* CopyInts>
+-call <int* CopyInts>
+-call <?fill_n@std@@YAXPAHIABH@Z>
+-call <??3@YAXPAX@Z>
+-cmp #0
++call <b47cdd0>
++call <b47ccb0>
++call <b47cdd0>
++call <b47cdd0>
+-and #255
++push #8
++mov #2
++call <??2@YAPAXI@Z>
++add #4
++add #2048
++call <b47cdd0>
++add #4
++call <b47cdd0>
++call <b47ccb0>
++call <b47cdd0>
+
+## 47b4f0->47cd20 engine/me3dapi.cpp void ME3DMatrixSet::FreeArrays()
+-call <??3@YAXPAX@Z>
+-call <??3@YAXPAX@Z>
+-mov #0
+-mov #0
+
+## 47b570->47cea0 engine/me3dapi.cpp const char* METransformQuery::GetEntry() const
++mov #255
++add #4096
+
+## 47b5a0->47cea0 engine/me3dapi.cpp ME3DStackIterator ME3DStackIterator::operator-(int p_count) const
++mov #255
++add #4096
+
+## 47cb00->47dd80 engine/medisplayconfig.cpp void MEDisplayConfig::CreateAPI(HWND p_hwnd)
+-push #1512
++push #1596
+-push #1588
++push #1672
+-push #1072
++push #1156
+-push #1340
++push #1424
+-push #1160
++push #1244
+-push #1512
++push #1596
+-push #1072
++push #1156
+-push #1340
++push #1424
+
+## 47d600->47e880 engine/mecontainercontrol.cpp void MEContainerControl::AddChild(MEControl* p_child)
++push 'Ü0O'
++push <??_R0?AVMEControl@@@8>
++call <___RTDynamicCast>
++call <b47ea40>
+
+## 487330->488b20 engine/medirectinputkeyboard.cpp MEDirectInputKeyboard::MEDirectInputKeyboard(HWND p_hwnd, HINSTANCE p_instance, bool p_exclusive)
+-push #1792
++push #2048
+
+## 487640->488e30 engine/medirectinputkeyboard.cpp bool MEDirectInputKeyboard::Read()
+-push #16
++push #20
+-push #16
++push #20
+-add #16
++add #20
+
+## 4877b0->488fa0 engine/medirectinputjoystick.cpp MEDirectInputJoystick::MEDirectInputJoystick(HWND p_hwnd, HINSTANCE p_instance, bool p_forceFeedback, bool p_e
+-push #1792
++push #2048
+-call <bool MEDirectInputJoystick::Init>
+
+## 487f60->4894a0 engine/medirectinputmouse.cpp MEDirectInputMouse::MEDirectInputMouse(HWND p_hwnd, HINSTANCE p_instance, bool p_exclusive)
+-push #1792
++push #2048
+
+## 48f870->4d8c8f engine/memovie.cpp MEMovie::~MEMovie()
+-jmp <void MEMovie::Close>
++cmp <_afxDataNil>
++add #-12
++call <InterlockedDecrement>
++sub #12
++call <?FreeData@CString@@KIXPAUCStringData@@@Z>
+
+## 4900e0->4a0d30 engine/med3d.cpp bool MED3D::CreateDirectDraw(GUID* p_driver)
+-push 'DIRECTX: Error %x in %s: %s\n'
+-call <void MEDebugPrint>
++add #1192
++push <extern "C" const GUID IID_IDirect3D7>
++call V
++call <const char* MEGetDirectXErrorText>
++push 'QueryInterface IID_IDirect3D7'
++push 'DIRECTX: Error %x in %s: %s\n'
++call <void MEDebugPrint>
+
+## 490580->4a21b0 engine/med3d.cpp bool MED3D::CreateDevice(GUID* p_device)
+-push <extern "C" const GUID IID_IDirect3D7>
++mov #95
++push #0
++call V
++and #1
++mov #4
++mov <b4f1450>
++setne
++mov #31
++and #14336
++add #2048
++or #131072
++mov <extern "C" const GUID IID_IDirect3DHALDevice>
++mov <b4f1450>
++push <HRESULT CALLBACK MEFindZBufferFormat>
++call V
++mov #32
++push <HRESULT CALLBACK MEFindZBufferFormat>
+-push 'QueryInterface IID_IDirect3D7'
++push 'EnumZBufferFormats'
++push 'DIRECTX: Z-Buffer enumeration failed.\n'
++call <void MEDebugPrint>
++push #0
++call V
++call <const char* MEGetDirectXErrorText>
++push 'Creating Z-Buffer Surface'
+-call V
+-mov #4
+-mov <extern "C" const GUID IID_IDirect3DRGBDevice>
+-setne
+-mov #4
+-mov <extern "C" const GUID IID_IDirect3DTnLHalDevice>
+-push 'DIRECTX: Device caps:'
+-sete
+-call <void MEDebugPrint>
+-test #131072
+-push ' D3DDEVCAPS_CANBLTSYSTONONLOCAL'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DDEVCAPS_CANRENDERAFTERFLIP'
+-call <void MEDebugPrint>
+-mov #1024
+-push ' D3DDEVCAPS_DRAWPRIMTLVERTEX'
+-call <void MEDebugPrint>
+-test #524288
+-push ' D3DDEVCAPS_HWRASTERIZATION'
+-call <void MEDebugPrint>
+-test #65536
+-push ' D3DDEVCAPS_HWTRANSFORMANDLIGHT'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DDEVCAPS_SEPARATETEXTUREMEMORIES'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DDEVCAPS_SORTDECREASINGZ'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DDEVCAPS_SORTEXACT'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DDEVCAPS_SORTINCREASINGZ'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DDEVCAPS_TEXTURENONLOCALVIDMEM'
+-call <void MEDebugPrint>
+-mov #256
+-push ' D3DDEVCAPS_TEXTURESYSTEMMEMORY'
+-call <void MEDebugPrint>
+-mov #512
+-push ' D3DDEVCAPS_TEXTUREVIDEOMEMORY'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DDEVCAPS_TLVERTEXSYSTEMMEMORY'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DDEVCAPS_TLVERTEXVIDEOMEMORY'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Render bit depth:'
+-call <void MEDebugPrint>
+-test #8
+-push ' DDBD_8'
+-call <void MEDebugPrint>
+-push ' DDBD_16'
+-call <void MEDebugPrint>
+-push ' DDBD_24'
+-call <void MEDebugPrint>
+-push ' DDBD_32'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Z-buffer bit depth:'
+-call <void MEDebugPrint>
+-test #8
+-push ' DDBD_8'
+-call <void MEDebugPrint>
+-push ' DDBD_16'
+-call <void MEDebugPrint>
+-push ' DDBD_24'
+-call <void MEDebugPrint>
+-push ' DDBD_32'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Minimal texture width: %d.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Minimal texture height: %d.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Maximum texture width: %d.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Maximum texture height: %d.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Maximum texture repeat: %d.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Maximum texture aspect: %d.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Texture operation caps:'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DTEXOPCAPS_ADD'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DTEXOPCAPS_ADDSIGNED'
+-call <void MEDebugPrint>
+-push ' D3DTEXOPCAPS_ADDSIGNED2X'
+-call <void MEDebugPrint>
+-push ' D3DTEXOPCAPS_ADDSMOOTH'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DTEXOPCAPS_BLENDCURRENTALPHA'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DTEXOPCAPS_BLENDDIFFUSEALPHA'
+-call <void MEDebugPrint>
+-mov #8192
+-push ' D3DTEXOPCAPS_BLENDFACTORALPHA'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DTEXOPCAPS_BLENDTEXTUREALPHA'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DTEXOPCAPS_BLENDTEXTUREALPHAPM'
+-call <void MEDebugPrint>
+-test #2097152
+-push ' D3DTEXOPCAPS_BUMPENVMAP'
+-call <void MEDebugPrint>
+-test #4194304
+-push ' D3DTEXOPCAPS_BUMPENVMAPLUMINANCE'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DTEXOPCAPS_DISABLE'
+-call <void MEDebugPrint>
+-test #8388608
+-push ' D3DTEXOPCAPS_DOTPRODUCT3'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DTEXOPCAPS_MODULATE'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DTEXOPCAPS_MODULATE2X'
+-call <void MEDebugPrint>
+-test #32
+-push ' D3DTEXOPCAPS_MODULATE4X'
+-call <void MEDebugPrint>
+-test #131072
+-push ' D3DTEXOPCAPS_MODULATEALPHA_ADDCOLOR'
+-call <void MEDebugPrint>
+-mov #262144
+-push ' D3DTEXOPCAPS_MODULATECOLOR_ADDALPHA'
+-call <void MEDebugPrint>
+-test #524288
+-push ' D3DTEXOPCAPS_MODULATEINVALPHA_ADDCOLOR'
+-call <void MEDebugPrint>
+-mov #1048576
+-push ' D3DTEXOPCAPS_MODULATEINVCOLOR_ADDALPHA'
+-call <void MEDebugPrint>
+-test #65536
+-push ' D3DTEXOPCAPS_PREMODULATE'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DTEXOPCAPS_SELECTARG1'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DTEXOPCAPS_SELECTARG2'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DTEXOPCAPS_SUBTRACT'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Triangle misc caps:'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DPMISCCAPS_CULLCCW'
+-call <void MEDebugPrint>
+-test #32
+-push ' D3DPMISCCAPS_CULLCW'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DPMISCCAPS_CULLNONE'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Triangle raster caps:'
+-call <void MEDebugPrint>
+-test #131072
+-push ' D3DPRASTERCAPS_ANISOTROPY'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DPRASTERCAPS_ANTIALIASEDGES'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DPRASTERCAPS_ANTIALIASSORTDEPENDENT'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DPRASTERCAPS_ANTIALIASSORTINDEPENDENT'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPRASTERCAPS_DITHER'
+-call <void MEDebugPrint>
+-test #65536
+-push ' D3DPRASTERCAPS_FOGRANGE'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPRASTERCAPS_FOGTABLE'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DPRASTERCAPS_FOGVERTEX'
+-call <void MEDebugPrint>
+-push ' D3DPRASTERCAPS_MIPMAPLODBIAS'
+-call <void MEDebugPrint>
+-test #524288
+-push ' D3DPRASTERCAPS_TRANSLUCENTSORTINDEPENDENT'
+-call <void MEDebugPrint>
+-push ' D3DPRASTERCAPS_WBUFFER'
+-call <void MEDebugPrint>
+-push ' D3DPRASTERCAPS_WFOG'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DPRASTERCAPS_ZBIAS'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DPRASTERCAPS_ZBUFFERLESSHSR'
+-call <void MEDebugPrint>
+-test #2097152
+-push ' D3DPRASTERCAPS_ZFOG'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DPRASTERCAPS_ZTEST'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Triangle Z-buffer caps:'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DPCMPCAPS_ALWAYS'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DPCMPCAPS_EQUAL'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DPCMPCAPS_GREATER'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DPCMPCAPS_GREATEREQUAL'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DPCMPCAPS_LESS'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DPCMPCAPS_LESSEQUAL'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPCMPCAPS_NEVER'
+-call <void MEDebugPrint>
+-test #32
+-push ' D3DPCMPCAPS_NOTEQUAL'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Triangle src blend caps:'
+-call <void MEDebugPrint>
+-mov #4096
+-push ' D3DPBLENDCAPS_BOTHINVSRCALPHA'
+-call <void MEDebugPrint>
+-mov #2048
+-push ' D3DPBLENDCAPS_BOTHSRCALPHA'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DPBLENDCAPS_DESTALPHA'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPBLENDCAPS_DESTCOLOR'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DPBLENDCAPS_INVDESTALPHA'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DPBLENDCAPS_INVDESTCOLOR'
+-call <void MEDebugPrint>
+-test #32
+-push ' D3DPBLENDCAPS_INVSRCALPHA'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DPBLENDCAPS_INVSRCCOLOR'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DPBLENDCAPS_ONE'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DPBLENDCAPS_SRCALPHA'
+-call <void MEDebugPrint>
+-mov #1024
+-push ' D3DPBLENDCAPS_SRCALPHASAT'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DPBLENDCAPS_SRCCOLOR'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPBLENDCAPS_ZERO'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Triangle dest blend caps:'
+-call <void MEDebugPrint>
+-push ' D3DPBLENDCAPS_BOTHINVSRCALPHA'
+-call <void MEDebugPrint>
+-push ' D3DPBLENDCAPS_BOTHSRCALPHA'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DPBLENDCAPS_DESTALPHA'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPBLENDCAPS_DESTCOLOR'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DPBLENDCAPS_INVDESTALPHA'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DPBLENDCAPS_INVDESTCOLOR'
+-call <void MEDebugPrint>
+-test #32
+-push ' D3DPBLENDCAPS_INVSRCALPHA'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DPBLENDCAPS_INVSRCCOLOR'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DPBLENDCAPS_ONE'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DPBLENDCAPS_SRCALPHA'
+-call <void MEDebugPrint>
+-push ' D3DPBLENDCAPS_SRCALPHASAT'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DPBLENDCAPS_SRCCOLOR'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPBLENDCAPS_ZERO'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Triangle alpha caps:'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DPCMPCAPS_ALWAYS'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DPCMPCAPS_EQUAL'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DPCMPCAPS_GREATER'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DPCMPCAPS_GREATEREQUAL'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DPCMPCAPS_LESS'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DPCMPCAPS_LESSEQUAL'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPCMPCAPS_NEVER'
+-call <void MEDebugPrint>
+-test #32
+-push ' D3DPCMPCAPS_NOTEQUAL'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Triangle texture caps:'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DPTEXTURECAPS_ALPHA'
+-call <void MEDebugPrint>
+-test #128
+-push ' D3DPTEXTURECAPS_ALPHAPALETTE'
+-call <void MEDebugPrint>
+-push ' D3DPTEXTURECAPS_COLORKEYBLEND'
+-call <void MEDebugPrint>
+-push ' D3DPTEXTURECAPS_CUBEMAP'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPTEXTURECAPS_PERSPECTIVE'
+-call <void MEDebugPrint>
+-test #32
+-push ' D3DPTEXTURECAPS_SQUAREONLY'
+-call <void MEDebugPrint>
+-test #64
+-push ' D3DPTEXTURECAPS_TEXREPEATNOTSCALEDBYSIZE'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DPTEXTURECAPS_TRANSPARENCY'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Triangle texture filter caps:'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DPTFILTERCAPS_LINEAR'
+-call <void MEDebugPrint>
+-test #32
+-push ' D3DPTFILTERCAPS_LINEARMIPLINEAR'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DPTFILTERCAPS_LINEARMIPNEAREST'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DPTFILTERCAPS_MIPLINEAR'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DPTFILTERCAPS_MIPNEAREST'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPTFILTERCAPS_NEAREST'
+-call <void MEDebugPrint>
+-test #134217728
+-push ' D3DPTFILTERCAPS_MAGFAFLATCUBIC'
+-call <void MEDebugPrint>
+-test #67108864
+-push ' D3DPTFILTERCAPS_MAGFANISOTROPIC'
+-call <void MEDebugPrint>
+-test #268435456
+-push ' D3DPTFILTERCAPS_MAGFGAUSSIANCUBIC'
+-call <void MEDebugPrint>
+-test #33554432
+-push ' D3DPTFILTERCAPS_MAGFLINEAR'
+-call <void MEDebugPrint>
+-test #16777216
+-push ' D3DPTFILTERCAPS_MAGFPOINT'
+-call <void MEDebugPrint>
+-push ' D3DPTFILTERCAPS_MINFANISOTROPIC'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DPTFILTERCAPS_MINFLINEAR'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPTFILTERCAPS_MINFPOINT'
+-call <void MEDebugPrint>
+-test #131072
+-push ' D3DPTFILTERCAPS_MIPFLINEAR'
+-call <void MEDebugPrint>
+-test #65536
+-push ' D3DPTFILTERCAPS_MIPFPOINT'
+-call <void MEDebugPrint>
+-push '.\n'
+-call <void MEDebugPrint>
+-push 'DIRECTX: Triangle texture addressing mode caps:'
+-call <void MEDebugPrint>
+-test #8
+-push ' D3DPTADDRESSCAPS_BORDER'
+-call <void MEDebugPrint>
+-test #4
+-push ' D3DPTADDRESSCAPS_CLAMP'
+-call <void MEDebugPrint>
+-test #16
+-push ' D3DPTADDRESSCAPS_INDEPENDENTUV'
+-call <void MEDebugPrint>
+-test #2
+-push ' D3DPTADDRESSCAPS_MIRROR'
+-call <void MEDebugPrint>
+-test #1
+-push ' D3DPTADDRESSCAPS_WRAP'
+-call <void MEDebugPrint>
+-push '.\n'
++call <const char* MEGetDirectXErrorText>
++push 'Attaching Z-Buffer'
++push 'DIRECTX: Error %x in %s: %s\n'
+-mov <extern "C" const GUID IID_IDirect3DTnLHalDevice>
+-mov <a4ef604>
+-mov <a4ef608>
+-mov <a4ef60c>
+-call V
+-mov <extern "C" const GUID IID_IDirect3DHALDevice>
+-mov <a4ef5c4>
+-mov <a4ef5c8>
+-mov <a4ef5cc>
+-call V
+-mov <extern "C" const GUID IID_IDirect3DRGBDevice>
+-mov <a4ef5b4>
+-mov <a4ef5b8>
+-mov <a4ef5bc>
+-call V
+-call <const char* MEGetDirectXErrorText>
+-push 'CreateDevice'
+-push 'DIRECTX: Error %x in %s: %s\n'
+-call <void MEDebugPrint>
+
+## 491560->4a1200 engine/med3d.cpp bool MED3D::CreateZBuffer()
+-mov #31
+-and #14336
+-add #2048
+-or #131072
+-push <HRESULT CALLBACK MEFindZBufferFormat>
+-mov #32
+-push <HRESULT CALLBACK MEFindZBufferFormat>
++call V
++mov #4
++mov <b4f1450>
++setne
++mov #4
++mov <extern "C" const GUID IID_IDirect3DTnLHalDevice>
++push 'DIRECTX: Device caps:'
++sete
++call <void MEDebugPrint>
++test #131072
++push ' D3DDEVCAPS_CANBLTSYSTONONLOCAL'
++call <void MEDebugPrint>
++test #8
++push ' D3DDEVCAPS_CANRENDERAFTERFLIP'
++call <void MEDebugPrint>
++mov #1024
++push ' D3DDEVCAPS_DRAWPRIMTLVERTEX'
++call <void MEDebugPrint>
++test #524288
++push ' D3DDEVCAPS_HWRASTERIZATION'
++call <void MEDebugPrint>
++test #65536
++push ' D3DDEVCAPS_HWTRANSFORMANDLIGHT'
++call <void MEDebugPrint>
++test #64
++push ' D3DDEVCAPS_SEPARATETEXTUREMEMORIES'
++call <void MEDebugPrint>
++test #4
++push ' D3DDEVCAPS_SORTDECREASINGZ'
++call <void MEDebugPrint>
++test #8
++push ' D3DDEVCAPS_SORTEXACT'
++call <void MEDebugPrint>
++test #2
++push ' D3DDEVCAPS_SORTINCREASINGZ'
++call <void MEDebugPrint>
++test #16
++push ' D3DDEVCAPS_TEXTURENONLOCALVIDMEM'
++call <void MEDebugPrint>
++mov #256
++push ' D3DDEVCAPS_TEXTURESYSTEMMEMORY'
++call <void MEDebugPrint>
++mov #512
++push ' D3DDEVCAPS_TEXTUREVIDEOMEMORY'
++call <void MEDebugPrint>
++test #64
++push ' D3DDEVCAPS_TLVERTEXSYSTEMMEMORY'
++call <void MEDebugPrint>
++test #128
++push ' D3DDEVCAPS_TLVERTEXVIDEOMEMORY'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Render bit depth:'
++call <void MEDebugPrint>
++test #8
++push ' DDBD_8'
++call <void MEDebugPrint>
++push ' DDBD_16'
++call <void MEDebugPrint>
++push ' DDBD_24'
++call <void MEDebugPrint>
++push ' DDBD_32'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Z-buffer bit depth:'
++call <void MEDebugPrint>
++test #8
++push ' DDBD_8'
++call <void MEDebugPrint>
++push ' DDBD_16'
++call <void MEDebugPrint>
++push ' DDBD_24'
++call <void MEDebugPrint>
++push ' DDBD_32'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Minimal texture width: %d.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Minimal texture height: %d.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Maximum texture width: %d.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Maximum texture height: %d.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Maximum texture repeat: %d.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Maximum texture aspect: %d.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Texture operation caps:'
++call <void MEDebugPrint>
++test #64
++push ' D3DTEXOPCAPS_ADD'
++call <void MEDebugPrint>
++test #128
++push ' D3DTEXOPCAPS_ADDSIGNED'
++call <void MEDebugPrint>
++push ' D3DTEXOPCAPS_ADDSIGNED2X'
++call <void MEDebugPrint>
++push ' D3DTEXOPCAPS_ADDSMOOTH'
++call <void MEDebugPrint>
++test #128
++push ' D3DTEXOPCAPS_BLENDCURRENTALPHA'
++call <void MEDebugPrint>
++test #8
++push ' D3DTEXOPCAPS_BLENDDIFFUSEALPHA'
++call <void MEDebugPrint>
++mov #8192
++push ' D3DTEXOPCAPS_BLENDFACTORALPHA'
++call <void MEDebugPrint>
++test #16
++push ' D3DTEXOPCAPS_BLENDTEXTUREALPHA'
++call <void MEDebugPrint>
++test #64
++push ' D3DTEXOPCAPS_BLENDTEXTUREALPHAPM'
++call <void MEDebugPrint>
++test #2097152
++push ' D3DTEXOPCAPS_BUMPENVMAP'
++call <void MEDebugPrint>
++test #4194304
++push ' D3DTEXOPCAPS_BUMPENVMAPLUMINANCE'
++call <void MEDebugPrint>
++test #1
++push ' D3DTEXOPCAPS_DISABLE'
++call <void MEDebugPrint>
++test #8388608
++push ' D3DTEXOPCAPS_DOTPRODUCT3'
++call <void MEDebugPrint>
++test #8
++push ' D3DTEXOPCAPS_MODULATE'
++call <void MEDebugPrint>
++test #16
++push ' D3DTEXOPCAPS_MODULATE2X'
++call <void MEDebugPrint>
++test #32
++push ' D3DTEXOPCAPS_MODULATE4X'
++call <void MEDebugPrint>
++test #131072
++push ' D3DTEXOPCAPS_MODULATEALPHA_ADDCOLOR'
++call <void MEDebugPrint>
++mov #262144
++push ' D3DTEXOPCAPS_MODULATECOLOR_ADDALPHA'
++call <void MEDebugPrint>
++test #524288
++push ' D3DTEXOPCAPS_MODULATEINVALPHA_ADDCOLOR'
++call <void MEDebugPrint>
++mov #1048576
++push ' D3DTEXOPCAPS_MODULATEINVCOLOR_ADDALPHA'
++call <void MEDebugPrint>
++test #65536
++push ' D3DTEXOPCAPS_PREMODULATE'
++call <void MEDebugPrint>
++test #2
++push ' D3DTEXOPCAPS_SELECTARG1'
++call <void MEDebugPrint>
++test #4
++push ' D3DTEXOPCAPS_SELECTARG2'
++call <void MEDebugPrint>
++test #2
++push ' D3DTEXOPCAPS_SUBTRACT'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Triangle misc caps:'
++call <void MEDebugPrint>
++test #64
++push ' D3DPMISCCAPS_CULLCCW'
++call <void MEDebugPrint>
++test #32
++push ' D3DPMISCCAPS_CULLCW'
++call <void MEDebugPrint>
++test #16
++push ' D3DPMISCCAPS_CULLNONE'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Triangle raster caps:'
++call <void MEDebugPrint>
++test #131072
++push ' D3DPRASTERCAPS_ANISOTROPY'
++call <void MEDebugPrint>
++test #16
++push ' D3DPRASTERCAPS_ANTIALIASEDGES'
++call <void MEDebugPrint>
++test #4
++push ' D3DPRASTERCAPS_ANTIALIASSORTDEPENDENT'
++call <void MEDebugPrint>
++test #8
++push ' D3DPRASTERCAPS_ANTIALIASSORTINDEPENDENT'
++call <void MEDebugPrint>
++test #1
++push ' D3DPRASTERCAPS_DITHER'
++call <void MEDebugPrint>
++test #65536
++push ' D3DPRASTERCAPS_FOGRANGE'
++call <void MEDebugPrint>
++test #1
++push ' D3DPRASTERCAPS_FOGTABLE'
++call <void MEDebugPrint>
++test #128
++push ' D3DPRASTERCAPS_FOGVERTEX'
++call <void MEDebugPrint>
++push ' D3DPRASTERCAPS_MIPMAPLODBIAS'
++call <void MEDebugPrint>
++test #524288
++push ' D3DPRASTERCAPS_TRANSLUCENTSORTINDEPENDENT'
++call <void MEDebugPrint>
++push ' D3DPRASTERCAPS_WBUFFER'
++call <void MEDebugPrint>
++push ' D3DPRASTERCAPS_WFOG'
++call <void MEDebugPrint>
++test #64
++push ' D3DPRASTERCAPS_ZBIAS'
++call <void MEDebugPrint>
++test #128
++push ' D3DPRASTERCAPS_ZBUFFERLESSHSR'
++call <void MEDebugPrint>
++test #2097152
++push ' D3DPRASTERCAPS_ZFOG'
++call <void MEDebugPrint>
++test #16
++push ' D3DPRASTERCAPS_ZTEST'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Triangle Z-buffer caps:'
++call <void MEDebugPrint>
++test #128
++push ' D3DPCMPCAPS_ALWAYS'
++call <void MEDebugPrint>
++test #4
++push ' D3DPCMPCAPS_EQUAL'
++call <void MEDebugPrint>
++test #16
++push ' D3DPCMPCAPS_GREATER'
++call <void MEDebugPrint>
++test #64
++push ' D3DPCMPCAPS_GREATEREQUAL'
++call <void MEDebugPrint>
++test #2
++push ' D3DPCMPCAPS_LESS'
++call <void MEDebugPrint>
++test #8
++push ' D3DPCMPCAPS_LESSEQUAL'
++call <void MEDebugPrint>
++test #1
++push ' D3DPCMPCAPS_NEVER'
++call <void MEDebugPrint>
++test #32
++push ' D3DPCMPCAPS_NOTEQUAL'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Triangle src blend caps:'
++call <void MEDebugPrint>
++mov #4096
++push ' D3DPBLENDCAPS_BOTHINVSRCALPHA'
++call <void MEDebugPrint>
++mov #2048
++push ' D3DPBLENDCAPS_BOTHSRCALPHA'
++call <void MEDebugPrint>
++test #64
++push ' D3DPBLENDCAPS_DESTALPHA'
++call <void MEDebugPrint>
++test #1
++push ' D3DPBLENDCAPS_DESTCOLOR'
++call <void MEDebugPrint>
++test #128
++push ' D3DPBLENDCAPS_INVDESTALPHA'
++call <void MEDebugPrint>
++test #2
++push ' D3DPBLENDCAPS_INVDESTCOLOR'
++call <void MEDebugPrint>
++test #32
++push ' D3DPBLENDCAPS_INVSRCALPHA'
++call <void MEDebugPrint>
++test #8
++push ' D3DPBLENDCAPS_INVSRCCOLOR'
++call <void MEDebugPrint>
++test #2
++push ' D3DPBLENDCAPS_ONE'
++call <void MEDebugPrint>
++test #16
++push ' D3DPBLENDCAPS_SRCALPHA'
++call <void MEDebugPrint>
++mov #1024
++push ' D3DPBLENDCAPS_SRCALPHASAT'
++call <void MEDebugPrint>
++test #4
++push ' D3DPBLENDCAPS_SRCCOLOR'
++call <void MEDebugPrint>
++test #1
++push ' D3DPBLENDCAPS_ZERO'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Triangle dest blend caps:'
++call <void MEDebugPrint>
++push ' D3DPBLENDCAPS_BOTHINVSRCALPHA'
++call <void MEDebugPrint>
++push ' D3DPBLENDCAPS_BOTHSRCALPHA'
++call <void MEDebugPrint>
++test #64
++push ' D3DPBLENDCAPS_DESTALPHA'
++call <void MEDebugPrint>
++test #1
++push ' D3DPBLENDCAPS_DESTCOLOR'
++call <void MEDebugPrint>
++test #128
++push ' D3DPBLENDCAPS_INVDESTALPHA'
++call <void MEDebugPrint>
++test #2
++push ' D3DPBLENDCAPS_INVDESTCOLOR'
++call <void MEDebugPrint>
++test #32
++push ' D3DPBLENDCAPS_INVSRCALPHA'
++call <void MEDebugPrint>
++test #8
++push ' D3DPBLENDCAPS_INVSRCCOLOR'
++call <void MEDebugPrint>
++test #2
++push ' D3DPBLENDCAPS_ONE'
++call <void MEDebugPrint>
++test #16
++push ' D3DPBLENDCAPS_SRCALPHA'
++call <void MEDebugPrint>
++push ' D3DPBLENDCAPS_SRCALPHASAT'
++call <void MEDebugPrint>
++test #4
++push ' D3DPBLENDCAPS_SRCCOLOR'
++call <void MEDebugPrint>
++test #1
++push ' D3DPBLENDCAPS_ZERO'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Triangle alpha caps:'
++call <void MEDebugPrint>
++test #128
++push ' D3DPCMPCAPS_ALWAYS'
++call <void MEDebugPrint>
++test #4
++push ' D3DPCMPCAPS_EQUAL'
++call <void MEDebugPrint>
++test #16
++push ' D3DPCMPCAPS_GREATER'
++call <void MEDebugPrint>
++test #64
++push ' D3DPCMPCAPS_GREATEREQUAL'
++call <void MEDebugPrint>
++test #2
++push ' D3DPCMPCAPS_LESS'
++call <void MEDebugPrint>
++test #8
++push ' D3DPCMPCAPS_LESSEQUAL'
++call <void MEDebugPrint>
++test #1
++push ' D3DPCMPCAPS_NEVER'
++call <void MEDebugPrint>
++test #32
++push ' D3DPCMPCAPS_NOTEQUAL'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Triangle texture caps:'
++call <void MEDebugPrint>
++test #4
++push ' D3DPTEXTURECAPS_ALPHA'
++call <void MEDebugPrint>
++test #128
++push ' D3DPTEXTURECAPS_ALPHAPALETTE'
++call <void MEDebugPrint>
++push ' D3DPTEXTURECAPS_COLORKEYBLEND'
++call <void MEDebugPrint>
++push ' D3DPTEXTURECAPS_CUBEMAP'
++call <void MEDebugPrint>
++test #1
++push ' D3DPTEXTURECAPS_PERSPECTIVE'
++call <void MEDebugPrint>
++test #32
++push ' D3DPTEXTURECAPS_SQUAREONLY'
++call <void MEDebugPrint>
++test #64
++push ' D3DPTEXTURECAPS_TEXREPEATNOTSCALEDBYSIZE'
++call <void MEDebugPrint>
++test #8
++push ' D3DPTEXTURECAPS_TRANSPARENCY'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Triangle texture filter caps:'
++call <void MEDebugPrint>
++test #2
++push ' D3DPTFILTERCAPS_LINEAR'
++call <void MEDebugPrint>
++test #32
++push ' D3DPTFILTERCAPS_LINEARMIPLINEAR'
++call <void MEDebugPrint>
++test #16
++push ' D3DPTFILTERCAPS_LINEARMIPNEAREST'
++call <void MEDebugPrint>
++test #8
++push ' D3DPTFILTERCAPS_MIPLINEAR'
++call <void MEDebugPrint>
++test #4
++push ' D3DPTFILTERCAPS_MIPNEAREST'
++call <void MEDebugPrint>
++test #1
++push ' D3DPTFILTERCAPS_NEAREST'
++call <void MEDebugPrint>
++test #134217728
++push ' D3DPTFILTERCAPS_MAGFAFLATCUBIC'
++call <void MEDebugPrint>
++test #67108864
++push ' D3DPTFILTERCAPS_MAGFANISOTROPIC'
++call <void MEDebugPrint>
++test #268435456
++push ' D3DPTFILTERCAPS_MAGFGAUSSIANCUBIC'
++call <void MEDebugPrint>
++test #33554432
++push ' D3DPTFILTERCAPS_MAGFLINEAR'
++call <void MEDebugPrint>
++test #16777216
++push ' D3DPTFILTERCAPS_MAGFPOINT'
++call <void MEDebugPrint>
++push ' D3DPTFILTERCAPS_MINFANISOTROPIC'
++call <void MEDebugPrint>
++test #2
++push ' D3DPTFILTERCAPS_MINFLINEAR'
++call <void MEDebugPrint>
++test #1
++push ' D3DPTFILTERCAPS_MINFPOINT'
++call <void MEDebugPrint>
++test #131072
++push ' D3DPTFILTERCAPS_MIPFLINEAR'
++call <void MEDebugPrint>
++test #65536
++push ' D3DPTFILTERCAPS_MIPFPOINT'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++push 'DIRECTX: Triangle texture addressing mode caps:'
++call <void MEDebugPrint>
++test #8
++push ' D3DPTADDRESSCAPS_BORDER'
++call <void MEDebugPrint>
++test #4
++push ' D3DPTADDRESSCAPS_CLAMP'
++call <void MEDebugPrint>
++test #16
++push ' D3DPTADDRESSCAPS_INDEPENDENTUV'
++call <void MEDebugPrint>
++test #2
++push ' D3DPTADDRESSCAPS_MIRROR'
++call <void MEDebugPrint>
++test #1
++push ' D3DPTADDRESSCAPS_WRAP'
++call <void MEDebugPrint>
++push '.\n'
++call <void MEDebugPrint>
++mov #1
++mov <extern "C" const GUID IID_IDirect3DTnLHalDevice>
++mov <b4f14a4>
++mov <b4f14a8>
++mov <b4f14ac>
++call V
++mov <extern "C" const GUID IID_IDirect3DHALDevice>
++mov <b4f1464>
++mov <b4f1468>
++mov <b4f146c>
++call V
++mov <b4f1450>
++mov <b4f1454>
++mov <b4f1458>
++mov <b4f145c>
+-push 'EnumZBufferFormats'
+-push 'DIRECTX: Z-Buffer enumeration failed.\n'
+-call <void MEDebugPrint>
+-push #0
+-call V
+-call <const char* MEGetDirectXErrorText>
+-push 'Creating Z-Buffer Surface'
++push 'CreateDevice'
+-call V
+-call <const char* MEGetDirectXErrorText>
+-push 'Attaching Z-Buffer'
+-push 'DIRECTX: Error %x in %s: %s\n'
+-call <void MEDebugPrint>
+-push #0
+-call V
+-call <const char* MEGetDirectXErrorText>
+-push 'SetRenderTarget'
+-push 'DIRECTX: Error %x in %s: %s\n'
+-call <void MEDebugPrint>
+-mov #1
+
+## 495660->493440 engine/meface.cpp inline MEFace::MEFace()
++call <??0_Lockit@std@@QAE@XZ>
++cmp <a527848>
+-mov #1
++mov <a527848>
++mov <b524974>
++mov <b524974>
++call <??1_Lockit@std@@QAE@XZ>
++call <??3@YAXPAX@Z>
+-mov <a527848>
+-mov <a527848>
++mov <b52880c>
+-mov <a527850>
+
+## 49afc0->4993b0 engine/mevideodialog.cpp void MEVideoDialog::AddDirect3DEntry()
+-call <?_Ucopy@?$vector@UMEVideoListItem@@V?$allocator@UMEVideoListItem@@@std>
++call <b49bfb0>
+-call <?_Ucopy@?$vector@UMEVideoListItem@@V?$allocator@UMEVideoListItem@@@std>
++call <b49bfb0>
+
+## 4a2040->4a03f0 engine/med3denum.cpp BOOL WINAPI DriverEnumCallback(GUID* p_guid, LPSTR p_description, LPSTR p_name, LPVOID p_context, void* p_moni
+-push #876
++push #880
+-mov #219
++mov #220
++mov <IMEDirectDraw7* g_pDD>
++call V
+
+## 4a7930->4a8e80 engine/medx5.cpp bool MEDX5::CreateSurfaces()
+-add #1156
++add #1240
+
+## 4af920->4b2990 engine/med3dtexture.cpp bool MED3DTexture::Create(std::vector<MEImage*>& p_images, const METextureOptions& p_options)
+-add #1384
+-add #1416
+-add #1352
+-add #1384
++add #1468
++add #1500
++add #1436
++add #1468
+
+## 4b05d0->4b07e0 engine/medialog.h virtual ~MEDialog();
++mov <a5248e8>
+-call <?_Inc@const_iterator@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog>
++call <b4b19a0>
+-call <?erase@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@>
++call <b4b1210>
+
+## 4b0700->4b0910 engine/medialog.cpp MEDialog::~MEDialog()
++mov <a5248e8>
+-call <?_Inc@const_iterator@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog>
++call <b4b19a0>
+-call <?erase@?$_Tree@PAUHWND__@@U?$pair@QAUHWND__@@PAVMEDialog@@@std@@U_Kfn@>
++call <b4b1210>
+
+## 4b5d30->4b77a0 engine/medx5texture.cpp bool MEDX5Texture::Create(std::vector<MEImage*>& p_images, const METextureOptions& p_options)
+-add #1412
+-add #1444
+-add #1380
+-add #1412
++add #1496
++add #1528
++add #1464
++add #1496

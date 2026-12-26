@@ -267,6 +267,12 @@ void CShutterControl::Draw()
             MEDrawRectangle(corner - side, corner, side, half + half, &m_panel, &g_colorBlack);
             MEDrawRectangle(0.5f + half, corner, side, half + half, &m_panel, &g_colorBlack);
         }
+        if (PortTopSpace() + PortBottomSpace() > 0.0f) {
+            float top = PortTopSpace() * (half + half);       // name guessed
+            float bottom = PortBottomSpace() * (half + half); // name guessed
+            MEDrawRectangle(corner, corner - top, half + half, top, &m_panel, &g_colorBlack);
+            MEDrawRectangle(corner, 0.5f + half, half + half, bottom, &m_panel, &g_colorBlack);
+        }
     }
     if (m_showsBoat && m_boat) {
         MEVector3 position = m_matrix.GetTranslation(); // name guessed

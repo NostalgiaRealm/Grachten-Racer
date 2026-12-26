@@ -9,6 +9,7 @@
 #include "engine/audio/meaudio.h"
 #include "engine/mematerial.h"
 #include "engine/metextureinfo.h"
+#include "game/aicontroller.h"
 #include "game/awardmodule.h"
 #include "game/boatcontrol.h"
 #include "game/demomodule.h"
@@ -23,6 +24,7 @@
 #include "game/shuttercontrol.h"
 #include "game/sound.h"
 #include "game/textboxcontrol.h"
+#include "game/torpedocontrol.h"
 #include "host.h"
 #include "input.h"
 #include "mewebgl.h"
@@ -430,6 +432,47 @@ EMSCRIPTEN_KEEPALIVE const char* gr_state()
     return text.c_str();
 }
 
+// For the driver of the checks: how the player's boat lies to the point p_metres further on the
+// route, in radians (to the right is positive), and what it holds.
+EMSCRIPTEN_KEEPALIVE const char* gr_route(float p_metres)
+{
+    CObjectEntry* player = Race() ? g_objectList.FindPlayer() : NULL;
+    if (!player || !player->m_boat || !g_objectList.m_stage || !g_objectList.m_stage->m_graph) {
+        return "null";
+    }
+    CBoatControl* boat = dynamic_cast<CBoatControl*>((MEControl*) player->m_boat);
+    MEVector3 at = boat->m_matrix.GetPosition();
+    CPathHit hit;
+    g_objectList.m_stage->m_graph->FindNearest(MEVector2(at.m_x, at.m_z), hit);
+    MEVector2 from = hit.m_point;
+    CPathNode* node = hit.m_to;
+    MEVector2 aim = from;
+    float left = p_metres;
+    for (int i = 0; node && i < 200; i++) {
+        float x = node->m_position.m_x - from.m_x;
+        float y = node->m_position.m_y - from.m_y;
+        float length = sqrtf(x * x + y * y);
+        if (length >= left) {
+            aim = MEVector2(from.m_x + x / length * left, from.m_y + y / length * left);
+            break;
+        }
+        left -= length;
+        aim = from = node->m_position;
+        node = node->m_edges.empty() ? NULL : node->m_edges[0].m_target;
+    }
+    MEVector3 back = boat->m_matrix.GetAxisZ();
+    float toX = aim.m_x - at.m_x;
+    float toY = aim.m_y - at.m_z;
+    float forward = -(toX * back.m_x + toY * back.m_z);
+    float side = -toX * boat->m_matrix.m_values[0] - toY * boat->m_matrix.m_values[8];
+    char part[256];
+    snprintf(part, sizeof(part), "{\"turn\":%.3f,\"speed\":%.2f,\"off\":%.2f,\"pickup\":%d,\"laps\":%ld,\"of\":%ld,\"water\":%d}",
+             atan2f(side, forward), boat->m_velocity.Length(), hit.m_distance, boat->m_pickUp ? boat->m_pickUp->m_type : -1,
+             (long) player->m_race.m_laps, (long) g_objectList.m_stage->m_laps, boat->m_inWater);
+    g_text = part;
+    return g_text.c_str();
+}
+
 // For tests: a quick race without the menus. p_autopilot 1 lets the computer steer.
 EMSCRIPTEN_KEEPALIVE int gr_race(int p_track, int p_character, int p_screen, int p_autopilot)
 {
@@ -466,6 +509,36 @@ EMSCRIPTEN_KEEPALIVE int gr_award(int p_track)
     }
     theApp.OpenScreen(SCREEN_AWARD);
     return 1;
+}
+
+// For tools/make-chooser-art.mjs: in a menu of the characters, only the boat and the character of
+// this number, in front of one colour. Or with -1 only the picture behind the menus.
+EMSCRIPTEN_KEEPALIVE void gr_portrait(int p_character, int p_red, int p_green, int p_blue)
+{
+    CMenuModule* menu = Menu();
+    if (!dynamic_cast<CCharacterMenu*>(menu)) {
+        return;
+    }
+    g_pictures = 1000;
+    g_renderer->SetBeside(MEColor(p_red, p_green, p_blue), true);
+    for (unsigned int i = 0; i < g_world->m_children.size(); i++) {
+        MEControl* child = g_world->m_children[i];
+        bool isBack = dynamic_cast<MEBackground*>(child) != NULL;
+        child->m_visible = isBack ? p_character < 0 : p_character >= 0 && !dynamic_cast<CTextBoxControl*>(child);
+    }
+    if (p_character < 0) {
+        return;
+    }
+    // By where they are: the list is sorted again for every picture.
+    CCharacterInfo* info = GetGameInfo()->GetCharacters()[p_character];
+    MEVector3 boat = info->m_transform.GetPosition();
+    MEVector3 character = info->m_characterTransform.GetPosition();
+    for (unsigned int i = 0; i < menu->m_container->m_children.size(); i++) {
+        MEControl* child = menu->m_container->m_children[i];
+        MEVector3 at = child->m_matrix.GetPosition();
+        child->m_visible = dynamic_cast<MEModelControl*>(child) &&
+            (hypotf(at.m_x - boat.m_x, at.m_z - boat.m_z) < 0.05f || hypotf(at.m_x - character.m_x, at.m_z - character.m_z) < 0.05f);
+    }
 }
 
 // The names of the tracks in the order of gr_race, for the developer tools.
