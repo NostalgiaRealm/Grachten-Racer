@@ -52,3 +52,25 @@ Each is in `port/CMakeLists.txt` with its reason.
 - A pause does not silence the sound of the race. The port's own pause (page hidden, panel open) does.
 
 These are the original's design, or harmless. None blocks the game.
+
+## What was tested
+
+26 December 2026, on Fedora Linux, without a visible window. The commands are in [AGENTS.md](../AGENTS.md#checks).
+
+| kind | what | result |
+|---|---|---|
+| Played for real | the Amstel race of the Amsterdam championship, new player, Joe Average, easiest level: lost, sailed again, top three; closed and opened again | see the release notes of the version |
+| Loaded and sailed for a moment | all 20 tracks of both games, sightseeing and hidden tracks included | no failure |
+| Browsers | Chromium, Firefox and WebKit (Playwright): settings, touch, controller, pause, both games, developer tools, saves | pass |
+| Graphics settings | 20 stops of the render scale, MSAA 2×, 4× and 8× where the card has it | pass |
+| Flicker | all tracks, menus, pause, water; 40 runs. A faulty build fails, as it must | pass |
+| Android | Chrome 158 on the Android 16 emulator, real touches: both games, turned during a race, Chrome closed and opened | pass, 60 FPS |
+| Speed | 1920×1080: 110 pictures a second on average. As a phone, 8 times slower, 800×360 at 2×: 191 on average, 122 in the slowest 1% | far over 30 |
+| Memory | engine 64 MB, page about 140 to 165 MB | |
+| Host that refuses requests | 429 with and without `Retry-After`, 503; 8 requests per 4 s, while a start needs 20 and a race 19 more | pass in three browsers |
+| Website update | a stand-in 0.9.0 to 1.0.0 on HTTPS at the real address, with real profiles and an open tab | pass; not yet on the live site |
+| Linux package | unpacked and AppImage: start, race, saved after a restart | pass, 60 FPS |
+| Windows package | installer and zip in fresh Wine 11.23 prefixes; 27 quick restarts kept the settings | pass. That is Wine, not Windows |
+| Own build | a fresh clone built the same page, byte for byte, and ran from another address | pass |
+
+**Not tested:** Windows itself, a Mac, a real phone, a physical controller, and whole championships, difficulties and endings played through.
