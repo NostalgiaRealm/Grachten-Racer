@@ -1,0 +1,2774 @@
+{
+  "reference": "Grachten Racer 1.0.0.0, Dutch CD (Davilex 2000), GrachtenRacer.exe with its default setting DirectX 7, in Wine 11.23 on a virtual 640x480 24-bit display, 26 December 2026",
+  "port": "",
+  "gamma": 1,
+  "screens": [
+    {
+      "id": "award-lost-after-help",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost-after-help.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-00",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/00.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-01",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/01.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-02",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/02.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-03",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/03.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-04",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/04.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-05",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/05.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-06",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/06.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-07",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/07.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-08",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/08.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-lost-09",
+      "source": "CAwardModule, awardmodule.cpp (screen 5), strings 10115-10116",
+      "how": "End a championship without the most points. The camera moves from the boats to the podium.",
+      "reference": "evidence/original/award-lost/09.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-final-00",
+      "source": "CAwardModule (screen 5), strings 10126-10128",
+      "how": "Win Venetië Finale.",
+      "reference": "evidence/original/award-won-final/00.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-final-01",
+      "source": "CAwardModule (screen 5), strings 10126-10128",
+      "how": "Win Venetië Finale.",
+      "reference": "evidence/original/award-won-final/01.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-final-02",
+      "source": "CAwardModule (screen 5), strings 10126-10128",
+      "how": "Win Venetië Finale.",
+      "reference": "evidence/original/award-won-final/02.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-final-03",
+      "source": "CAwardModule (screen 5), strings 10126-10128",
+      "how": "Win Venetië Finale.",
+      "reference": "evidence/original/award-won-final/03.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-final-04",
+      "source": "CAwardModule (screen 5), strings 10126-10128",
+      "how": "Win Venetië Finale.",
+      "reference": "evidence/original/award-won-final/04.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-final-05",
+      "source": "CAwardModule (screen 5), strings 10126-10128",
+      "how": "Win Venetië Finale.",
+      "reference": "evidence/original/award-won-final/05.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-final-06",
+      "source": "CAwardModule (screen 5), strings 10126-10128",
+      "how": "Win Venetië Finale.",
+      "reference": "evidence/original/award-won-final/06.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-00",
+      "source": "CAwardModule (screen 5), strings 10104-10107",
+      "how": "Win one of the first three championships. A tie for first place counts.",
+      "reference": "evidence/original/award-won/00.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-01",
+      "source": "CAwardModule (screen 5), strings 10104-10107",
+      "how": "Win one of the first three championships. A tie for first place counts.",
+      "reference": "evidence/original/award-won/01.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-02",
+      "source": "CAwardModule (screen 5), strings 10104-10107",
+      "how": "Win one of the first three championships. A tie for first place counts.",
+      "reference": "evidence/original/award-won/02.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-03",
+      "source": "CAwardModule (screen 5), strings 10104-10107",
+      "how": "Win one of the first three championships. A tie for first place counts.",
+      "reference": "evidence/original/award-won/03.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-04",
+      "source": "CAwardModule (screen 5), strings 10104-10107",
+      "how": "Win one of the first three championships. A tie for first place counts.",
+      "reference": "evidence/original/award-won/04.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-05",
+      "source": "CAwardModule (screen 5), strings 10104-10107",
+      "how": "Win one of the first three championships. A tie for first place counts.",
+      "reference": "evidence/original/award-won/05.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "award-won-06",
+      "source": "CAwardModule (screen 5), strings 10104-10107",
+      "how": "Win one of the first three championships. A tie for first place counts.",
+      "reference": "evidence/original/award-won/06.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "cd-missing-message",
+      "source": "CGrachtenApp::InitInstance and IsCDPresent, string 10165",
+      "how": "Start without a disc that holds Media/BLAZEMGR.dat in any drive.",
+      "reference": "evidence/original/cd-missing-message.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-amsterdam-complete",
+      "source": "CChampionshipMenu, championshipmenu.cpp (screen 2)",
+      "how": "Kampioenschap, save made by tools/make-save.py complete. Select the championship named in the id.",
+      "reference": "evidence/original/championship-menu-amsterdam-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-amsterdam-new",
+      "source": "CChampionshipMenu, championshipmenu.cpp (screen 2)",
+      "how": "Kampioenschap, new player (tools/make-save.py new). Championships after Amsterdam are locked: dark, and Enter does nothing.",
+      "reference": "evidence/original/championship-menu-amsterdam-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-mokum-after-first-win",
+      "source": "CChampionshipMenu (screen 2)",
+      "how": "Kampioenschap after really winning Amsterdam and restarting the program.",
+      "reference": "evidence/original/championship-menu-mokum-after-first-win.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-mokum-complete",
+      "source": "CChampionshipMenu, championshipmenu.cpp (screen 2)",
+      "how": "Kampioenschap, save made by tools/make-save.py complete. Select the championship named in the id.",
+      "reference": "evidence/original/championship-menu-mokum-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-mokum-new",
+      "source": "CChampionshipMenu, championshipmenu.cpp (screen 2)",
+      "how": "Kampioenschap, new player (tools/make-save.py new). Championships after Amsterdam are locked: dark, and Enter does nothing.",
+      "reference": "evidence/original/championship-menu-mokum-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-venetie-complete",
+      "source": "CChampionshipMenu, championshipmenu.cpp (screen 2)",
+      "how": "Kampioenschap, save made by tools/make-save.py complete. Select the championship named in the id.",
+      "reference": "evidence/original/championship-menu-venetie-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-venetie-finale-complete",
+      "source": "CChampionshipMenu, championshipmenu.cpp (screen 2)",
+      "how": "Kampioenschap, save made by tools/make-save.py complete. Select the championship named in the id.",
+      "reference": "evidence/original/championship-menu-venetie-finale-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-venetie-finale-new",
+      "source": "CChampionshipMenu, championshipmenu.cpp (screen 2)",
+      "how": "Kampioenschap, new player (tools/make-save.py new). Championships after Amsterdam are locked: dark, and Enter does nothing.",
+      "reference": "evidence/original/championship-menu-venetie-finale-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-venetie-finale-three-won",
+      "source": "CChampionshipMenu (screen 2)",
+      "how": "Kampioenschap with a save in which the first three championships were won (make-save.py complete --won 3).",
+      "reference": "evidence/original/championship-menu-venetie-finale-three-won.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-menu-venetie-new",
+      "source": "CChampionshipMenu, championshipmenu.cpp (screen 2)",
+      "how": "Kampioenschap, new player (tools/make-save.py new). Championships after Amsterdam are locked: dark, and Enter does nothing.",
+      "reference": "evidence/original/championship-menu-venetie-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-standings-final",
+      "source": "CChampionshipRaceModule::ShowStandings, string 10077",
+      "how": "Enter in the finish table of a championship race.",
+      "reference": "evidence/original/championship-standings-final.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-standings-lost",
+      "source": "CChampionshipRaceModule::ShowStandings, string 10077",
+      "how": "Enter in the finish table of a championship race.",
+      "reference": "evidence/original/championship-standings-lost.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-standings-race-2",
+      "source": "CChampionshipRaceModule::ShowStandings, string 10077",
+      "how": "Enter in the finish table of a championship race.",
+      "reference": "evidence/original/championship-standings-race-2.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-standings-race-3",
+      "source": "CChampionshipRaceModule::ShowStandings, string 10077",
+      "how": "Enter in the finish table of a championship race.",
+      "reference": "evidence/original/championship-standings-race-3.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-standings-race-4",
+      "source": "CChampionshipRaceModule::ShowStandings, string 10077",
+      "how": "Enter in the finish table of a championship race.",
+      "reference": "evidence/original/championship-standings-race-4.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "championship-standings-won",
+      "source": "CChampionshipRaceModule::ShowStandings, string 10077",
+      "how": "Enter in the finish table of a championship race.",
+      "reference": "evidence/original/championship-standings-won.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-bella-di-veloce-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-bella-di-veloce-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-bella-di-veloce-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-bella-di-veloce-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-capn-ahab-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-capn-ahab-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-capn-ahab-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-capn-ahab-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-esther-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-esther-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-esther-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-esther-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-joe-average-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-joe-average-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-joe-average-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-joe-average-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-peder-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-peder-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-peder-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-peder-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-plenty-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-plenty-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-plenty-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-plenty-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-schnelle-olga-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-schnelle-olga-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-schnelle-olga-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-schnelle-olga-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-shaft-after-final-win",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Character menu in the state named at the end of the id (after really winning the championship, or with three won).",
+      "reference": "evidence/original/character-menu-shaft-after-final-win.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-shaft-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-shaft-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-shaft-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-shaft-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-shaft-three-won",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Character menu in the state named at the end of the id (after really winning the championship, or with three won).",
+      "reference": "evidence/original/character-menu-shaft-three-won.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-shirley-after-first-win",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Character menu in the state named at the end of the id (after really winning the championship, or with three won).",
+      "reference": "evidence/original/character-menu-shirley-after-first-win.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-shirley-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-shirley-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-shirley-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-shirley-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-vinnie-after-first-win",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Character menu in the state named at the end of the id (after really winning the championship, or with three won).",
+      "reference": "evidence/original/character-menu-vinnie-after-first-win.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-vinnie-complete",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-vinnie-complete.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "character-menu-vinnie-new",
+      "source": "CCharacterMenu, charactermenu.cpp (screen 3)",
+      "how": "Kampioenschap, Amsterdam, then select the character named in the id. \"-new\" is new player (tools/make-save.py new), \"-complete\" is save made by tools/make-save.py complete. A locked boat is black with --- for its values and Enter does nothing.",
+      "reference": "evidence/original/character-menu-vinnie-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "controls-menu-joystick",
+      "source": "CControlsMenu (screen 27)",
+      "how": "Opties, Besturing, with a joystick connected.",
+      "reference": "evidence/original/controls-menu-joystick.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "controls-menu-keyboard",
+      "source": "CControlsMenu (screen 27)",
+      "how": "Opties, Besturing, with a joystick connected.",
+      "reference": "evidence/original/controls-menu-keyboard.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "controls-menu-no-joystick",
+      "source": "CControlsMenu (screen 27)",
+      "how": "Opties, Besturing on a computer without a joystick. Made here by clearing g_joystick->m_available (0x5229cc, +4) before the menu opened.",
+      "reference": "evidence/original/controls-menu-no-joystick.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "controls-menu-no-joystick-keyboard",
+      "source": "CControlsMenu (screen 27)",
+      "how": "Opties, Besturing on a computer without a joystick. Made here by clearing g_joystick->m_available (0x5229cc, +4) before the menu opened.",
+      "reference": "evidence/original/controls-menu-no-joystick-keyboard.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-00",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/00.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-01",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/01.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-02",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/02.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-03",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/03.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-04",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/04.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-05",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/05.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-06",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/06.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-07",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/07.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-08",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/08.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-09",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/09.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-10",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/10.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-moving-11",
+      "source": "CCreditsModule, creditsmodule.cpp (screen 18), strings 10078-10098",
+      "how": "In the still credits hold Ctrl+Alt+L+B. A computer boat sails behind the names.",
+      "reference": "evidence/original/credits-moving/11.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "credits-still",
+      "source": "CStaticCreditsModule (screen 17), Media/Menu picture",
+      "how": "Main menu, Credits. Any of Enter, Space or Escape goes back.",
+      "reference": "evidence/original/credits-still.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-00",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/00.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-01",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/01.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-02",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/02.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-03",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/03.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-04",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/04.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-05",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/05.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-06",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/06.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-07",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/07.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-08",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/08.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "demo-09",
+      "source": "CDemoModule (screen 20)",
+      "how": "Leave the main menu alone for 120 seconds. Any of the usual keys ends it.",
+      "reference": "evidence/original/demo/09.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "difficulty-menu-easy",
+      "source": "CDifficultyMenu (screen 26)",
+      "how": "Opties, Moeilijkheid.",
+      "reference": "evidence/original/difficulty-menu-easy.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "difficulty-menu-hard",
+      "source": "CDifficultyMenu (screen 26)",
+      "how": "Opties, Moeilijkheid.",
+      "reference": "evidence/original/difficulty-menu-hard.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "difficulty-menu-normal",
+      "source": "CDifficultyMenu (screen 26)",
+      "how": "Opties, Moeilijkheid.",
+      "reference": "evidence/original/difficulty-menu-normal.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "effects-volume-menu-loud",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/effects-volume-menu-loud.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "effects-volume-menu-loudest",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/effects-volume-menu-loudest.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "effects-volume-menu-medium",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/effects-volume-menu-medium.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "effects-volume-menu-soft",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/effects-volume-menu-soft.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "effects-volume-menu-softest",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/effects-volume-menu-softest.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "exit-question",
+      "source": "CMainMenu, string 10064",
+      "how": "Main menu, Einde, Enter. \"Ja\" is selected first.",
+      "reference": "evidence/original/exit-question.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "exit-question-other",
+      "source": "CMainMenu, string 10064",
+      "how": "As exit-question, then Up or Down.",
+      "reference": "evidence/original/exit-question-other.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-award",
+      "source": "CAwardModule and helptextcontrol.cpp, string 10040",
+      "how": "F1 on the podium.",
+      "reference": "evidence/original/help-award.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-championship-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-championship-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-championship-race",
+      "source": "CGameModule and helptextcontrol.cpp",
+      "how": "F1 while sailing. The game pauses and Enter closes the text.",
+      "reference": "evidence/original/help-championship-race.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-character-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-character-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-controls-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-controls-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-difficulty-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-difficulty-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-hidden-track-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-hidden-track-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-main-menu",
+      "source": "CMainMenu and helptextcontrol.cpp, string 10027/10028",
+      "how": "Appears by itself the first time a player sees the main menu, later with F1.",
+      "reference": "evidence/original/help-main-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-options-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-options-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-profile-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-profile-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-quick-race",
+      "source": "CGameModule and helptextcontrol.cpp",
+      "how": "F1 while sailing. The game pauses and Enter closes the text.",
+      "reference": "evidence/original/help-quick-race.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-quick-race-championship-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-quick-race-championship-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-sightseeing",
+      "source": "CGameModule and helptextcontrol.cpp",
+      "how": "F1 while sailing. The game pauses and Enter closes the text.",
+      "reference": "evidence/original/help-sightseeing.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-sightseeing-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-sightseeing-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-track-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-track-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "help-volume-menu",
+      "source": "helptextcontrol.cpp, help strings 10021-10050",
+      "how": "F1 in the menu named in the id. Enter closes it.",
+      "reference": "evidence/original/help-volume-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "hidden-character-menu",
+      "source": "CCharacterMenu (screen 14)",
+      "how": "Hidden tracks menu, track, Enter.",
+      "reference": "evidence/original/hidden-character-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "hidden-character-menu-new",
+      "source": "CCharacterMenu (screen 14)",
+      "how": "Hidden tracks menu, track, Enter.",
+      "reference": "evidence/original/hidden-character-menu-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "hidden-race-countdown",
+      "source": "CRaceModule (state 6), strings are the track name",
+      "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
+      "reference": "evidence/original/hidden-race-countdown.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "hidden-track-menu-press-to-detonate",
+      "source": "CTrackMenu (screen 13), opened by CCreditsModule",
+      "how": "Still credits, hold Ctrl+Alt+L+B, then in the moving credits hold Ctrl+Alt+L+I. The title is \"Kies een stad\", as in the original.",
+      "reference": "evidence/original/hidden-track-menu-press-to-detonate.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "hidden-track-menu-through-your-thick-skull",
+      "source": "CTrackMenu (screen 13), opened by CCreditsModule",
+      "how": "Still credits, hold Ctrl+Alt+L+B, then in the moving credits hold Ctrl+Alt+L+I. The title is \"Kies een stad\", as in the original.",
+      "reference": "evidence/original/hidden-track-menu-through-your-thick-skull.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "high-scores-empty",
+      "source": "CHighScoreModule, highscoremodule.cpp (screen 19)",
+      "how": "Main menu, Highscores with only the times that were just sailed. Free places are shown as in the picture.",
+      "reference": "evidence/original/high-scores-empty.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "high-scores-first-page",
+      "source": "CHighScoreModule, highscoremodule.cpp (screen 19)",
+      "how": "Main menu, Highscores with the save made by tools/make-save.py full (16 players, longest names, full score lists). A page every 5 seconds: Beste etappe, Beste ronde, next track.",
+      "reference": "evidence/original/high-scores-first-page.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "high-scores-page-2",
+      "source": "CHighScoreModule, highscoremodule.cpp (screen 19)",
+      "how": "Main menu, Highscores with the save made by tools/make-save.py full (16 players, longest names, full score lists). A page every 5 seconds: Beste etappe, Beste ronde, next track.",
+      "reference": "evidence/original/high-scores-page-2.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "high-scores-page-3",
+      "source": "CHighScoreModule, highscoremodule.cpp (screen 19)",
+      "how": "Main menu, Highscores with the save made by tools/make-save.py full (16 players, longest names, full score lists). A page every 5 seconds: Beste etappe, Beste ronde, next track.",
+      "reference": "evidence/original/high-scores-page-3.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "high-scores-page-4",
+      "source": "CHighScoreModule, highscoremodule.cpp (screen 19)",
+      "how": "Main menu, Highscores with the save made by tools/make-save.py full (16 players, longest names, full score lists). A page every 5 seconds: Beste etappe, Beste ronde, next track.",
+      "reference": "evidence/original/high-scores-page-4.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "installer-folder",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-folder.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "installer-name",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-name.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "installer-shortcuts",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-shortcuts.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "installer-start",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-start.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "installer-welcome",
+      "source": "Setup.EXE (Wise), script in original-game-decompiled/installer",
+      "how": "Start Setup.EXE from the disc.",
+      "reference": "evidence/original/installer-welcome.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "intro-film-00",
+      "source": "CMovieModule (screen 21), Media/Movies/Intro.mpg",
+      "how": "Start the game and press nothing. Enter or Escape skips the film.",
+      "reference": "evidence/original/intro-film/00.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "intro-film-01",
+      "source": "CMovieModule (screen 21), Media/Movies/Intro.mpg",
+      "how": "Start the game and press nothing. Enter or Escape skips the film.",
+      "reference": "evidence/original/intro-film/01.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "intro-film-02",
+      "source": "CMovieModule (screen 21), Media/Movies/Intro.mpg",
+      "how": "Start the game and press nothing. Enter or Escape skips the film.",
+      "reference": "evidence/original/intro-film/02.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "intro-film-04",
+      "source": "CMovieModule (screen 21), Media/Movies/Intro.mpg",
+      "how": "Start the game and press nothing. Enter or Escape skips the film.",
+      "reference": "evidence/original/intro-film/04.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "intro-film-05",
+      "source": "CMovieModule (screen 21), Media/Movies/Intro.mpg",
+      "how": "Start the game and press nothing. Enter or Escape skips the film.",
+      "reference": "evidence/original/intro-film/05.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "intro-film-06",
+      "source": "CMovieModule (screen 21), Media/Movies/Intro.mpg",
+      "how": "Start the game and press nothing. Enter or Escape skips the film.",
+      "reference": "evidence/original/intro-film/06.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "intro-film-07",
+      "source": "CMovieModule (screen 21), Media/Movies/Intro.mpg",
+      "how": "Start the game and press nothing. Enter or Escape skips the film.",
+      "reference": "evidence/original/intro-film/07.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "level-editor-quit",
+      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
+      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
+      "reference": "evidence/original/level-editor-quit.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "level-editor-scenery",
+      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
+      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
+      "reference": "evidence/original/level-editor-scenery.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "level-editor-stage",
+      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
+      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
+      "reference": "evidence/original/level-editor-stage.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "level-editor-wire",
+      "source": "CLevelEditor, leveleditor.cpp (screen 16)",
+      "how": "Not reachable in the original. Shown by setting g_nextScreen (0x509fa4) to 16 in a copy of the program.",
+      "reference": "evidence/original/level-editor-wire.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "loading-championship",
+      "source": "CShutterControl, shuttercontrol.cpp, strings 10012-10020 and 10008",
+      "how": "Choose a character. The boat on the bar follows the loading. Stopped at the progress in docs/original-screens.md.",
+      "reference": "evidence/original/loading-championship.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "loading-hidden-track",
+      "source": "CShutterControl::ShowSecretLevel",
+      "how": "Start a hidden track. The keys are replaced by \"You've found the secret level...\".",
+      "reference": "evidence/original/loading-hidden-track.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "loading-quick-race",
+      "source": "CShutterControl, shuttercontrol.cpp, strings 10012-10020 and 10008",
+      "how": "Choose a character. The boat on the bar follows the loading. Stopped at the progress in docs/original-screens.md.",
+      "reference": "evidence/original/loading-quick-race.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "loading-san-marco",
+      "source": "CShutterControl, shuttercontrol.cpp, strings 10012-10020 and 10008",
+      "how": "Choose a character. The boat on the bar follows the loading. Stopped at the progress in docs/original-screens.md.",
+      "reference": "evidence/original/loading-san-marco.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "main-menu-championship",
+      "source": "CMainMenu, mainmenu.cpp (screen 1)",
+      "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
+      "reference": "evidence/original/main-menu-championship.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "main-menu-credits",
+      "source": "CMainMenu, mainmenu.cpp (screen 1)",
+      "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
+      "reference": "evidence/original/main-menu-credits.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "main-menu-exit",
+      "source": "CMainMenu, mainmenu.cpp (screen 1)",
+      "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
+      "reference": "evidence/original/main-menu-exit.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "main-menu-high-scores",
+      "source": "CMainMenu, mainmenu.cpp (screen 1)",
+      "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
+      "reference": "evidence/original/main-menu-high-scores.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "main-menu-options",
+      "source": "CMainMenu, mainmenu.cpp (screen 1)",
+      "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
+      "reference": "evidence/original/main-menu-options.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "main-menu-quick-race",
+      "source": "CMainMenu, mainmenu.cpp (screen 1)",
+      "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
+      "reference": "evidence/original/main-menu-quick-race.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "main-menu-sightseeing",
+      "source": "CMainMenu, mainmenu.cpp (screen 1)",
+      "how": "Main menu, move with Right until the item named in the id is selected. The 3D object turns.",
+      "reference": "evidence/original/main-menu-sightseeing.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "music-volume-menu-loud",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/music-volume-menu-loud.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "music-volume-menu-loudest",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/music-volume-menu-loudest.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "music-volume-menu-medium",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/music-volume-menu-medium.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "music-volume-menu-soft",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/music-volume-menu-soft.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "music-volume-menu-softest",
+      "source": "CSoundVolumeMenu, soundvolumemenu.cpp (screens 28 and 29)",
+      "how": "Opties, Muziek volume or Effecten volume. The volume changes while the bar moves over the steps.",
+      "reference": "evidence/original/music-volume-menu-softest.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "new-profile-empty",
+      "source": "CNewProfileMenu (screen 25)",
+      "how": "Opties, Speler, Nieuwe speler. Typing stops at 15 characters.",
+      "reference": "evidence/original/new-profile-empty.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "new-profile-longest",
+      "source": "CNewProfileMenu (screen 25)",
+      "how": "Opties, Speler, Nieuwe speler. Typing stops at 15 characters.",
+      "reference": "evidence/original/new-profile-longest.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-advanced",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-advanced.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-back",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-back.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-controls",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-controls.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-difficulty",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-difficulty.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-difficulty-hard",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-difficulty-hard.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-effects-softest",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-effects-softest.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-effects-volume",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-effects-volume.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-extra-help",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-extra-help.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-extra-help-off",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-extra-help-off.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-full-longest-name",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-full-longest-name.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-longest-name",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-longest-name.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-music-soft",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-music-soft.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-music-volume",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-music-volume.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-profile",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-profile.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-rotate-map",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-rotate-map.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "options-menu-rotate-map-off",
+      "source": "COptionsMenu, optionsmenu.cpp (screen 23)",
+      "how": "Main menu, Opties, select the row or set the value named in the id.",
+      "reference": "evidence/original/options-menu-rotate-map-off.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "profile-menu-first",
+      "source": "CProfileMenu, profilemenu.cpp (screen 24)",
+      "how": "Opties, Speler.",
+      "reference": "evidence/original/profile-menu-first.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "profile-menu-full-end",
+      "source": "CProfileMenu (screen 24)",
+      "how": "Opties, Speler with the save made by tools/make-save.py full (16 players, longest names, full score lists). \"Nieuwe speler\" is gone when 16 players exist.",
+      "reference": "evidence/original/profile-menu-full-end.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "profile-menu-full-top",
+      "source": "CProfileMenu (screen 24)",
+      "how": "Opties, Speler with the save made by tools/make-save.py full (16 players, longest names, full score lists). \"Nieuwe speler\" is gone when 16 players exist.",
+      "reference": "evidence/original/profile-menu-full-top.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "profile-menu-new",
+      "source": "CProfileMenu, profilemenu.cpp (screen 24)",
+      "how": "Opties, Speler.",
+      "reference": "evidence/original/profile-menu-new.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "quick-race-championship-menu",
+      "source": "CChampionshipMenu, title 10066 (screen 6)",
+      "how": "Main menu, Quick race. Same rules for locks as the championship menu.",
+      "reference": "evidence/original/quick-race-championship-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "quick-race-character-menu",
+      "source": "CCharacterMenu (screen 8)",
+      "how": "Quick race, championship, track.",
+      "reference": "evidence/original/quick-race-character-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-camera-1",
+      "source": "CGameModule camera distances 0, 5, 10 and 15",
+      "how": "Keys 1 to 4 while sailing.",
+      "reference": "evidence/original/race-camera-1.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-camera-2",
+      "source": "CGameModule camera distances 0, 5, 10 and 15",
+      "how": "Keys 1 to 4 while sailing.",
+      "reference": "evidence/original/race-camera-2.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-camera-3",
+      "source": "CGameModule camera distances 0, 5, 10 and 15",
+      "how": "Keys 1 to 4 while sailing.",
+      "reference": "evidence/original/race-camera-3.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-camera-4",
+      "source": "CGameModule camera distances 0, 5, 10 and 15",
+      "how": "Keys 1 to 4 while sailing.",
+      "reference": "evidence/original/race-camera-4.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-countdown-1",
+      "source": "CRaceModule (state 6), strings are the track name",
+      "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
+      "reference": "evidence/original/race-countdown-1.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-countdown-2",
+      "source": "CRaceModule (state 6), strings are the track name",
+      "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
+      "reference": "evidence/original/race-countdown-2.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-countdown-3",
+      "source": "CRaceModule (state 6), strings are the track name",
+      "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
+      "reference": "evidence/original/race-countdown-3.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-countdown-go",
+      "source": "CRaceModule (state 6), strings are the track name",
+      "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
+      "reference": "evidence/original/race-countdown-go.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-debug-text",
+      "source": "CGameModule, debug text",
+      "how": "F11 while sailing. A developer display that was left in the game.",
+      "reference": "evidence/original/race-debug-text.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-finish-table-hidden",
+      "source": "CRaceModule::ShowResultsBox and ShowResults, string 10076",
+      "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
+      "reference": "evidence/original/race-finish-table-hidden.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-finish-table-lost",
+      "source": "CRaceModule::ShowResultsBox and ShowResults, string 10076",
+      "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
+      "reference": "evidence/original/race-finish-table-lost.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-finish-table-lost-later",
+      "source": "CRaceModule::ShowResultsBox and ShowResults, string 10076",
+      "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
+      "reference": "evidence/original/race-finish-table-lost-later.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-finish-table-quick",
+      "source": "CRaceModule::ShowResultsBox and ShowResults, string 10076",
+      "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
+      "reference": "evidence/original/race-finish-table-quick.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-finish-table-race-2",
+      "source": "CRaceModule::ShowResultsBox and ShowResults, string 10076",
+      "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
+      "reference": "evidence/original/race-finish-table-race-2.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-finish-table-race-3",
+      "source": "CRaceModule::ShowResultsBox and ShowResults, string 10076",
+      "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
+      "reference": "evidence/original/race-finish-table-race-3.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-finish-table-race-4",
+      "source": "CRaceModule::ShowResultsBox and ShowResults, string 10076",
+      "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
+      "reference": "evidence/original/race-finish-table-race-4.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-finish-table-san-marco",
+      "source": "CRaceModule::ShowResultsBox and ShowResults, string 10076",
+      "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
+      "reference": "evidence/original/race-finish-table-san-marco.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-finish-table-won",
+      "source": "CRaceModule::ShowResultsBox and ShowResults, string 10076",
+      "how": "Finish the race. The computer sails on with your boat and the camera circles around it.",
+      "reference": "evidence/original/race-finish-table-won.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-lap-note",
+      "source": "CInGameInfoControl lap time note",
+      "how": "After a lap the lap time stays in the clock for a few seconds and blinks.",
+      "reference": "evidence/original/race-lap-note.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-look-back",
+      "source": "CGameModule look back",
+      "how": "Hold Shift or 5 while sailing.",
+      "reference": "evidence/original/race-look-back.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-look-back-key-5",
+      "source": "CGameModule look back",
+      "how": "Hold Shift or 5 while sailing.",
+      "reference": "evidence/original/race-look-back-key-5.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-map-not-rotating",
+      "source": "CInGameInfoControl::m_rotatesMap",
+      "how": "Turn off \"Roteer het route kaartje\" and start a race.",
+      "reference": "evidence/original/race-map-not-rotating.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-new-lap-text",
+      "source": "CRaceModule::UpdateRace, string 10009",
+      "how": "Finish a lap with \"Extra help\" on: \"Ronde 2\" for two seconds.",
+      "reference": "evidence/original/race-new-lap-text.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-pause",
+      "source": "CGameModule pause, string 10007",
+      "how": "P, Tab or Pause while sailing. The whole map is shown.",
+      "reference": "evidence/original/race-pause.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-pause-during-countdown",
+      "source": "CGameModule pause, string 10007",
+      "how": "P, Tab or Pause while sailing. The whole map is shown.",
+      "reference": "evidence/original/race-pause-during-countdown.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-pickup-mine",
+      "source": "CRaceModule::UpdateRace, strings 10051-10055, icons in ingameinfocontrol.cpp",
+      "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
+      "reference": "evidence/original/race-pickup-mine.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-pickup-missile",
+      "source": "CRaceModule::UpdateRace, strings 10051-10055, icons in ingameinfocontrol.cpp",
+      "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
+      "reference": "evidence/original/race-pickup-missile.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-pickup-spring",
+      "source": "CRaceModule::UpdateRace, strings 10051-10055, icons in ingameinfocontrol.cpp",
+      "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
+      "reference": "evidence/original/race-pickup-spring.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-pickup-torpedo",
+      "source": "CRaceModule::UpdateRace, strings 10051-10055, icons in ingameinfocontrol.cpp",
+      "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
+      "reference": "evidence/original/race-pickup-torpedo.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-pickup-turbo",
+      "source": "CRaceModule::UpdateRace, strings 10051-10055, icons in ingameinfocontrol.cpp",
+      "how": "Sail through a floating bonus with \"Extra help\" on. The bonus and the text are the originals; the pick-up was moved to the boat and its kind set in memory.",
+      "reference": "evidence/original/race-pickup-turbo.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-shutter-next-0",
+      "source": "CShutterControl::Raise and Lower",
+      "how": "The panel slides over the picture before and after loading.",
+      "reference": "evidence/original/race-shutter-next-0.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-shutter-next-1",
+      "source": "CShutterControl::Raise and Lower",
+      "how": "The panel slides over the picture before and after loading.",
+      "reference": "evidence/original/race-shutter-next-1.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-shutter-next-2",
+      "source": "CShutterControl::Raise and Lower",
+      "how": "The panel slides over the picture before and after loading.",
+      "reference": "evidence/original/race-shutter-next-2.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-shutter-raising",
+      "source": "CShutterControl::Raise and Lower",
+      "how": "The panel slides over the picture before and after loading.",
+      "reference": "evidence/original/race-shutter-raising.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-start-centraal-station",
+      "source": "CRaceModule (state 6), strings are the track name",
+      "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
+      "reference": "evidence/original/race-start-centraal-station.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-start-gouden-bocht",
+      "source": "CRaceModule (state 6), strings are the track name",
+      "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
+      "reference": "evidence/original/race-start-gouden-bocht.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-start-waterlooplein",
+      "source": "CRaceModule (state 6), strings are the track name",
+      "how": "After loading: name of the track and 3, 2, 1, about a second each, then the green Go! sound.",
+      "reference": "evidence/original/race-start-waterlooplein.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-stop-question-no",
+      "source": "CGameModule question, string 10006",
+      "how": "Escape while sailing. \"Nee\" is selected first.",
+      "reference": "evidence/original/race-stop-question-no.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-stop-question-yes",
+      "source": "CGameModule question, string 10006",
+      "how": "Escape while sailing. \"Nee\" is selected first.",
+      "reference": "evidence/original/race-stop-question-yes.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-mine",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-mine.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-mine-later",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-mine-later.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-missile",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-missile.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-missile-later",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-missile-later.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-spring",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-spring.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-spring-later",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-spring-later.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-torpedo",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-torpedo.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-torpedo-later",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-torpedo-later.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-turbo",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-turbo.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "race-use-turbo-later",
+      "source": "CPickUp classes (pickup, torpedopickup, missilepickup, minepickup, jumppickup .cpp)",
+      "how": "Ctrl or Space with the bonus on board.",
+      "reference": "evidence/original/race-use-turbo-later.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "settings-detail",
+      "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
+      "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
+      "reference": "evidence/original/settings-detail.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "settings-from-options-menu",
+      "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
+      "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
+      "reference": "evidence/original/settings-from-options-menu.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "settings-sound",
+      "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
+      "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
+      "reference": "evidence/original/settings-sound.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "settings-sound-drivers",
+      "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
+      "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
+      "reference": "evidence/original/settings-sound-drivers.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "settings-trouble",
+      "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
+      "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
+      "reference": "evidence/original/settings-trouble.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "settings-video",
+      "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
+      "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
+      "reference": "evidence/original/settings-video.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "settings-video-drivers",
+      "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
+      "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
+      "reference": "evidence/original/settings-video-drivers.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "settings-window",
+      "source": "CAdvancedDlg, MEVideoDialog, MEAudioDialog, CDetailDlg and CTroubleDlg",
+      "how": "Start GrachtenRacer.exe with any argument (\"Grachtenracer Instellingen\" in the Start menu uses /c) or choose Opties, Geavanceerde instellingen.",
+      "reference": "evidence/original/settings-window.png",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "sightseeing-character-menu",
+      "source": "CCharacterMenu (screen 11)",
+      "how": "Sightseeing, city.",
+      "reference": "evidence/original/sightseeing-character-menu.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "sightseeing-menu-amsterdam",
+      "source": "CTrackMenu, title 10067 (screen 10)",
+      "how": "Main menu, Sightseeing.",
+      "reference": "evidence/original/sightseeing-menu-amsterdam.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "sightseeing-menu-venetie",
+      "source": "CTrackMenu, title 10067 (screen 10)",
+      "how": "Main menu, Sightseeing.",
+      "reference": "evidence/original/sightseeing-menu-venetie.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "sightseeing-pause",
+      "source": "CGameModule pause, string 10007",
+      "how": "P, Tab or Pause while sailing. The whole map is shown.",
+      "reference": "evidence/original/sightseeing-pause.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "sightseeing-start",
+      "source": "CGameModule (screen 12)",
+      "how": "Sightseeing, city, character. No countdown, clock, position or other boats.",
+      "reference": "evidence/original/sightseeing-start.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "sightseeing-stop-question",
+      "source": "CGameModule question, string 10006",
+      "how": "Escape while sailing. \"Nee\" is selected first.",
+      "reference": "evidence/original/sightseeing-stop-question.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-accademia",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-accademia.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-amstel",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-amstel.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-brouwersgracht",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-brouwersgracht.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-ca-doro",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-ca-doro.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-centraal-station",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-centraal-station.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-fondaco",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-fondaco.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-gouden-bocht",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-gouden-bocht.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-jordaan",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-jordaan.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-rialto",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-rialto.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-rijksmuseum",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-rijksmuseum.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-san-marco",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-san-marco.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-san-polo",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-san-polo.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-san-stefano",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-san-stefano.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-santa-maria",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-santa-maria.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-wallen",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-wallen.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "track-menu-waterlooplein",
+      "source": "CTrackMenu, title 10075 (screen 7)",
+      "how": "Quick race, the championship that holds the track, then select the track (save made by tools/make-save.py complete).",
+      "reference": "evidence/original/track-menu-waterlooplein.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "winner-film-00",
+      "source": "CMovieModule (screen 22), Media/Movies/Winner.mpg",
+      "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
+      "reference": "evidence/original/winner-film/00.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "winner-film-01",
+      "source": "CMovieModule (screen 22), Media/Movies/Winner.mpg",
+      "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
+      "reference": "evidence/original/winner-film/01.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "winner-film-02",
+      "source": "CMovieModule (screen 22), Media/Movies/Winner.mpg",
+      "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
+      "reference": "evidence/original/winner-film/02.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "winner-film-03",
+      "source": "CMovieModule (screen 22), Media/Movies/Winner.mpg",
+      "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
+      "reference": "evidence/original/winner-film/03.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    },
+    {
+      "id": "winner-film-04",
+      "source": "CMovieModule (screen 22), Media/Movies/Winner.mpg",
+      "how": "Win Venetië Finale and press Enter on the podium. Enter or Escape skips the film.",
+      "reference": "evidence/original/winner-film/04.png",
+      "note": "The picture moves, so compare the layout, text, colors and artwork by eye or stop both programs at the same game time.",
+      "port": "",
+      "ignore": []
+    }
+  ],
+  "replaced": [],
+  "behavior": [
+    {
+      "id": "new-player",
+      "source": "CGrachtenApp::ChooseFirstProfile (grachtenapp.cpp) and SaveProfiles",
+      "how": "Start without saves, close, read profile.iff and GrachtenRacer.cfg. The raw files are in evidence/original/behavior/new-player/.",
+      "reference": "evidence/original/behavior/new-player.json",
+      "port": ""
+    },
+    {
+      "id": "unlocks",
+      "source": "CGrachtenApp::IsChampionshipUnlocked and IsCharacterUnlocked (0x405f60)",
+      "how": "New player, real win of Amsterdam, make-save.py --won 1 to 4, and a real win of the last race of Venetië Finale.",
+      "reference": "evidence/original/behavior/unlocks.json",
+      "port": ""
+    },
+    {
+      "id": "championship",
+      "source": "CGrachtenApp::HandleChampionshipChoice (0x4073b0) and CChampionshipRaceModule",
+      "how": "Sailed Amsterdam once to a loss and once to four wins, with shortened laps and slowed opponents. Raw saves in evidence/original/behavior/{lost-amsterdam,won-amsterdam,won-finale}/.",
+      "reference": "evidence/original/behavior/championship.json",
+      "port": ""
+    },
+    {
+      "id": "options",
+      "source": "optionsmenu.cpp, soundvolumemenu.cpp, profilemenu.cpp, newprofilemenu.cpp, demomodule.cpp, highscoremodule.cpp",
+      "how": "Set each option in the original and read the written files; counts read from the running program.",
+      "reference": "evidence/original/behavior/options.json",
+      "port": ""
+    },
+    {
+      "id": "sounds",
+      "source": "grachtenapp.cpp OpenScreen, shuttercontrol.cpp, racemodule.cpp, gamemodule.cpp, modulemusic.cpp and the pick-up controls",
+      "how": "From the source, with a recording of the original checked against it (docs/original-screens.md).",
+      "reference": "evidence/original/behavior/sounds.json",
+      "port": ""
+    },
+    {
+      "id": "unused-files",
+      "source": "static search of GrachtenRacer.exe and all .iff, .bct and .meo files",
+      "how": "Names of installed files that neither the program nor a data file mentions. The port must not load them by accident; offer them only in the developer section.",
+      "reference": "evidence/original/behavior/unused-files.json",
+      "port": ""
+    }
+  ],
+  "cases": {
+    "first-start": [
+      "help-main-menu",
+      "high-scores-empty",
+      "intro-film-00",
+      "intro-film-01",
+      "intro-film-02",
+      "intro-film-04",
+      "intro-film-05",
+      "intro-film-06",
+      "intro-film-07",
+      "main-menu-championship",
+      "profile-menu-new"
+    ],
+    "every-menu": [
+      "championship-menu-amsterdam-complete",
+      "championship-menu-amsterdam-new",
+      "championship-menu-mokum-after-first-win",
+      "championship-menu-mokum-complete",
+      "championship-menu-mokum-new",
+      "championship-menu-venetie-complete",
+      "championship-menu-venetie-finale-complete",
+      "championship-menu-venetie-finale-new",
+      "championship-menu-venetie-finale-three-won",
+      "championship-menu-venetie-new",
+      "character-menu-bella-di-veloce-complete",
+      "character-menu-bella-di-veloce-new",
+      "character-menu-capn-ahab-complete",
+      "character-menu-capn-ahab-new",
+      "character-menu-esther-complete",
+      "character-menu-esther-new",
+      "character-menu-joe-average-complete",
+      "character-menu-joe-average-new",
+      "character-menu-peder-complete",
+      "character-menu-peder-new",
+      "character-menu-plenty-complete",
+      "character-menu-plenty-new",
+      "character-menu-schnelle-olga-complete",
+      "character-menu-schnelle-olga-new",
+      "character-menu-shaft-after-final-win",
+      "character-menu-shaft-complete",
+      "character-menu-shaft-new",
+      "character-menu-shaft-three-won",
+      "character-menu-shirley-after-first-win",
+      "character-menu-shirley-complete",
+      "character-menu-shirley-new",
+      "character-menu-vinnie-after-first-win",
+      "character-menu-vinnie-complete",
+      "character-menu-vinnie-new",
+      "controls-menu-joystick",
+      "controls-menu-keyboard",
+      "controls-menu-no-joystick",
+      "controls-menu-no-joystick-keyboard",
+      "credits-still",
+      "difficulty-menu-easy",
+      "difficulty-menu-hard",
+      "difficulty-menu-normal",
+      "effects-volume-menu-loud",
+      "effects-volume-menu-loudest",
+      "effects-volume-menu-medium",
+      "effects-volume-menu-soft",
+      "effects-volume-menu-softest",
+      "help-award",
+      "help-championship-menu",
+      "help-championship-race",
+      "help-character-menu",
+      "help-controls-menu",
+      "help-difficulty-menu",
+      "help-hidden-track-menu",
+      "help-main-menu",
+      "help-options-menu",
+      "help-profile-menu",
+      "help-quick-race",
+      "help-quick-race-championship-menu",
+      "help-sightseeing",
+      "help-sightseeing-menu",
+      "help-track-menu",
+      "help-volume-menu",
+      "hidden-character-menu",
+      "hidden-character-menu-new",
+      "hidden-race-countdown",
+      "hidden-track-menu-press-to-detonate",
+      "hidden-track-menu-through-your-thick-skull",
+      "high-scores-first-page",
+      "main-menu-championship",
+      "main-menu-credits",
+      "main-menu-exit",
+      "main-menu-high-scores",
+      "main-menu-options",
+      "main-menu-quick-race",
+      "main-menu-sightseeing",
+      "music-volume-menu-loud",
+      "music-volume-menu-loudest",
+      "music-volume-menu-medium",
+      "music-volume-menu-soft",
+      "music-volume-menu-softest",
+      "new-profile-empty",
+      "new-profile-longest",
+      "options-menu-advanced",
+      "options-menu-back",
+      "options-menu-controls",
+      "options-menu-difficulty",
+      "options-menu-difficulty-hard",
+      "options-menu-effects-softest",
+      "options-menu-effects-volume",
+      "options-menu-extra-help",
+      "options-menu-extra-help-off",
+      "options-menu-full-longest-name",
+      "options-menu-longest-name",
+      "options-menu-music-soft",
+      "options-menu-music-volume",
+      "options-menu-profile",
+      "options-menu-rotate-map",
+      "options-menu-rotate-map-off",
+      "profile-menu-first",
+      "profile-menu-full-end",
+      "profile-menu-full-top",
+      "profile-menu-new",
+      "quick-race-championship-menu",
+      "quick-race-character-menu",
+      "settings-detail",
+      "settings-from-options-menu",
+      "settings-sound",
+      "settings-sound-drivers",
+      "settings-trouble",
+      "settings-video",
+      "settings-video-drivers",
+      "settings-window",
+      "sightseeing-character-menu",
+      "sightseeing-menu-amsterdam",
+      "sightseeing-menu-venetie",
+      "sightseeing-pause",
+      "sightseeing-start",
+      "sightseeing-stop-question",
+      "track-menu-accademia",
+      "track-menu-amstel",
+      "track-menu-brouwersgracht",
+      "track-menu-ca-doro",
+      "track-menu-centraal-station",
+      "track-menu-fondaco",
+      "track-menu-gouden-bocht",
+      "track-menu-jordaan",
+      "track-menu-rialto",
+      "track-menu-rijksmuseum",
+      "track-menu-san-marco",
+      "track-menu-san-polo",
+      "track-menu-san-stefano",
+      "track-menu-santa-maria",
+      "track-menu-wallen",
+      "track-menu-waterlooplein"
+    ],
+    "settings": [
+      "controls-menu-joystick",
+      "controls-menu-keyboard",
+      "controls-menu-no-joystick",
+      "controls-menu-no-joystick-keyboard",
+      "difficulty-menu-easy",
+      "difficulty-menu-hard",
+      "difficulty-menu-normal",
+      "effects-volume-menu-loud",
+      "effects-volume-menu-loudest",
+      "effects-volume-menu-medium",
+      "effects-volume-menu-soft",
+      "effects-volume-menu-softest",
+      "music-volume-menu-loud",
+      "music-volume-menu-loudest",
+      "music-volume-menu-medium",
+      "music-volume-menu-soft",
+      "music-volume-menu-softest",
+      "options-menu-advanced",
+      "options-menu-back",
+      "options-menu-controls",
+      "options-menu-difficulty",
+      "options-menu-difficulty-hard",
+      "options-menu-effects-softest",
+      "options-menu-effects-volume",
+      "options-menu-extra-help",
+      "options-menu-extra-help-off",
+      "options-menu-full-longest-name",
+      "options-menu-longest-name",
+      "options-menu-music-soft",
+      "options-menu-music-volume",
+      "options-menu-profile",
+      "options-menu-rotate-map",
+      "options-menu-rotate-map-off",
+      "settings-detail",
+      "settings-from-options-menu",
+      "settings-sound",
+      "settings-sound-drivers",
+      "settings-trouble",
+      "settings-video",
+      "settings-video-drivers",
+      "settings-window"
+    ],
+    "in-game-menu": [
+      "help-championship-race",
+      "help-quick-race",
+      "help-quick-race-championship-menu",
+      "help-sightseeing",
+      "help-sightseeing-menu",
+      "race-pause",
+      "race-pause-during-countdown",
+      "race-stop-question-no",
+      "race-stop-question-yes",
+      "sightseeing-pause",
+      "sightseeing-stop-question"
+    ],
+    "quit": [
+      "exit-question",
+      "exit-question-other",
+      "race-stop-question-no",
+      "race-stop-question-yes",
+      "sightseeing-stop-question"
+    ],
+    "failure": [
+      "award-lost-after-help",
+      "award-lost-00",
+      "award-lost-01",
+      "award-lost-02",
+      "award-lost-03",
+      "award-lost-04",
+      "award-lost-05",
+      "award-lost-06",
+      "award-lost-07",
+      "award-lost-08",
+      "award-lost-09",
+      "championship-standings-lost",
+      "race-finish-table-lost",
+      "race-finish-table-lost-later"
+    ],
+    "result": [
+      "championship-standings-final",
+      "championship-standings-lost",
+      "championship-standings-race-2",
+      "championship-standings-race-3",
+      "championship-standings-race-4",
+      "championship-standings-won",
+      "race-finish-table-hidden",
+      "race-finish-table-lost",
+      "race-finish-table-lost-later",
+      "race-finish-table-quick",
+      "race-finish-table-race-2",
+      "race-finish-table-race-3",
+      "race-finish-table-race-4",
+      "race-finish-table-san-marco",
+      "race-finish-table-won"
+    ],
+    "finished-game": [
+      "championship-menu-mokum-complete",
+      "championship-menu-venetie-finale-complete",
+      "character-menu-shaft-after-final-win",
+      "character-menu-shaft-complete"
+    ],
+    "reward": [
+      "award-won-final-00",
+      "award-won-final-01",
+      "award-won-final-02",
+      "award-won-final-03",
+      "award-won-final-04",
+      "award-won-final-05",
+      "award-won-final-06",
+      "award-won-00",
+      "award-won-01",
+      "award-won-02",
+      "award-won-03",
+      "award-won-04",
+      "award-won-05",
+      "award-won-06",
+      "winner-film-00",
+      "winner-film-01",
+      "winner-film-02",
+      "winner-film-03",
+      "winner-film-04"
+    ],
+    "full-list": [
+      "high-scores-empty",
+      "high-scores-first-page",
+      "high-scores-page-2",
+      "high-scores-page-3",
+      "high-scores-page-4",
+      "profile-menu-full-end",
+      "profile-menu-full-top"
+    ],
+    "longest-text": [
+      "high-scores-first-page",
+      "high-scores-page-2",
+      "high-scores-page-3",
+      "high-scores-page-4",
+      "new-profile-longest",
+      "options-menu-full-longest-name",
+      "options-menu-longest-name"
+    ],
+    "control-states": [
+      "championship-menu-mokum-new",
+      "character-menu-vinnie-complete",
+      "character-menu-vinnie-new",
+      "controls-menu-no-joystick",
+      "controls-menu-no-joystick-keyboard",
+      "exit-question",
+      "exit-question-other"
+    ],
+    "new-save": [
+      "new-player"
+    ],
+    "sounds": [
+      "sounds"
+    ],
+    "given-once": [
+      "championship"
+    ],
+    "shop-and-locks": [
+      "unlocks"
+    ],
+    "old-save": {
+      "none": "First release of the port. Replace this once there is an earlier release to upgrade from."
+    },
+    "unused-files": [
+      "unused-files"
+    ]
+  }
+}

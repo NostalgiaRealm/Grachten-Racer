@@ -412,7 +412,13 @@ void MEWebGL::Present()
         }
         const VertexUniforms& vertex = command->m_vertexUniforms;
         if (!last || memcmp(&vertex, &last->m_vertexUniforms, sizeof(vertex)) != 0) {
-            glUniformMatrix4fv(m_matrix, 1, GL_FALSE, vertex.m_matrix);
+            float matrix[16];
+            memcpy(matrix, vertex.m_matrix, sizeof(matrix));
+            for (int i = 0; m_halfPixel && i < 16; i += 4) {
+                matrix[i] += matrix[i + 3] / command->m_viewport[2];
+                matrix[i + 1] -= matrix[i + 3] / command->m_viewport[3];
+            }
+            glUniformMatrix4fv(m_matrix, 1, GL_FALSE, matrix);
             glUniform4fv(m_depthRow, 1, vertex.m_depthRow);
             glUniform4fv(m_fog, 1, vertex.m_fog);
         }

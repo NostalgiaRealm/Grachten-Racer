@@ -19,6 +19,8 @@ public:
     bool ReadPixels(unsigned char* p_pixels); // the last picture, from its top left, for tests
     MEDeviceTexture* UploadTexture(std::vector<MEImage*>& p_images, int p_levels, unsigned int* p_size);
 
+    bool m_halfPixel = false; // draw as DirectX 7 did, half a pixel to the right and down, to compare pictures
+
 private:
     bool CreateObjects();
     bool CreateTargets();

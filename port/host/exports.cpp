@@ -27,6 +27,7 @@
 #include "game/sound.h"
 #include "game/textboxcontrol.h"
 #include "game/torpedocontrol.h"
+#include "game/pickupcontrol.h"
 #include "game/waterarea.h"
 #include "host.h"
 #include "input.h"
@@ -96,8 +97,12 @@ static void Step()
         }
     }
     if (choice) {
+        bool raced = g_raceState >= 7 || theApp.m_screen == SCREEN_AWARD;
         g_raceState = -1;
         theApp.HandleChoice(choice);
+        if (raced) { // the original saves when it closes; a browser tab can be gone without that
+            SaveGame();
+        }
     }
 }
 
@@ -355,13 +360,6 @@ EMSCRIPTEN_KEEPALIVE void gr_enhance(int p_enhanced, int p_view, int p_fog, int 
     g_portSettings = settings;
 }
 
-// The original's own settings that the page shows as well.
-EMSCRIPTEN_KEEPALIVE void gr_config(int p_viewDistance, int p_extraBoatDetail)
-{
-    (void) p_viewDistance;
-    (void) p_extraBoatDetail;
-}
-
 // The game as JSON, for the page and the tests.
 EMSCRIPTEN_KEEPALIVE const char* gr_state()
 {
@@ -425,8 +423,8 @@ EMSCRIPTEN_KEEPALIVE const char* gr_state()
             text += text[text.size() - 1] == '[' ? "" : ",";
             text += "{\"name\":";
             AddJson(text, entry.m_character->m_name);
-            snprintf(part, sizeof(part), ",\"player\":%d,\"laps\":%ld,\"waypoint\":%ld,\"time\":%.3f,\"at\":[%.2f,%.2f,%.2f]}", &entry == player,
-                     (long) entry.m_race.m_laps, (long) entry.m_race.m_waypoint, entry.m_race.m_raceTime, at.m_x, at.m_y, at.m_z);
+            snprintf(part, sizeof(part), ",\"player\":%d,\"laps\":%ld,\"waypoint\":%ld,\"time\":%.3f,\"points\":%d,\"at\":[%.2f,%.2f,%.2f]}", &entry == player,
+                     (long) entry.m_race.m_laps, (long) entry.m_race.m_waypoint, entry.m_race.m_raceTime, entry.m_race.m_points, at.m_x, at.m_y, at.m_z);
             text += part;
         }
         text += "]}";
@@ -601,6 +599,36 @@ EMSCRIPTEN_KEEPALIVE int gr_race(int p_track, int p_character, int p_screen, int
         left -= count;
     }
     return 0;
+}
+
+// For tests: 0 the laps of this race, 1 a pick-up on board, 2 the speed of the others in percent,
+// 3 the points of the player, 4 the points of the first other boat,
+// 5 the half pixel of DirectX 7.
+EMSCRIPTEN_KEEPALIVE void gr_test(int p_what, int p_value)
+{
+    if (p_what == 5) {
+        g_renderer->m_halfPixel = p_value != 0;
+    }
+    if (p_what == 0 && g_objectList.m_stage) {
+        g_objectList.m_stage->m_laps = p_value;
+    }
+    bool first = true;
+    for (unsigned int i = 0; i < g_objectList.GetEntryCount(); i++) {
+        CObjectEntry& entry = g_objectList.GetEntry(i);
+        CBoatControl* boat = dynamic_cast<CBoatControl*>((MEControl*) entry.m_boat);
+        bool player = &entry == g_objectList.FindPlayer();
+        if (p_what == 1 && player && boat) {
+            CPickUpControl control(boat->m_matrix, p_value);
+            control.Collect(boat);
+        }
+        if (p_what == 2 && !player && boat) {
+            boat->m_topSpeed *= p_value * 0.01f;
+        }
+        if ((p_what == 3 && player) || (p_what == 4 && !player && first)) {
+            entry.m_race.m_points = p_value;
+        }
+        first = first && player;
+    }
 }
 
 // The ceremony after the championship of this track, with made-up points. For the developer tools.

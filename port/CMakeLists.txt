@@ -55,6 +55,29 @@ patch_source(engine/mepivotfocuscam.cpp
 patch_source(engine/meface.cpp "inline MEFace::MEFace()" "MEFace::MEFace()")
 patch_source(engine/melightcontrol.cpp "inline MELightControl::~MELightControl()" "MELightControl::~MELightControl()")
 
+# Faults of the original, corrected (docs/functional-parity.md).
+# The hundredths of a second were the rest of a division by 0.99.
+patch_source(game/uprighttransform.cpp
+    "MERound(fmod(p_time, 0.99) * 100.0)" "(int) (fmod(p_time, 1.0) * 100.0)")
+patch_source(game/ingameinfocontrol.cpp
+    "MERound(fmod(p_seconds, 0.99) * 100.0)" "(int) (fmod(p_seconds, 1.0) * 100.0)")
+# The menu of the hidden tracks asked for a city.
+patch_source(game/trackmenu.cpp
+    "SCREEN_QUICK_RACE) ? 10075 : 10067)" "SCREEN_QUICK_RACE) || theApp.m_screen == SCREEN_EASTER_EGG_TRACK_MENU ? 10075 : 10067)")
+patch_source(game/trackmenu.cpp
+    "SCREEN_QUICK_RACE) ? 0x272d : 0x272f" "SCREEN_QUICK_RACE) || theApp.m_screen == SCREEN_EASTER_EGG_TRACK_MENU ? 0x272d : 0x272f")
+# On the podium a long name ran into its points.
+patch_source(game/awardmodule.cpp
+    "m_resultsBox->AddColumn(0.18f, 0, false);" "m_resultsBox->AddColumn(0.27f, 0, false);")
+patch_source(game/awardmodule.cpp
+    "m_resultsBox->AddColumn(0.57f, 2, false);" "m_resultsBox->AddColumn(0.48f, 2, false);")
+# The other credits spell this name with an n.
+if(NOT EDITION STREQUAL "kameleon")
+    patch_source(game/gamestrings.cpp "Loek Wermerbol" "Loek Wermenbol")
+endif()
+# Without time between two pictures the camera had no speed at all, not even 0.
+patch_source(game/boatcamera.cpp "(1.0f / time) *" "(time > 0.0f ? 1.0f / time : 0.0f) *")
+
 # On a wide screen (platform/widescreen.h) a race goes on beside the 4 by 3 screen of the
 # original: the instruments and the map are at the edges of the picture (or where the page has
 # room for them), the numbers of the countdown

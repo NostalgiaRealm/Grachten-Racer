@@ -12,7 +12,15 @@ await files.ready(Object.keys(files.manifest.groups));
 const canvas = document.getElementById('canvas');
 const engine = new Engine({ createEngine, wasmUrl: `${site}.wasm`, canvas, files, musicUrl: () => null,
   handlers: { print: (t, e) => (e ? console.error : console.log)(t), screen: (n) => console.log('screen', n) } });
-await engine.load({});
+// ?saves=folder: start with these files of a player, such as those of tools/make-save.py.
+const saves = {};
+for (const name of q.get('saves') ? ['profile.iff', 'highscore.iff', 'GrachtenRacer.cfg'] : []) {
+  for (const spelling of [name, name.toUpperCase()]) {
+    const r = await fetch(`${q.get('saves')}/${spelling}`).catch(() => null);
+    if (r?.ok) { saves[name.toUpperCase()] = new Uint8Array(await r.arrayBuffer()); break; }
+  }
+}
+await engine.load(saves);
 const w = +(q.get('w') || 960), h = +(q.get('h') || 720);
 canvas.width = w; canvas.height = h;
 engine.gr_resize(w, h, w, h, +(q.get('msaa') || 0));
