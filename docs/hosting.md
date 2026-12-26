@@ -22,7 +22,7 @@
 - **Errors:** never let a 404 or an error page be cached (`no-store`), and never answer a missing file with the start page.
 - **Compression:** gzip for `.js`, `.css`, `.json`, `.wasm`, `.svg` and `.html`. Leave `.gz` alone.
 - **Byte ranges** are not needed for the game itself. The music starts sooner with them, and Safari wants them.
-- **Request limits:** a cold start asks for about 20 files, another city for about 20 more. On 429 or 503 the game waits, tells the player, and goes on.
+- **Request limits:** a cold start asks for about 23 files, another city for about 25 more. On 429 or 503 the game waits, tells the player, and goes on.
 - **Updates:** copy the new files first and `index.html` last, and keep the old files: open tabs still use them.
 
 `tools/site/grachtenracer.conf` is a complete Nginx example with these rules.
