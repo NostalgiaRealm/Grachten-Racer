@@ -72,7 +72,8 @@ These are the original's design, or harmless. None blocks the game.
 | Speed | 1920×1080: 109 pictures a second on average, 56 in the slowest 1%. As a phone, 8 times slower, 800×360: 183 on average, 110 in the slowest 1% | far over 30 |
 | Memory | engine 64 MB, page about 140 to 165 MB | |
 | Host that refuses requests | 429 with and without `Retry-After`, 503; 8 requests per 4 s, while a start needs 23 and a race 25 more | pass in three browsers |
-| Website update | a stand-in 0.9.0 to 1.0.0 on HTTPS at the real address, with real profiles and an open tab | pass; not yet on the live site |
+| Website update | a stand-in 0.9.0 to 1.0.0 on HTTPS at the real address, with real profiles and an open tab | pass. 1.0.0 is the first version online, so the live site has had no update yet |
+| Live website | 26 December 2026, signed out: all 152 files, cache rules and error pages, play and race music in Chromium, Firefox and WebKit, the card and its Dutch and German links | pass. The first look found the race music missing: the Nginx route did not know `.mp3`. Fixed the same hour; `tools/site/check-route.sh` now asks the route for every file |
 | Linux package | unpacked and AppImage: start, race, saved after a restart | pass, 60 FPS |
 | Windows package | installer and zip in fresh Wine 11.23 prefixes; 27 quick restarts kept the settings | pass. That is Wine, not Windows |
 | Own build | a fresh clone built the same page, byte for byte, and ran from another address | pass |

@@ -6,7 +6,7 @@ import { launch, openGame, root } from './lib/browser.mjs';
 import { serve } from './serve.mjs';
 
 const [engine = 'chromium', edition = 'grachtenracer'] = process.argv.slice(2);
-const server = await serve(root + (process.env.DIST || 'dist/web'));
+const server = process.env.GAME_URL ? { url: process.env.GAME_URL, close() {} } : await serve(root + (process.env.DIST || 'dist/web'));
 // Playwright's Chromium is mute by itself; quiet-audio keeps this one from the speakers.
 const browser = await launch(engine, engine === 'chromium' ? { launch: { ignoreDefaultArgs: ['--mute-audio'] } } : {});
 let failed = 0;
