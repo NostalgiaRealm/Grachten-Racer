@@ -44,6 +44,7 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 | `$Q xvfb-run -a -s "-screen 0 1400x900x24" node tools/check-desktop.mjs [program]` | Linux package | 0.5 min |
 | `$Q bash tools/check-wine.sh PACKAGE NEW_FOLDER` | a Windows package in a fresh prefix. **Look at its pictures** | 2 min |
 | `$Q bash tools/check-wine-restarts.sh FOLDER` | quick restarts keep the saved games | 1 min |
+| `tools/site/check-route.sh` | the website's Nginx route serves every file of `dist/web`; run it after adding a kind of file | 0.1 min |
 | `$Q node tools/benchmark.mjs` | pictures a second, also as a slow phone | 1 min |
 
 ## Things to know
