@@ -47,13 +47,17 @@ export function readTextureIndex(data) {
     });
 }
 
+/** The models of the cities in the menus are in the folders of the cities. */
+const isMenuModel = (name) => /\/LOCATIONS\/.*(SELECT\d?|\/MENU_\w+)\.MEO$/.test(name.replaceAll('\\', '/').toUpperCase());
+
 /** What needs a file, or a texture by the file it was made from. */
 export function groupOf(name) {
   const folder = name.replaceAll('\\', '/').toUpperCase().split('/');
   if (folder[0] !== 'MEDIA') return 'core';
+  if (isMenuModel(name)) return 'menu';
   switch (folder[1]) {
     case 'MOVIES': return folder[2].startsWith('INTRO') ? 'intro' : 'winner';
-    case 'MENU': return /^PANEL(UP|DOWN)\.WAV$/.test(folder[2]) ? 'core' : 'menu'; // the shutter
+    case 'MENU': return /^(PANEL(UP|DOWN)|MENUMUSICLOOP)\.WAV$/.test(folder[2]) ? 'core' : 'menu'; // the shutter; the music is there from the start
     case 'AWARDSCREEN': return 'award';
     case 'LOCATIONS': return folder[3] === 'SKYBOX' ? `sky ${folder[4]}` : `scenery ${folder[2]}`;
     case 'AUDIO SCENERY': case 'POWERUPS': case 'INGAMEINFO': return 'race';
@@ -94,14 +98,20 @@ async function main() {
   for (const id of wanted) {
     const files = readFiles(editions[id]);
     const plan = { id, files: {}, textures: {}, groups: new Map(), skies: {} };
+    const menuModels = [...files].filter(([name]) => isMenuModel(name)).map(([, path]) => readFileSync(path, 'latin1').toUpperCase());
     const add = (original, name, texture) => {
       const key = `${hash(original)}-${original.length}${texture ? `-${texture.width}` : ''}`;
       if (!blobs.has(key)) blobs.set(key, { ...encode(name, original, texture), users: new Set() });
       const group = groupOf(texture ? texture.name : name);
+      const image = texture?.name.replaceAll('\\', '/').split('/').pop().toUpperCase();
+      const also = image && group !== 'menu' && menuModels.some((model) => model.includes(image)) ? 'menu' : null;
       // Editions that differ here don't share the pack, so that nobody loads the other's.
       blobs.get(key).users.add(`${id} ${group}`);
-      if (!plan.groups.has(group)) plan.groups.set(group, new Set());
-      plan.groups.get(group).add(key);
+      if (also) blobs.get(key).users.add(`${id} ${also}`);
+      for (const one of also ? [group, also] : [group]) {
+        if (!plan.groups.has(one)) plan.groups.set(one, new Set());
+        plan.groups.get(one).add(key);
+      }
       return key;
     };
     for (const [name, path] of files) {

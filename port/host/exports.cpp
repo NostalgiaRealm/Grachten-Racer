@@ -28,6 +28,7 @@
 #include "mewebgl.h"
 #include "settings.h"
 #include "webaudio.h"
+#include "widescreen.h"
 
 // What the page calls: source/engine/engine.js. The page calls gr_frame for every picture,
 // with the time since the last one.
@@ -44,6 +45,7 @@ static double g_left;         // time that is not in a whole step yet
 static int g_longestStep = 17; // of a race, in milliseconds: 60 pictures a second
 static int g_shortestStep = 4;
 static int g_shownScreen = -1;
+static int g_pictures; // of this screen
 static bool g_autopilot;
 static int g_raceState = -1;
 static std::string g_text; // the last answer of gr_state
@@ -109,10 +111,11 @@ EMSCRIPTEN_KEEPALIVE void gr_resize(int p_width, int p_height, int p_outWidth, i
     }
 }
 
-EMSCRIPTEN_KEEPALIVE void gr_touch(int p_touch, float p_top)
+// The room the page needs beside the instruments (left and bottom) and beside the map (right and
+// top), as parts of the picture, and the size of both.
+EMSCRIPTEN_KEEPALIVE void gr_hud(float p_left, float p_bottom, float p_right, float p_top, float p_scale)
 {
-    g_hostPicture.m_touch = p_touch != 0;
-    g_hostPicture.m_touchTop = p_top;
+    PortSetHud(p_left, p_bottom, p_right, p_top, p_scale);
 }
 
 EMSCRIPTEN_KEEPALIVE int gr_most_samples() { return g_renderer ? g_renderer->GetMostSamples() : 0; }
@@ -169,6 +172,8 @@ EMSCRIPTEN_KEEPALIVE int gr_frame(double p_ms)
         g_left = g_shortestStep; // the time it took to load doesn't count
         p_ms = 0.0;
         HostScreenOpened(g_shownScreen);
+        g_pictures = 0;
+        g_renderer->SetBeside(g_colorBlack);
     }
     // After a long stop the game goes on where it was.
     g_left += p_ms;
@@ -196,6 +201,11 @@ EMSCRIPTEN_KEEPALIVE int gr_frame(double p_ms)
     }
     g_renderer->SetSkipping(false);
     g_renderer->Present();
+    // The menus have a picture of 4 by 3 with one colour at its edges; that goes on beside it.
+    // It fades in, so look for a while.
+    if (++g_pictures < 120 && Menu()) {
+        g_renderer->SetBeside(g_renderer->GetEdgeColour());
+    }
     if (!g_renderer->m_ok) {
         Report("ERROR: the renderer stopped");
         return 0;
@@ -442,6 +452,41 @@ EMSCRIPTEN_KEEPALIVE int gr_race(int p_track, int p_character, int p_screen, int
         left -= count;
     }
     return 0;
+}
+
+// The ceremony after the championship of this track, with made-up points. For the developer tools.
+EMSCRIPTEN_KEEPALIVE int gr_award(int p_track)
+{
+    if (!gr_race(p_track, 0, SCREEN_CHAMPIONSHIP_RACE, 0)) {
+        return 0;
+    }
+    int points = 0;
+    for (int i = (int) g_objectList.GetEntryCount() - 1; i >= 0; i--) {
+        g_objectList.GetEntry(i).m_raceWords[7] = points += 2;
+    }
+    theApp.OpenScreen(SCREEN_AWARD);
+    return 1;
+}
+
+// The names of the tracks in the order of gr_race, for the developer tools.
+EMSCRIPTEN_KEEPALIVE const char* gr_tracks()
+{
+    CGameInfo* info = GetGameInfo();
+    std::vector<CChampionshipInfo*> championships = info->GetChampionships();
+    championships.push_back(&info->m_sightseeing);
+    championships.push_back(&info->m_easterEggs);
+    g_text = "[";
+    for (int i = 0; i < (int) championships.size(); i++) {
+        for (int j = 0; j < (int) championships[i]->GetTracks().size(); j++) {
+            g_text += g_text.size() > 1 ? ",[" : "[";
+            AddJson(g_text, championships[i]->m_info.m_name);
+            g_text += ",";
+            AddJson(g_text, championships[i]->GetTracks()[j]->m_name);
+            g_text += championships[i] == &info->m_sightseeing ? ",12]" : championships[i] == &info->m_easterEggs ? ",15]" : ",9]";
+        }
+    }
+    g_text += "]";
+    return g_text.c_str();
 }
 
 EMSCRIPTEN_KEEPALIVE void gr_open(int p_screen) { theApp.OpenScreen(p_screen); }

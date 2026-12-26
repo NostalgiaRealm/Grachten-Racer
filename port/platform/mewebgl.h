@@ -15,6 +15,7 @@ public:
     int GetMostSamples() const { return m_mostSamples; } // of a multisample buffer
     int GetLargestTarget() const { return m_largestTarget; }
     int GetSamples() const { return m_madeSamples; }     // what the picture has now
+    MEColor GetEdgeColour();
     bool ReadPixels(unsigned char* p_pixels); // the last picture, from its top left, for tests
     MEDeviceTexture* UploadTexture(std::vector<MEImage*>& p_images, int p_levels, unsigned int* p_size);
 

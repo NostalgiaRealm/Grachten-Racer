@@ -5,7 +5,7 @@
 #include "engine/meutil.h"
 
 MEFrameAPI::MEFrameAPI()
-    : ME3DAPI(NULL, 0, 0, true, 32), m_started(false), m_targetWidth(1), m_targetHeight(1), m_wide(true), m_skips(false), m_texture(NULL), m_alphaTest(0.0f), m_faceFog(0)
+    : ME3DAPI(NULL, 0, 0, true, 32), m_beside(0, 0, 0), m_started(false), m_targetWidth(1), m_targetHeight(1), m_wide(true), m_skips(false), m_texture(NULL), m_alphaTest(0.0f), m_faceFog(0)
 {
     m_state.m_lines = false;
     m_state.m_depthTest = true;
@@ -231,9 +231,10 @@ void MEFrameAPI::Clear(const MEColor& p_color)
     m_frameIndices.clear();
     Command command = {};
     command.m_clear = true;
-    command.m_clearColour[0] = p_color.m_red / 255.0f;
-    command.m_clearColour[1] = p_color.m_green / 255.0f;
-    command.m_clearColour[2] = p_color.m_blue / 255.0f;
+    const MEColor& color = p_color == g_colorBlack ? m_beside : p_color;
+    command.m_clearColour[0] = color.m_red / 255.0f;
+    command.m_clearColour[1] = color.m_green / 255.0f;
+    command.m_clearColour[2] = color.m_blue / 255.0f;
     m_commands.push_back(command);
 }
 
@@ -272,7 +273,10 @@ void MEFrameAPI::DrawPicture(METexture* p_texture)
     for (int i = 0; i < 4; i++) {
         bool right = i == 1 || i == 2;
         bool top = i >= 2;
-        corners[i].m_position = MEVector3(right ? 1.0f : -1.0f, top ? 1.0f : -1.0f, 0.0f);
+        // In its own proportions, 4 by 3 as on the screens of its time.
+        float width = 1.0f / (1.0f + 2.0f * PortSideSpace());
+        float height = 1.0f / (1.0f + PortTopSpace() + PortBottomSpace());
+        corners[i].m_position = MEVector3(right ? width : -width, top ? height : -height, 0.0f);
         corners[i].m_color = g_colorWhite;
         corners[i].m_texCoord[0] = right ? 1.0f - x : x;
         corners[i].m_texCoord[1] = top ? y : 1.0f - y;

@@ -1,7 +1,8 @@
 {
   "grachtenracer": {
     "engine": "grachtenracer",
-    "language": "nl",
-    "folders": ["work/installed", "work/disc"]
+    "title": "Grachten Racer",
+    "folders": ["work/installed", "work/disc"],
+    "languages": [{ "code": "nl", "label": "Nederlands" }]
   }
 }

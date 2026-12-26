@@ -22,8 +22,6 @@ struct HostPicture {
     int m_samples;    // of the multisample buffer, 0 for none
     int m_outWidth;   // of the canvas
     int m_outHeight;
-    bool m_touch;     // there are buttons over the lower part
-    float m_touchTop; // where those start in a tall picture, as a part of the height
 };
 extern HostPicture g_hostPicture;
 

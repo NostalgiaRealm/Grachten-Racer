@@ -9,6 +9,14 @@
 float PortSideSpace();
 float PortTopSpace();
 float PortBottomSpace();
+// Where the instruments (left and bottom) and the map (right and top) are, away from those of
+// the 4 by 3 screen, in its widths. The page keeps room for its buttons: gr_hud.
+float PortHudLeft();
+float PortHudBottom();
+float PortHudRight();
+float PortHudTop();
+float PortHudScale();
+void PortSetHud(float p_left, float p_bottom, float p_right, float p_top, float p_scale);
 void PortSetSpace(float p_side, float p_top, float p_bottom);
 
 // The horizontal angle of the whole picture, for one of p_fov on the 4 by 3 screen.

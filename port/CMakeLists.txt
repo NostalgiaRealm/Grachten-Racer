@@ -56,12 +56,19 @@ patch_source(engine/meface.cpp "inline MEFace::MEFace()" "MEFace::MEFace()")
 patch_source(engine/melightcontrol.cpp "inline MELightControl::~MELightControl()" "MELightControl::~MELightControl()")
 
 # On a wide screen (platform/widescreen.h) a race goes on beside the 4 by 3 screen of the
-# original: the instruments and the map are at the edges, the numbers of the countdown
+# original: the instruments and the map are at the edges of the picture (or where the page has
+# room for them), the numbers of the countdown
 # come from there, the sun is still seen there, and so are the houses.
 patch_source(game/ingameinfocontrol_draw.cpp
-    "MESize2(-0.01f, ScreenAspect()" "MESize2(-0.01f - PortSideSpace(), ScreenAspect()")
+    "MESize2(-0.01f, ScreenAspect()" "MESize2(-0.01f + PortHudLeft(), PortHudBottom() + ScreenAspect()")
 patch_source(game/ingameinfocontrol_draw.cpp
-    "- m_frameSize.m_x * 0.5f - 0.01f, m_frame" "- m_frameSize.m_x * 0.5f - 0.01f + PortSideSpace(), m_frame")
+    "m_viewSize = MESize2(0.17f, 0.17f);"
+    "m_viewSize = MESize2(0.17f, 0.17f) * PortHudScale();
+        m_mapSize = m_mapSize * PortHudScale();
+        m_mapPosition = MESize2(0.0f, m_mapSize.m_y - 0.01f) * (1.0 - sin(m_slide * 1.5707964f));
+        OffsetPoint(m_mapPosition, MESize2(-0.01f + PortHudLeft(), PortHudBottom() + ScreenAspect() - m_mapSize.m_y + 0.01f));")
+patch_source(game/ingameinfocontrol_draw.cpp
+    "- m_frameSize.m_x * 0.5f - 0.01f, m_frame" "- m_frameSize.m_x * 0.5f - 0.01f + PortHudRight(), PortHudTop() + m_frame")
 patch_source(game/ingameinfocontrol.cpp
     "/ g_countdownIn * (width + 0.5f)" "/ g_countdownIn * (width + 0.5f + PortSideSpace())")
 patch_source(game/ingameinfocontrol.cpp
@@ -110,14 +117,30 @@ patch_source(game/watercontrol.cpp
 #include \"finewater.h\"
 ")
 
-# The shutter has a picture of 4 by 3, so it gets black sides.
+# The shutter has a picture of 4 by 3, so it gets black sides, and on a tall screen black above
+# and below, and a longer way to go.
+patch_source(game/shuttercontrol.cpp
+    "void CShutterControl::Draw()
+{"
+    "static float OnTallScreen(float p_y) { return p_y * (1.0f + PortTopSpace() + PortBottomSpace()); }
+
+void CShutterControl::Draw()
+{")
 patch_source(game/shuttercontrol.cpp
     "MEDrawRectangle(0.0f, position.m_y, 1.0f, 1.0f, &m_panel, &g_colorWhite);"
-    "MEDrawRectangle(0.0f, position.m_y, 1.0f, 1.0f, &m_panel, &g_colorWhite);
+    "position.m_y = OnTallScreen(position.m_y);
+        MEDrawRectangle(0.0f, position.m_y, 1.0f, 1.0f, &m_panel, &g_colorWhite);
         if (PortSideSpace() > 0.0f) {
             MEDrawRectangle(-PortSideSpace(), position.m_y, PortSideSpace(), 1.0f, &m_panel, &g_colorBlack);
             MEDrawRectangle(1.0f, position.m_y, PortSideSpace(), 1.0f, &m_panel, &g_colorBlack);
+        }
+        if (PortTopSpace() + PortBottomSpace() > 0.0f) {
+            MEDrawRectangle(0.0f, position.m_y - PortTopSpace(), 1.0f, PortTopSpace(), &m_panel, &g_colorBlack);
+            MEDrawRectangle(0.0f, position.m_y + 1.0f, 1.0f, PortBottomSpace(), &m_panel, &g_colorBlack);
         }")
+patch_source(game/shuttercontrol.cpp "position.m_y + 0.72265625f" "OnTallScreen(position.m_y) + 0.72265625f")
+patch_source(game/shuttercontrol.cpp "MEVector3 offset(0.0f, position.m_y, 0.0f);" "MEVector3 offset(0.0f, OnTallScreen(position.m_y), 0.0f);")
+patch_source(game/shuttercontrol.cpp "MEVector3(0.0f, m_matrix.GetPosition().m_y, 0.0f)" "MEVector3(0.0f, OnTallScreen(m_matrix.GetPosition().m_y), 0.0f)")
 
 # The drops of spray get random numbers of their own, see compare/racelog.h.
 patch_source(engine/meparticlesystem.cpp
@@ -147,6 +170,79 @@ patch_source(game/menumodule.cpp
     "void** vtable = *(void***) this; // name guessed
                     return ((int (__fastcall *)(CMenuModule*)) vtable[9])(this);"
     "return GetBackChoice();")
+
+# The physics go in steps of 20 milliseconds: platform/smooth.h.
+patch_source(engine/iffids/ids_00492d70.cpp "#pragma hdrstop" "#include \"smooth.h\"
+#pragma hdrstop")
+patch_source(engine/iffids/ids_00492d70.cpp
+    "void MEPhysicsNavigator::Update()
+{
+"
+    "void MEPhysicsNavigator::Update()
+{
+    PortSmoothMove smooth(this, ControlOf(this)->m_matrix, m_stepTime, g_physicsStep);
+")
+patch_source(engine/iffids/ids_00492d70.cpp
+    "            m_stepTime -= g_physicsStep;
+"
+    "            m_stepTime -= g_physicsStep;
+            smooth.BeforeStep();
+")
+patch_source(engine/menavigator.cpp
+    "MENavigator::~MENavigator()
+{
+"
+    "class MEPhysicsNavigator;
+void PortForgetMove(MEPhysicsNavigator* p_navigator);
+MENavigator::~MENavigator()
+{
+    PortForgetMove((MEPhysicsNavigator*) this);
+")
+# What depended on the number of pictures a second. Waves come as often as with 60 of them.
+patch_source(game/boatcontrol.cpp "#include \"boatcontrol.h\"" "#include \"boatcontrol.h\"
+#include \"smooth.h\"")
+patch_source(game/boatcontrol.cpp
+    "    if (running && m_racing && m_inWater) {
+        MEVector3 motor" "    bool splashes = PortIsPictureTime();
+    if (splashes && running && m_racing && m_inWater) {
+        MEVector3 motor")
+patch_source(game/boatcontrol.cpp "    if (Height(bow) < bowWater" "    if (splashes && Height(bow) < bowWater")
+patch_source(game/boatcontrol.cpp "    if (Height(stern) < sternWater" "    if (splashes && Height(stern) < sternWater")
+# A controller is asked every 3 or 6 steps of the physics, but its timers counted only the time
+# of the last picture. The computer's go on as with 60 pictures a second, which is how the
+# opponents played then. The player's was to bring a boat that lies on land back after 5 seconds
+# and took up to 18: that one is right now.
+patch_source(game/racerai.cpp "#include \"aicontroller.h\"" "#include \"aicontroller.h\"
+#include \"smooth.h\"")
+patch_source(game/racerai.cpp "m_offPathTime += g_game->m_frameTime;" "m_offPathTime += PORT_PICTURE_TIME;")
+patch_source(game/racerai.cpp "m_legTime += g_game->m_frameTime;" "m_legTime += PORT_PICTURE_TIME;")
+patch_source(game/usepowerupbehaviour.cpp "int frameTime = g_game->m_frameTime;" "int frameTime = 17; // PORT_PICTURE_TIME")
+patch_source(game/usercontroller.cpp "m_airTime += g_game->m_frameTime;
+        m_airFrames++;" "m_airTime += 60; // 3 steps of the physics
+        m_airFrames++;")
+patch_source(game/usercontroller.cpp "m_airTime > 5000 && m_airFrames > 125" "m_airTime > 5000")
+
+# The original steps past the end of the list when its last particle dies, and lowers the count
+# twice for a new one, so that slow computers got less spray.
+patch_source(engine/meparticlesystem.cpp
+    "it != m_particles.end(); it++) {
+        if (!it->Update(time, m_gravity)) {
+            m_particles.erase(it++);
+        }"
+    "it != m_particles.end();) {
+        if (!it->Update(time, m_gravity)) {
+            it = m_particles.erase(it);
+        }
+        else {
+            it++;
+        }")
+
+# The original sorts the best laps by where they are in memory, so that the best one can be
+# thrown away, and leaves out a time that is better by less than a second.
+patch_source(game/highscoretable.cpp "SortByAddress(p_track->m_lapTimes" "SortByTime(p_track->m_lapTimes")
+patch_source(game/highscoretable.cpp "(int) p->m_lapTimes.back()" "p->m_lapTimes.back()")
+patch_source(game/highscoretable.cpp "(int) p->m_raceTimes.back()" "p->m_raceTimes.back()")
+patch_source(game/highscoretable.cpp "(int) p_entry->m_time < p_time" "p_entry->m_time < p_time")
 
 # The page has each texture as a file of its own.
 patch_source(engine/metextureinfo.cpp
@@ -413,6 +509,7 @@ add_library(game STATIC ${GAME_SOURCES}
     platform/mewebgl.cpp
     platform/settings.cpp
     platform/webaudio.cpp
+    platform/smooth.cpp
     platform/widescreen.cpp
 )
 set(SPECIALIZE "-include;${CMAKE_CURRENT_SOURCE_DIR}/compat/specialize.h")

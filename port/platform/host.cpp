@@ -2,7 +2,7 @@
 
 #include <emscripten.h>
 
-HostPicture g_hostPicture = {640, 480, 0, 640, 480, false, 1.0f};
+HostPicture g_hostPicture = {640, 480, 0, 640, 480};
 unsigned long g_hostTick = 1000;
 
 // Module.host is source/engine/host.js.

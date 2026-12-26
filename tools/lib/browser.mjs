@@ -28,3 +28,26 @@ export async function openDev(browser, base, query = '') {
   failed.catch(() => {}); // from here on they are in page.problems
   return page;
 }
+
+/**
+ * The port's own page. query: '?screen=1' opens the main menu at once. options go to
+ * browser.newContext, such as { viewport, hasTouch, isMobile, deviceScaleFactor }.
+ */
+export async function openGame(browser, base, query = '', options = {}) {
+  const context = options.context || await browser.newContext({ viewport: { width: 1280, height: 720 }, ...options });
+  const page = await context.newPage();
+  page.problems = [];
+  page.on('pageerror', (e) => page.problems.push(String(e.stack || e)));
+  page.on('console', (m) => { if (m.type() === 'error') page.problems.push(m.text()); });
+  await page.goto(`${base}${query}`);
+  if (!options.chooser) {
+    await page.waitForFunction(() => window.grachten?.panel || !document.getElementById('problem').hidden, null, { timeout: 60000 });
+    if (await page.locator('#problem').isVisible()) throw new Error(`the page shows: ${await page.locator('#problem').textContent()}\n${page.problems.join('\n')}`);
+  }
+  return page;
+}
+
+export const state = (page) => page.evaluate(() => grachten.engine.state());
+
+/** Waits until test(state) is true. test is code of the page: '(s) => s.mode === 7'. */
+export const until = (page, test, timeout = 30000) => page.waitForFunction(`(${test})(window.grachten.engine.state())`, null, { timeout });

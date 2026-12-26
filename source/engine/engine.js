@@ -15,14 +15,17 @@ export const SCREEN = {
   PROFILES: 24, NEW_PROFILE: 25, DIFFICULTY: 26, CONTROLS: 27, MUSIC_VOLUME: 28, EFFECTS_VOLUME: 29,
 };
 
-const TRACK_SCREENS = new Set([SCREEN.CHAMPIONSHIP_RACE, SCREEN.QUICK_RACE, SCREEN.SIGHTSEEING, SCREEN.SECRET_RACE, SCREEN.CREDITS, SCREEN.HIGH_SCORES, SCREEN.DEMO]);
+export const TRACK_SCREENS = new Set([SCREEN.CHAMPIONSHIP_RACE, SCREEN.QUICK_RACE, SCREEN.SIGHTSEEING, SCREEN.SECRET_RACE, SCREEN.CREDITS, SCREEN.HIGH_SCORES, SCREEN.DEMO]);
+
+const CHARACTER_SCREENS = new Set([SCREEN.CHAMPIONSHIP_CHARACTERS, SCREEN.QUICK_RACE_CHARACTERS, SCREEN.SIGHTSEEING_CHARACTERS, SCREEN.SECRET_CHARACTERS]);
 
 /** The groups of tools/build-assets.mjs that a screen needs. */
 export function groupsFor(manifest, screen, scenery, stage) {
   if (screen === SCREEN.INTRO) return ['core', 'intro'];
   if (screen === SCREEN.WINNER) return ['core', 'winner'];
   if (TRACK_SCREENS.has(screen)) return ['core', 'race', 'boats', `scenery ${path(scenery).split('/')[2]}`, `sky ${manifest.skies[path(stage)]}`];
-  if (screen === SCREEN.AWARD) return ['core', 'award'];
+  if (screen === SCREEN.AWARD) return ['core', 'award', 'menu', 'boats'];
+  if (CHARACTER_SCREENS.has(screen)) return ['core', 'menu', 'boats'];
   return ['core', 'menu'];
 }
 /** media\\locations\\amsterdam\\scenery.iff: MEDIA/LOCATIONS/AMSTERDAM/SCENERY.IFF */
@@ -47,6 +50,7 @@ export class Engine {
       hasFile: (name) => files.hasFile(name),
       readTexture: (offset) => files.readTexture(offset),
       prepareScreen: (screen, scenery, stage) => {
+        this.next = screen;
         this.waiting = groupsFor(files.manifest, screen, scenery, stage);
         const progress = files.progress(this.waiting);
         if (progress === 1) {
@@ -82,6 +86,11 @@ export class Engine {
   saves() {
     const { FS } = this.module;
     return Object.fromEntries(FS.readdir('/save').filter((n) => !n.startsWith('.') && n !== 'SAVING.TMP').map((n) => [n, FS.readFile(`/save/${n}`)]));
+  }
+
+  /** [championship, track, screen] in the order of gr_race. */
+  tracks() {
+    return JSON.parse(this.module.UTF8ToString(this.gr_tracks()));
   }
 
   state() {

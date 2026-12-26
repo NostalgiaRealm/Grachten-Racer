@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Grachten Racer (2000) in de browser: race met een speedboot door de grachten van Amsterdam en Venetië.">
+<title>Grachten Racer</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="canvas" tabindex="-1"></canvas>
+<div id="chooser" hidden></div>
+<div id="port">
+  <div id="corner" hidden>
+    <button type="button" id="gear"></button>
+    <button type="button" id="back"></button>
+    <button type="button" id="help"></button>
+    <button type="button" id="pause"></button>
+    <button type="button" id="camera"></button>
+  </div>
+  <div id="drive" hidden>
+    <div id="wheel" role="group" tabindex="-1"><img src="assets/touch/steering-wheel.svg" alt="" draggable="false"></div>
+    <div id="actions">
+      <button type="button" id="look"></button>
+      <button type="button" id="drop"></button>
+      <button type="button" id="use"></button>
+    </div>
+  </div>
+  <button type="button" id="skip" hidden></button>
+  <div id="name-keyboard" role="group" hidden></div>
+  <div id="fps" hidden></div>
+  <div id="notice" role="status" hidden></div>
+  <div id="settings" role="dialog" aria-modal="true" hidden></div>
+</div>
+<div id="loading"><div id="loading-text"></div><div id="loading-bar"><i></i></div></div>
+<div id="problem" role="alert" hidden></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -93,6 +93,21 @@ export class GameFiles {
     await Promise.all(this.packsOf(groups).map((i) => this.load(i)));
   }
 
+  /** Puts packs for later in the browser's cache, one at a time. */
+  async prefetch(groups) {
+    for (const index of this.packsOf(groups)) {
+      const pack = this.packs[index];
+      if (pack.data || pack.loading || pack.fetched) continue;
+      pack.fetched = true;
+      try {
+        await (await fetchOk(this.base + this.manifest.packs[index].file, { priority: 'low' }, { quiet: true })).arrayBuffer();
+      } catch {
+        pack.fetched = false; // it comes when it is needed
+        return;
+      }
+    }
+  }
+
   retry() {
     for (const pack of this.packs) pack.error = null;
   }
