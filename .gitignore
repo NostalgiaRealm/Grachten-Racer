@@ -11,4 +11,3 @@ __pycache__/
 # Pictures of every screen: 160 MB. Kept on the disk; tools/capture-screens.mjs makes the port side again.
 docs/evidence/original/**/*.png
 docs/evidence/port/**/*.png
-/game-data/
