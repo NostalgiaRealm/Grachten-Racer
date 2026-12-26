@@ -83,6 +83,7 @@ try {
   await page.setContent('<meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;height:100vh;background:#123"></body>');
   at = await place();
   for (const [index, edition] of ['grachtenracer', 'kameleon'].entries()) {
+    if (process.env.EDITION && process.env.EDITION !== edition) continue;
     await rotate(0);
     await page.goto(server.url);
     await page.locator('#chooser button').first().waitFor({ timeout: 60000 });
@@ -90,12 +91,13 @@ try {
     picture(`${edition}-chooser`);
     await tap(`#chooser button >> nth=${index}`);
     await page.waitForFunction(() => window.grachten?.panel, null, { timeout: 90000 });
-    await until(page, '(s) => s.mode === 1', 60000);
+    if (index === 0) await until(page, '(s) => s.mode === 1', 60000); // the Kameleon game has no film
+    else await until(page, '(s) => s.screen === 1 && s.mode === 4', 60000);
     await sleep(1500);
     at = await place(540, 1000); // the first tap may have opened full screen
     if (await page.locator('#skip').isVisible()) await tap('#skip');
-    await until(page, '(s) => s.screen === 1 && s.mode === 4', 60000);
-    sh('input tap 540 1000');
+    await until(page, '(s) => s.screen === 1 && (s.mode === 4 || s.mode === 2)', 60000);
+    if ((await state(page)).mode === 4) sh('input tap 540 1000');
     await until(page, '(s) => s.screen === 1 && s.mode === 2', 20000);
     await sleep(500);
     picture(`${edition}-menu`);
@@ -118,6 +120,8 @@ try {
   // A film of the first edition again: the player and the switch in the panel are kept.
   await page.evaluate(() => grachten.settings.set('fps', true));
   await rotate(0);
+  sh('input keyevent KEYCODE_HOME'); // as a player leaves; Chrome then writes to its disk
+  await sleep(3000);
   await context.close();
   await device.shell('am force-stop com.android.chrome');
   context = await device.launchBrowser();
