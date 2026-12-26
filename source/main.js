@@ -1,6 +1,6 @@
 // Starts the page: the version of the game first, when there is more than one, then the game.
-import { App, problem, showProgress } from './app.js';
-import { onServerBusy } from './fetch-retry.js';
+import { App, problem, showBusy, showProgress } from './app.js';
+import { fetchOk, onServerBusy } from './fetch-retry.js';
 import { GameFiles } from './engine/files.js';
 import { loadSaves } from './saves.js';
 import { Settings } from './settings.js';
@@ -14,10 +14,23 @@ const isDesktop = !/^https?:$/.test(location.protocol);
 
 const ownLanguage = () => settings.get('language') || (navigator.languages || []).map((l) => l.slice(0, 2)).find((l) => LANGUAGES.includes(l)) || 'nl';
 
+/** import(), but it survives a host that is busy. A failed address is not asked again by itself. */
+async function load(address) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await import(attempt ? `${address}?${attempt}` : address);
+    } catch (error) {
+      if (attempt >= 5) throw error;
+      await fetchOk(address, { cache: 'no-store' }); // waits as long as the host asks
+    }
+  }
+}
+
 async function run({ edition, language }) {
   setLanguage(language.code);
   document.title = language.title || edition.title;
   showProgress(0);
+  onServerBusy(showBusy);
   const url = (file) => new URL(file, document.baseURI).href;
   const files = await GameFiles.open(url('data/'), language.data);
   const first = ['core', 'intro', 'menu'].filter((group) => group in files.manifest.groups).slice(0, 2);
@@ -25,7 +38,7 @@ async function run({ edition, language }) {
   const timer = setInterval(() => showProgress(files.progress(first)), 100);
   let module;
   try {
-    [{ default: module }] = await Promise.all([import(url(edition.engine)), loading]);
+    [{ default: module }] = await Promise.all([load(url(edition.engine)), loading]);
   } finally {
     clearInterval(timer);
   }
@@ -36,7 +49,7 @@ async function run({ edition, language }) {
     quit: () => (isDesktop ? window.close() : location.assign(location.pathname)),
   });
   window.grachten = app; // for the checks
-  onServerBusy((ms) => app.notice(t('busy'), ms + 1500));
+  onServerBusy((ms) => { showBusy(ms); app.notice(t('busy'), ms + 1500); });
   await app.start(query.has('screen') ? Number(query.get('screen')) : undefined);
 }
 

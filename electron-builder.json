@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.nostalgiarealm.grachtenracer.port",
+  "productName": "Grachten Racer",
+  "directories": { "output": "release", "buildResources": "desktop" },
+  "artifactName": "Grachten-Racer-${version}-${os}-${arch}.${ext}",
+  "asar": true,
+  "npmRebuild": false,
+  "afterPack": "tools/verify-desktop-package.mjs",
+  "files": ["electron/**/*", "desktop/icons/icon.png", "package.json", "!node_modules/**"],
+  "extraResources": [
+    { "from": "dist/web", "to": "game", "filter": ["**/*"] }
+  ],
+  "linux": {
+    "executableName": "grachtenracer",
+    "target": ["AppImage", "tar.gz"],
+    "icon": "desktop/icons/icon.png",
+    "category": "Game",
+    "syncDesktopName": true,
+    "desktop": { "entry": { "Categories": "Game;ArcadeGame;" } }
+  },
+  "win": { "target": ["nsis", "zip"], "icon": "desktop/icons/icon.ico", "executableName": "grachtenracer" },
+  "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false, "include": "desktop/installer.nsh" },
+  "mac": {
+    "target": ["dmg"],
+    "icon": "desktop/icons/icon.icns",
+    "category": "public.app-category.racing-games",
+    "identity": "-",
+    "hardenedRuntime": true,
+    "entitlements": "desktop/entitlements.mac.plist",
+    "entitlementsInherit": "desktop/entitlements.mac.plist",
+    "notarize": false
+  }
+}

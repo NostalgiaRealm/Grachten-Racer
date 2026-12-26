@@ -530,9 +530,13 @@ export class App {
   }
 }
 
+let busyUntil = 0;
+/** The server refuses requests: say so under the bar for this long. */
+export function showBusy(ms) { busyUntil = performance.now() + ms; }
+
 export function showProgress(part) {
   $('loading').hidden = false;
-  $('loading-text').textContent = `${t('loading')} ${Math.round(part * 100)}%`;
+  $('loading-text').textContent = performance.now() < busyUntil ? t('busy') : `${t('loading')} ${Math.round(part * 100)}%`;
   $('loading-bar').firstElementChild.style.width = `${part * 100}%`;
 }
 
