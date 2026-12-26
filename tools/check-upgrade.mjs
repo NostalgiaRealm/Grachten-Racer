@@ -85,7 +85,17 @@ async function race(page, track) {
   await until(page, '(s) => s.race && (s.race.help || s.race.state === 2) && s.screen === 9', 60000);
   if ((await state(page)).mode === 4) await page.keyboard.press('Enter', { delay: 60 });
   await until(page, '(s) => s.race?.state === 2', 30000);
-  await until(page, '(s) => s.race?.state === 7', 240000);
+  // The game's own steps, more of them for each picture, so that nobody waits for the whole race.
+  const state7 = await page.evaluate(async () => {
+    const { engine } = grachten;
+    for (const end = performance.now() + 60000; performance.now() < end;) {
+      for (let i = 0; i < 60; i++) engine.gr_frame(1000 / 60);
+      if (engine.state().race?.state !== 2) return engine.state().race?.state;
+      await new Promise((done) => { requestAnimationFrame(done); });
+    }
+    return 'still sailing';
+  });
+  if (state7 !== 7) await until(page, '(s) => s.race?.state === 7', 20000).catch(() => { throw new Error(`the race did not end: ${state7}`); });
   await page.keyboard.press('Enter', { delay: 60 });
   await until(page, '(s) => s.screen !== 9', 30000);
 }

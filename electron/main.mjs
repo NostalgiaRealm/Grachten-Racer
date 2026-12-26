@@ -55,7 +55,10 @@ function createWindow(paths){
   mainWindow=window;
   window.setMenuBarVisibility(false); // its shortcuts keep working
   window.once('ready-to-show',()=>window.show());
-  window.on('close',()=>window.webContents.session.flushStorageData());
+  window.on('close',()=>{
+    window.webContents.session.flushStorageData();
+    if(wine)app.releaseSingleInstanceLock(); // a new start waits in storageIsFree, see will-quit
+  });
   window.on('closed',()=>{if(mainWindow===window)mainWindow=null;});
   window.on('page-title-updated',event=>event.preventDefault());
   window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
@@ -77,6 +80,7 @@ function createWindow(paths){
 // Use the selected profile for Chromium's lock too: isolated test profiles are
 // independent, while a second normal launch focuses the running game.
 if(!app.requestSingleInstanceLock()){
+  if(wine)process.kill(process.pid,'SIGKILL');
   app.quit();
 }else{
 app.on('second-instance',()=>{
@@ -87,9 +91,11 @@ app.on('second-instance',()=>{
     createWindow(runtimePaths);
   }
 });
+const asked=Date.now();
 const free=process.platform==='win32'?storageIsFree(app.getPath('userData')):true;
 app.whenReady().then(async()=>{
   if(!await free)console.error('The saved games are still in use by another program.');
+  else if(Date.now()-asked>1000)console.log(`Waited ${Date.now()-asked} ms for the saved games of the program before.`);
   const paths=gamePaths({packaged:app.isPackaged,appPath:app.getAppPath(),resourcesPath:process.resourcesPath});
   await assertGameRuntime(paths);
   protocol.handle(GAME_SCHEME,await createGameProtocolHandler(paths));
@@ -114,4 +120,11 @@ app.whenReady().then(async()=>{
   dialog.showErrorBox(APP_NAME,text('Het spel kan niet starten.','The game cannot start.')+'\n'+error.message);app.quit();
 });
 app.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit();});
+// Under Wine Chromium's own way out can hang for good. The program then keeps the saved games for
+// itself, and the next start plays on without them. So write everything, and end from outside.
+if(wine)app.on('will-quit',event=>{
+  event.preventDefault();
+  session.defaultSession.flushStorageData();
+  setTimeout(()=>process.kill(process.pid,'SIGKILL'),700);
+});
 }
