@@ -266,7 +266,8 @@ const parts = {
       await page.evaluate((n) => padButton(n, false), n);
       await page.waitForTimeout(wait);
     };
-    if (await page.locator('#chooser button').first().isVisible().catch(() => false)) {
+    {
+      await page.locator('#chooser button').first().waitFor({ timeout: 60000 });
       await page.waitForTimeout(600);
       await button(0, 1500);
       check(!(await page.locator('#chooser').isVisible()), 'the chooser is gone');

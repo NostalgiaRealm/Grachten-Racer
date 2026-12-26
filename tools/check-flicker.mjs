@@ -1,7 +1,9 @@
-// Looks for things that flicker: pictures of a race 120 times a second, where each one may only
+// Looks for things that flicker: pictures of a race 240 times a second, where each one may only
 // show what the one before or the one after it has nearby. The boats are drawn between the steps
 // of the physics (port/platform/smooth.h), all else moves with the time of the picture.
-//   node tools/check-flicker.mjs [track,...|menus] [steps] [chromium|firefox|webkit]
+// pause: the paused race with its map, and the question before leaving. still: a boat that lies
+// still in the water of Amsterdam, for the textures of the water that start again.
+//   node tools/check-flicker.mjs [track,...|menus|pause|still] [steps] [chromium|firefox|webkit]
 // EDITION=kameleon; FAULTY=1 for a build that matches boats wrongly (FAULTY=ON
 // tools/build-engine.sh), which has to fail. The worst pictures go to work/flicker/.
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -11,12 +13,12 @@ import { serve } from './serve.mjs';
 const edition = process.env.EDITION || 'grachtenracer';
 const count = edition === 'kameleon' ? 12 : 20;
 const which = process.argv[2] || 'all';
-const jobs = which === 'all' ? [...Array(count).keys(), 'menus'] : which.split(',').map((n) => (n === 'menus' ? n : Number(n)));
+const jobs = which === 'all' ? [...Array(count).keys(), 'menus', 'pause', 'still'] : which.split(',').map((n) => (/^[a-z]/.test(n) ? n : Number(n)));
 const steps = Number(process.argv[3] || 300);
 const engine = process.argv[4] || 'chromium';
 const LIMIT = 26; // mean difference of a block, of 255: from here on it is in the report
-// Spray and glints on the water are new in every picture: 43 at most on 26 December 2026, in 20
-// tracks, all looked at. Boats in a wrong place gave 74 to 168.
+// Fast spray and glints on the water: with 120 pictures a second up to 56, and less with more
+// pictures, as each then differs less from the next. A boat in a wrong place stays: 74 to 168.
 const FAILS = 55;
 const out = `${root}work/flicker/`;
 mkdirSync(out, { recursive: true });
@@ -27,11 +29,11 @@ let failed = 0;
 async function run(job) {
   const page = await openDev(browser, server.url, `?edition=${edition}&w=320&h=180${process.env.FAULTY ? '&faulty' : ''}`);
   const result = await page.evaluate(async ([job, steps, LIMIT]) => {
-    const [W, H, B, R] = [320, 180, 12, 5];
+    const [W, H, B, R] = [320, 180, 12, 9];
     const canvas = document.getElementById('canvas');
     const copy = new OffscreenCanvas(W, H).getContext('2d', { willReadFrequently: true });
     const take = () => {
-      engine.gr_frame(1000 / 120);
+      engine.gr_frame(1000 / 240);
       copy.drawImage(canvas, 0, 0);
       const { data } = copy.getImageData(0, 0, W, H);
       const grey = new Int16Array(W * H);
@@ -53,16 +55,23 @@ async function run(job) {
     };
     engine.gr_seed(1);
     if (job === 'menus') engine.gr_open(3);
-    else engine.gr_race(job, 0, engine.tracks()[job][2], 1);
+    else if (job === 'still') engine.gr_race(engine.tracks().findIndex((t) => t[2] === 12), 0, 12, 0);
+    else engine.gr_race(job === 'pause' ? 0 : job, 0, engine.tracks()[job === 'pause' ? 0 : job][2], 1);
     for (let i = 0; i < 1500 && (job === 'menus' ? engine.gr_mode() !== 2 : engine.state().race?.state !== 2); i++) {
       if (engine.gr_mode() === 4) { engine.gr_key(13, 1); engine.gr_key(13, 0); }
       engine.gr_frame(16.667);
     }
     for (let i = 0; i < 120; i++) engine.gr_frame(16.667);
+    const press = (vk) => { engine.gr_key(vk, 1); for (let i = 0; i < 4; i++) engine.gr_frame(16.667); engine.gr_key(vk, 0); };
+    const must = (mode) => { if (engine.gr_mode() !== mode) throw new Error(`mode ${engine.gr_mode()}, not ${mode}`); };
+    if (job === 'pause') { press(80); must(6); }
+    if (job === 'still') must(7);
     let [a, m] = [take(), take()];
     const bad = [];
     for (let step = 0; step < steps; step++) {
       if (job === 'menus' && step % 80 === 40) { engine.gr_key(40, 1); engine.gr_key(40, 0); }
+      const cut = job === 'pause' && step === steps >> 1;
+      if (cut) { press(80); press(27); for (let i = 0; i < 60; i++) engine.gr_frame(16.667); must(5); [a, m] = [take(), take()]; }
       const b = take();
       let worst = [0];
       for (let y = 0; y + B <= H; y += B) {
