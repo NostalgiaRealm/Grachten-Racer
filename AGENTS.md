@@ -43,7 +43,7 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 | `node tools/check-short-answers.mjs [browser]` | the download functions alone, with answers cut short or broken off | 0.2 min |
 | `$Q node tools/check-upgrade.mjs OLD NEW` | a website update with real browser profiles | 1.5 min |
 | `ANDROID_SERIAL=... $Q node tools/check-android.mjs` | Chrome on Android with real taps | 1.5 min |
-| `$Q xvfb-run -a -s "-screen 0 1400x900x24" node tools/check-desktop.mjs [program]` | Linux package | 0.5 min |
+| `$Q xvfb-run -a -s "-screen 0 1400x900x24" node tools/check-desktop.mjs [program]` | Linux package; an AppImage without FUSE 2 needs `APPIMAGE_EXTRACT_AND_RUN=1` | 0.5 min |
 | `$Q bash tools/check-wine.sh PACKAGE NEW_FOLDER` | a Windows package in a fresh prefix. **Look at its pictures** | 2 min |
 | `$Q bash tools/check-wine-restarts.sh FOLDER` | quick restarts keep the saved games | 1 min |
 | `tools/site/check-route.sh` | the website's Nginx route serves every file of `dist/web`; run it after adding a kind of file | 0.1 min |
