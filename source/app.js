@@ -450,7 +450,7 @@ export class App {
     $('drive').hidden = !touch || !drives;
     $('skip').hidden = mode !== MODE.MOVIE || !this.settings.get('skipButton');
     $('fps').hidden = !this.settings.get('fps');
-    if (mode === MODE.NAME && this.input !== 'keys') this.names.open(this.input === 'pad');
+    if (mode === MODE.NAME && this.input !== 'keys') this.names.open(this.input === 'pad', Boolean(this.engine.state().profile));
     else this.names.close();
     if (!touch || !drives) this.wheel.release();
     // The buttons say where the instruments go.

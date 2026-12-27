@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as playwright from 'playwright';
-import { launchOptions, root, state, until } from './lib/browser.mjs';
+import { giveName, launchOptions, root, state, until } from './lib/browser.mjs';
 import { serve } from './serve.mjs';
 
 const edition = process.argv[2] || 'grachtenracer';
@@ -147,6 +147,7 @@ try {
   await until(page, '(s) => s.mode === 1');
   await page.waitForTimeout(500);
   await press('e'); // skips the film
+  await giveName(page);
   await menu(1);
   await readTexts();
   await picture('main-menu');

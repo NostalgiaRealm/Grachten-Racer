@@ -93,11 +93,17 @@ try {
     if (edition === 'thamesracer') { await sleep(900); picture(`${edition}-languages`); await tap('#chooser .languages button >> nth=1'); }
     await page.waitForFunction(() => window.grachten?.panel, null, { timeout: 90000 });
     if (edition !== 'kameleon') await until(page, '(s) => s.mode === 1', 60000); // the Kameleon game has no film
-    else await until(page, '(s) => s.screen === 1 && s.mode === 4', 60000);
+    else await until(page, '(s) => s.mode === 3', 60000);
     await sleep(1500);
     at = await place(540, 1000); // the first tap may have opened full screen
     if (await page.locator('#skip').isVisible()) await tap('#skip');
+    await until(page, '(s) => s.mode === 3', 60000);
+    await sleep(800);
+    for (const n of [0, 1, 2]) await tap(`#name-keyboard button >> nth=${n}`);
+    picture(`${edition}-name`);
+    await tap('#name-keyboard .widest');
     await until(page, '(s) => s.screen === 1 && (s.mode === 4 || s.mode === 2)', 60000);
+    check((await state(page)).profile === 'Abc', `${edition}: a new player types a name with real taps`);
     if ((await state(page)).mode === 4) sh('input tap 540 1000');
     await until(page, '(s) => s.screen === 1 && s.mode === 2', 20000);
     await sleep(500);

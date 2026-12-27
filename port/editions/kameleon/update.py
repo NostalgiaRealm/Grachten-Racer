@@ -26,17 +26,6 @@ def make(base, file, note, edits):
 
 make(PORT, "game/grachtenapp.cpp", ["The port's grachtenapp.cpp with what CGrachtenApp does in the Kameleon program."], [
     ("\\\\GrachtenRacer.cfg", "\\\\DeSchippersVanDeKameleon.cfg", 2),
-    # The program has no ChooseFirstProfile: its InitInstance does the same as the port's.
-    ("    ChooseFirstProfile();\n    return TRUE;", "    if (!GetProfile()) {\n        SelectProfile(g_stringTable.GetString(10148));\n    }\n    return TRUE;", 1),
-    ("""// The original takes the name that the installer asked for.
-void CGrachtenApp::ChooseFirstProfile()
-{
-    if (!GetProfile()) {
-        SelectProfile(g_stringTable.GetString(10148));
-    }
-}
-
-""", "", 1),
     # Both credits are the moving ones, with a track behind them.
     ("    case SCREEN_STATIC_CREDITS:\n        return new CStaticCreditsModule;\n    case SCREEN_CREDITS:\n        return",
      "    case SCREEN_STATIC_CREDITS:\n    case SCREEN_CREDITS:\n        return", 1),

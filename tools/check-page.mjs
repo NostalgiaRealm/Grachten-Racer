@@ -48,8 +48,27 @@ const parts = {
     await page.waitForTimeout(200);
     check(!(await page.locator('#skip').isVisible()), 'the skip button can be off');
     await press('e');
-    await until(page, '(s) => s.screen === 1 && s.mode === 4', 15000);
+    await until(page, '(s) => s.mode === 3', 15000);
     check(true, 'E skips without the button');
+    // A new player needs a name: not without one, and no way round it.
+    await page.waitForTimeout(500);
+    await press('Enter'); await press('Escape'); await press('Space'); await press('Enter');
+    await page.waitForTimeout(1500);
+    let asked = await state(page);
+    check(asked.mode === 3 && asked.profile === undefined, 'a new player gets no further without a name');
+    await page.reload();
+    await page.waitForFunction(() => window.grachten?.panel, null, { timeout: 60000 });
+    await until(page, '(s) => s.mode === 1', 60000);
+    await press('e');
+    await until(page, '(s) => s.mode === 3', 15000);
+    check(true, 'and is asked again after a reload');
+    await page.waitForTimeout(500);
+    await page.keyboard.type('Ada L', { delay: 60 });
+    await page.screenshot({ path: join(pictures, 'first-name.png') });
+    await press('Enter');
+    await until(page, '(s) => s.screen === 1 && s.mode === 4', 15000);
+    asked = await state(page);
+    check(asked.profile === 'Ada L' && asked.profiles === 1, `the player is ${asked.profile}`);
     await press('Enter');
     await menu(page);
     await press('F9');
@@ -164,8 +183,15 @@ const parts = {
     const page = await openGame(browser, server.url, '?edition=grachtenracer', { context });
     await until(page, '(s) => s.mode === 1');
     await page.touchscreen.tap(400, 180);
-    await until(page, '(s) => s.screen === 1 && s.mode === 4', 15000);
+    await until(page, '(s) => s.mode === 3', 15000);
     check(true, 'one tap skips the film');
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: join(pictures, 'touch-first-name.png') });
+    for (const n of [9, 14, 4]) await page.locator('#name-keyboard button').nth(n).tap();
+    check((await page.locator('#name-keyboard .wide').count()) === 3, 'the first player has no button to go back');
+    await page.locator('#name-keyboard .widest').tap();
+    await until(page, '(s) => s.screen === 1 && s.mode === 4', 15000);
+    check((await state(page)).profile === 'Joe', 'a new player types a name by touch');
     await page.touchscreen.tap(400, 180);
     await menu(page);
     // Where a line of the menu is: gr_tap says 0 beside it, so look for the first and second line.
@@ -306,8 +332,14 @@ const parts = {
     await until(page, '(s) => s.mode === 1');
     await page.waitForTimeout(300);
     await button(2);
-    await until(page, '(s) => s.screen === 1 && s.mode === 4', 15000);
+    await until(page, '(s) => s.mode === 3', 15000);
     check(true, 'X skips the film');
+    await page.waitForTimeout(500);
+    await button(9); await button(1); // nothing without a name
+    await button(15); await button(0); // B
+    await button(9);
+    await until(page, '(s) => s.screen === 1 && s.mode === 4', 15000);
+    check((await state(page)).profile === 'B', 'a new player types a name with the controller');
     await button(0);
     await menu(page);
     for (let i = 0; i < 4; i++) await button(13);

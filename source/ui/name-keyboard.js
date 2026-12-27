@@ -16,7 +16,8 @@ export class NameKeyboard {
 
   get isOpen() { return !this.root.hidden; }
 
-  open(focus) {
+  /** canCancel: false for the first player, who needs a name. */
+  open(focus, canCancel) {
     if (this.isOpen) return;
     const { root } = this;
     root.replaceChildren();
@@ -38,7 +39,7 @@ export class NameKeyboard {
     add('⇧', 'Shift', () => this.setSmall(!this.small));
     add('␣', t('space'), () => this.letter(0x20), true);
     add('⌫', t('erase'), () => this.erase(), true);
-    add(t('back'), null, () => this.key(VK.Escape), true);
+    if (canCancel) add(t('back'), null, () => this.key(VK.Escape), true);
     add(t('done'), null, () => this.key(VK.Enter), true).classList.add('main', 'widest');
     this.setSmall(false);
     root.hidden = false;

@@ -41,7 +41,7 @@ for start in $(seq "$starts"); do
   done
   if [ "$start" = 1 ]; then
     xdotool mousemove 240 450 click 1; sleep 5; shot "in1-film"
-    xdotool key e; sleep 3; shot "in2-text"
+    xdotool key e; sleep 3; xdotool type --delay 120 Speler; sleep 1; shot "in2-name"; xdotool key Return; sleep 3; shot "in2-text"
     xdotool key Return; sleep 2; shot "in3-menu"
     # Quick race, first championship, track and boat.
     xdotool key Down; sleep 1; for k in 1 2 3 4 5; do xdotool key Return; sleep 3; shot "in4-$k"; done

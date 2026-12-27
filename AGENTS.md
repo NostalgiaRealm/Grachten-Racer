@@ -33,6 +33,7 @@ Start everything through `/home/rick/Documents/Work/Ports/references/quiet-audio
 | `$Q node tools/check-play.mjs` | the first race played for real: lost, retried, top three, closed, opened again | 20 min |
 | `$Q node tools/check-tracks.mjs [edition]` | every track loads and drives | 2 min |
 | `$Q node tools/check-languages.mjs [browser]` | the six languages of Thames Racer | 1 min |
+| `$Q node tools/check-unlocks.mjs [browser] [folder]` | wins every championship in every game and language: the boats, and what the ceremony promises | 1 min |
 | `$Q node tools/check-music.mjs [browser] [edition]` | the music of the races | 1 min |
 | `MEMORY_CHECK=ON tools/build-engine.sh thamesracer`, then `$Q node tools/check-memory.mjs` | accesses outside an object, with full lists | 1 min |
 | `$Q node tools/check-flicker.mjs [track\|menus\|pause\|still\|all] [steps] [browser]` | nothing is in one picture only; `FAULTY=1` must fail | 1 min and up |

@@ -55,6 +55,8 @@ static int g_pictures; // of this screen
 static bool g_autopilot;
 static int g_raceState = -1;
 static std::string g_text; // the last answer of gr_state
+CString PortAwardLine(int p_text, int p_row); // grachtenapp.cpp
+void PortDefaultPlayer();
 
 static CGameModule* Race() { return dynamic_cast<CGameModule*>(theApp.m_module); }
 static CMenuModule* Menu() { return dynamic_cast<CMenuModule*>(theApp.m_module); }
@@ -158,6 +160,9 @@ EMSCRIPTEN_KEEPALIVE int gr_start(int p_screen)
         return 0;
     }
     srand(p_screen ? (unsigned int) (emscripten_get_now() * 1000.0) : 1);
+    if (p_screen != SCREEN_INTRO_MOVIE) { // a test that starts somewhere else
+        PortDefaultPlayer();
+    }
     g_nextScreen = p_screen;
     theApp.Start();
     return 1;
@@ -405,6 +410,16 @@ EMSCRIPTEN_KEEPALIVE const char* gr_state()
         }
         text += "]}";
     }
+    if (theApp.m_screen == SCREEN_AWARD) { // what a winner reads
+        CGameInfo* info = GetGameInfo();
+        bool last = info->FindChampionship(theApp.m_championship) == (int) info->GetChampionships().size() - 1;
+        text += ",\"award\":[";
+        for (int i = 0; i < 4; i++) {
+            text += i ? "," : "";
+            AddJson(text, PortAwardLine(last ? 0x278e : 0x2778, i));
+        }
+        text += "]";
+    }
     if (g_activeEdit) {
         text += ",\"edit\":";
         AddJson(text, g_activeEdit->m_editText);
@@ -581,6 +596,7 @@ EMSCRIPTEN_KEEPALIVE const char* gr_route(float p_metres)
 // For tests: a quick race without the menus. p_autopilot 1 lets the computer steer.
 EMSCRIPTEN_KEEPALIVE int gr_race(int p_track, int p_character, int p_screen, int p_autopilot)
 {
+    PortDefaultPlayer();
     CGameInfo* info = GetGameInfo();
     g_autopilot = p_autopilot != 0;
     int left = p_track;
@@ -697,7 +713,11 @@ EMSCRIPTEN_KEEPALIVE const char* gr_tracks()
     return g_text.c_str();
 }
 
-EMSCRIPTEN_KEEPALIVE void gr_open(int p_screen) { theApp.OpenScreen(p_screen); }
+EMSCRIPTEN_KEEPALIVE void gr_open(int p_screen)
+{
+    PortDefaultPlayer();
+    theApp.OpenScreen(p_screen);
+}
 EMSCRIPTEN_KEEPALIVE void gr_autopilot(int p_on)
 {
     g_autopilot = p_on != 0;

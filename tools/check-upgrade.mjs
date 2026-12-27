@@ -14,7 +14,7 @@ import { createServer } from 'node:https';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { launchOptions, state, until } from './lib/browser.mjs';
+import { giveName, launchOptions, state, until } from './lib/browser.mjs';
 
 const [oldBuild, newBuild] = process.argv.slice(2).map((f) => resolve(f));
 const work = mkdtempSync(join(tmpdir(), 'grachten-upgrade-'));
@@ -72,6 +72,7 @@ const open = async (profile) => {
   await page.waitForFunction(() => window.grachten?.panel, null, { timeout: 60000 });
   await until(page, '(s) => s.mode === 1', 60000);
   await page.keyboard.press('e', { delay: 60 });
+  await giveName(page);
   await until(page, '(s) => s.screen === 1 && (s.mode === 4 || s.mode === 2)', 60000);
   await page.waitForTimeout(400);
   if ((await state(page)).mode === 4) await page.keyboard.press('Enter', { delay: 60 });

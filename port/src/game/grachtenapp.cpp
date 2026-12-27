@@ -114,7 +114,10 @@ BOOL CGrachtenApp::InitInstance()
         m_config.m_audio.m_effectsVolume = saved.m_audio.m_effectsVolume;
         m_config.m_skipVideos = saved.m_skipVideos;
     }
-    ChooseFirstProfile();
+    // The settings were lost and the players were not.
+    if (!GetProfile() && !m_entries.empty()) {
+        m_config.m_profile = 0;
+    }
     return TRUE;
 }
 
@@ -145,12 +148,24 @@ void SaveGame()
     HostSaved();
 }
 
-// The original takes the name that the installer asked for.
-void CGrachtenApp::ChooseFirstProfile()
+// The original takes the name that its installer asked for, or this one without it. The port has no
+// installer: OpenScreen asks a new player instead. This is for the tests and the developer tools.
+void PortDefaultPlayer()
 {
-    if (!GetProfile()) {
-        SelectProfile(g_stringTable.GetString(10148));
+    if (!theApp.GetProfile()) {
+        theApp.SelectProfile(g_stringTable.GetString(10148));
     }
+}
+
+static bool g_asksFirstName = false; // the first player of all has no menu to go back to
+
+// Whether a key does nothing in the field for a name: Enter without a name, or Esc without a player.
+bool PortNameRefuses(unsigned int p_key, const char* p_text)
+{
+    if (p_key == VK_RETURN) {
+        return p_text[strspn(p_text, " ")] == 0;
+    }
+    return p_key == VK_ESCAPE && !theApp.GetProfile();
 }
 
 // The menu music, what is chosen in the menus at first, and the first screen. The
@@ -258,12 +273,56 @@ bool CGrachtenApp::IsCharacterUnlocked(CCharacterInfo* p_character)
     std::vector<CChampionshipInfo*>& rBlocks =
         pGameInfo->GetChampionships();
     int nIndex = pGameInfo->FindChampionshipByName(pEntry->m_championship);
-    if (nIndex >= 0 && rBlocks.begin() != NULL
-            && nIndex < rBlocks.size()) {
-        return rBlocks[nIndex]->IsCharacterUnlocked(p_character);
+    // Every championship up to the last one won counts. The original only looks at the last: in the
+    // Dutch, English and Italian data of Thames Racer the two of London lack the boat of the second
+    // championship, so that one went away again.
+    for (int i = 0; i <= nIndex && i < (int) rBlocks.size(); i++) {
+        if (rBlocks[i]->IsCharacterUnlocked(p_character)) {
+            return true;
+        }
     }
 
     return pGameInfo->IsCharacterUnlocked(p_character);
+}
+
+// Whether winning this championship now gives a boat that the player does not have yet.
+static bool GivesNewBoat(CChampionshipInfo* p_championship)
+{
+    CGameInfo* info = GetGameInfo();
+    if (info == NULL || p_championship == NULL) {
+        return false;
+    }
+    std::vector<CCharacterInfo*>& characters = info->GetCharacters();
+    for (unsigned int i = 0; i < characters.size(); i++) {
+        if (p_championship->IsCharacterUnlocked(characters[i]) && !theApp.IsCharacterUnlocked(characters[i])) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// A line of the ceremony. The original promises a new boat to every winner; without one the text
+// stops after "Je kunt verder met het volgende kampioenschap.", as the Kameleon program has it.
+CString PortAwardLine(int p_text, int p_row)
+{
+    std::string line = (const char*) g_stringTable.GetString(p_text + p_row);
+    bool last = p_text == 0x278e; // the last championship
+    if ((p_text != 0x2778 && !last) || p_row == 0 || GivesNewBoat(theApp.m_championship)) {
+        return line.c_str();
+    }
+    if (last || p_row == 3) {
+        return "";
+    }
+    if (p_row == 2) {
+        size_t end = line.find('.');
+        if (end == std::string::npos) {
+            end = line.find("  "); // the Spanish text lacks the full stop here
+        }
+        if (end != std::string::npos) {
+            line = line.substr(0, end) + ".";
+        }
+    }
+    return line.c_str();
 }
 
 void CGrachtenApp::ChooseRacers(bool p_opponents)
@@ -433,6 +492,11 @@ bool ContinueOpenScreen()
 
 void CGrachtenApp::OpenScreen(int p_screen)
 {
+    // A new player gives a name after the film, before anything else.
+    if (!GetProfile() && p_screen != SCREEN_NONE && p_screen != SCREEN_INTRO_MOVIE) {
+        p_screen = SCREEN_NEW_PROFILE_MENU;
+    }
+    g_asksFirstName = !GetProfile();
     if (m_module) {
         m_module->Close();
     }
@@ -591,7 +655,7 @@ void CGrachtenApp::HandleChoice(int p_choice)
             OpenScreen(SCREEN_PROFILE_MENU);
             break;
         case CHOICE_NEW_PROFILE_DONE:
-            OpenScreen(SCREEN_OPTIONS_MENU);
+            OpenScreen(g_asksFirstName ? SCREEN_MAIN_MENU : SCREEN_OPTIONS_MENU);
             break;
         }
         break;

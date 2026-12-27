@@ -51,5 +51,14 @@ export async function openGame(browser, base, query = '', options = {}) {
 
 export const state = (page) => page.evaluate(() => grachten.engine.state());
 
+/** After the film a new player types a name; one who was here before is in the main menu at once. */
+export async function giveName(page, name = 'Speler') {
+  await until(page, '(s) => s.mode === 3 || (s.screen === 1 && (s.mode === 4 || s.mode === 2))', 60000);
+  if ((await state(page)).mode !== 3) return;
+  await page.waitForTimeout(500);
+  await page.keyboard.type(name, { delay: 60 });
+  await page.keyboard.press('Enter', { delay: 60 });
+}
+
 /** Waits until test(state) is true. test is code of the page: '(s) => s.mode === 7'. */
 export const until = (page, test, timeout = 15000) => page.waitForFunction(`(${test})(window.grachten.engine.state())`, null, { timeout });

@@ -77,6 +77,16 @@ patch_source(game/awardmodule.cpp
     "m_resultsBox->AddColumn(0.18f, 0, false);" "m_resultsBox->AddColumn(0.27f, 0, false);")
 patch_source(game/awardmodule.cpp
     "m_resultsBox->AddColumn(0.57f, 2, false);" "m_resultsBox->AddColumn(0.48f, 2, false);")
+# The first player has to give a name, and no player can be without one.
+patch_source(game/editcontrol.cpp
+    "    if (m_accepted || m_cancelled) {\n        return;" "    if (m_accepted || m_cancelled || PortNameRefuses(p_key, m_editText)) {\n        return;")
+patch_source(game/editcontrol.cpp
+    "#include \"editcontrol.h\"" "#include \"editcontrol.h\"\nbool PortNameRefuses(unsigned int p_key, const char* p_text); // grachtenapp.cpp")
+# It promised a new boat to every winner, also when there was none.
+patch_source(game/awardmodule.cpp
+    "std::string(g_stringTable.GetString(text + row))" "std::string(PortAwardLine(text, row))")
+patch_source(game/awardmodule.cpp
+    "#include \"screens.h\"" "#include \"screens.h\"\nCString PortAwardLine(int p_text, int p_row); // grachtenapp.cpp")
 # The other credits spell this name with an n.
 if(NOT EDITION STREQUAL "kameleon")
     patch_source(game/gamestrings.cpp "Loek Wermerbol" "Loek Wermenbol")

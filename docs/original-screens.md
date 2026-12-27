@@ -74,7 +74,7 @@ Race recordings, one picture every 0.9 s or so, not in `screens.json`: `recordin
 - **Advanced settings** from the options restart the display and end in the main menu.
 - **Pause** does not silence the race: the recording keeps its level.
 - **After a loss** there is no retry: back to the main menu.
-- **First player's name**: `FullName` in the registry (`Software\Davilex\Shared\Registration`), otherwise SpeedyHenk.
+- **First player's name**: `FullName` in the registry (`Software\Davilex\Shared\Registration`), otherwise SpeedyHenk. The port asks for it.
 - No artificial frame limit: 1 to 17 ms a frame.
 
 Values are in [evidence/original/behavior/](evidence/original/behavior/); the raw saves of a new player, a lost and a won Amsterdam and a won finale are in the folders there.

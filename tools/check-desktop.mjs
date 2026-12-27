@@ -45,6 +45,11 @@ await until(page, (s) => s.mode === 1);
 await page.waitForTimeout(1500);
 await page.screenshot({ path: `${out}/film.png` });
 await press(page, 'e');
+await until(page, (s) => s.mode === 3);
+await press(page, 'Enter'); // nothing without a name
+await page.keyboard.type('Speler', { delay: 60 });
+await page.screenshot({ path: `${out}/name.png` });
+await press(page, 'Enter');
 await until(page, (s) => s.screen === 1 && s.mode === 4);
 await press(page, 'Enter');
 await until(page, (s) => s.screen === 1 && s.mode === 2);

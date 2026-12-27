@@ -23,6 +23,8 @@ Everything else should be as in the original. Differences in single screens: `di
 - Saves are in the browser (or the program's folder), a set for each edition, in the original's file formats.
 - A won championship is written at once. The original writes it when the program closes, so a crash loses it, and a page has no such moment.
 
+- A new player gives a name after the film, on the game's own screen for it, and can't go on without one. The original took the name from its installer; the port has none, and until 1.0.2 used the original's stand-in, SpeedyHenk (Foppe in the Kameleon game). Players saved by those versions stay as they are.
+
 ## Sound
 
 - The music of the races is MP3 instead of CD audio, taken from the disc of Thames Racer ([why](thamesracer.md#music)). It pauses with the port's own pause. The Kameleon game has no such music.

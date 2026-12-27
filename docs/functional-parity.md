@@ -38,10 +38,15 @@ Each is in `port/CMakeLists.txt` with its reason.
 | Menu of the hidden tracks | asked for a city | asks for a track |
 | English intro of Thames Racer | looked for in a folder that does not exist, so it never came | plays |
 | Podium | a long name ran into its points | room for both |
+| Boats won in Thames Racer (Dutch, English, Italian) | only the list of the last championship won counts, and the lists of East and West London lack the boat of the one before. So winning East London took Shirley away, and winning Venice gave two boats | every championship won counts: 6 boats at first, then 7, 8, 8, 8, 9 and 10 |
+| Text of the ceremony | promised a new boat after every championship: also after East and West London in those languages, and when it had been won before | the text stops after "the next championship" when there is no new boat, as in the Kameleon game |
+| Player without a name | Enter in an empty field made one | does nothing |
 | Credits | a name was spelled in two ways | one way |
 | Sound of a boat that is gone | used memory that was free | stops |
 | Texts, lights and the menu camera | depended on what was in memory by accident | always as meant |
 | Division by zero in the camera | without time between two pictures | guarded |
+
+The boats: win the championships of Dutch *Thames Racer* in order and look at the characters after each. `node tools/check-unlocks.mjs` does so in every game and language; on 1.0.2 it fails. The German, French and Spanish data (4 boats at first, one more each time) and the Dutch *Grachten Racer* had no such gap.
 
 ## Left as they are
 
@@ -71,6 +76,7 @@ These are the original's design, or harmless. None blocks the game.
 | Android | Chrome 158 on the Android 16 emulator, real touches: the three games, turned during a race, Chrome closed and opened; the Home button stops game and sound, and coming back resumes them | pass, 60 FPS |
 | Speed | 1920×1080: 109 pictures a second on average, 56 in the slowest 1%. As a phone, 8 times slower, 800×360: 183 on average, 110 in the slowest 1% | far over 30 |
 | Memory | engine 64 MB, page about 140 to 165 MB | |
+| Boats and name of a new player, 27 December, after 1.0.2 | every championship won in the 8 games and languages (by the ceremony with made-up points, not by sailing); a name by keys, touch and controller, none refused, asked again after a reload; update from 1.0.2 keeps a player and scores; Linux package | pass in Chromium, Firefox and WebKit; the update and the package in Chromium only. WebKit once did not start a game while three browsers ran at once, and passed twice alone. Not yet on Android, Windows (Wine) or macOS |
 | Host that refuses requests | 429 with and without `Retry-After`, 503; 8 requests per 4 s, while a start needs 23 and a race 25 more | pass in three browsers |
 | Website update | a stand-in 0.9.0 to 1.0.0 on HTTPS at the real address, with real profiles and an open tab | pass |
 | Live website | 26 December 2026, signed out: all 152 files, cache rules and error pages, play and race music in Chromium, Firefox and WebKit, the card and its Dutch and German links | pass. The first look found the race music missing: the Nginx route did not know `.mp3`. Fixed the same hour; `tools/site/check-route.sh` now asks the route for every file |
