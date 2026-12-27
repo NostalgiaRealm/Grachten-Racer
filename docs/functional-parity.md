@@ -76,7 +76,7 @@ These are the original's design, or harmless. None blocks the game.
 | Android | Chrome 158 on the Android 16 emulator, real touches: the three games, turned during a race, Chrome closed and opened; the Home button stops game and sound, and coming back resumes them | pass, 60 FPS |
 | Speed | 1920×1080: 109 pictures a second on average, 56 in the slowest 1%. As a phone, 8 times slower, 800×360: 183 on average, 110 in the slowest 1% | far over 30 |
 | Memory | engine 64 MB, page about 140 to 165 MB | |
-| Boats and name of a new player, 27 December, after 1.0.2 | every championship won in the 8 games and languages (by the ceremony with made-up points, not by sailing); a name by keys, touch and controller, none refused, asked again after a reload; update from 1.0.2 keeps a player and scores; Linux package | pass in Chromium, Firefox and WebKit; the update and the package in Chromium only. WebKit once did not start a game while three browsers ran at once, and passed twice alone. Not yet on Android, Windows (Wine) or macOS |
+| Boats and name of a new player, 27 December, 1.0.3 | every championship won in the 8 games and languages (by the ceremony with made-up points, not by sailing); a name by keys, touch and controller, none refused, asked again after a reload; update from 1.0.2 keeps a player and scores; Linux package | pass in Chromium, Firefox and WebKit; the update and the package in Chromium only. WebKit once did not start a game while three browsers ran at once, and passed twice alone. Not yet on Android, Windows (Wine) or macOS |
 | Host that refuses requests | 429 with and without `Retry-After`, 503; 8 requests per 4 s, while a start needs 23 and a race 25 more | pass in three browsers |
 | Website update | a stand-in 0.9.0 to 1.0.0 on HTTPS at the real address, with real profiles and an open tab | pass |
 | Live website | 26 December 2026, signed out: all 152 files, cache rules and error pages, play and race music in Chromium, Firefox and WebKit, the card and its Dutch and German links | pass. The first look found the race music missing: the Nginx route did not know `.mp3`. Fixed the same hour; `tools/site/check-route.sh` now asks the route for every file |
@@ -98,4 +98,4 @@ These are the original's design, or harmless. None blocks the game.
 - In the game: the last round of `tools/check-rate-limit.mjs` ends the first answer for the program, the file list and every pack halfway (41 files). In Chromium, Firefox and WebKit the race runs, is saved, and all packs in memory match the release. 1.0.1 never starts there.
 - Firefox never answers `WebAssembly.compileStreaming` when the code of the program ends early, so the first version of this correction still hung there. The program is now read whole and then compiled.
 - Not covered: the music, which the browser fetches by itself.
-- Released in 1.0.2.
+- Released in 1.0.2 (website) and 1.0.3 (downloads).
